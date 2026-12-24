@@ -1,0 +1,8 @@
+target/
+__pycache__/
+example/build/
+*.obj
+*.dll
+*.exe
+*.pdb
+*.map
