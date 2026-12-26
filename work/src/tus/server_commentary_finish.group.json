@@ -1,0 +1,16 @@
+{
+ "src": "work/src/tus/server_commentary_finish.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x80f900",
+   "size": 870,
+   "cat": "game",
+   "sym": "?FinishCommentary@CPointCommentaryNode@@QEAAX_N@Z"
+  }
+ ],
+ "note": "gpGlobals is a global of the module whose address nobody takes, so the link reads it before the float stores. Its definition is server_gpglobals.h."
+}

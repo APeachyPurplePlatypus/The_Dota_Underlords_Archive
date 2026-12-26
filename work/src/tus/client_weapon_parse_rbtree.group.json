@@ -1,0 +1,22 @@
+{
+ "src": "work/src/tus/shared_weapon_parse_rbtree.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/src/tus",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x7a0500",
+   "size": 586,
+   "cat": "game",
+   "sym": "?LoadWeaponInfo@CWeaponScriptParser@@QEAAPEAVGameFileWeaponInfo_t@@PEBDPEAX@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x7a1c70",
+   "size": 354,
+   "cat": "game",
+   "sym": "?Insert@?$CUtlRBTreeInsertable@UNode_t@?$CWeaponInfoDict@PEAVGameFileWeaponInfo_t@@H@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CWeaponInfoDict@PEAVGameFileWeaponInfo_t@@H@@H@@H@@@@QEAAHAEBUNode_t@?$CWeaponInfoDict@PEAVGameFileWeaponInfo_t@@H@@H@Z"
+  }
+ ]
+}

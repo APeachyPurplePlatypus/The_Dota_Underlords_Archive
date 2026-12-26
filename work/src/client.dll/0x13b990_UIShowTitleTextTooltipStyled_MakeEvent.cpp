@@ -1,0 +1,19 @@
+// src: str "UIShowTitleTextTooltipStyled" (event type client.dll:0x10c9ccc; the event registration stub client.dll:0x061410 passes the parser to 0xaf5a50);
+//      RTTI .?AV?$CUIPanelEvent3@PEBDPEBDPEBD@panorama@@
+// UIShowTitleTextTooltipStyled(const char*, const char*, const char*) event: the out-of-line event factory (client.dll:0x13b990, 284 B) that the event's
+// CreateEventFromString (client.dll:0x945da0) and the dispatching code call.
+#include "../../include/source2/panorama_event_parse.h"
+
+// guess: class shape (event descriptor with the type id and MakeEvent); name from the registered event string.
+class UIShowTitleTextTooltipStyled {
+public:
+    static CUIEventType s_EventType; // src: client.dll:0x10c9ccc
+
+    static panorama::IUIEvent* MakeEvent(panorama::IUIPanelClient* pTarget, const char* a0, const char* a1, const char* a2); // src: client.dll:0x13b990 (out of line)
+};
+
+// client.dll:0x13b990 (284 B)
+panorama::IUIEvent* UIShowTitleTextTooltipStyled::MakeEvent(panorama::IUIPanelClient* pTarget, const char* a0, const char* a1, const char* a2)
+{
+    return new panorama::CUIPanelEvent3<const char*, const char*, const char*>(s_EventType, pTarget ? pTarget->UIPanel() : nullptr, a0, a1, a2);
+}

@@ -1,0 +1,16 @@
+{
+ "src": "work/src/tus/gamerules_select_random_units.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x1c0120",
+   "size": 1088,
+   "cat": "game",
+   "sym": "?SelectRandomUnits@CDACGameRules@@QEAAXAEAV?$CUtlVector@HV?$CUtlMemory@HH@@@@HHAEBV?$CUtlVector@W4EUnitKeyword@@V?$CUtlMemory@W4EUnitKeyword@@H@@@@@Z"
+  }
+ ],
+ "note": "One member. The object build of the same source drops the last two stores of the local vector's destructor (size and pointer); the shipped code keeps them, and so does the link. Nothing is inlined from another shipped function."
+}

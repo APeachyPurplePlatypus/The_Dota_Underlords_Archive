@@ -1,0 +1,15 @@
+{
+    "profile":  "valve",
+    "flags":  "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+    "members":  [
+                    {
+                        "module":  "server.dll",
+                        "rva":  "0x33f500",
+                        "sym":  "?GetPreferredTarget@CDAC_Modifier_Synergy_Dwarf@@UEAAPEAVCDAC_NPC@@XZ",
+                        "size":  816,
+                        "cat":  "game"
+                    }
+                ],
+    "toolset":  "14.29.30148",
+    "src":  "work/src/server.dll/0x33f500_CDAC_Modifier_Synergy_Dwarf_GetPreferredTarget.cpp"
+}

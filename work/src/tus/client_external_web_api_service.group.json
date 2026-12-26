@@ -1,0 +1,23 @@
+{
+ "src": "work/src/tus/client_external_web_api_service.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x65f390",
+   "size": 160,
+   "cat": "game",
+   "sym": "?v002@ClientModeDACNormal@@UEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x6e7220",
+   "size": 453,
+   "cat": "game",
+   "sym": "?LoadConfigFile@CGameIntegrationServices@@QEAAXPEBD@Z"
+  }
+ ],
+ "note": "The only caller passes the address of the global object, so the link puts it into LoadConfigFile."
+}

@@ -1,0 +1,16 @@
+{
+ "src": "work/src/tus/server_item_touch.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x873850",
+   "size": 327,
+   "cat": "game",
+   "sym": "?ItemTouch@CItem@@QEAAXPEAVCBaseEntity@@@Z"
+  }
+ ],
+ "note": "The empty output value is a local of the expanded FireOutput; a plain object drops its last stores (297 of 327 B), the link keeps them: work/notes/link-keeps-stores-of-expanded-locals.md."
+}

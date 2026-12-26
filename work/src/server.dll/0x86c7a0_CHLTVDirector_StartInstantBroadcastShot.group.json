@@ -1,0 +1,68 @@
+{
+ "src": "work/src/server.dll/0x86b320_CHLTVDirector_Shots.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/GL /Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /volatileMetadata-",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x86bfb0",
+   "size": 286,
+   "sym": "?FindFirstEvent@CHLTVDirector@@QEAAHH@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x86cc80",
+   "size": 522,
+   "sym": "?FindBestGameEvent@CHLTVDirector@@UEAAPEAVCHLTVGameEvent@@XZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x86c9d0",
+   "size": 677,
+   "sym": "?StartNewShot@CHLTVDirector@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x86c7a0",
+   "size": 560,
+   "sym": "?StartInstantBroadcastShot@CHLTVDirector@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x86bdb0",
+   "size": 502,
+   "sym": "?RemoveEventsFromHistory@CHLTVDirector@@QEAAXH@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x86b320",
+   "size": 623,
+   "sym": "?StartBestPlayerCameraShot@CHLTVDirector@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x86b850",
+   "size": 575,
+   "sym": "?StartBestFixedCameraShot@CHLTVDirector@@UEAAX_N@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x86c620",
+   "size": 383,
+   "sym": "?StartCameraManShot@CHLTVDirector@@UEAA_NXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x86bb20",
+   "size": 644,
+   "sym": "?CreateShotFromEvent@CHLTVDirector@@UEAAXPEAVCHLTVGameEvent@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x86a480",
+   "size": 474,
+   "sym": "?FireGameEvent@CHLTVDirector@@UEAAXPEAVIGameEvent@@@Z"
+  }
+ ]
+}

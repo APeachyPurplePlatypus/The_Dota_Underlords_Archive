@@ -1,0 +1,30 @@
+{
+  "src": "work/src/tus/server_player_viewpunch.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "note": "0x0b4970 (QAngle::operator!=) is compiled without /fp:fast (emits jp in shipped server.dll), letting LTCG keep the summed angles in xmm6..xmm8 across operator!=.",
+  "units": [
+    {
+      "src": "work/src/tus/mathlib_vec_compare_precise.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /Iwork/include",
+      "area": "game"
+    }
+  ],
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x7edb30",
+      "size": 251,
+      "cat": "game",
+      "sym": "?ViewPunch@CBasePlayer@@UEAAXAEBVQAngle@@@Z"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x0b4970",
+      "size": 43,
+      "sym": "??9@YA_NAEBVQAngle@@0@Z",
+      "bytes_only": true
+    }
+  ]
+}

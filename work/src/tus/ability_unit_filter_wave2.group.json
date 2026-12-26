@@ -1,0 +1,64 @@
+{
+ "src": "work/src/tus/ability_unit_filter_wave2.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x0ca640",
+   "size": 1161,
+   "cat": "game",
+   "sym": "?FUN_0ca640@@YAHPEAVCDAC_NPC@@HHHH@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x10a5a0",
+   "size": 169,
+   "cat": "game",
+   "sym": "?CanCastOnTarget@CDAC_Pudge_MeatHook@@UEAA_NPEAVCDAC_NPC@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x1189d0",
+   "size": 169,
+   "cat": "game",
+   "sym": "?CanCastOnTarget@CDAC_Ability_Omniknight_Purification@@UEAA_NPEAVCDAC_NPC@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x15d200",
+   "size": 204,
+   "cat": "game",
+   "sym": "?CanCastOnTarget@CDAC_Ability_CrystalMaiden_Frostbite@@UEAA_NPEAVCDAC_NPC@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x11b0f0",
+   "size": 217,
+   "cat": "game",
+   "sym": "?CanCastOnTarget@CDAC_DoomBringer_Doom@@UEAA_NPEAVCDAC_NPC@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0ebdd0",
+   "size": 233,
+   "cat": "game",
+   "sym": "?CanCastOnTarget@CDAC_Ability_Slardar_Amplify_Damage@@UEAA_NPEAVCDAC_NPC@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x13edd0",
+   "size": 260,
+   "cat": "game",
+   "sym": "?CanCastOnTarget@CDAC_Ability_Legion_Commander_Duel@@UEAA_NPEAVCDAC_NPC@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x16e560",
+   "size": 342,
+   "cat": "game",
+   "sym": "?CanCastOnTarget@CDAC_ShadowShaman_MassSerpentWard@@UEAA_NPEAVCDAC_NPC@@@Z"
+  }
+ ]
+}

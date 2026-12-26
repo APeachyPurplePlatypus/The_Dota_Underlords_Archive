@@ -1,0 +1,15 @@
+{
+ "src": "work/src/tus/server_basecombatweapon_displayaltfirehudhint.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x7c8360",
+   "size": 305,
+   "cat": "engine",
+   "sym": "?DisplayAltFireHudHint@CBaseCombatWeapon@@UEAAXXZ"
+  }
+ ]
+}

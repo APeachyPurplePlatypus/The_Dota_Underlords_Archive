@@ -1,0 +1,15 @@
+{
+ "src": "work/src/tus/server_dac_reset_player_talents.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x323f60",
+   "size": 280,
+   "cat": "game",
+   "sym": "?ResetPlayerUnitsTalentsAndItems@@YAXUPlayerSlot_t@@@Z"
+  }
+ ]
+}

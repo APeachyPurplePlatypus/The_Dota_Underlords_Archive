@@ -1,0 +1,22 @@
+// src: RTTI GCSDK::CProtoBufMsgMemoryPool<CMsgSOCacheSubscribed> (generated: pool Alloc, new + constructor call)
+#include <stddef.h>
+class IMemAlloc {
+public:
+    virtual void* Alloc_Debug(size_t nSize, const char* pFileName, int nLine) = 0;
+    virtual void* Alloc(size_t nSize) = 0;
+};
+extern "C" __declspec(dllimport) IMemAlloc* g_pMemAlloc;
+class CMsgSOCacheSubscribed { public: char unk0[0x60]; void Construct(); }; // ctor lives out of line (FUN_5f0840)
+namespace GCSDK {
+class IProtoBufMsgMemoryPool { public: virtual ~IProtoBufMsgMemoryPool(); virtual void GetName(); };
+template <typename T> class CProtoBufMsgMemoryPool : public IProtoBufMsgMemoryPool {
+public:
+    virtual void* Alloc();
+};
+template <typename T> void* CProtoBufMsgMemoryPool<T>::Alloc() {
+    T* pMsg = (T*)g_pMemAlloc->Alloc(0x60);
+    pMsg->Construct();
+    return pMsg;
+}
+template class CProtoBufMsgMemoryPool<CMsgSOCacheSubscribed>;
+}

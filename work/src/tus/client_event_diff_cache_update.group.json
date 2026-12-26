@@ -1,0 +1,42 @@
+{
+ "src": "work/src/tus/client_event_diff_cache_update.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "note": "The two tree functions have rows already; they stand here because the link takes them from the same map.",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x109180",
+   "size": 988,
+   "cat": "game",
+   "sym": "?UpdateEventDiffCache@@YAXAEBUEventUpdate_t@@AEBVCMsgGCToClientEventInfo@@_N@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x12d190",
+   "size": 314,
+   "cat": "tier1",
+   "sym": "?RotateLeft@?$CUtlRBTree@UNode_t@?$CUtlMap@VEventID_t@@PEAUEventDiffCache_t@@HV?$CDefLess@VEventID_t@@@@@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@VEventID_t@@PEAUEventDiffCache_t@@HV?$CDefLess@VEventID_t@@@@@@H@@H@@@@QEAAXH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x12d2d0",
+   "size": 315,
+   "cat": "tier1",
+   "sym": "?RotateRight@?$CUtlRBTree@UNode_t@?$CUtlMap@VEventID_t@@PEAUEventDiffCache_t@@HV?$CDefLess@VEventID_t@@@@@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@VEventID_t@@PEAUEventDiffCache_t@@HV?$CDefLess@VEventID_t@@@@@@H@@H@@@@QEAAXH@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "client.dll",
+   "rva": "0x12b5a0",
+   "cause": "InsertRebalance: the first rotation is expanded in this link, the shipped function calls it"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x127f40",
+   "cause": "NewNode: the parameters of LeafCodeInfo_t differ; the function has a row from another source"
+  }
+ ]
+}

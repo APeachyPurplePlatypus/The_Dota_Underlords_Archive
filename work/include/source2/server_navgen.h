@@ -1,0 +1,52 @@
+#pragma once
+// src: RTTI (.?AVCNavGenerator@@ in server.dll);
+//      imp:tier0.dll!g_pMemAlloc, imp:tier0.dll!Plat_FloatTime;
+//      schema (work/schemas/server.dll.json via work/include/source2/server_entities.h)
+// Standalone Source 2 server CNavGenerator header (reads server_entities.h read-only).
+
+#include <stddef.h>
+#include <stdint.h>
+
+#include "server_entities.h"
+
+extern "C" {
+__declspec(dllimport) double Plat_FloatTime();
+}
+
+class CNavMesh;
+class CNavArea;
+
+class CNavGenerator {
+public:
+    virtual void NavGenSlot0(); virtual void NavGenSlot1(); virtual void NavGenSlot2();
+    virtual void BeginGeneration(bool bFlag); // server.dll:0xa0c720 (62 B, slot 3)
+    virtual void NavGenSlot4(); virtual void NavGenSlot5(); virtual void NavGenSlot6(); virtual void NavGenSlot7();
+    virtual void ClearDerivedData();          // slot 8 (+0x40)
+    virtual void NavGenSlot9(); virtual void NavGenSlot10();
+    virtual void Reset();                     // server.dll:0xa0b050 (74 B, slot 11)
+
+    void RemoveJumpAreas();     // server.dll:0xa0b0a0 (499 B); public Source SDK nav_generate.cpp CNavMesh::RemoveJumpAreas
+
+    CNavMesh* m_pNavMesh;              // +0x08 guess: name
+    CUtlVector<CNavArea*>* m_pNavAreas; // +0x10 guess: name (TheNavAreas of the public SDK)
+    uint64_t m_nReserved18;            // +0x18
+    bool m_bActive;             // +0x20
+    uint8_t m_aAlign21[3];      // +0x21..+0x24
+    int32_t m_nState;           // +0x24
+    uint64_t m_aReserved28[3];  // +0x28..+0x40
+    uint64_t m_nGenMode40;      // +0x40
+    uint64_t m_aReserved48[5];  // +0x48..+0x70
+    void* m_pGridData;          // +0x70
+    float m_flStartTime;        // +0x78
+    uint32_t m_nAlign7c;        // +0x7c
+    uint64_t m_aReserved80[3];  // +0x80..+0x98
+    void* m_pWorkBuffer;        // +0x98
+};
+static_assert(offsetof(CNavGenerator, m_bActive) == 0x20, "CNavGenerator::m_bActive");
+static_assert(offsetof(CNavGenerator, m_nState) == 0x24, "CNavGenerator::m_nState");
+static_assert(offsetof(CNavGenerator, m_nGenMode40) == 0x40, "CNavGenerator::m_nGenMode40");
+static_assert(offsetof(CNavGenerator, m_pGridData) == 0x70, "CNavGenerator::m_pGridData");
+static_assert(offsetof(CNavGenerator, m_flStartTime) == 0x78, "CNavGenerator::m_flStartTime");
+static_assert(offsetof(CNavGenerator, m_pWorkBuffer) == 0x98, "CNavGenerator::m_pWorkBuffer");
+
+extern float g_flNavGenProgress; // src: server.dll:0x12bde80

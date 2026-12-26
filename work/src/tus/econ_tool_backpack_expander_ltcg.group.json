@@ -1,0 +1,15 @@
+{
+ "src": "work/src/tus/econ_tool_backpack_expander_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/include/source2",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x99c830",
+   "size": 217,
+   "cat": "game",
+   "sym": "?BInitFromKV@CEconTool_BackpackExpander@@UEAA_NPEAVKeyValues@@PEAV?$CUtlVector@VCUtlString@@V?$CUtlMemory@VCUtlString@@H@@@@@Z"
+  }
+ ]
+}

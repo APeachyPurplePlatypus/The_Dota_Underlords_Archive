@@ -1,0 +1,15 @@
+{
+ "src": "work/src/tus/server_movehelper_dtor.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x897040",
+   "size": 174,
+   "cat": "game",
+   "sym": "??_GCMoveHelperServer@@UEAAPEAXI@Z"
+  }
+ ]
+}

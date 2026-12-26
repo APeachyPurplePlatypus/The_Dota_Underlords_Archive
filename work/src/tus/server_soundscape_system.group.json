@@ -1,0 +1,44 @@
+{
+ "src": "work/src/tus/server_soundscape_system.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/GL /Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x962720",
+   "size": 430,
+   "sym": "?GetSoundscapeIndex@CSoundscapeSystem@@QEAAHPEBD@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x961e10",
+   "size": 282,
+   "sym": "?ActiveSpawnGroupChanged@CSoundscapeSystem@@UEAAXAEBUEventActiveSpawnGroupChanged_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9628d0",
+   "size": 383,
+   "sym": "?AddSoundscapeEntity@CSoundscapeSystem@@QEAAXPEAVCEnvSoundscape@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x95eaa0",
+   "size": 52,
+   "sym": "?Spawn@CEnvSoundscape@@UEAAXPEBVCEntityKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x95eb20",
+   "size": 27,
+   "sym": "?Activate@CEnvSoundscape@@UEAAXH@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9618d0",
+   "size": 40,
+   "sym": "?GameInit@CSoundscapeSystem@@UEAAXAEBUEventGameInit_t@@@Z"
+  }
+ ]
+}

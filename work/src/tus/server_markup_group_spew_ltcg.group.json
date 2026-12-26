@@ -1,0 +1,16 @@
+{
+ "src": "work/src/tus/server_markup_group_spew_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x88c7d0",
+   "size": 510,
+   "cat": "game",
+   "sym": "?SpewGroups@CMarkupManager@@QEAAXXZ"
+  }
+ ],
+ "note": "SpewGroups has one caller, the console command handler 0x88d240 (15 B, a leaf without .pdata, so it cannot have a row). It is in the source; its linked code equals the shipped code except for the two addresses."
+}

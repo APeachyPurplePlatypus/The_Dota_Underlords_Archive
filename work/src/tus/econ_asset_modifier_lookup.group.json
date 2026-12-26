@@ -1,0 +1,80 @@
+{
+ "src": "work/src/tus/econ_asset_modifier_lookup.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/GL /Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x1ff400",
+   "size": 277,
+   "sym": "??$GetFirstAssetModifier@VCModelModifier@@@@YAPEBVCModelModifier@@PEBVCEconItemDefinition@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x1ff6b0",
+   "size": 277,
+   "sym": "??$GetFirstAssetModifier@VCActivityModifier@@@@YAPEBVCActivityModifier@@PEBVCEconItemDefinition@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x1ff7d0",
+   "size": 277,
+   "sym": "??$GetFirstAssetModifier@VCSkinChangeModifier@@@@YAPEBVCSkinChangeModifier@@PEBVCEconItemDefinition@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x6ae360",
+   "size": 277,
+   "sym": "??$GetFirstAssetModifier@VCMapModifier@@@@YAPEBVCMapModifier@@PEBVCEconItemDefinition@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x6ae480",
+   "size": 277,
+   "sym": "??$GetFirstAssetModifier@VCWeatherModifier@@@@YAPEBVCWeatherModifier@@PEBVCEconItemDefinition@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x18fc80",
+   "size": 387,
+   "sym": "??$FindAssetModifier@VCSoundModifier@@@@YAPEBVCSoundModifier@@PEBVCEconItemDefinition@@PEBD@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2d92b0",
+   "size": 387,
+   "sym": "??$FindAssetModifier@VCParticleModifier@@@@YAPEBVCParticleModifier@@PEBVCEconItemDefinition@@PEBD@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9ad6b0",
+   "size": 359,
+   "sym": "?GetReplacementEntityModel@CEconItemDefinition@@UEBAPEBDPEBD@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x129330",
+   "size": 244,
+   "sym": "??$GetModifiers@VCParticleCreateModifier@@@CAssetModifierContainer@@QEBAPEBV?$CUtlVector@PEBVCAssetModifier@@V?$CUtlMemory@PEBVCAssetModifier@@H@@@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x1b7e90",
+   "size": 244,
+   "sym": "??$GetModifiers@VCParticleModifier@@@CAssetModifierContainer@@QEBAPEBV?$CUtlVector@PEBVCAssetModifier@@V?$CUtlMemory@PEBVCAssetModifier@@H@@@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8daa20",
+   "size": 110,
+   "sym": "?GetType@CParticleCreateModifier@@UEAAHXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8daba0",
+   "size": 110,
+   "sym": "?GetType@CParticleModifier@@UEAAHXZ"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "src": "work/src/tus/server_particle_control_ent_callers_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "Callers of SetParticleControlEnt (0x725f60), modifiers. The shipped calls do not pass its last two parameters; the body in the link shows the compiler that they are never varied. Neighbour 0x2a34a0 supplies the varying arguments of AddParticle (0x2a3a20, a member with its own record). Controls: 0x725f60 only declared 1 of 10 members match, 0x2a34a0 left out 1 of 10, both present 10 of 10. If the body of 0x725f60 is corrected, check this group again.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a3a20",
+   "size": 371,
+   "cat": "game",
+   "sym": "?AddParticle@CDAC_Modifier@@QEAAXH_N0H00@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2526b0",
+   "size": 405,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_HealingAura_PFX_Old@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x3604f0",
+   "size": 520,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Anessix_EnthrallSpawn@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x313450",
+   "size": 545,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_WildAlliance_Roar_Buff@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2781b0",
+   "size": 617,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_MaskOfMadness@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2f8d50",
+   "size": 641,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Death_Prophet_Exorcism_Spirit@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x310400",
+   "size": 700,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Alchemist_ChemicalRage@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x38ea60",
+   "size": 700,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Hobgen_Supercharge_DamageReduce@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x3906d0",
+   "size": 894,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Hobgen_LetsGoCrazy@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x272630",
+   "size": 692,
+   "cat": "game",
+   "sym": "?GetModifierTotal_ConstantBlock@CDAC_Modifier_Kaya@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a34a0",
+   "cause": "968 B as shipped, one register pair (r9/r10: effect name and entity list) swapped in the first block; it is a real caller and the one that passes a varying priority, status, hero and overhead flag"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x725f60",
+   "cause": "Real body, not matching: one constructor of CMsgVector is a call in this link and expanded in the shipped code (inline limit). It is a real shipped function, called by every member."
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "src": "work/src/client.dll/0x2c2250_CRenderGameSystem_SpawnGroupEvents.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x2c2250",
+   "cat": "game",
+   "sym": "?PreSpawnGroupLoad@CRenderGameSystem@@UEAAXAEBUEventPreSpawnGroupLoad_t@@@Z",
+   "size": 525
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2c2460",
+   "cat": "game",
+   "sym": "?PostSpawnGroupUnload@CRenderGameSystem@@UEAAXAEBUEventPostSpawnGroupUnload_t@@@Z",
+   "size": 461
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2f2ca0",
+   "cat": "tier1",
+   "sym": "?InsertRebalance@?$CUtlRBTree@UNode_t@?$CUtlMap@UCUtlStringToken@@USecondarySceneWorld_t@@HV?$CDefLess@UCUtlStringToken@@@@@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@UCUtlStringToken@@USecondarySceneWorld_t@@HV?$CDefLess@UCUtlStringToken@@@@@@H@@H@@@@QEAAXH@Z",
+   "size": 561
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2f2a00",
+   "cat": "tier1",
+   "sym": "?RotateLeft@?$CUtlRBTree@UNode_t@?$CUtlMap@UCUtlStringToken@@USecondarySceneWorld_t@@HV?$CDefLess@UCUtlStringToken@@@@@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@UCUtlStringToken@@USecondarySceneWorld_t@@HV?$CDefLess@UCUtlStringToken@@@@@@H@@H@@@@QEAAXH@Z",
+   "size": 325
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2f2b50",
+   "cat": "tier1",
+   "sym": "?RotateRight@?$CUtlRBTree@UNode_t@?$CUtlMap@UCUtlStringToken@@USecondarySceneWorld_t@@HV?$CDefLess@UCUtlStringToken@@@@@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@UCUtlStringToken@@USecondarySceneWorld_t@@HV?$CDefLess@UCUtlStringToken@@@@@@H@@H@@@@QEAAXH@Z",
+   "size": 326
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2ed160",
+   "cat": "tier1",
+   "sym": "?RemoveRebalance@?$CUtlRBTree@UNode_t@?$CUtlMap@UCUtlStringToken@@USecondarySceneWorld_t@@HV?$CDefLess@UCUtlStringToken@@@@@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@UCUtlStringToken@@USecondarySceneWorld_t@@HV?$CDefLess@UCUtlStringToken@@@@@@H@@H@@@@QEAAXH@Z",
+   "size": 1053
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2d83c0",
+   "cat": "tier1",
+   "sym": "?Unlink@?$CUtlRBTree@UNode_t@?$CUtlMap@UCUtlStringToken@@USecondarySceneWorld_t@@HV?$CDefLess@UCUtlStringToken@@@@@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@UCUtlStringToken@@USecondarySceneWorld_t@@HV?$CDefLess@UCUtlStringToken@@@@@@H@@H@@@@QEAAXH@Z",
+   "size": 562
+  }
+ ],
+ "note": "Every member matches. CUtlRBTree::NewNode (client.dll:0x2ecec0) is a real neighbour in this link that does not match yet: the only difference is that this link drops two arguments of the LeafCodeInfo_t constructor, because no second function calls it here. Its rows come from batch12_rbtree_global_newnode_client.cpp, where an invented function keeps it in the link."
+}

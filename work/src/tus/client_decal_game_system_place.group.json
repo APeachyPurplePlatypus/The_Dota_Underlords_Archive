@@ -1,0 +1,16 @@
+{
+ "note": "CDecalGameSystem::FindOrAddSkeletonInstanceDecals client.dll:0x83f420 (527 B) is a real neighbour that does not match yet and has no row: the shipped link expands CUtlHash::Insert in it, ours keeps the call. It has to be in the link because the link drops its unread object argument, which shows at the call in 0x83ec90.",
+ "src": "work/src/tus/client_decal_game_system_place.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x83ec90",
+   "size": 391,
+   "sym": "?OnPlaceDecal@CDecalGameSystem@@QEAA_NAEBVPlaceDecalEvent_t@@@Z",
+   "cat": "game"
+  }
+ ]
+}

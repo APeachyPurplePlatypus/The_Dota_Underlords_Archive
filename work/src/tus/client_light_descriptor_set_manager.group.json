@@ -1,0 +1,16 @@
+{
+ "src": "work/src/tus/client_light_descriptor_set_manager.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x5c55d0",
+   "size": 147,
+   "cat": "game",
+   "sym": "??_GCDeferredLightObject@@UEAAPEAXI@Z"
+  }
+ ],
+ "note": "Real neighbour in the source that does NOT match in this link and has no row: 0x5c9250 CLightDescriptorSetManager::ReleaseTexture, the callee (one block of the expanded CUtlLinkedList::Unlink differs). If its text changes, check this group again. 0x5c99c0 GameShutdown is in the source without a match as well."
+}

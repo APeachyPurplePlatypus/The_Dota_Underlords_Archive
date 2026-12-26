@@ -1,0 +1,42 @@
+{
+  "src": "work/src/tus/server_basetoggle_movedone.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "note": "0x0b4970 (QAngle::operator!=) is compiled without /fp:fast (emits jp in shipped server.dll), preserving rcx across operator!= via LTCG IPRA; linked alongside matched server_player_viewpunch.cpp so 0x0b4970 keeps both parameters unspecialized.",
+  "units": [
+    {
+      "src": "work/src/tus/server_player_viewpunch.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+      "area": "game"
+    },
+    {
+      "src": "work/src/tus/mathlib_vec_compare_precise.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /Iwork/include",
+      "area": "game"
+    }
+  ],
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x969ed0",
+      "size": 202,
+      "cat": "game",
+      "sym": "?MoveDone@CBaseToggle@@QEAAXXZ"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x7edb30",
+      "size": 251,
+      "cat": "game",
+      "sym": "?ViewPunch@CBasePlayer@@UEAAXAEBVQAngle@@@Z"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x0b4970",
+      "size": 43,
+      "sym": "??9@YA_NAEBVQAngle@@0@Z",
+      "bytes_only": true
+    }
+  ]
+}

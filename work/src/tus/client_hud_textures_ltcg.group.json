@@ -1,0 +1,22 @@
+{
+ "src": "work/src/tus/client_hud_textures_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/src/tus/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x8af840",
+   "size": 517,
+   "cat": "game",
+   "sym": "?LoadHudTextures@@YAXAEAU?$CHudTextureDict@PEAUCHudTexture@@H@@PEBUFileWeaponInfo_t@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8b0950",
+   "size": 354,
+   "cat": "game",
+   "sym": "?Insert@?$CUtlRBTreeInsertable@UDictElement_t@?$CHudTextureDict@PEAUCHudTexture@@H@@HUCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UDictElement_t@?$CHudTextureDict@PEAUCHudTexture@@H@@H@@H@@@@QEAAHAEBUDictElement_t@?$CHudTextureDict@PEAUCHudTexture@@H@@H@Z"
+  }
+ ]
+}

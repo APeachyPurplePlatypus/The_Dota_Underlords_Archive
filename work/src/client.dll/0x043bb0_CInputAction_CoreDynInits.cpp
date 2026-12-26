@@ -1,0 +1,105 @@
+// src: str "iv_voicerecord" (0x10b97b0), "iv_duck" (0x10bd210), "iv_jump" (0x10bd270),
+//      "iv_attack2" (0x10bd330), "iv_use" (0x10bd390), "iv_reload" (0x10bd3f0), "iv_strafe" (0x10bd450),
+//      "iv_klook" (0x10bd4b0), "iv_jlook" (0x10bd510), "iv_alt1" (0x10bd570);
+//      g_pInputService @ 0x111bf38 (slots +0x158/+0x160), imp:tier0.dll!g_pMemAlloc;
+//      dynamic initializers client.dll:0x043bb0, 0x047be0, 0x047ca0, 0x047e20, 0x047ee0,
+//      0x047fa0, 0x048060, 0x048120, 0x0481e0, 0x0482a0 (10 x 181 B).
+// Reconstructed CInputAction static registration dynamic initializers (core input actions).
+
+#include <stddef.h>
+#include <stdint.h>
+#include <string.h>
+
+#include "source2/tier0_memalloc.h"
+
+class CInputAction;
+
+class IInputServiceRegistration {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42();
+    virtual void RegisterInputAction(CInputAction* pAction);   // slot 43 (+0x158)
+    virtual void UnregisterInputAction(CInputAction* pAction); // slot 44 (+0x160)
+};
+
+extern IInputServiceRegistration* g_pInputService; // src: client.dll:0x111bf38
+extern bool g_bInputServiceConnected;              // src: client.dll:0x118f5dc
+
+struct PendingInputActionBlock_t {
+    enum { MAX_ACTIONS_PER_BLOCK = 100 };
+    int32_t m_nCount;                                    // +0x000
+    CInputAction* m_pActions[MAX_ACTIONS_PER_BLOCK];     // +0x008
+    PendingInputActionBlock_t* m_pNext;                  // +0x328
+};
+static_assert(sizeof(PendingInputActionBlock_t) == 0x330, "PendingInputActionBlock_t size");
+static_assert(offsetof(PendingInputActionBlock_t, m_pNext) == 0x328, "PendingInputActionBlock_t::m_pNext");
+
+static PendingInputActionBlock_t* g_pPendingInputActions; // src: client.dll:0x1163248
+
+struct InputActionSlotState_t {
+    uint32_t m_nFlagsAndFrame; // +0x00
+    bool m_bPressed;           // +0x04
+    bool m_bReleased;          // +0x05
+    bool m_bDown;              // +0x06
+    bool m_bRepeat;            // +0x07
+    float m_flValue;           // +0x08
+    float m_flPrevValue;       // +0x0c
+    uint32_t m_nTimestamp;     // +0x10
+};
+static_assert(sizeof(InputActionSlotState_t) == 0x14, "InputActionSlotState_t size");
+
+class CInputAction {
+public:
+    CInputAction(const char* pszName, uint32_t nFlags)
+        : m_pszName(pszName), m_nFlags(nFlags) {
+        if (g_bInputServiceConnected) {
+            g_pInputService->RegisterInputAction(this);
+        } else {
+            if (!g_pPendingInputActions ||
+                g_pPendingInputActions->m_nCount == PendingInputActionBlock_t::MAX_ACTIONS_PER_BLOCK) {
+                PendingInputActionBlock_t* pNewBlock =
+                    static_cast<PendingInputActionBlock_t*>(g_pMemAlloc->Alloc(sizeof(PendingInputActionBlock_t)));
+                PendingInputActionBlock_t* pOld = g_pPendingInputActions;
+                g_pPendingInputActions = pNewBlock;
+                pNewBlock->m_pNext = pOld;
+                pNewBlock->m_nCount = 0;
+            }
+            PendingInputActionBlock_t* pBlock = g_pPendingInputActions;
+            pBlock->m_pActions[pBlock->m_nCount++] = this;
+        }
+        m_bRegistered = false;
+        memset(m_SlotState, 0, sizeof(m_SlotState));
+    }
+
+    ~CInputAction() {
+        if (g_pInputService) {
+            g_pInputService->UnregisterInputAction(this);
+        }
+    }
+
+    const char* m_pszName;                 // +0x00
+    uint32_t m_nFlags;                     // +0x08
+    bool m_bRegistered;                    // +0x0c
+    InputActionSlotState_t m_SlotState[4]; // +0x10..+0x60
+};
+static_assert(offsetof(CInputAction, m_bRegistered) == 0x0c, "CInputAction::m_bRegistered");
+static_assert(offsetof(CInputAction, m_SlotState) == 0x10, "CInputAction::m_SlotState");
+static_assert(sizeof(CInputAction) == 0x60, "CInputAction size");
+
+CInputAction g_InputAction_VoiceRecord("iv_voicerecord", 0);
+CInputAction g_InputAction_Duck("iv_duck", 0);
+CInputAction g_InputAction_Jump("iv_jump", 0);
+CInputAction g_InputAction_Attack2("iv_attack2", 0);
+CInputAction g_InputAction_Use("iv_use", 0);
+CInputAction g_InputAction_Reload("iv_reload", 0);
+CInputAction g_InputAction_Strafe("iv_strafe", 0);
+CInputAction g_InputAction_KLook("iv_klook", 0);
+CInputAction g_InputAction_JLook("iv_jlook", 0);
+CInputAction g_InputAction_Alt1("iv_alt1", 0);

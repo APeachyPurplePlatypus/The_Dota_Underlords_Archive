@@ -1,0 +1,29 @@
+{
+ "src": "work/src/tus/server_fire_targets_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x9692c0",
+   "size": 309,
+   "cat": "game",
+   "sym": "?FireTargets@@YAXPEBDPEAVCBaseEntity@@1W4USE_TYPE@@M@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8d0f50",
+   "size": 223,
+   "cat": "game",
+   "sym": "?VPhysicsUpdate@CPhysBox@@UEAAXPEAVIPhysicsObjectBody@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x7db230",
+   "size": 378,
+   "cat": "game",
+   "sym": "?CC_Ent_FireTarget@@YAXAEBUCCommandContext@@AEBUCCommand@@@Z"
+  }
+ ]
+}

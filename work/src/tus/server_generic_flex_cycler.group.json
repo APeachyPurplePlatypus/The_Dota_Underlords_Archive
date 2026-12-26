@@ -1,0 +1,39 @@
+{
+ "src": "work/src/tus/server_generic_flex_cycler.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "note": "gpGlobals is a global of the module whose address nobody takes, so the link reads it before the stores. Its definition is server_gpglobals.h.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x83e940",
+   "size": 593,
+   "cat": "game",
+   "sym": "?ProceduralBonesThink@CGenericFlexCycler@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x83e870",
+   "size": 200,
+   "cat": "game",
+   "sym": "?ModelScaleThink@CGenericFlexCycler@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x78d920",
+   "size": 202,
+   "cat": "game",
+   "sym": "?SetBoneTransformOverride@CSkeletonInstance@@QEAAXPEAVIBoneTransformOverride@@@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x83eba0",
+   "size": 217,
+   "sym": "?UseProceduralBonesThink@CGenericFlexCycler@@QEAAXXZ",
+   "cause": "matches as an object; this link expands SetBoneTransformOverride (0x78d920) in it, the shipped one calls it"
+  }
+ ]
+}

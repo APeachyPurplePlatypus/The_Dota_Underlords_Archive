@@ -1,0 +1,88 @@
+// tier1/diff.cpp - ApplyDiffs (the block-diff decoder; the encoder half of the public file is not in these modules).
+// src: Source SDK 2013 tier1/diff.cpp, function text unchanged. client.dll:0x684900 (409 B, 3 chunks): the copy the
+//      linker kept sits in the game object range, so the game recipe applies
+//      (14.29.30148 valve /Ob3 /d2OptimizeMagicStatics- /fp:fast).
+
+#include <stdint.h>
+#include <string.h>
+
+void ApplyDiffs(uint8_t const *OldBlock, uint8_t const *DiffList,
+                int OldSize, int DiffListSize, int &ResultListSize,uint8_t *Output,uint32_t OutSize)
+{
+  uint8_t const *copy_src=OldBlock;
+  uint8_t const *end_of_diff_list=DiffList+DiffListSize;
+  uint8_t const *obuf=Output;
+  while(DiffList<end_of_diff_list)
+  {
+    //  printf("dptr=%x ",DiffList-d);
+    uint8_t op=*(DiffList++);
+    if (op==0)
+    {
+      uint16_t copy_sz=DiffList[0]+256*DiffList[1];
+      int copy_ofs=DiffList[2]+DiffList[3]*256;
+      if (copy_ofs>32767)
+        copy_ofs|=0xffff0000;
+    //    printf("long cp from %x to %x len=%d\n", copy_src+copy_ofs-OldBlock,Output-obuf,copy_sz);
+      
+      memcpy(Output,copy_src+copy_ofs,copy_sz);
+      Output+=copy_sz;
+      copy_src=copy_src+copy_ofs+copy_sz;
+      DiffList+=4;
+    }
+    else
+    {
+      if (op & 0x80)
+      {
+        int copy_sz=op & 0x7f;
+        int copy_ofs;
+        if (copy_sz==0)
+        {
+          copy_sz=DiffList[0];
+          if (copy_sz==0)
+          {
+            // big raw copy
+            copy_sz=DiffList[1]+256*DiffList[2]+65536*DiffList[3];
+            memcpy(Output,DiffList+4,copy_sz);
+    //          printf("big rawcopy to %x len=%d\n", Output-obuf,copy_sz);
+            
+            DiffList+=copy_sz+4;
+            Output+=copy_sz;
+          }
+          else
+          {
+            copy_ofs=DiffList[1]+(DiffList[2]*256);
+            if (copy_ofs>32767)
+              copy_ofs|=0xffff0000;
+    //          printf("long ofs cp from %x to %x len=%d\n", copy_src+copy_ofs-OldBlock,Output-obuf,copy_sz);
+            
+            memcpy(Output,copy_src+copy_ofs,copy_sz);
+            Output+=copy_sz;
+            copy_src=copy_src+copy_ofs+copy_sz;
+            DiffList+=3;
+          }
+        }
+        else
+        {
+          copy_ofs=DiffList[0];
+          if (copy_ofs>127)
+            copy_ofs|=0xffffff80;
+    //        printf("cp from %x to %x len=%d\n", copy_src+copy_ofs-OldBlock,Output-obuf,copy_sz);
+          
+          memcpy(Output,copy_src+copy_ofs,copy_sz);
+          Output+=copy_sz;
+          copy_src=copy_src+copy_ofs+copy_sz;
+          DiffList++;
+        }
+      }
+      else
+      {
+    //      printf("raw copy %d to %x\n",op & 127,Output-obuf);
+        memcpy(Output,DiffList,op & 127);
+        Output+=op & 127;
+        DiffList+=(op & 127);
+      }
+    }
+  }
+  ResultListSize=Output-obuf;
+  
+}

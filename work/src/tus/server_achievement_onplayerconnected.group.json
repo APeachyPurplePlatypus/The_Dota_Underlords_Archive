@@ -1,0 +1,20 @@
+{
+ "src": "work/src/tus/server_achievement_onplayerconnected.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x0997c0",
+   "size": 653,
+   "sym": "?OnPlayerConnected@CServerAchievementManager@@UEAAXPEAVCBasePlayer@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x09a480",
+   "size": 378,
+   "sym": "?Insert@?$CUtlRBTree@UNode_t@?$CUtlMap@HPEAVCPlayerAchievementState@@GP6A_NAEBH0@Z@@GVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@HPEAVCPlayerAchievementState@@GP6A_NAEBH0@Z@@G@@G@@@@QEAAGAEBUNode_t@?$CUtlMap@HPEAVCPlayerAchievementState@@GP6A_NAEBH0@Z@@H@Z"
+  }
+ ]
+}

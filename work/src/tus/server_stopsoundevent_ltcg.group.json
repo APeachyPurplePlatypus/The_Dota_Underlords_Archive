@@ -1,0 +1,29 @@
+{
+ "src": "work/src/tus/server_stopsoundevent_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x3f5a40",
+   "size": 380,
+   "cat": "game",
+   "sym": "?StopSoundEvent@@YAXPEAXAEAUSoundEventHandle_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x958c40",
+   "size": 147,
+   "cat": "engine",
+   "sym": "?SystemReset@CSoundControllerImp@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x90d4f0",
+   "size": 88,
+   "cat": "game",
+   "sym": "?InputDisable@CPointValueRemapper@@QEAAXPEAVCEntityInstance@@PEAX0AEBV?$CVariantBase@VCVariantDefaultAllocator@@@@@Z"
+  }
+ ]
+}

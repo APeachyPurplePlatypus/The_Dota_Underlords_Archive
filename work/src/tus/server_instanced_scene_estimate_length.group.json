@@ -1,0 +1,15 @@
+{
+ "src": "work/src/tus/server_instanced_scene_estimate_length.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x945ce0",
+   "size": 161,
+   "cat": "game",
+   "sym": "?EstimateLength@CInstancedSceneEntity@@UEAAMXZ"
+  }
+ ]
+}

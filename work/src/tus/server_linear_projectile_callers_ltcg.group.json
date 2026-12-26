@@ -1,0 +1,70 @@
+{
+ "src": "work/src/tus/server_linear_projectile_callers_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "Abilities that call CreateLinearProjectile (0x2ef980) on the global manager. The shipped calls do not pass the manager, so the body is in the link; it matches here too and keeps its row in server_dac_linear_projectile_w5g_ltcg.cpp. The shipped calls of SetParticleControlEnt (0x725f60) do not pass its last two parameters; the body in the link shows the compiler that they are never varied. Neighbour 0x2a34a0 supplies the varying arguments of AddParticle (0x2a3a20). Controls: 0x2ef980 only declared 3 of the 6 other members match, 0x725f60 only declared 4 of 7, 0x2a34a0 left out 4 of 7, all present 7 of 7. If one of these bodies is corrected, check this group again.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a3a20",
+   "size": 371,
+   "cat": "game",
+   "sym": "?AddParticle@CDAC_Modifier@@QEAAXH_N0H00@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x11a120",
+   "size": 1736,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_LoneDruid_SpiritBear_Entangle_Effect@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x158180",
+   "size": 1741,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Shadow_Demon_Purge_Slow@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2ef980",
+   "size": 1093,
+   "cat": "game",
+   "sym": "?CreateLinearProjectile@CDAC_ProjectileManager@@QEAAHAEBUDACLinearProjectileInfo_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x11cc10",
+   "size": 1771,
+   "cat": "game",
+   "sym": "?OnSpellStart@CDAC_Ability_Venomancer_VenomousGale@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xee2c0",
+   "size": 1421,
+   "cat": "game",
+   "sym": "?OnSpellStart@CDAC_Ability_Puck_IllusoryOrb@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x30a5b0",
+   "size": 536,
+   "cat": "game",
+   "sym": "?LaunchDagger@CDAC_Ability_Spectre_SpectralDagger@@QEAAX_N@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a34a0",
+   "cause": "968 B as shipped, one register pair (r9/r10: effect name and entity list) swapped in the first block; it is a real caller and the one that passes a varying priority, status, hero and overhead flag"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x725f60",
+   "cause": "Real body, not matching: one constructor of CMsgVector is a call in this link and expanded in the shipped code (inline limit). It is a real shipped function, called by every member."
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "src": "work/src/tus/client_global_light_skyboxes.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "note": "The dictionary of named lights is one global, so the link removes the object from the tree functions.",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x5cb1c0",
+   "size": 775,
+   "cat": "game",
+   "sym": "?UpdateOnRemove@C_GlobalLight@@UEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5d5fe0",
+   "size": 565,
+   "cat": "tier1",
+   "sym": "?Unlink@?$CUtlRBTree@UNode_t@?$CUtlMap@PEBDPEAVC_GlobalLight@@HP6A_NAEBQEBD0@Z@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@PEBDPEAVC_GlobalLight@@HP6A_NAEBQEBD0@Z@@H@@H@@@@QEAAXH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5d64a0",
+   "size": 1058,
+   "cat": "tier1",
+   "sym": "?RemoveRebalance@?$CUtlRBTree@UNode_t@?$CUtlMap@PEBDPEAVC_GlobalLight@@HP6A_NAEBQEBD0@Z@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@PEBDPEAVC_GlobalLight@@HP6A_NAEBQEBD0@Z@@H@@H@@@@QEAAXH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5d68d0",
+   "size": 314,
+   "cat": "tier1",
+   "sym": "?RotateLeft@?$CUtlRBTree@UNode_t@?$CUtlMap@PEBDPEAVC_GlobalLight@@HP6A_NAEBQEBD0@Z@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@PEBDPEAVC_GlobalLight@@HP6A_NAEBQEBD0@Z@@H@@H@@@@QEAAXH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5d6a10",
+   "size": 315,
+   "cat": "tier1",
+   "sym": "?RotateRight@?$CUtlRBTree@UNode_t@?$CUtlMap@PEBDPEAVC_GlobalLight@@HP6A_NAEBQEBD0@Z@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@PEBDPEAVC_GlobalLight@@HP6A_NAEBQEBD0@Z@@H@@H@@@@QEAAXH@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "client.dll",
+   "rva": "0x5cb5c0",
+   "size": 1144,
+   "sym": "?SpawnFromKeyValues@C_GlobalLight@@UEAAXPEAVCEntityKeyValues@@@Z",
+   "cause": "skybox name test"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5d6b50",
+   "size": 1014,
+   "sym": "?InsertRebalance@?$CUtlRBTree@UNode_t@?$CUtlMap@PEBDPEAVC_GlobalLight@@HP6A_NAEBQEBD0@Z@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@PEBDPEAVC_GlobalLight@@HP6A_NAEBQEBD0@Z@@H@@H@@@@QEAAXH@Z",
+   "cause": "first rotation expanded"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5d6230",
+   "size": 642,
+   "sym": "?NewNode@?$CUtlRBTree@UNode_t@?$CUtlMap@PEBDPEAVC_GlobalLight@@HP6A_NAEBQEBD0@Z@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@PEBDPEAVC_GlobalLight@@HP6A_NAEBQEBD0@Z@@H@@H@@@@QEAAHPEBUNode_t@?$CUtlMap@PEBDPEAVC_GlobalLight@@HP6A_NAEBQEBD0@Z@@@Z",
+   "cause": "LeafCodeInfo_t arguments"
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "src": "work/src/tus/server_particle_control_ent_callers2_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "Callers of SetParticleControlEnt (0x725f60), modifiers. The shipped calls do not pass its last two parameters; the body in the link shows the compiler that they are never varied. Neighbour 0x2a34a0 supplies the varying arguments of AddParticle (0x2a3a20, a member with its own record). Controls: 0x725f60 only declared 2 of 13 members match, 0x2a34a0 left out 1 of 13, both present 13 of 13. If the body of 0x725f60 is corrected, check this group again.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a3a20",
+   "size": 371,
+   "cat": "game",
+   "sym": "?AddParticle@CDAC_Modifier@@QEAAXH_N0H00@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x24db20",
+   "size": 429,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Pipe_BarrierOLD@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x27d4a0",
+   "size": 429,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_OctarineEssence_Shield@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x282d20",
+   "size": 483,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Pipe_Barrier@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x17d1e0",
+   "size": 501,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_StormSpirit_Overload@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x390b80",
+   "size": 521,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Hobgen_MoltenArmor@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2254c0",
+   "size": 609,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Armlet@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2c9430",
+   "size": 614,
+   "cat": "game",
+   "sym": "?OnIntervalThink@CDAC_Modifier_BloodSeeker_Movement@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x12db70",
+   "size": 616,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Sven_GodsStrength@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x284260",
+   "size": 637,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Radiance_Debuff@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x30f0e0",
+   "size": 781,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Kunkka_Tidebringer@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x106840",
+   "size": 787,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Juggernaut_BladeFury@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x29d880",
+   "size": 617,
+   "cat": "game",
+   "sym": "?UpdateStackParticle@CDAC_Modifier_Poison@@QEAAXXZ"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a34a0",
+   "cause": "968 B as shipped, one register pair (r9/r10: effect name and entity list) swapped in the first block; it is a real caller and the one that passes a varying priority, status, hero and overhead flag"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x725f60",
+   "cause": "Real body, not matching: one constructor of CMsgVector is a call in this link and expanded in the shipped code (inline limit). It is a real shipped function, called by every member."
+  }
+ ]
+}

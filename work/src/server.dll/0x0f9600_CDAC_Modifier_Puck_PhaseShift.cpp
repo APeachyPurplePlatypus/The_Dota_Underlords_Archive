@@ -1,0 +1,26 @@
+// src: RTTI CDAC_Modifier_Puck_PhaseShift
+class KeyValues {
+public:
+    int   GetInt(const char* pFieldName, int nDefault);        // -> FUN_be0a50
+    float GetFloat(const char* pFieldName, float flDefault);   // -> FUN_be0910
+};
+
+
+class CDAC_Modifier {
+public:
+    char unk0[0x840];
+};
+
+class CDAC_Modifier_Puck_PhaseShift : public CDAC_Modifier {
+public:
+    float m_840; // +0x840, str "cooldown"
+    float m_844; // +0x844, str "shift_duration"
+
+    void OnCreated(KeyValues* pKV);
+};
+
+void CDAC_Modifier_Puck_PhaseShift::OnCreated(KeyValues* pKV)
+{
+    m_840 = pKV->GetFloat("cooldown", 0.0f);
+    m_844 = pKV->GetFloat("shift_duration", 0.0f);
+}

@@ -1,0 +1,22 @@
+{
+ "src": "work/src/tus/server_lagcomp_rbtree.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x8f74f0",
+   "size": 235,
+   "cat": "game",
+   "sym": "?AddAdditionalEntity@CLagCompensationManager@@UEAAXPEAVCBaseEntity@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x907170",
+   "size": 378,
+   "cat": "game",
+   "sym": "?Insert@?$CUtlRBTreeInsertable@VCBaseHandle@@GP6A_NAEBV1@0@ZV?$CUtlMemory@U?$UtlRBTreeNode_t@VCBaseHandle@@G@@G@@@@QEAAGAEBVCBaseHandle@@H@Z"
+  }
+ ]
+}

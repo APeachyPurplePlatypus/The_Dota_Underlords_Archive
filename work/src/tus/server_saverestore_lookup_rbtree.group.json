@@ -1,0 +1,22 @@
+{
+ "src": "work/src/tus/server_saverestore_lookup_rbtree.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/src/tus",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x728030",
+   "size": 472,
+   "cat": "game",
+   "sym": "?FindOrAddRestoreLookupTable@CRestoreLookupManager@@QEAAPEAUCRestoreLookupTable@@PEBD@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x770880",
+   "size": 354,
+   "cat": "game",
+   "sym": "?Insert@?$CUtlRBTreeInsertable@UNode_t@?$CRestoreLookupDict@PEAUCRestoreLookupTable@@H@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CRestoreLookupDict@PEAUCRestoreLookupTable@@H@@H@@H@@@@QEAAHAEBUNode_t@?$CRestoreLookupDict@PEAUCRestoreLookupTable@@H@@H@Z"
+  }
+ ]
+}

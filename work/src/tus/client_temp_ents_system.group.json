@@ -1,0 +1,63 @@
+{
+ "src": "work/src/tus/client_temp_ents_system.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /DCLIENT_DLL /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x8c14c0",
+   "size": 43,
+   "sym": "?ArmorRicochet@C_TempEntsSystem@@UEAAXAEAVIRecipientFilter@@MPEBVVector@@1@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8c1580",
+   "size": 84,
+   "sym": "?Bubbles@C_TempEntsSystem@@UEAAXAEAVIRecipientFilter@@MPEBVVector@@1MIM@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8c15e0",
+   "size": 84,
+   "sym": "?BubbleTrail@C_TempEntsSystem@@UEAAXAEAVIRecipientFilter@@MPEBVVector@@1MHM@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8c16f0",
+   "size": 188,
+   "sym": "?ShatterSurface@C_TempEntsSystem@@UEAAXAEAVIRecipientFilter@@MPEBVVector@@PEBVQAngle@@11MMMIHHHHHH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8c1bf0",
+   "size": 52,
+   "sym": "?EnergySplash@C_TempEntsSystem@@UEAAXAEAVIRecipientFilter@@MPEBVVector@@1_N@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8c1e40",
+   "size": 56,
+   "sym": "?Sparks@C_TempEntsSystem@@UEAAXAEAVIRecipientFilter@@MPEBVVector@@HH1@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8c1e80",
+   "size": 51,
+   "sym": "?WorldDecal@C_TempEntsSystem@@UEAAXAEAVIRecipientFilter@@MPEBVVector@@1H@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8c1ec0",
+   "size": 63,
+   "sym": "?MuzzleFlash@C_TempEntsSystem@@UEAAXAEAVIRecipientFilter@@MPEBVVector@@PEBVQAngle@@MI@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8c1f00",
+   "size": 67,
+   "sym": "?Dust@C_TempEntsSystem@@UEAAXAEAVIRecipientFilter@@MPEBVVector@@1MM@Z"
+  }
+ ],
+ "note": "The TE_ functions (0x8c6cf0 ArmorRicochet, 0x8c8460 Bubbles, 0x8c8af0 BubbleTrail, 0x8ceaa0 EnergySplash, 0x8d1fa0 Sparks, 0x8d24b0 WorldDecal, 0x8d0a00 MuzzleFlash, 0x8cfa90 Dust, 0x8cfda0 ShatterSurface) are real neighbours that do not match yet and have no row. The link removes their arguments filter and delay, which they do not read, from the calls of the members. TE_ShatterSurface does not read the blue part of the front colour either, as on the server, so slot 14 does not pass it. Open point: shipped sets the has-bits of each CMsgVector with three separate or on memory, ours keeps the value in a register."
+}

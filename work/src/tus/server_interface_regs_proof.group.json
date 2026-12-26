@@ -1,0 +1,15 @@
+{
+ "src": "work/src/tus/server_interface_regs_proof.cpp",
+ "toolset": "14.29.30037",
+ "profile": "valve",
+ "flags": "/Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0xb5a560",
+   "size": 236,
+   "cat": "tier1",
+   "sym": "?ReconnectInterfaces@@YAXP6APEAXPEBDPEAH@Z0@Z"
+  }
+ ]
+}

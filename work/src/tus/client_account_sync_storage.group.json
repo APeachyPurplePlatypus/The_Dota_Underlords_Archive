@@ -1,0 +1,50 @@
+{
+ "src": "work/src/tus/client_account_sync_storage.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /DCLIENT_DLL",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x641350",
+   "size": 135,
+   "sym": "?AccountSyncStorageSetMax@@YAXAEBUCCommandContext@@AEBUCCommand@@@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x6413e0",
+   "size": 229,
+   "sym": "?AccountSyncStorageSetBit@@YAXAEBUCCommandContext@@AEBUCCommand@@@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x640560",
+   "size": 510,
+   "sym": "?SetValue@CClientAccountSyncStorage@@QEAAXVAccountSyncID_t@@G@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x6653f0",
+   "size": 561,
+   "sym": "?InsertRebalance@?$CUtlRBTree@UNode_t@?$CUtlMap@VAccountSyncID_t@@UValue_t@CClientAccountSyncStorage@@HV?$CDefLess@VAccountSyncID_t@@@@@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@VAccountSyncID_t@@UValue_t@CClientAccountSyncStorage@@HV?$CDefLess@VAccountSyncID_t@@@@@@H@@H@@@@QEAAXH@Z",
+   "cat": "tier1"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x665630",
+   "size": 325,
+   "sym": "?RotateLeft@?$CUtlRBTree@UNode_t@?$CUtlMap@VAccountSyncID_t@@UValue_t@CClientAccountSyncStorage@@HV?$CDefLess@VAccountSyncID_t@@@@@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@VAccountSyncID_t@@UValue_t@CClientAccountSyncStorage@@HV?$CDefLess@VAccountSyncID_t@@@@@@H@@H@@@@QEAAXH@Z",
+   "cat": "tier1"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x665780",
+   "size": 326,
+   "sym": "?RotateRight@?$CUtlRBTree@UNode_t@?$CUtlMap@VAccountSyncID_t@@UValue_t@CClientAccountSyncStorage@@HV?$CDefLess@VAccountSyncID_t@@@@@@HVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@VAccountSyncID_t@@UValue_t@CClientAccountSyncStorage@@HV?$CDefLess@VAccountSyncID_t@@@@@@H@@H@@@@QEAAXH@Z",
+   "cat": "tier1"
+  }
+ ]
+}

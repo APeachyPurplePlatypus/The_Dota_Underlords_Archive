@@ -1,0 +1,76 @@
+{
+ "src": "work/src/tus/client_set_globals.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x819bc0",
+   "size": 241,
+   "sym": "?SetGlobals@CSource2Client@@UEAAXPEAUCGlobalVarsClient@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x861280",
+   "size": 573,
+   "sym": "?PerformFlyCollisionResolution@CGameMovement@@QEAAXAEAVCGameTrace@@AEAVVector@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x876630",
+   "size": 223,
+   "sym": "?StartFadeOut@C_PhysPropClientside@@QEAAXM@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x88d790",
+   "size": 702,
+   "cat": "game",
+   "sym": "?VPhysicsUpdate@CRagdoll@@UEAA_NXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x88da50",
+   "size": 418,
+   "cat": "game",
+   "sym": "?CheckSettleStationaryRagdoll@CRagdoll@@QEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x88dc00",
+   "size": 162,
+   "cat": "game",
+   "sym": "?ResetRagdollSleepAfterTime@CRagdoll@@UEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x288800",
+   "size": 387,
+   "cat": "game",
+   "sym": "?InputSetToDefaults@C_EnvVolumetricFogController@@QEAAXAEAUinputdata_t@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x28b080",
+   "size": 271,
+   "cat": "game",
+   "sym": "?SetLerpValues@C_FogController@@QEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x84ea80",
+   "size": 169,
+   "cat": "game",
+   "sym": "?CreateLight@C_BaseExplosionEffect@@QEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x89d550",
+   "size": 317,
+   "cat": "game",
+   "sym": "?AnimateThink@C_Sprite@@QEAAXXZ"
+  }
+ ],
+ "note": "SetGlobals (0x819bc0) is the only shipped writer of g_pClientGlobalVars. It is needed for CRagdoll (0x88d790, 0x88da50, 0x88dc00): the pointer has a non-null start value, and a link of these three alone without the writer gives 0 of 3 (0x88d790 has 1050 instead of 702 B, the null tests are gone; control link of 2026-12-24, not recorded). With it all six match. 0x288800, 0x28b080, 0x84ea80 and 0x89d550 were moved here from four sources that each held an invented writer of the pointer."
+}

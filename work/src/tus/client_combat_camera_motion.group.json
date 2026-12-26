@@ -1,0 +1,23 @@
+{
+ "src": "work/src/tus/client_combat_camera_motion.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/protos/gen",
+ "protobuf_obj": "dac_gamemessages",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x671d50",
+   "size": 600,
+   "cat": "game",
+   "sym": "?FindLastAttackEvent@@YA_NAEBVCMsgRoundCombat@@AEBIAEBMAEAIAEAM@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x671fb0",
+   "size": 892,
+   "cat": "game",
+   "sym": "?FindFinalKillForCameraMotion@@YA_NAEBVCMsgRoundCombat@@AEAIAEAM12AEAVVector@@3@Z"
+  }
+ ]
+}

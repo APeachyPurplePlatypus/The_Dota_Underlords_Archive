@@ -1,0 +1,15 @@
+{
+  "src": "work/src/tus/client_gamemovement_fulltoss.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/src/client.dll",
+  "members": [
+    {
+      "module": "client.dll",
+      "rva": "0x8614c0",
+      "size": 1057,
+      "cat": "game",
+      "sym": "?FullTossMove@CGameMovement@@UEAAXXZ"
+    }
+  ]
+}

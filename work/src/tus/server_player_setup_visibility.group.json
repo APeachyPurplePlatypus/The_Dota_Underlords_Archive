@@ -1,0 +1,23 @@
+{
+ "src": "work/src/tus/server_player_setup_visibility.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x8ded70",
+   "size": 709,
+   "cat": "game",
+   "sym": "?SetupVisibilityFromEntities@@YAXPEAVCBasePlayer@@IPEAUvis_info_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8df0e0",
+   "size": 167,
+   "cat": "game",
+   "sym": "?SetupVisibility@CBasePlayer@@UEAAXPEAVCBaseEntity@@PEAUvis_info_t@@@Z"
+  }
+ ],
+ "note": "CBasePlayer::SetupVisibility (0x8df0e0) is the only caller of 0x8ded70. The callee does not read its first argument and the shipped caller does not set rcx for it; an object build does. Both functions match in this link; no other shipped function is part of it."
+}

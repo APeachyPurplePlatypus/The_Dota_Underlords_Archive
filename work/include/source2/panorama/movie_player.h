@@ -1,0 +1,114 @@
+#pragma once
+// panorama::CMoviePanel and panorama::CMoviePlayer (panorama.lib inside client.dll).
+// src: RTTI .?AVCMoviePanel@panorama@@ (vtable client.dll:0xccf3e0; bases CPanel2D, IUIPanelClient),
+//      .?AVCMoviePlayer@panorama@@ (vtable client.dll:0xccf8e0; bases CPanel2D, IUIPanelClient),
+//      .?AVCPanoramaVideoPlayer@panorama@@ (bases CRefCounted1<IVideoPlayer>, IVideoPlayer, CRefCountServiceBase<true,CRefMT>).
+#include "../../../src/client.dll/include/w252_refcount.h"
+#include "../panorama_panel2d.h"
+#include "panelptr.h"
+
+// src: RTTI .?AVEVideoPlayerPlaybackError in .?AV?$CUIPanelEvent1@W4EVideoPlayerPlaybackError@@@panorama@@
+enum EVideoPlayerPlaybackError : int;
+
+// src: RTTI .?AVIVideoPlayer@@ (vtable slot 0 is the deleting destructor, client.dll:0xbb1680)
+class IVideoPlayer {
+public:
+    virtual ~IVideoPlayer() {}
+    virtual void Unk_01() = 0;
+    virtual void Unk_02() = 0;
+    virtual void Unk_03() = 0;
+    virtual void Unk_04() = 0;
+    virtual void Unk_05() = 0;
+    virtual void Unk_06() = 0;
+    virtual void Unk_07() = 0;
+    virtual void Unk_08() = 0;
+    virtual void Unk_09() = 0;
+    virtual void Unk_10() = 0;
+    virtual void Unk_11() = 0;
+    virtual void Unk_12() = 0;
+    virtual void Unk_13() = 0;
+    virtual void Unk_14() = 0;
+    virtual EVideoPlayerPlaybackError GetPlaybackError() = 0; // slot 15 (+0x78) guess: name, from the event it feeds (client.dll:0xb59cd0)
+};
+
+namespace panorama {
+
+// src: RTTI .?AVCPanoramaVideoPlayer@panorama@@ (sizeof 0x40c0 from its deleting destructor client.dll:0xbb1680)
+class CPanoramaVideoPlayer : public CRefCounted1<IVideoPlayer> {
+};
+
+class CMoviePanel : public CPanel2D {
+public:
+    // Called by client.dll:0xb5b4f0, expanded in 0xb59cd0 and 0xb59c30: a source that expands it defines it itself.
+    CSmartPtr<CPanoramaVideoPlayer> GetVideoPlayer(); // src: client.dll:0xb5a0f0
+
+    CSmartPtr<CPanoramaVideoPlayer> m_pVideoPlayer; // +0x20 (released by "CMoviePanel::Clear", client.dll:0xb56ca0)
+};
+
+// A delegate the engine calls after a delay; the same object as CUIScheduledDel of panorama_panel2d.h, with its constructor.
+// guess: name (as in work/src/tus/client_panorama_batch25.cpp)
+class CUIScheduledCallback {
+public:
+    CUIScheduledCallback(const CUtlAbstractDelegate& del); // src: client.dll:0xb63a70
+
+    double m_flTime;            // +0x00
+    int32_t m_nScheduledID;     // +0x08
+    CUtlAbstractDelegate m_del; // +0x10
+};
+static_assert(sizeof(CUIScheduledCallback) == 0x20, "CUIScheduledCallback size");
+
+// src: RTTI .?AVCMovieDebug@panorama@@ (vtable client.dll:0xccf660); constructor inlined in client.dll:0xb5b4f0 (0x70 bytes)
+class CMovieDebug : public CPanel2D {
+public:
+    CMovieDebug(CPanel2D* pParent, const char* pchPanelID)
+        : CPanel2D(pParent, pchPanelID), m_updateTimer(UtlMakeDelegate(this, &CMovieDebug::UpdateLabels)) {
+        m_pPanel->BLoadLayout("file://{resources}/layout/moviedebug.xml", true, false);
+        m_pDimensions = FindChildInLayoutFile("Dimensions");
+        m_pResolution = FindChildInLayoutFile("Resolution");
+        m_pVideoSegment = FindChildInLayoutFile("VideoSegment");
+        m_pVideoBandwidth = FindChildInLayoutFile("VideoBandwidth");
+    }
+    virtual ~CMovieDebug();
+
+    void SetVideoPlayer(CSmartPtr<CPanoramaVideoPlayer> pVideoPlayer); // src: client.dll:0xb5c990 guess: name
+    void UpdateLabels();                                              // src: client.dll:0xb5cf40 guess: name
+
+    CSmartPtr<CPanoramaVideoPlayer> m_pVideoPlayer; // +0x20
+    CPanel2D* m_pDimensions;                        // +0x28 child "Dimensions"
+    CPanel2D* m_pResolution;                        // +0x30 child "Resolution"
+    CPanel2D* m_pUnk38;                             // +0x38 not set by the constructor
+    CPanel2D* m_pVideoSegment;                      // +0x40 child "VideoSegment"
+    CPanel2D* m_pVideoBandwidth;                    // +0x48 child "VideoBandwidth"
+    CUIScheduledCallback m_updateTimer;             // +0x50 calls UpdateLabels
+};
+static_assert(sizeof(CMovieDebug) == 0x70, "CMovieDebug size");
+
+class CMoviePlayer : public CPanel2D {
+public:
+    bool OnMouseButtonDown(const MouseData_t& code) override; // slot 14: client.dll:0xb5b4f0
+    // src: str "VideoPlayerEnded" (handler registered by the constructor at client.dll:0xb5d26b)
+    bool OnVideoPlayerEnded(IVideoPlayer* pPlayer);  // src: client.dll:0xb59cd0
+    void SendPendingStopEvents();                    // src: client.dll:0xb5bdb0 guess: name
+    void ShowPlaybackStopped();                      // src: client.dll:0xb5d370 guess: name
+    bool OnKeyTyped(const KeyData_t& code) override;  // slot 10: client.dll:0xb5b1c0
+    void TogglePlayback();                           // src: client.dll:0xb5ce90 guess: name (the space key; plays or pauses the player)
+
+    // guess: name. Hides the controls, or leaves full screen; for events sent to this panel or to one of its children.
+    bool OnCloseControls(const CPanelPtr<IUIPanel>& pPanel); // src: client.dll:0xb58b50
+    bool BControlsVisible();                         // src: client.dll:0xb561d0 guess: name
+    void HideControls(bool bForce);                  // src: client.dll:0xb58560 guess: name and parameter name
+    void SetTitleVisible(bool bVisible);             // src: client.dll:0xb587c0 guess: name and parameter name
+
+    CMoviePanel* m_pMoviePanel; // +0x20, child "MoviePanel" found by the constructor (client.dll:0xb553c3)
+    CPanelPtr<CMovieDebug> m_pMovieDebug; // +0x28 the statistics panel of the convar @panorama_debug_movies (client.dll:0xb5b4f0)
+    uint8_t m_Opaque30[0x89];   // +0x30 RULE-EXCEPTION: filler-member, player state not used here
+    bool m_bAudioStopPending;    // +0xb9 guess: name (sends MoviePlayerAudioStop)
+    bool m_bPlaybackStopPending; // +0xba guess: name (sends MoviePlayerPlaybackStop)
+    uint8_t m_Opaquebb[0x0d];    // +0xbb RULE-EXCEPTION: filler-member, player state not used here
+    bool m_bIgnoreSpaceKey;      // +0xc8 guess: name (client.dll:0xb5b1c0; the space key does nothing when set)
+    bool m_bPinControlsWindowed; // +0xc9 guess: name (outside full screen the controls stay)
+};
+static_assert(offsetof(CMoviePlayer, m_bAudioStopPending) == 0xb9, "CMoviePlayer::m_bAudioStopPending");
+static_assert(offsetof(CMoviePlayer, m_bPinControlsWindowed) == 0xc9, "CMoviePlayer::m_bPinControlsWindowed");
+
+} // namespace panorama

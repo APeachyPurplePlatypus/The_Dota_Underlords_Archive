@@ -1,0 +1,57 @@
+{
+ "src": "work/src/tus/client_particle_dispatch.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /DCLIENT_DLL",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x84e340",
+   "size": 182,
+   "sym": "?BloodSprayCallback@@YAXAEBVCEffectData@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x84e5a0",
+   "size": 102,
+   "sym": "?HunterDamageCallback@@YAXAEBVCEffectData@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x84f650",
+   "size": 120,
+   "sym": "?CreateDebris@C_WaterExplosionEffect@@UEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x84f6d0",
+   "size": 169,
+   "sym": "?CreateMisc@C_WaterExplosionEffect@@UEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x856e80",
+   "size": 202,
+   "sym": "?WaterSplashQuietCallback@@YAXAEBVCEffectData@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x84f5e0",
+   "size": 106,
+   "sym": "?CreateCore@C_WaterExplosionEffect@@UEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x84fc10",
+   "size": 102,
+   "sym": "?CreateMegaBombParticles@C_MegaBombExplosionEffect@@UEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8c6810",
+   "size": 102,
+   "sym": "?ManhackSparksCallback@@YAXAEBVCEffectData@@@Z"
+  }
+ ],
+ "note": "DispatchParticleEffect (client.dll:0x868850, 625 B) is a real neighbour, does not match yet and has no row. It is the callee of all members: the link removes its arguments pEntity, pFilter and bAllowDormantSpawn from their calls. Open point: shipped keeps the zero of the flags in sil across three calls of Vector::operator!= (0x90880), ours reloads the flags; the body of 0x90880 is not in this link. WaterSplashQuietCallback (0x856e80) is the shipped caller that passes true, so that the bool stays an argument."
+}

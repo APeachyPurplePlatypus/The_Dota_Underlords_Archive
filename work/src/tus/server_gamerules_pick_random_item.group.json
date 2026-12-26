@@ -1,0 +1,16 @@
+{
+ "src": "work/src/tus/server_gamerules_pick_random_item.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x1cb440",
+   "size": 1008,
+   "cat": "game",
+   "sym": "?PickRandomItem@CDACGameRules@@QEAAPEBUDACItemDef@@HAEBV?$CUtlVector@PEBUDACItemDef@@V?$CUtlMemory@PEBUDACItemDef@@H@@@@0_NH@Z"
+  }
+ ],
+ "note": "One member. The shipped callers (0x32cd29, 0x32cf21, both in the open function 0x32c510) do not write the sixth argument, so the parameter is dropped for them in the shipped link; only the recursive call passes it. The object build differs only by the stack slot of the allocation count of the local vector. Nothing else with a body of its own is expanded; CUtlVector members are templates."
+}

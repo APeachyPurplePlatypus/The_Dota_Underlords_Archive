@@ -1,0 +1,15 @@
+{
+ "src": "work/src/tus/client_gamemovement_gravity.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x85d180",
+   "size": 225,
+   "cat": "game",
+   "sym": "?AddGravity@CGameMovement@@UEAAXXZ"
+  }
+ ]
+}

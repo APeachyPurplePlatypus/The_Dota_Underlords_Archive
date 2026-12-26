@@ -1,0 +1,401 @@
+{
+ "src": "work/src/tus/econ_asset_modifier_factories.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x8e4b00",
+   "size": 1325,
+   "sym": "??0CAssetModifier@@QEAA@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x925700",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCDefaultIdleExpresionModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x925790",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCColorCorrectionMaterialOverrideModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x925820",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCWaterMaterialOverrideModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x9258b0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCSkinChangeModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x925940",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCNPCMaterialOverrideModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x9259d0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCNamedValueModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x925a60",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCArcanaLevelModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x925af0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCTerrainParticleEffectModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x925b80",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCWeatherEffectModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x925c10",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCMapModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x925ca0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCAdditionalWearableModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x925d30",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCPortraitModifier_Game@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x925dc0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCEntityHealthBarModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x925e50",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCHealthBarModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x925ee0",
+   "size": 147,
+   "sym": "??$CreateAssetModifier@VCPetModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x925f80",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCStrangeControlPointModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926010",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCCursorPackModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x9260a0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCBuffModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926130",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCPortraitBackgroundMapModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x9261c0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCPortraitBackgroundParticleModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926250",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCPortraitBackgroundCameraModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x9262e0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCPortraitBackgroundLightModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926370",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCPortraitBackgroundModelModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926400",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCModelModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926490",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCWeatherModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926520",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCSoundscapeModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x9265b0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCHexModelModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926640",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCCustomKillEffectModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x9266d0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCResponseCriteriaModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926760",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCVersusScreenModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x9267f0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCLoadingScreenModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926880",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCHeroModelChangeModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926910",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCCourierFlyingModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x9269a0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCCourierModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926a30",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCAbilityIconModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926ac0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCInventoryIconModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926b50",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCIconModifier_HeroMinimap@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926be0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCIconModifier_Hero@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926c70",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCIconModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926d00",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCEntityScaleModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926d90",
+   "size": 147,
+   "sym": "??$CreateAssetModifier@VCEntityClientsideModelModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926e30",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCEntityModelModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926ec0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCParticleCombined@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926f50",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCParticleControlPointModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x926fe0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCParticleSnapshotModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x927070",
+   "size": 146,
+   "sym": "??$CreateAssetModifier@VCParticleCreateModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x927110",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCParticleModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x9271a0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCChatWheelModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x927230",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCSpeechModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x9272c0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCSoundModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x927350",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCAbilityNameModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x9273e0",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCHudSkinModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x927470",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCAnnouncerPreviewModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x927500",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCAnnouncerModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x927590",
+   "size": 139,
+   "sym": "??$CreateAssetModifier@VCActivityModifier@@@@YAPEAVCAssetModifier@@PEAVKeyValues@@0_NH@Z",
+   "cat": "game"
+  }
+ ],
+ "note": "Two real neighbours do not match yet and have no row. (1) CAssetModifier::ParseConditions (server.dll:0x998bb0, client.dll:0x8e5030, 1,584 B, guess: name), called by the constructor. Open: shipped copies the text pointer before it reads the character in each whitespace loop, ours reads first; the other register differences follow. (2) CChoreoEvent::AddTrack (server.dll:0xb037f0, client.dll:0xa386b0, 491 B), the other shipped caller of the array constructor helper. Open: shipped calls the helper for the inner array of two, ours expands it. Control links with the server members: without AddTrack the constructor (0x998680) does not match, because it then calls the helper for its 128 conditions, and all 55 factories still match; with ParseConditions only declared the constructor does not match, because the call then sets the object pointer that the parser does not read, and all 55 factories still match. The client members use the same source; its control links were not run."
+}

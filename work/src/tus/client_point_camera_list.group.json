@@ -1,0 +1,30 @@
+{
+ "src": "work/src/tus/client_point_camera_list.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x28f300",
+   "size": 144,
+   "cat": "game",
+   "sym": "?SpawnFromKeyValues@C_PointCamera@@UEAAXPEAVCEntityKeyValues@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x28f390",
+   "size": 114,
+   "cat": "game",
+   "sym": "?UpdateOnRemove@C_PointCamera@@UEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2caba0",
+   "size": 328,
+   "cat": "game",
+   "sym": "?GetWorldGroupId@CSpawnGroupMgrGameSystem@@QEAA?AUCUtlStringToken@@I@Z"
+  }
+ ],
+ "note": "0x2caba0 keeps its own row from an object file (0x2caba0_CSpawnGroupMgrGameSystem_GetWorldGroupId.cpp); it is a member here because the link drops its unused this."
+}

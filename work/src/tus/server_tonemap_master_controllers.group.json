@@ -1,0 +1,74 @@
+{
+ "src": "work/src/server.dll/0x3bfcd0_CTonemapController2_MasterControllers.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/src/server.dll",
+ "note": "The map of master tone map controllers and the functions of its tree. UpdateOnRemove (0x3bfde0) and NewNode (0x3c4ad0) are real neighbours that do not match; no row for them, the causes stand under neighbours.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x3bfcd0",
+   "size": 266,
+   "cat": "game",
+   "sym": "?Activate@CTonemapController2@@UEAAXH@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x3c31b0",
+   "size": 391,
+   "cat": "tier1",
+   "sym": "?InsertAllowDuplicates@?$CUtlRBTree@UNode_t@?$CUtlMap@IPEAVCTonemapController2@@GP6A_NAEBI0@Z@@GVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@IPEAVCTonemapController2@@GP6A_NAEBI0@Z@@G@@G@@@@QEAAGAEBUNode_t@?$CUtlMap@IPEAVCTonemapController2@@GP6A_NAEBI0@Z@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x3c56f0",
+   "size": 613,
+   "cat": "tier1",
+   "sym": "?InsertRebalance@?$CUtlRBTree@UNode_t@?$CUtlMap@IPEAVCTonemapController2@@GP6A_NAEBI0@Z@@GVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@IPEAVCTonemapController2@@GP6A_NAEBI0@Z@@G@@G@@@@QEAAXG@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x3c4d70",
+   "size": 628,
+   "cat": "tier1",
+   "sym": "?Unlink@?$CUtlRBTree@UNode_t@?$CUtlMap@IPEAVCTonemapController2@@GP6A_NAEBI0@Z@@GVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@IPEAVCTonemapController2@@GP6A_NAEBI0@Z@@G@@G@@@@QEAAXG@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x3c5960",
+   "size": 1163,
+   "cat": "tier1",
+   "sym": "?RemoveRebalance@?$CUtlRBTree@UNode_t@?$CUtlMap@IPEAVCTonemapController2@@GP6A_NAEBI0@Z@@GVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@IPEAVCTonemapController2@@GP6A_NAEBI0@Z@@G@@G@@@@QEAAXG@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x3c6440",
+   "size": 386,
+   "cat": "tier1",
+   "sym": "?RotateLeft@?$CUtlRBTree@UNode_t@?$CUtlMap@IPEAVCTonemapController2@@GP6A_NAEBI0@Z@@GVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@IPEAVCTonemapController2@@GP6A_NAEBI0@Z@@G@@G@@@@QEAAXG@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x3c65d0",
+   "size": 387,
+   "cat": "tier1",
+   "sym": "?RotateRight@?$CUtlRBTree@UNode_t@?$CUtlMap@IPEAVCTonemapController2@@GP6A_NAEBI0@Z@@GVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@IPEAVCTonemapController2@@GP6A_NAEBI0@Z@@G@@G@@@@QEAAXG@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x3bfde0",
+   "size": 469,
+   "sym": "?UpdateOnRemove@CTonemapController2@@UEAAXXZ",
+   "cause": "operand order of the lookup by entity index"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x3c4ad0",
+   "size": 661,
+   "sym": "?NewNode@?$CUtlRBTree@UNode_t@?$CUtlMap@IPEAVCTonemapController2@@GP6A_NAEBI0@Z@@GVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@IPEAVCTonemapController2@@GP6A_NAEBI0@Z@@G@@G@@@@QEAAGPEBUNode_t@?$CUtlMap@IPEAVCTonemapController2@@GP6A_NAEBI0@Z@@@Z",
+   "cause": "the arguments of the LeafCodeInfo_t constructor differ"
+  }
+ ]
+}

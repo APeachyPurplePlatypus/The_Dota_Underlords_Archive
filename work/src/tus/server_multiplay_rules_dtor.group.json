@@ -1,0 +1,15 @@
+{
+ "src": "work/src/tus/server_multiplay_rules_dtor.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x899460",
+   "size": 194,
+   "cat": "game",
+   "sym": "??_GCMultiplayRules@@UEAAPEAXI@Z"
+  }
+ ]
+}

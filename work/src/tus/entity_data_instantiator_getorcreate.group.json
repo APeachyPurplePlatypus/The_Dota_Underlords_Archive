@@ -1,0 +1,92 @@
+{
+ "src": "work/src/tus/entity_data_instantiator_getorcreate.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x76a670",
+   "size": 196,
+   "cat": "engine",
+   "sym": "?GetOrCreateData@?$CEntityDataInstantiator@Uvphysicsupdateai_t@@@@UEAAPEAUvphysicsupdateai_t@@PEAVCBaseEntity@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x71ce30",
+   "size": 196,
+   "cat": "engine",
+   "sym": "?GetOrCreateData@?$CEntityDataInstantiator@Uvphysicsupdateai_t@@@@UEAAPEAUvphysicsupdateai_t@@PEAVCBaseEntity@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x76ac70",
+   "size": 212,
+   "cat": "engine",
+   "sym": "?GetOrCreateData@?$CEntityDataInstantiator@UModelScale@@@@UEAAPEAUModelScale@@PEAVCBaseEntity@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x71d430",
+   "size": 212,
+   "cat": "engine",
+   "sym": "?GetOrCreateData@?$CEntityDataInstantiator@UModelScale@@@@UEAAPEAUModelScale@@PEAVCBaseEntity@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x76b060",
+   "size": 204,
+   "cat": "engine",
+   "sym": "?GetOrCreateData@?$CEntityDataInstantiator@Ugroundlink_t@@@@UEAAPEAUgroundlink_t@@PEAVCBaseEntity@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x71d580",
+   "size": 204,
+   "cat": "engine",
+   "sym": "?GetOrCreateData@?$CEntityDataInstantiator@Ugroundlink_t@@@@UEAAPEAUgroundlink_t@@PEAVCBaseEntity@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x76a7f0",
+   "size": 362,
+   "cat": "engine",
+   "sym": "?GetOrCreateData@?$CEntityDataInstantiator@Uphysicspushlist_t@@@@UEAAPEAUphysicspushlist_t@@PEAVCBaseEntity@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x71cfb0",
+   "size": 362,
+   "cat": "engine",
+   "sym": "?GetOrCreateData@?$CEntityDataInstantiator@Uphysicspushlist_t@@@@UEAAPEAUphysicspushlist_t@@PEAVCBaseEntity@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x76a9f0",
+   "size": 522,
+   "cat": "engine",
+   "sym": "?GetOrCreateData@?$CEntityDataInstantiator@VCWatcherList@@@@UEAAPEAVCWatcherList@@PEAVCBaseEntity@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x71d1b0",
+   "size": 522,
+   "cat": "engine",
+   "sym": "?GetOrCreateData@?$CEntityDataInstantiator@VCWatcherList@@@@UEAAPEAVCWatcherList@@PEAVCBaseEntity@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x76a960",
+   "size": 130,
+   "cat": "engine",
+   "sym": "?DestroyData@?$CEntityDataInstantiator@VCWatcherList@@@@UEAAXPEAVCBaseEntity@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x71d120",
+   "size": 130,
+   "cat": "engine",
+   "sym": "?DestroyData@?$CEntityDataInstantiator@VCWatcherList@@@@UEAAXPEAVCBaseEntity@@@Z"
+  }
+ ]
+}

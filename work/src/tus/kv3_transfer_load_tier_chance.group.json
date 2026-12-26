@@ -1,0 +1,22 @@
+{
+ "src": "work/src/tus/kv3_transfer_load_tier_chance.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x0c3f00",
+   "size": 527,
+   "cat": "tier1",
+   "sym": "??$KV3Load_Vector@UTierChancePerHeroRank@@@@YAXPEAVCKV3TransferLoadContext@@PEBUKeyValues3@@AEAV?$CUtlVector@UTierChancePerHeroRank@@V?$CUtlMemory@UTierChancePerHeroRank@@H@@@@PEAU?$KV3LoadStructHelper@UTierChancePerHeroRank@@@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0c3dc0",
+   "size": 310,
+   "cat": "tier1",
+   "sym": "?InsertMultipleBefore@?$CUtlVector@UTierChancePerHeroRank@@V?$CUtlMemory@UTierChancePerHeroRank@@H@@@@QEAAHHH@Z"
+  }
+ ]
+}

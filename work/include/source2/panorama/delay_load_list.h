@@ -1,0 +1,57 @@
+#pragma once
+// panorama::CDelayLoadList (panorama.lib inside client.dll).
+// src: RTTI .?AVCDelayLoadList@panorama@@ (vtable client.dll:0xcd08a0); layout from the constructor client.dll:0xb613a0 and
+//      the destructor 0xb615f0 (sizeof 0xa8). Moved here from 0xb613a0_CDelayLoadList_Ctor.cpp.
+#include <functional>
+
+#include "iuipanel.h"
+#include "panel2d.h"
+
+namespace panorama {
+
+struct DelayLoadMetric {
+    DelayLoadMetric() : m_nValue(0x800000), m_nUnit(0) {}
+    int32_t m_nValue; // 0x800000 sentinel (guess)
+    int32_t m_nUnit;
+};
+
+// guess: names. The items of the last content request (client.dll:0xb62230 compares and stores both numbers).
+struct DelayLoadRange_t {
+    int32_t m_nFirst;
+    int32_t m_nLast;
+};
+
+class CDelayLoadList : public CPanel2D {
+public:
+    CDelayLoadList(CPanel2D* pParent, const char* pchPanelID);
+    ~CDelayLoadList() override;
+
+    void OnVisibleRectChanged(const PanelRect_t& rect) override; // slot 4: client.dll:0xb63330
+    void Unk_05() override; // slot 5: client.dll:0xb63930 (placeholder name of panel2d.h; empties the list)
+
+    // src: client.dll:0xb619a0 guess: name
+    void GetVisibleRange(const PanelRect_t& rect, float flContainerWidth, float flContainerHeight, int* pnFirst, int* pnCount);
+
+    static bool OnEventA(IUIPanel* pPanel, void* pEvent); // src: guess - client.dll:0x0f4920
+    bool OnReload(const CPanelPtr<IUIPanel>& pPanel);    // src: client.dll:0xb626f0 guess: name
+    static bool OnEventB(IUIPanel* pPanel, void* pEvent); // src: guess - client.dll:0xb626f0
+    static bool OnEventC(IUIPanel* pPanel, void* pEvent); // src: guess - client.dll:0xb62230
+    static bool OnEventD(IUIPanel* pPanel, void* pEvent); // src: guess - client.dll:0xb626c0
+
+    CPanel2D* m_pContent;                // +0x20
+    int32_t m_nField28;                  // +0x28
+    DelayLoadMetric m_Metric2C;          // +0x2c
+    DelayLoadMetric m_Metric34;          // +0x34
+    int32_t m_nField3C;                  // +0x3c
+    DelayLoadMetric m_Metric40;          // +0x40
+    bool m_bField48;                     // +0x48
+    std::function<void()> m_fnUpdate;    // +0x50 (0x40 B, matches dtor at 0xb615f0)
+    DelayLoadRange_t m_LastRange;        // +0x90 guess: name
+    void* m_pOwned;                      // +0x98
+    int32_t m_nRequestID;                // +0xa0 guess: name (0xb62230 drops a request with an old number)
+};
+static_assert(offsetof(CDelayLoadList, m_fnUpdate) == 0x50, "m_fnUpdate");
+static_assert(offsetof(CDelayLoadList, m_pOwned) == 0x98, "m_pOwned");
+static_assert(sizeof(CDelayLoadList) == 0xa8, "CDelayLoadList size");
+
+} // namespace panorama

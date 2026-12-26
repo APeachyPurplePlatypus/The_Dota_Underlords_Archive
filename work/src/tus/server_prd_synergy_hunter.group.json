@@ -1,0 +1,22 @@
+{
+ "src": "work/src/tus/server_prd_synergy_hunter.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/protos/gen /Iwork/src/server.dll/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x3349a0",
+   "cat": "game",
+   "sym": "?OnAttackStart@CDAC_Modifier_Synergy_Hunter@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2d95c0",
+   "size": 675,
+   "cat": "tier1",
+   "sym": "?InsertUnconstructed@?$CUtlHashMap@HMU?$CDefEquals@H@@U?$HashFunctorMurmur2@H@@@@QEAAHAEBHPEAH_N@Z"
+  }
+ ],
+ "note": "0x2d95c0 is a member because its callers do not pass bAllowDupes, a constant that the link removes."
+}

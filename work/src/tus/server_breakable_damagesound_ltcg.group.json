@@ -1,0 +1,16 @@
+{
+ "src": "work/src/tus/server_breakable_damagesound_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x841c80",
+   "size": 836,
+   "cat": "game",
+   "sym": "?DamageSound@CBreakable@@QEAAXXZ"
+  }
+ ],
+ "note": "The object build differs only by three missing stores (the resets of the value object on destruction, 0x841ef0); everything else is the same. One member. The interface registration table (checked with: python work/scripts/check_interface_regs.py) and the factory object of CSoundOpGameSystem are the shipped data that take the addresses of the globals read here; no other function was added."
+}

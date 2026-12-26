@@ -1,0 +1,63 @@
+{
+ "src": "work/src/tus/client_te_particle_effects.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /DCLIENT_DLL /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x8ce8d0",
+   "size": 225,
+   "sym": "?OnMessage@CTEEnergySplash@@QEAA_NAEBVCMsgTEEnergySplash@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8cf8c0",
+   "size": 225,
+   "sym": "?OnMessage@CTEDust@@QEAA_NAEBVCMsgTEDust@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8d1dd0",
+   "size": 233,
+   "sym": "?OnMessage@CTESparks@@QEAA_NAEBVCMsgTESparks@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8d0190",
+   "size": 119,
+   "sym": "?Dispatch@CTEGlowSprite@@UEAAXPEAVIRecipientFilter@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8d0270",
+   "size": 121,
+   "sym": "?OnMessage@CTEGlowSprite@@QEAA_NAEBVCMsgTEGlowSprite@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8d0500",
+   "size": 119,
+   "sym": "?Dispatch@CTELargeFunnel@@UEAAXPEAVIRecipientFilter@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8d05e0",
+   "size": 121,
+   "sym": "?OnMessage@CTELargeFunnel@@QEAA_NAEBVCMsgTELargeFunnel@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8d1ae0",
+   "size": 159,
+   "sym": "?Dispatch@CTESmoke@@UEAAXPEAVIRecipientFilter@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8d1be0",
+   "size": 161,
+   "sym": "?OnMessage@CTESmoke@@QEAA_NAEBVCMsgTESmoke@@@Z"
+  }
+ ],
+ "note": "The source includes client_particle_dispatch.cpp, so that all callers of one group stand beside the same callee. DispatchParticleEffect (client.dll:0x868850, 625 B) is a real neighbour, does not match yet and has no row. It is the callee of all members: the link removes its arguments pEntity, pFilter and bAllowDormantSpawn from their calls. Open point: shipped keeps the zero of the flags in sil across three calls of Vector::operator!= (0x90880), ours reloads the flags; the body of 0x90880 is not in this link. WaterSplashQuietCallback (0x856e80) is the shipped caller that passes true, so that the bool stays an argument."
+}

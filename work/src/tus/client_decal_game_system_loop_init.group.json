@@ -1,0 +1,15 @@
+{
+ "src": "work/src/client.dll/0x83db60_CDecalGameSystem_LoopInit.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x83db60",
+   "size": 391,
+   "sym": "?LoopInit@CDecalGameSystem@@QEAAXAEBUEventGameInit_t@@@Z",
+   "cat": "game"
+  }
+ ]
+}

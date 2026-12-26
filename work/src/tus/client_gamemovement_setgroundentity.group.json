@@ -1,0 +1,43 @@
+{
+  "src": "work/src/tus/client_gamemovement_setgroundentity.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "note": "client.dll:0x85e0a0 (CGameMovement::SetGroundEntity, 640 B, 3 chunks) links cross-FP /GL mathlib_vec_compare_precise.cpp (0x090880/0x08f040) alongside non-/GL COFF 0x7c6220_C_BaseEntity_GetRenderBounds.cpp so MSVC preserves read-only mod-ref IPA while disabling volatile-register IPRA (matching shipped client.dll's non-/GL static-lib callers).",
+  "units": [
+    {
+      "src": "work/src/tus/mathlib_vec_compare_precise.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /Iwork/include",
+      "area": "game"
+    },
+    {
+      "src": "work/src/client.dll/0x7c6220_C_BaseEntity_GetRenderBounds.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+      "area": "game",
+      "gl": false
+    }
+  ],
+  "members": [
+    {
+      "module": "client.dll",
+      "rva": "0x85e0a0",
+      "size": 640,
+      "cat": "game",
+      "sym": "?SetGroundEntity@CGameMovement@@UEAAXPEAVCGameTrace@@@Z"
+    },
+    {
+      "module": "client.dll",
+      "rva": "0x090880",
+      "size": 43,
+      "sym": "??9Vector@@QEBA_NAEBV0@@Z",
+      "bytes_only": true
+    },
+    {
+      "module": "client.dll",
+      "rva": "0x08f040",
+      "size": 43,
+      "sym": "??8@YA_NAEBVVector@@0@Z",
+      "bytes_only": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+ "src": "work/src/tus/server_ragdoll_update.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x92d690",
+   "size": 702,
+   "cat": "game",
+   "sym": "?VPhysicsUpdate@CRagdoll@@UEAA_NXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x92d950",
+   "size": 418,
+   "cat": "game",
+   "sym": "?CheckSettleStationaryRagdoll@CRagdoll@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x92db00",
+   "size": 162,
+   "cat": "game",
+   "sym": "?ResetRagdollSleepAfterTime@CRagdoll@@UEAAXXZ"
+  }
+ ],
+ "note": "gpGlobals is a global of the module whose address nobody takes, so the link reads it before the float stores. Its definition is server_gpglobals.h."
+}

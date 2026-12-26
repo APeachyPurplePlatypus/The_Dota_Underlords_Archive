@@ -1,0 +1,30 @@
+{
+ "src": "work/src/tus/client_dota_global_light.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x9890d0",
+   "size": 27,
+   "cat": "game",
+   "sym": "?UpdateOnRemove@C_DOTA_LightInfo@@UEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x98a130",
+   "size": 282,
+   "cat": "game",
+   "sym": "?AddLight@CDOTA_GlobalLight@@QEAAXPEAVC_DOTA_LightInfo@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2caba0",
+   "size": 328,
+   "cat": "game",
+   "sym": "?GetWorldGroupId@CSpawnGroupMgrGameSystem@@QEAA?AUCUtlStringToken@@I@Z"
+  }
+ ],
+ "note": "Real neighbours in the source that do NOT match yet and have no row: 0x98a250 RemoveLight (6 forms, only rbp and r14 swapped) and 0x988f20 C_DOTA_LightInfo::SpawnFromKeyValues (5 forms, block order around the read of the string key). If their text changes, check this group again. 0x2caba0 keeps its own row from an object file."
+}

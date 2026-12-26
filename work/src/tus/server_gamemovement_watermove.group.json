@@ -1,0 +1,15 @@
+{
+  "src": "work/src/tus/server_gamemovement_watermove.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x8532d0",
+      "size": 1539,
+      "cat": "game",
+      "sym": "?WaterMove@CGameMovement@@UEAAXXZ"
+    }
+  ]
+}

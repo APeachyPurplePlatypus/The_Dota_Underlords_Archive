@@ -1,0 +1,243 @@
+// src: FUN_000b5080 (per-class ops dispatcher, out-of-line constructor; op0 registers the type with the schema registry)
+#include <new>
+
+class IMemAlloc
+{
+public:
+	virtual void* Alloc_Debug(size_t nSize, const char* pFileName, int nLine) = 0;
+	virtual void* Alloc(size_t nSize) = 0;
+};
+
+extern "C" __declspec(dllimport) IMemAlloc* g_pMemAlloc;
+
+inline void* __CRTDECL operator new(size_t nSize)
+{
+	return g_pMemAlloc->Alloc(nSize);
+}
+
+class ISchemaRegistry
+{
+public:
+	virtual void* Slot0() = 0;
+	virtual void* Slot1() = 0;
+	virtual void* Slot2() = 0;
+	virtual void* Slot3() = 0;
+	virtual void* Slot4() = 0;
+	virtual void* Slot5() = 0;
+	virtual void* Slot6() = 0;
+	virtual void* Slot7() = 0;
+	virtual void* Slot8() = 0;
+	virtual void* Slot9() = 0;
+	virtual void* Slot10() = 0;
+	virtual void* Slot11() = 0;
+	virtual void* Slot12() = 0;
+	virtual void* Slot13() = 0;
+	virtual void* Slot14() = 0;
+	virtual void* Slot15() = 0;
+	virtual void* Slot16() = 0;
+};
+
+struct SchemaScope_t
+{
+	char m_pad[0x50];
+	ISchemaRegistry* m_pRegistry;
+};
+
+class CUnkClass0b5080
+{
+public:
+	CUnkClass0b5080();
+	virtual void* Run();
+	virtual ~CUnkClass0b5080();
+	unsigned long long unk8;
+	unsigned long long unk10;
+	unsigned long long unk18;
+	unsigned long long unk20;
+	unsigned long long unk28;
+	unsigned long long unk30;
+	unsigned long long unk38;
+	unsigned long long unk40;
+	unsigned long long unk48;
+	unsigned long long unk50;
+	unsigned long long unk58;
+	unsigned long long unk60;
+	unsigned long long unk68;
+	unsigned long long unk70;
+	unsigned long long unk78;
+	unsigned long long unk80;
+	unsigned long long unk88;
+	unsigned long long unk90;
+	unsigned long long unk98;
+	unsigned long long unka0;
+	unsigned long long unka8;
+	unsigned long long unkb0;
+	unsigned long long unkb8;
+	unsigned long long unkc0;
+	unsigned long long unkc8;
+	unsigned long long unkd0;
+	unsigned long long unkd8;
+	unsigned long long unke0;
+	unsigned long long unke8;
+	unsigned long long unkf0;
+	unsigned long long unkf8;
+	unsigned long long unk100;
+	unsigned long long unk108;
+	unsigned long long unk110;
+	unsigned long long unk118;
+	unsigned long long unk120;
+	unsigned long long unk128;
+	unsigned long long unk130;
+	unsigned long long unk138;
+	unsigned long long unk140;
+	unsigned long long unk148;
+	unsigned long long unk150;
+	unsigned long long unk158;
+	unsigned long long unk160;
+	unsigned long long unk168;
+	unsigned long long unk170;
+	unsigned long long unk178;
+	unsigned long long unk180;
+	unsigned long long unk188;
+	unsigned long long unk190;
+	unsigned long long unk198;
+	unsigned long long unk1a0;
+	unsigned long long unk1a8;
+	unsigned long long unk1b0;
+	unsigned long long unk1b8;
+	unsigned long long unk1c0;
+	unsigned long long unk1c8;
+	unsigned long long unk1d0;
+	unsigned long long unk1d8;
+	unsigned long long unk1e0;
+	unsigned long long unk1e8;
+	unsigned long long unk1f0;
+	unsigned long long unk1f8;
+	unsigned long long unk200;
+	unsigned long long unk208;
+	unsigned long long unk210;
+	unsigned long long unk218;
+	unsigned long long unk220;
+	unsigned long long unk228;
+	unsigned long long unk230;
+	unsigned long long unk238;
+	unsigned long long unk240;
+	unsigned long long unk248;
+	unsigned long long unk250;
+	unsigned long long unk258;
+	unsigned long long unk260;
+	unsigned long long unk268;
+	unsigned long long unk270;
+	unsigned long long unk278;
+	unsigned long long unk280;
+	unsigned long long unk288;
+	unsigned long long unk290;
+	unsigned long long unk298;
+	unsigned long long unk2a0;
+	unsigned long long unk2a8;
+	unsigned long long unk2b0;
+	unsigned long long unk2b8;
+	unsigned long long unk2c0;
+	unsigned long long unk2c8;
+	unsigned long long unk2d0;
+	unsigned long long unk2d8;
+	unsigned long long unk2e0;
+	unsigned long long unk2e8;
+	unsigned long long unk2f0;
+	unsigned long long unk2f8;
+	unsigned long long unk300;
+	unsigned long long unk308;
+	unsigned long long unk310;
+	unsigned long long unk318;
+	unsigned long long unk320;
+	unsigned long long unk328;
+	unsigned long long unk330;
+	unsigned long long unk338;
+	unsigned long long unk340;
+	unsigned long long unk348;
+	unsigned long long unk350;
+	unsigned long long unk358;
+	unsigned long long unk360;
+	unsigned long long unk368;
+	unsigned long long unk370;
+	unsigned long long unk378;
+	unsigned long long unk380;
+	unsigned long long unk388;
+	unsigned long long unk390;
+	unsigned long long unk398;
+	unsigned long long unk3a0;
+	unsigned long long unk3a8;
+	unsigned long long unk3b0;
+	unsigned long long unk3b8;
+	unsigned long long unk3c0;
+	unsigned long long unk3c8;
+	unsigned long long unk3d0;
+	unsigned long long unk3d8;
+	unsigned long long unk3e0;
+	unsigned long long unk3e8;
+	unsigned long long unk3f0;
+	unsigned long long unk3f8;
+	unsigned long long unk400;
+	unsigned long long unk408;
+	unsigned long long unk410;
+	unsigned long long unk418;
+	unsigned long long unk420;
+	unsigned long long unk428;
+	unsigned long long unk430;
+	unsigned long long unk438;
+	unsigned long long unk440;
+	unsigned long long unk448;
+	unsigned long long unk450;
+	unsigned long long unk458;
+	unsigned long long unk460;
+	unsigned long long unk468;
+	unsigned long long unk470;
+	unsigned long long unk478;
+	unsigned long long unk480;
+	unsigned long long unk488;
+	unsigned long long unk490;
+	unsigned long long unk498;
+	unsigned long long unk4a0;
+	unsigned long long unk4a8;
+	unsigned long long unk4b0;
+	unsigned long long unk4b8;
+	unsigned long long unk4c0;
+	unsigned long long unk4c8;
+	unsigned long long unk4d0;
+	unsigned long long unk4d8;
+	unsigned long long unk4e0;
+	unsigned long long unk4e8;
+	unsigned long long unk4f0;
+	unsigned long long unk4f8;
+	unsigned long long unk500;
+	unsigned long long unk508;
+	unsigned long long unk510;
+	unsigned long long unk518;
+	unsigned long long unk520;
+	unsigned long long unk528;
+	unsigned long long unk530;
+};
+
+extern void* g_pTypeDesc;
+
+void* ClassOpsDispatch(int op, void* pObj)
+{
+	switch (op)
+	{
+	case 0:
+		g_pTypeDesc = static_cast<SchemaScope_t*>(pObj)->m_pRegistry->Slot16();
+		return pObj;
+	case 2:
+		return new CUnkClass0b5080;
+	case 3:
+		delete static_cast<CUnkClass0b5080*>(pObj);
+		return (void*)1;
+	case 4:
+		return ::new (pObj) CUnkClass0b5080;
+	case 5:
+		static_cast<CUnkClass0b5080*>(pObj)->~CUnkClass0b5080();
+		return (void*)1;
+	case 6:
+		return static_cast<CUnkClass0b5080*>(pObj)->Run();
+	}
+	return 0;
+}

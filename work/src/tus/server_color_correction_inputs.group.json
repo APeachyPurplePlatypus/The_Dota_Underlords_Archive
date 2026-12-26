@@ -1,0 +1,20 @@
+{
+ "src": "work/src/tus/server_color_correction_inputs.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x807dd0",
+   "cat": "game",
+   "sym": "?InputEnable@CColorCorrection@@QEAAXAEAUinputdata_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x807f60",
+   "cat": "game",
+   "sym": "?InputDisable@CColorCorrection@@QEAAXAEAUinputdata_t@@@Z"
+  }
+ ]
+}

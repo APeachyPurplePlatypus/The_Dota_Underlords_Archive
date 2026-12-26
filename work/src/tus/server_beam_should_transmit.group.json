@@ -1,0 +1,22 @@
+{
+ "src": "work/src/tus/server_beam_should_transmit.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x7f5990",
+   "size": 202,
+   "cat": "game",
+   "sym": "?ShouldTransmit@CBeam@@UEAAHPEBUCCheckTransmitInfo@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x7d95a0",
+   "size": 141,
+   "cat": "game",
+   "sym": "?ShouldTransmit@CBaseEntity@@UEAAHPEBUCCheckTransmitInfo@@@Z"
+  }
+ ]
+}

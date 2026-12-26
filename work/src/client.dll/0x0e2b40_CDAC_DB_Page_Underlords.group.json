@@ -1,0 +1,9 @@
+{
+    "src": "work/src/client.dll/0x0e2b40_CDAC_DB_Page_Underlords.cpp",
+    "toolset": "14.29.30148",
+    "profile": "valve",
+    "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+    "members": [
+        {"module": "client.dll", "rva": "0x0e2b40", "size": 403, "sym": "ResetUnderlordPortrait", "cat": "game"}
+    ]
+}

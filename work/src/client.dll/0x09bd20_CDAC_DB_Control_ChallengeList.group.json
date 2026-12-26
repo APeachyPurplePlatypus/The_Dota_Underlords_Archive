@@ -1,0 +1,15 @@
+{
+ "src": "work/src/client.dll/0x09bd20_CDAC_DB_Control_ChallengeList.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x09bd20",
+   "size": 337,
+   "cat": "game",
+   "sym": "?BSetProperty@CDAC_DB_Control_ChallengeList@@UEAA_NVCPanoramaSymbol@panorama@@PEBD@Z"
+  }
+ ]
+}

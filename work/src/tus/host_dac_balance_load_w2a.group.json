@@ -1,0 +1,50 @@
+{
+ "src": "work/src/tus/host_dac_balance_load_w2a.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
+ "members": [
+  {
+   "module": "host.dll",
+   "rva": "0x1c7ea0",
+   "size": 747,
+   "cat": "game",
+   "sym": "?LoadSet@?$CDACBalanceCollection@UDAC_AbilityData_t@@VDACAbilityID_t@@$00@@QEAA_NHPEBDVDACAbilityID_t@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c8190",
+   "size": 747,
+   "cat": "game",
+   "sym": "?LoadSet@?$CDACBalanceCollection@UDACItemDef@@VDACAbilityID_t@@$00@@QEAA_NHPEBDVDACAbilityID_t@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1dc7b0",
+   "size": 379,
+   "cat": "game",
+   "sym": "?ParseSet@?$CDACBalanceCollection@UDAC_AbilityData_t@@VDACAbilityID_t@@$00@@QEAA_NPEAUKeyValues3@@PEAU?$CDACDataSet@UDAC_AbilityData_t@@@@PEAX_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1dc930",
+   "size": 459,
+   "cat": "game",
+   "sym": "?ParseSet@?$CDACBalanceCollection@UDACItemDef@@VDACAbilityID_t@@$00@@QEAA_NPEAUKeyValues3@@PEAU?$CDACDataSet@UDACItemDef@@@@PEAX_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1dcb00",
+   "size": 496,
+   "cat": "game",
+   "sym": "?ParseSet@?$CDACBalanceCollection@UDAC_ModifierData_t@@VDACNoID_t@@$0A@@@QEAA_NPEAUKeyValues3@@PEAU?$CDACDataSet@UDAC_ModifierData_t@@@@PEAX_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1dd0a0",
+   "size": 431,
+   "cat": "game",
+   "sym": "?ParseSet@?$CDACBalanceCollection@UDAC_BotPersonality_t@@VDACBotPersonalityID_t@@$00@@QEAA_NPEAUKeyValues3@@PEAU?$CDACDataSet@UDAC_BotPersonality_t@@@@PEAX_K@Z"
+  }
+ ]
+}

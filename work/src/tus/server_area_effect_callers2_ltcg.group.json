@@ -1,0 +1,171 @@
+{
+ "src": "work/src/tus/server_area_effect_callers2_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "Second group of functions that act on units in a cell range, with the first group (server_area_effect_callers_ltcg) included as it stands; its members keep their rows. The three new ones call SetParticleControlEnt (0x725f60); the shipped calls do not pass its last two parameters, which the body in the link shows are never varied. Controls: 0x725f60 only declared 14 of 20 members match, 0x2a34a0 left out 19 of 20, both present 20 of 20. If the body of 0x725f60 is corrected, check this group again.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x2f4880",
+   "size": 660,
+   "cat": "game",
+   "sym": "?FindBestTarget@CDAC_Ability_VengefulSpirit_WaveOfTerror@@UEAAPEAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2f6240",
+   "size": 282,
+   "cat": "game",
+   "sym": "?CheckCastCondition@CDAC_Ability_DeathProphet_Exorcism@@UEAA_NXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2f9620",
+   "size": 418,
+   "cat": "game",
+   "sym": "?FindBestTarget@CDAC_Ability_SpiritBreaker_ChargeOfDarkness@@UEAAPEAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x301d50",
+   "size": 1137,
+   "cat": "game",
+   "sym": "?FindBestTarget@CDAC_Ability_WraithKing_WraithfireBlast@@UEAAPEAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x307d10",
+   "size": 282,
+   "cat": "game",
+   "sym": "?CheckCastCondition@CDAC_Ability_Pangolier_ShieldCrash@@UEAA_NXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x34b850",
+   "size": 348,
+   "cat": "game",
+   "sym": "?OnIntervalThink@CDAC_Modifier_Synergy_Swordsman@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x385dd0",
+   "size": 316,
+   "cat": "game",
+   "sym": "?CheckCastCondition@CDAC_Ability_Enno_AirBrawl@@UEAA_NXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x395550",
+   "size": 543,
+   "cat": "game",
+   "sym": "?GetModifierPhysicalArmorBonus@CDAC_Modifier_JullPassive@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x3966e0",
+   "size": 414,
+   "cat": "game",
+   "sym": "?CheckCastCondition@CDAC_Ability_Jull_Beeftron@@UEAA_NXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x26e5c0",
+   "size": 750,
+   "cat": "game",
+   "sym": "?OnDeath@CDAC_Modifier_HeartOfTarrasque@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xca640",
+   "size": 1161,
+   "cat": "game",
+   "sym": "?FUN_0ca640@@YAHPEAVCDAC_NPC@@HHHH@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x1f5360",
+   "size": 503,
+   "cat": "game",
+   "sym": "?FUN_1f5360@@YAXAEAV?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@AEBUDACCellRangeFilter_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2a3a20",
+   "size": 371,
+   "cat": "game",
+   "sym": "?AddParticle@CDAC_Modifier@@QEAAXH_N0H00@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x15af60",
+   "size": 1549,
+   "cat": "game",
+   "sym": "?HealTarget@CDAC_Ability_Dazzle_ShadowWave@@QEAAXPEAVCDAC_NPC@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2924e0",
+   "size": 1101,
+   "cat": "game",
+   "sym": "?OnIntervalThink@CDAC_Modifier_RaiseZombiesAura@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x306fe0",
+   "size": 1210,
+   "cat": "game",
+   "sym": "?OnIntervalThink@CDAC_Modifier_Lich_FrostShield@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x1152d0",
+   "size": 1654,
+   "cat": "game",
+   "sym": "?OnDeath@CDAC_Modifier_Treant_LeechSeed@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x251420",
+   "size": 1346,
+   "cat": "game",
+   "sym": "?OnSpellStart@CDAC_TargetDummyTauntOld@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xf1d90",
+   "size": 1968,
+   "cat": "game",
+   "sym": "?OnSpellStart@CDAC_Axe_BerserkersCall@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2825a0",
+   "size": 1907,
+   "cat": "game",
+   "sym": "?OnSpellStart@CDAC_Item_Pipe@@UEAAXXZ"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0xcb2d0",
+   "cause": "FindUnitsInCellRange (542 B, ours 1077 B): this link expands SortUnitsVectorByFindRules in it, shipped calls it; the same source matches as a plain object (dac_unit_search.cpp)"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xcaba0",
+   "cause": "SortUnitsVectorByFindRules: real body, identical as a plain object, not recorded because its callee 0x201190 does not match"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2a34a0",
+   "cause": "968 B as shipped, one register pair (r9/r10: effect name and entity list) swapped in the first block; it is a real caller and the one that passes a varying priority, status, hero and overhead flag"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x725f60",
+   "cause": "Real body, not matching: one constructor of CMsgVector is a call in this link and expanded in the shipped code (inline limit). It is a real shipped function, called by every member."
+  }
+ ]
+}

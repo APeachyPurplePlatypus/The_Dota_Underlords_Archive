@@ -1,0 +1,39 @@
+{
+ "src": "work/src/tus/server_dac_linear_projectile_w5g_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "CDAC_ProjectileManager::CreateLinearProjectile (server.dll:0x2ef980, 1,093 B, 3 chunks) drops its singleton `this` parameter (`&g_DACProjectileManager`) under MSVC /LTCG DEADARG. Complete bodies of three real shipped callers (0x30a5b0, 0x2f4e20, 0x30c4e0) are linked in the same /GL unit so /LTCG drops `this` identically without synthetic wrappers.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x2ef980",
+   "size": 1093,
+   "cat": "game",
+   "sym": "?CreateLinearProjectile@CDAC_ProjectileManager@@QEAAHAEBUDACLinearProjectileInfo_t@@@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x30a5b0",
+   "size": 536,
+   "sym": "?LaunchDagger@CDAC_Ability_Spectre_SpectralDagger@@QEAAX_N@Z",
+   "cause": "541 B against 536 B, 129/130 insns exact: lone float-zero store at [33] emits xorps xmm0,xmm0 + movss [rbp-1],xmm0 instead of shipped mov dword ptr [rbp-1],eax"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2f4e20",
+   "size": 1418,
+   "sym": "?OnSpellStart@CDAC_Ability_VengefulSpirit_WaveOfTerror@@UEAAXXZ",
+   "cause": "1423 B against 1418 B, 357/357 insns: register coloring picks {rsi,r14,r15} instead of shipped {rdi,r14,esi} (+5 B REX prefixes)"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x30c4e0",
+   "size": 831,
+   "sym": "?FireBreath@CDAC_Ability_DragonBreath_Helper@@QEAAXPEAVCDAC_NPC@@0@Z",
+   "cause": "829 B against 831 B, 6 chunks: lone vDir.z=0.0f emits xorps xmm0,xmm0 instead of mov dword ptr [rbp-0x41],0 plus r8d/edx swap on nRange/nSpeed"
+  }
+ ]
+}

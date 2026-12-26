@@ -1,0 +1,43 @@
+{
+ "src": "work/src/tus/server_soundscape_spawngroup_rbtree.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/src/tus",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x961290",
+   "size": 541,
+   "cat": "game",
+   "sym": "?LoadSpawnGroupSoundscapes@CSoundscapeSystemLtcg@@QEAAXI@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9610b0",
+   "size": 468,
+   "cat": "game",
+   "sym": "?InitGlobalSoundscapes@CSoundscapeSystemLtcg@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x960a80",
+   "size": 415,
+   "cat": "game",
+   "sym": "?LoadSoundscapeFile@CSoundscapeSystemLtcg@@QEAAXPEBDPEAUSoundscapeInfo_t@1@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x963550",
+   "size": 378,
+   "cat": "game",
+   "sym": "?Insert@?$CUtlRBTreeInsertable@UNode_t@CSoundscapeSystemLtcg@@GVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@CSoundscapeSystemLtcg@@G@@G@@@@QEAAGAEBUNode_t@CSoundscapeSystemLtcg@@H@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x963450",
+   "size": 244,
+   "cat": "game",
+   "sym": "?RemoveAll@?$CUtlVector@V?$CUtlVector@VCUtlString@@V?$CUtlMemory@VCUtlString@@H@@@@V?$CUtlMemory@V?$CUtlVector@VCUtlString@@V?$CUtlMemory@VCUtlString@@H@@@@H@@@@QEAAXXZ"
+  }
+ ]
+}

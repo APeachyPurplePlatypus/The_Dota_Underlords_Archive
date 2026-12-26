@@ -1,0 +1,15 @@
+{
+ "src": "work/src/client.dll/0x21c240_CDAC_UI_TalentBrowser_Factory.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x21c240",
+   "size": 405,
+   "cat": "game",
+   "sym": "?CreatePanel_CDAC_UI_TalentBrowser@@YAPEAVCPanel2D@panorama@@PEBDPEAVIUIPanel@2@@Z"
+  }
+ ]
+}

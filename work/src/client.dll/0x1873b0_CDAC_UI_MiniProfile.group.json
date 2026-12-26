@@ -1,0 +1,9 @@
+{
+    "src": "work/src/client.dll/0x1873b0_CDAC_UI_MiniProfile.cpp",
+    "toolset": "14.29.30148",
+    "profile": "valve",
+    "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/protos/gen",
+    "members": [
+        {"module": "client.dll", "rva": "0x1873b0", "size": 1193, "sym": "?BSetProperty@CDAC_UI_MiniProfile@@UEAA_NVCPanoramaSymbol@panorama@@PEBD@Z", "cat": "game"}
+    ]
+}

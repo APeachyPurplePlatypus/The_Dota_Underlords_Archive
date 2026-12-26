@@ -1,0 +1,38 @@
+{
+ "src": "work/src/tus/server_loopmode_event_map.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2",
+ "note": "CLoopModeGame registers its events (0x75fa70): the only caller of the registration (0x76be80), which is the only caller of the map insert 0x76ff20. Both callers are complete bodies of the shipped functions that do not match yet. They are in the link because the insert is shipped without its mode argument: every caller passes 0, and only a link with the caller can drop it. In a control link with the insert alone it has 540 B.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x76ff20",
+   "size": 362,
+   "sym": "?Insert@?$CUtlRBTree@UNode_t@?$CUtlMap@PEBVCSchemaClassInfo@@V?$CUtlVector@UEventListenerInfo_t@CEventDispatcher_Base@@V?$CUtlMemory@UEventListenerInfo_t@CEventDispatcher_Base@@H@@@@IP6A_NAEBQEBV1@0@Z@@IVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@PEBVCSchemaClassInfo@@V?$CUtlVector@UEventListenerInfo_t@CEventDispatcher_Base@@V?$CUtlMemory@UEventListenerInfo_t@CEventDispatcher_Base@@H@@@@IP6A_NAEBQEBV1@0@Z@@I@@I@@@@QEAAIAEBUNode_t@?$CUtlMap@PEBVCSchemaClassInfo@@V?$CUtlVector@UEventListenerInfo_t@CEventDispatcher_Base@@V?$CUtlMemory@UEventListenerInfo_t@CEventDispatcher_Base@@H@@@@IP6A_NAEBQEBV1@0@Z@@H@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x76be80",
+   "size": 716,
+   "sym": "?RegisterListener@?$CEventDispatcher_Identified@UCEventIDManager_Default@@@@QEAAXAEBVCUtlAbstractDelegate@@H_NPEBVCSchemaClassInfo@@HPEBD@Z",
+   "cause": "716 B against 716 B, 3 forms: one operand order, [rsi+rax+4] against [rax+rsi+4], in the search for a running iteration"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x75fa70",
+   "size": 433,
+   "sym": "?RegisterEventMap@CLoopModeGame@@UEAAXPEAU?$CEventDispatcher@UCEventIDManager_Default@@@@W4EventMapRegistrationType_t@@@Z",
+   "cause": "403 B or 1145 B against 433 B, 4 forms: the registration half agrees; shipped calls the removal 0x76bd50 three times, ours expands it"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x76bd50",
+   "size": 297,
+   "sym": "?UnregisterListener@?$CEventDispatcher_Identified@UCEventIDManager_Default@@@@QEAAXAEBVCUtlAbstractDelegate@@PEBVCSchemaClassInfo@@@Z",
+   "cause": "matches (297 B, both comparators, also in a plain object build), no row: the recipe check sorts it into area tier1 because of CUtlAbstractDelegate in its parameters, the shipped code has the flags of the game"
+  }
+ ]
+}

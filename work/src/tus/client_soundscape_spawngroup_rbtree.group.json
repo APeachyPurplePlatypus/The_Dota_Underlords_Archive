@@ -1,0 +1,29 @@
+{
+ "src": "work/src/tus/client_soundscape_spawngroup_rbtree.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/src/tus",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x808870",
+   "size": 507,
+   "cat": "game",
+   "sym": "?LoadSpawnGroupSoundscapes@C_SoundscapeSystemLtcg@@QEAAXI@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8081c0",
+   "size": 538,
+   "cat": "game",
+   "sym": "?LoadSoundscapeFile@C_SoundscapeSystemLtcg@@QEAAXPEBDPEAUSoundscapeInfo_t@1@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x813160",
+   "size": 378,
+   "cat": "game",
+   "sym": "?Insert@?$CUtlRBTreeInsertable@UNode_t@C_SoundscapeSystemLtcg@@GVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@C_SoundscapeSystemLtcg@@G@@G@@@@QEAAGAEBUNode_t@C_SoundscapeSystemLtcg@@H@Z"
+  }
+ ]
+}

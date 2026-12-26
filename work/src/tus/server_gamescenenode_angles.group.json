@@ -1,0 +1,44 @@
+{
+  "src": "work/src/tus/server_gamescenenode_angles.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "note": "0x0b4970 (QAngle::operator!=) and 0x0a3960 (QAngle::operator==) are compiled without /fp:fast (emit jp in shipped server.dll), keeping rcx live across operator!= via LTCG IPRA.",
+  "units": [
+    {
+      "src": "work/src/tus/mathlib_vec_compare_precise.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /Iwork/include",
+      "area": "game"
+    }
+  ],
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x7598b0",
+      "size": 424,
+      "cat": "game",
+      "sym": "?SetLocalAngles@CGameSceneNode@@QEAAXAEBVQAngle@@@Z"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x759ea0",
+      "size": 602,
+      "cat": "game",
+      "sym": "?SetAbsAngles@CGameSceneNode@@QEAAXAEBVQAngle@@@Z"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x0b4970",
+      "size": 43,
+      "sym": "??9@YA_NAEBVQAngle@@0@Z",
+      "bytes_only": true
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x0a3960",
+      "size": 43,
+      "sym": "??8@YA_NAEBVQAngle@@0@Z",
+      "bytes_only": true
+    }
+  ]
+}

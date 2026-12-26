@@ -1,0 +1,23 @@
+{
+ "src": "work/src/tus/server_notify_debug_overlay.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x3ebe60",
+   "size": 213,
+   "cat": "game",
+   "sym": "?AddBits@CEntityDebugGameSystem@@QEAAXAEAUEntityDebugBitsMap_t@@PEAVCEntityInstance@@_K@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x3ebf40",
+   "size": 365,
+   "cat": "game",
+   "sym": "?ToggleBits@CEntityDebugGameSystem@@QEAAXAEAUEntityDebugBitsMap_t@@PEAVCEntityInstance@@_K@Z"
+  }
+ ],
+ "note": "Real neighbours in the source that do NOT match in this link: 0x3f5090 CNotifyManager::OnEntityCreated (no row) and 0x3ee510 SetDebugBits (the caller with variable bits; the same source file matches as an object file of its own). The link expands AddBits and ToggleBits in them, the shipped code calls them. If their text changes, check this group again. 0x413100 DoInsert matches in this link too, but has its row from another source."
+}

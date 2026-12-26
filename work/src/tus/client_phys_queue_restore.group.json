@@ -1,0 +1,26 @@
+{
+ "src": "work/src/tus/client_phys_queue_restore.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x874dd0",
+   "size": 181,
+   "sym": "?Restore@CPhysObjSaveRestoreOps@@UEAAXAEBUSaveRestoreFieldInfo_Phys@PhysObjSaveRestoreDetail@@PEAVIRestorePhys@3@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x874a10",
+   "size": 441,
+   "sym": "?QueueRestore@CPhysSaveRestoreBlockHandler@@QEAAXPEAVC_BaseEntity@@PEBUtypedescription_t@@PEAPEAXH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x883d90",
+   "size": 378,
+   "sym": "?Insert@?$CUtlRBTree@UNode_t@?$CUtlMap@PEAVC_BaseEntity@@PEAVCEntityRestoreSet@CPhysSaveRestoreBlockHandler@@GP6A_NAEBQEAV1@0@Z@@GVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@PEAVC_BaseEntity@@PEAVCEntityRestoreSet@CPhysSaveRestoreBlockHandler@@GP6A_NAEBQEAV1@0@Z@@G@@G@@@@QEAAGAEBUNode_t@?$CUtlMap@PEAVC_BaseEntity@@PEAVCEntityRestoreSet@CPhysSaveRestoreBlockHandler@@GP6A_NAEBQEAV1@0@Z@@H@Z"
+  }
+ ]
+}

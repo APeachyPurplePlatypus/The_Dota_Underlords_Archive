@@ -1,0 +1,30 @@
+{
+  "src": "work/src/tus/server_gamemovement_decaypunch.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "note": "server.dll:0x852820 (CGameMovement::DecayPunchAngle, 978 B) links cross-FP /GL mathlib_vec_compare_precise.cpp (server.dll:0x0b4970 QAngle::operator!=, 43 B bytes-only) so MSVC preserves r8/r9 via IPRA while keeping NaN-safe ucomiss/jp inside 0x0b4970.",
+  "units": [
+    {
+      "src": "work/src/tus/mathlib_vec_compare_precise.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /Iwork/include",
+      "area": "game"
+    }
+  ],
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x852820",
+      "size": 978,
+      "cat": "game",
+      "sym": "?DecayPunchAngle@CGameMovement@@UEAAXXZ"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x0b4970",
+      "size": 43,
+      "sym": "??9@YA_NAEBVQAngle@@0@Z",
+      "bytes_only": true
+    }
+  ]
+}

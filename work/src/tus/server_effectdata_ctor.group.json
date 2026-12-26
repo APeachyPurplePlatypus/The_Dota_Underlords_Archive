@@ -1,0 +1,30 @@
+{
+  "src": "work/src/tus/server_effectdata_ctor.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
+  "note": "CEffectData::CEffectData (0x3a3400, 649 B) calls Vector/QAngle::operator!= (0x0b4970) across cross-FP LTCG so MSVC proves 0x0b4970 read-only and devirtualizes vtable slot 0.",
+  "units": [
+    {
+      "src": "work/src/tus/mathlib_vec_compare_precise.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /Iwork/include",
+      "area": "game"
+    }
+  ],
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x3a3400",
+      "size": 649,
+      "cat": "game",
+      "sym": "??0CEffectData@@QEAA@XZ"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x0b4970",
+      "size": 43,
+      "sym": "??9Vector@@QEBA_NAEBV0@@Z",
+      "bytes_only": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+ "src": "work/src/tus/client_puzzle_shop_dtor.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x1dc8c0",
+   "size": 169,
+   "cat": "game",
+   "sym": "??_GCDAC_UI_Puzzle_Shop@@UEAAPEAXI@Z"
+  }
+ ]
+}

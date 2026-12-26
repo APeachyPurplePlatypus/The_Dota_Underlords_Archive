@@ -1,0 +1,37 @@
+{
+ "src": "work/src/tus/server_add_particle_callers_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "AddParticle and its two simplest callers. Neighbour 0x2a34a0 supplies the varying arguments; without them the compiler removes parameters that the shipped body still reads. Controls: 0x2a3a20 only declared 0/2 callers, 0x2a34a0 left out 0/3.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a3a20",
+   "size": 371,
+   "cat": "game",
+   "sym": "?AddParticle@CDAC_Modifier@@QEAAXH_N0H00@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x29cb80",
+   "size": 224,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_UpgradedRank@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x339520",
+   "size": 257,
+   "cat": "game",
+   "sym": "?OnCombatStart@CDAC_Modifier_Synergy_DemonHunter_DemonBuff@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a34a0",
+   "cause": "968 B as shipped, one register pair (r9/r10: effect name and entity list) swapped in the first block; it is a real caller and the one that passes a varying priority, status, hero and overhead flag"
+  }
+ ]
+}

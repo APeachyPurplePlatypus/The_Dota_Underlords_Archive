@@ -1,0 +1,24 @@
+{
+ "src": "work/src/tus/server_tracer.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2",
+ "note": "UTIL_Tracer (server.dll 0x791660) is in the link as a real shipped function with its complete body that does not match yet; it gets no row. It is there because the shipped function does not receive its velocity (0 at both calls of the module), which only a link with its body shows. Control link with only the declaration: 0x3ab9b0 has 231 B against 222 (it stores the 0 velocity).",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x3ab9b0",
+   "size": 222,
+   "sym": "?MakeTracer@CBaseEntity@@UEAAXAEBVVector@@AEBVCGameTrace@@H@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x791660",
+   "size": 752,
+   "sym": "?UTIL_Tracer@@YAXAEBVVector@@0HHM_NPEBDV?$CWeakHandle@UInfoForResourceTypeIParticleSystemDefinition@@@@@Z",
+   "cause": "747 B against 752 B, 4 forms: only registers differ, vecStart is in rsi and iAttachment in r14, shipped the other way round, and the address of the handle parameter is loaded into rax, shipped rbx"
+  }
+ ]
+}

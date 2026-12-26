@@ -1,0 +1,45 @@
+#pragma once
+// src: RTTI (.?AVC_PropHMDAvatar@@ in client.dll:0x88cba0, 0x88d1a0);
+//      schema (work/schemas/client.dll.json C_PropHMDAvatar, sizeof 0x9c0, base C_PropVRTrackedObject)
+// Canonical Source 2 C_PropHMDAvatar header (reads client_prop_vr_hand.h read-only).
+
+#include <stddef.h>
+#include <stdint.h>
+
+#include "client_prop_vr_hand.h"
+
+struct CHMDAvatarThinkList {
+    void SetNextClientThink(CBaseHandle hEnt, int32_t nContext, void (*pfnThink)(), float flNextThink); // src: client.dll:0x823c30
+};
+
+extern CHMDAvatarThinkList g_HMDAvatarThinkList; // src: client.dll:0x10bda30
+
+extern void HMDAvatar_BaseOnPostData(C_PropVRTrackedObject* pObj, int32_t nUpdateType); // src: client.dll:0x88ca60
+extern void HMDAvatar_ClientThinkThunk();                                               // src: client.dll:0x08fbfc
+
+extern void HMDAvatarTransformPoint(Vector* pOut, const Vector& vIn, const VRMatrix3x4_t& mat); // src: client.dll:0xad5770
+
+class C_PropHMDAvatar : public C_PropVRTrackedObject {
+public:
+    uint64_t m_hLiteralControllerSlots; // +0x990 (2448)
+    uint64_t m_hLogicalControllerSlots; // +0x998 (2456)
+    CBaseHandle m_hVRControllers[4];    // +0x9a0 (2464, span 16 B)
+    CBaseHandle m_hCloseCaption;        // +0x9b0 (2480)
+    bool m_bLocalHMDPoseValid;          // +0x9b4 (2484)
+    uint8_t m_nAlign9B5[3];             // +0x9b5..+0x9b8
+    float m_flLastZPos;                 // +0x9b8 (2488)
+    uint32_t m_nAlign9BC;               // +0x9bc..+0x9c0
+
+    CVRSceneNodeView* AvatarSceneNode() const {
+        return static_cast<CVRSceneNodeView*>(static_cast<void*>(m_pGameSceneNode));
+    }
+
+    void OnPostData(int32_t nUpdateType); // src: client.dll:0x886d00
+    void OnDataChanged(int32_t nUpdateType);
+    void GetTransformedClientOrigin(Vector* pOut) const;
+};
+static_assert(offsetof(C_PropHMDAvatar, m_hLiteralControllerSlots) == 0x990, "C_PropHMDAvatar::m_hLiteralControllerSlots");
+static_assert(offsetof(C_PropHMDAvatar, m_hCloseCaption) == 0x9b0, "C_PropHMDAvatar::m_hCloseCaption");
+static_assert(offsetof(C_PropHMDAvatar, m_bLocalHMDPoseValid) == 0x9b4, "C_PropHMDAvatar::m_bLocalHMDPoseValid");
+static_assert(offsetof(C_PropHMDAvatar, m_flLastZPos) == 0x9b8, "C_PropHMDAvatar::m_flLastZPos");
+static_assert(sizeof(C_PropHMDAvatar) == 0x9c0, "C_PropHMDAvatar size");

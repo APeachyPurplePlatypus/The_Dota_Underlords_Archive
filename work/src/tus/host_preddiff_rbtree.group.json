@@ -1,0 +1,29 @@
+{
+ "src": "work/src/tus/host_preddiff_rbtree.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/src/tus",
+ "members": [
+  {
+   "module": "host.dll",
+   "rva": "0x1ebaa0",
+   "size": 419,
+   "cat": "engine",
+   "sym": "?ResetEntityEntry@CPredictionDiffMgr@@QEAAXH_NH@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1ebc50",
+   "size": 651,
+   "cat": "engine",
+   "sym": "?AddFieldEntry@CPredictionDiffMgr@@QEAAXH_NHPEBD@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1ecbe0",
+   "size": 347,
+   "cat": "engine",
+   "sym": "?Insert@?$CUtlRBTreeInsertable@UPredDiffEntry_t@@HP6A_NAEBU1@0@ZV?$CUtlMemory@U?$UtlRBTreeNode_t@UPredDiffEntry_t@@H@@H@@@@QEAAHAEBUPredDiffEntry_t@@H@Z"
+  }
+ ]
+}

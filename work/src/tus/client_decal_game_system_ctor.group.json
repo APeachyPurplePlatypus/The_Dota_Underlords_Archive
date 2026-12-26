@@ -1,0 +1,23 @@
+{
+ "note": "The constructor CDecalGameSystem client.dll:0x83d1e0 (1270 B) is a real neighbour that does not match yet and has no row: its arguments are the constants that the link builds into the two hash constructors. Open there: the clearing of the symbol table's block and the store order of one command member. The second hash constructor client.dll:0x851570 (374 B) differs in the operand order of one address and has no row either.",
+ "src": "work/src/tus/client_decal_game_system_ctor.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x8516f0",
+   "size": 338,
+   "sym": "??0?$CUtlHash@UDecalMaterialIndex_t@@P6A_NAEBU1@0@ZP6AI0@Z@@QEAA@HHHP6A_NAEBUDecalMaterialIndex_t@@0@ZP6AI0@Z@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x854f50",
+   "size": 349,
+   "sym": "?InsertMultipleBefore@?$CUtlVector@USkeletonInstanceDecals_t@@V?$CUtlMemory@USkeletonInstanceDecals_t@@H@@@@QEAAHHH@Z",
+   "cat": "game"
+  }
+ ]
+}

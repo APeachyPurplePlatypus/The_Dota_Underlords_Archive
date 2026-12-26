@@ -1,0 +1,26 @@
+{
+ "src": "work/src/tus/nav_obstacle_overlap_tree.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0xa52150",
+   "sym": "?InsertRebalance@?$CUtlRBTree@UOverlap_t@CNavObstacleOverlap@@IP6A_NAEBU12@0@ZV?$CUtlMemory@U?$UtlRBTreeNode_t@UOverlap_t@CNavObstacleOverlap@@I@@I@@@@QEAAXI@Z",
+   "size": 640
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xa53130",
+   "sym": "?RotateLeft@?$CUtlRBTree@UOverlap_t@CNavObstacleOverlap@@IP6A_NAEBU12@0@ZV?$CUtlMemory@U?$UtlRBTreeNode_t@UOverlap_t@CNavObstacleOverlap@@I@@I@@@@QEAAXI@Z",
+   "size": 337
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xa53290",
+   "sym": "?RotateRight@?$CUtlRBTree@UOverlap_t@CNavObstacleOverlap@@IP6A_NAEBU12@0@ZV?$CUtlMemory@U?$UtlRBTreeNode_t@UOverlap_t@CNavObstacleOverlap@@I@@I@@@@QEAAXI@Z",
+   "size": 349
+  }
+ ]
+}

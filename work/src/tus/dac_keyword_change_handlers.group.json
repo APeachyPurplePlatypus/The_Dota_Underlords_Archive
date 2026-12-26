@@ -1,0 +1,32 @@
+{
+ "src": "work/src/tus/dac_keyword_change_handlers.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x22a3b0",
+   "size": 111,
+   "sym": "?GetModifierKeywordChange@CDAC_Modifier_BigTimeContract@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2345f0",
+   "size": 111,
+   "sym": "?GetModifierKeywordChange@CDAC_Modifier_BruteHat@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x25d230",
+   "size": 111,
+   "sym": "?GetModifierKeywordChange@CDAC_Modifier_DwarfHat@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x34e030",
+   "size": 111,
+   "sym": "?GetModifierKeywordChange@CDAC_Modifier_AnessixsGift@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  }
+ ]
+}

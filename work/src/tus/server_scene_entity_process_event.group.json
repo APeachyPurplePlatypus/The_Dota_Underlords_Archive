@@ -1,0 +1,23 @@
+{
+ "src": "work/src/tus/server_scene_entity_process_event.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/include/source2",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x93abc0",
+   "size": 1114,
+   "cat": "game",
+   "sym": "??0CSceneEntity@@QEAA@XZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x941150",
+   "size": 716,
+   "cat": "game",
+   "sym": "?ProcessEvent@CSceneEntity@@UEAAXMPEAVCChoreoScene@@PEAVCChoreoEvent@@@Z"
+  }
+ ],
+ "note": "0x93abc0 matches as a plain object too. It is in the group because the real constructor emits the vtable that takes the address of ProcessEvent in the shipped module; the vtable comes from the class declaration, no slot added or left out. The object build of 0x941150 differs only by three missing stores (the resets of the value object on destruction). The interface registration table (checked with: python work/scripts/check_interface_regs.py) and the factory object of CSoundOpGameSystem are the shipped data that take the addresses of the globals read here. ClearInterrupt (0x943190, 28 B) is byte-identical but a leaf without .pdata, so it cannot be a member. No other function was added."
+}

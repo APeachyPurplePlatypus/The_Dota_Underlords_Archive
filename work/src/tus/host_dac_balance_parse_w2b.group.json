@@ -1,0 +1,85 @@
+{
+ "src": "work/src/tus/host_dac_balance_parse_w2b.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
+ "members": [
+  {
+   "module": "host.dll",
+   "rva": "0x1c53a0",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UUnderlordBuild_t@@VDACUnderlordBuildID_t@@$00@@QEAA_NPEBDPEAUKeyValues3@@PEAUUnderlordBuild_t@@PEAU?$CDACDataSet@UUnderlordBuild_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e06d0",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDAC_AbilityData_t@@VDACAbilityID_t@@$00@@QEAA_NPEBDPEAUKeyValues3@@PEAUDAC_AbilityData_t@@PEAU?$CDACDataSet@UDAC_AbilityData_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e0a90",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDACItemDef@@VDACAbilityID_t@@$00@@QEAA_NPEBDPEAUKeyValues3@@PEAUDACItemDef@@PEAU?$CDACDataSet@UDACItemDef@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e0e50",
+   "size": 868,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDAC_ModifierData_t@@VDACNoID_t@@$0A@@@QEAA_NPEBDPEAUKeyValues3@@PEAUDAC_ModifierData_t@@PEAU?$CDACDataSet@UDAC_ModifierData_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e1590",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDAC_SynergyData_t@@VDACSynergyID_t@@$00@@QEAA_NPEBDPEAUKeyValues3@@PEAUDAC_SynergyData_t@@PEAU?$CDACDataSet@UDAC_SynergyData_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e1c90",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDAC_WaveData_t@@VDACWaveID_t@@$00@@QEAA_NPEBDPEAUKeyValues3@@PEAUDAC_WaveData_t@@PEAU?$CDACDataSet@UDAC_WaveData_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e2050",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDACUnitDef@@VDACUnitID_t@@$00@@QEAA_NPEBDPEAUKeyValues3@@PEAUDACUnitDef@@PEAU?$CDACDataSet@UDACUnitDef@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e2410",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UCDACStreetfightDef@@VDACStreetfightID_t@@$00@@QEAA_NPEBDPEAUKeyValues3@@PEAUCDACStreetfightDef@@PEAU?$CDACDataSet@UCDACStreetfightDef@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e27d0",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDAC_BotData_t@@VDACBotID_t@@$00@@QEAA_NPEBDPEAUKeyValues3@@PEAUDAC_BotData_t@@PEAU?$CDACDataSet@UDAC_BotData_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e2b90",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDAC_BotDifficulty_t@@VDACBotDifficultyID_t@@$00@@QEAA_NPEBDPEAUKeyValues3@@PEAUDAC_BotDifficulty_t@@PEAU?$CDACDataSet@UDAC_BotDifficulty_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e2f50",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDAC_BotPersonality_t@@VDACBotPersonalityID_t@@$00@@QEAA_NPEBDPEAUKeyValues3@@PEAUDAC_BotPersonality_t@@PEAU?$CDACDataSet@UDAC_BotPersonality_t@@@@_N_K@Z"
+  }
+ ]
+}

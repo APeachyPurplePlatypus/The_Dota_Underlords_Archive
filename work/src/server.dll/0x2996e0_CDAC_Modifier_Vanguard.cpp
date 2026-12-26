@@ -1,0 +1,37 @@
+// src: RTTI CDAC_Modifier_Vanguard
+class KeyValues {
+public:
+    int   GetInt(const char* pFieldName, int nDefault);        // -> FUN_be0a50
+    float GetFloat(const char* pFieldName, float flDefault);   // -> FUN_be0910
+};
+
+class CDAC_Modifier {
+public:
+    char m_pBaseState[0x840 - 0];
+};
+
+
+class CDAC_Modifier_Vanguard : public CDAC_Modifier {
+public:
+    int m_840; // +0x840, str "bonus_health"
+    int m_844; // +0x844, str "block_damage"
+    int m_848; // +0x848, str "block_chance"
+    int m_84c; // +0x84c, str "defensive_health_bonus"
+    int m_850; // +0x850, str "offensive_block_damage_dealt"
+    int m_854; // +0x854, str "support_guaranteed_block_attacks"
+
+    void OnCreated(KeyValues* pKV);
+};
+
+void CDAC_Modifier_Vanguard::OnCreated(KeyValues* pKV)
+{
+    if (pKV == nullptr)
+        return;
+
+    m_840 = pKV->GetInt("bonus_health", 0);
+    m_844 = pKV->GetInt("block_damage", 0);
+    m_848 = pKV->GetInt("block_chance", 0);
+    m_84c = pKV->GetInt("defensive_health_bonus", 0);
+    m_850 = pKV->GetInt("offensive_block_damage_dealt", 0);
+    m_854 = pKV->GetInt("support_guaranteed_block_attacks", 0);
+}

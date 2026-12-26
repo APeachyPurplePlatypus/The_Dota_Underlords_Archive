@@ -1,0 +1,24 @@
+{
+ "src": "work/src/tus/server_particle_dispatch.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2",
+ "note": "DispatchParticleEffect (server.dll 0x89c6a0) is in the link as a real shipped function with its complete body that does not match yet; it gets no row. It is there because the shipped function does not receive its arguments after the attachment name (0x89cd50 leaves their places in the frame of 0x50 bytes unwritten), which only a link with its body shows. Control link with only the declaration: 0x89cd50 has 467 B against 448. In the object build the arguments are written too.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x89cd50",
+   "size": 448,
+   "sym": "?CC_Particle_Test_Start@@YAXAEBUCCommandContext@@AEBUCCommand@@@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x89c6a0",
+   "size": 746,
+   "sym": "?DispatchParticleEffect@@YAXPEBDHPEAVCBaseEntity@@EUCUtlStringToken@@_NHPEAVIRecipientFilter@@@Z",
+   "cause": "736 B against 746 B, 4 forms: the result of the resource lookup is in rdi and the zero in rbx, shipped has them the other way round, which also moves the saves of the registers"
+  }
+ ]
+}

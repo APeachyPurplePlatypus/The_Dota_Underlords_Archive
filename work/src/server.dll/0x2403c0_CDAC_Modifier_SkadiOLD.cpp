@@ -1,0 +1,32 @@
+// src: RTTI CDAC_Modifier_SkadiOLD
+class KeyValues {
+public:
+    int   GetInt(const char* pFieldName, int nDefault);        // -> FUN_be0a50
+    float GetFloat(const char* pFieldName, float flDefault);   // -> FUN_be0910
+};
+
+
+class CDAC_Modifier {
+public:
+    char unk0[0x840];
+};
+
+class CDAC_Modifier_SkadiOLD : public CDAC_Modifier {
+public:
+    int m_840; // +0x840, str "bonus_health"
+    float m_844; // +0x844, str "cold_duration_melee"
+    float m_848; // +0x848, str "cold_duration_ranged"
+    int m_84c; // +0x84c, str "cold_movement_speed"
+    int m_850; // +0x850, str "cold_attack_speed"
+
+    void OnCreated(KeyValues* pKV);
+};
+
+void CDAC_Modifier_SkadiOLD::OnCreated(KeyValues* pKV)
+{
+    m_840 = pKV->GetInt("bonus_health", 0);
+    m_844 = pKV->GetFloat("cold_duration_melee", 0.0f);
+    m_848 = pKV->GetFloat("cold_duration_ranged", 0.0f);
+    m_84c = pKV->GetInt("cold_movement_speed", 0);
+    m_850 = pKV->GetInt("cold_attack_speed", 0);
+}

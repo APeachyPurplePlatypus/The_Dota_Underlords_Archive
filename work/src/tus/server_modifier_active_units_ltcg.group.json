@@ -1,0 +1,24 @@
+{
+ "src": "work/src/tus/server_modifier_active_units_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "0x134e50 keeps the unit in r10 over the call of the parent getter 0x2a4660, 0x338ed0 its vtable. The getter (86 B leaf without .pdata) is in the source with its real body, identical to the shipped bytes. Without it in the link neither function matches. The first test of 0x338ed0 is a statement of its own: the keyword list is destroyed before the modifier is looked up.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x134e50",
+   "size": 478,
+   "cat": "game",
+   "sym": "?GetManaFromDamagePercentage@CDAC_Modifier_ArcWarden_Clone@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x338ed0",
+   "size": 519,
+   "cat": "game",
+   "sym": "?FUN_338ed0@CDAC_Modifier_Synergy_Demon@@QEAAXXZ"
+  }
+ ],
+ "neighbours": []
+}

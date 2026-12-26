@@ -1,0 +1,297 @@
+// src: FUN_25c630; RTTI C_DOTA_LightInfo vtable slot 47
+// (small wrapper/forwarder; callee names are FUN_<rva> / DAT_<rva> addresses)
+// toolset: 14.16
+#include <stddef.h>
+
+class C_DOTA_LightInfo;
+class CTargetObj1;
+class CObjAt8;
+class CObjFromVFunc_9;
+class C_DOTA_LightInfo {
+public:
+    // vtable slot placeholders: VFunc_<n> only fixes slot n; real names unknown
+    unsigned long long unk0;  // vtable pointer slot; not in schema
+    long long m_iszPrivateVScripts;
+    unsigned char m_pEntity[16];
+    unsigned char m_worldGroupId[16];
+    unsigned long long m_CScriptComponent;
+    unsigned long long unk38;  // layout gap; not in schema
+    unsigned long long unk40;
+    CTargetObj1* m_CBodyComponent;
+    unsigned char m_NetworkTransmitComponent[536];
+    unsigned char m_sPredictionCopyComment[24];
+    long long m_nLastThinkTick;
+    void* m_pGameSceneNode;
+    void* m_pRenderComponent;
+    void* m_pCollision;
+    int m_iMaxHealth;
+    int m_iHealth;
+    unsigned char m_lifeState;
+    unsigned char m_takedamage;
+    unsigned short m_ubInterpolationFrame;
+    unsigned char m_hSceneObjectController[4];
+    int m_nNoInterpolationTick;
+    float m_flProxyRandomValue;
+    int m_iEFlags;
+    signed char m_nWaterType;
+    bool m_bInterpolateEvenWithNoModel;
+    unsigned short m_bPredictionEligible;
+    int m_nSimulationTick;
+    int m_iCurrentThinkContext;
+    unsigned char m_aThinkFunctions[24];
+    float m_flAnimTime;
+    float m_flSimulationTime;
+    signed char m_nSceneObjectOverrideFlags;
+    bool m_bHasSuccessfullyInterpolated;
+    bool m_bHasAddedVarsToInterpolation;
+    bool m_bRenderEvenWhenNotSuccessfullyInterpolated;
+    long long m_nInterpolationLatchDirtyFlags;
+    unsigned char m_ListEntry[20];
+    float m_flCreateTime;
+    float m_flSpeed;
+    unsigned short m_EntClientFlags;
+    bool m_bClientSideRagdoll;
+    signed char m_iTeamNum;
+    unsigned int m_spawnflags;
+    int m_nNextThinkTick;
+    unsigned int m_fFlags;
+    unsigned char m_vecAbsVelocity[16];
+    unsigned char m_vecVelocity[104];
+    unsigned char m_vecBaseVelocity[12];
+    unsigned char m_hEffectEntity[4];
+    unsigned char m_hOwnerEntity[4];
+    unsigned char m_MoveCollide;
+    unsigned char m_MoveType;
+    unsigned char m_Gender;
+    signed char m_nWaterLevel;
+    unsigned int m_fEffects;
+    unsigned char m_hGroundEntity[4];
+    float m_flFriction;
+    float m_flElasticity;
+    bool m_bSimulatedEveryTick;
+    bool m_bAnimatedEveryTick;
+    signed char m_nMinCPULevel;
+    signed char m_nMaxCPULevel;
+    signed char m_nMinGPULevel;
+    unsigned char m_nMaxGPULevel[3];
+    float m_flNavIgnoreUntilTime;
+    int m_iTextureFrameIndex;
+    unsigned int m_ShadowBits;
+    float m_flFirstReceivedTime;
+    float m_flLastMessageTime;
+    unsigned char m_hThink[12];
+    unsigned char m_fBBoxVisFlags;
+    bool m_bIsValidIKAttachment;
+    bool m_bPredictable;
+    bool m_bRenderWithViewModels;
+    int m_nSplitUserPlayerPredictionSlot;
+    unsigned long long m_hOldMoveParent;
+    unsigned char m_Particles[40];
+    unsigned char m_vecPredictedScriptFloats[24];
+    unsigned char m_vecPredictedScriptFloatIDs[48];
+    unsigned char m_nNextScriptVarRecordID[16];
+    int m_nAnimGraphNetVarCreationCommandNumber;
+    unsigned char m_vecAngVelocity[12];
+    float m_flGroundChangeTime;
+    float m_flGravity;
+    unsigned long long m_DataChangeEventRef;
+    unsigned char m_dependencies[24];
+    unsigned char m_nCreationTick[24];
+    bool m_bIsDACNPC;
+    bool m_bIsNPC;
+    bool m_bAnimTimeChanged;
+    bool m_bSimulationTimeChanged;
+    unsigned char m_bIsBlurred[12];
+    unsigned long long unk4d8;
+    unsigned long long unk4e0;
+    unsigned long long m_origin2D;
+    unsigned long long m_Color;
+    unsigned long long m_LightScale;
+    unsigned long long m_HeroColor;
+    unsigned long long m_HeroLightScale;
+    unsigned long long m_AOGradientBottomColor;
+    unsigned int m_bEnableRainFx;
+    float m_flRainInnerRadius;
+    float m_flRainOuterRadius;
+    float m_flRainInnerAmount;
+    unsigned long long m_AmbientColor;
+    unsigned long long m_AmbientScale;
+    unsigned long long m_ShadowColor;
+    unsigned long long m_ShadowSecondaryColor;
+    unsigned long long m_ShadowScale;
+    unsigned long long m_ShadowGroundScale;
+    unsigned long long m_SpecularColor;
+    unsigned long long m_flSpecularPower;
+    unsigned long long m_flSpecularIndependence;
+    unsigned char m_SpecularDirection[24];
+    unsigned char m_InspectorSpecularDirection[24];
+    unsigned char m_LightDirection[24];
+    unsigned char m_AmbientDirection[24];
+    unsigned long long m_FogColor;
+    unsigned long long m_FogStart;
+    unsigned long long m_FogEnd;
+    unsigned long long m_HeightFogValue;
+    unsigned long long m_HeightFogColor;
+    unsigned long long m_FoWDarkness;
+    unsigned long long m_FoWColorR;
+    unsigned long long m_FoWColorG;
+    unsigned long long m_FoWColorB;
+    unsigned long long m_InspectorViewFogColor;
+    unsigned char m_windAngle[12];
+    unsigned long long m_flWindAmount;
+    float m_flMinWind;
+    float m_flMaxWind;
+    float m_flMinGust;
+    float m_flMaxGust;
+    float m_flMinGustDelay;
+    float m_flMaxGustDelay;
+    float m_flGustDuration;
+    float m_flGustDirChange;
+    unsigned char m_skyboxAngle[28];
+    unsigned char m_hSkyboxMaterial[16];
+    unsigned long long m_vSkyboxTintColor;
+    int m_nSkyboxFogType;
+    float m_flSkyboxAngularFogMaxEnd;
+    float m_flSkyboxAngularFogMaxStart;
+    float m_flSkyboxAngularFogMinStart;
+    float m_flSkyboxAngularFogMinEnd;
+    unsigned char m_vAngularParams[16];
+    unsigned long long m_vHeightFogColor;
+    float m_flFogMaxZ;
+    unsigned long long m_flFogDensity;
+    unsigned long long m_flFogFalloff;
+    unsigned long long m_hFogTexture0;
+    float m_flFogLayer0Rotation;
+    float m_flFogLayer0Scale;
+    unsigned long long m_flFoglayer0ScrollU;
+    unsigned long long m_flFoglayer0ScrollV;
+    unsigned long long m_hFogTexture1;
+    float m_flFogLayer1Rotation;
+    float m_flFogLayer1Scale;
+    unsigned long long m_flFoglayer1ScrollU;
+    unsigned long long m_flFoglayer1ScrollV;
+    unsigned long long m_hFogTextureOpacity;
+    unsigned long long m_hWaterFlowMapTexture;
+    unsigned long long m_hFogFlowMapTexture;
+    float m_flFogExclusionInnerRadius;
+    unsigned long long m_flFogExclusionHeightBias;
+    float m_flCausticSpeedScale;
+    unsigned long long m_flCausticAmplitudeScale;
+    unsigned long long m_hColorWarp;
+    float m_flColorWarpBlendToFull;
+    unsigned int m_fInnerRadius;
+    unsigned int m_fOuterRadius;
+    float m_flLightning_specular_pow_scale_min;
+    float m_flLightning_specular_pow_scale_max;
+    unsigned int m_lightningColor;
+    float m_flLightningIntensityMin;
+    float m_flLightningIntensityMax;
+    float m_flLightningElevation;
+    float m_flLightningSpecularIntensity;
+    float m_flFarZOverride;
+    float m_flAmbientShadowAmount;
+    long long m_nWeatherType;
+    unsigned long long m_WeatherEffect;
+    float m_flLightning_period_min;
+    float m_flLightning_period_max;
+    float m_flLightning_duration_min;
+    float m_flLightning_duration_max;
+    float m_flLightning_fluctuation_min;
+    float m_flLightning_fluctuation_max;
+    unsigned char m_pszLightningSound[260];
+    float m_flNextLightningStartTime;
+    float m_flNextLightningEndTime;
+    float m_flLightningFluctuationTimeStart;
+    float m_flLightningFluctuationTimeEnd;
+    float m_flLightningNumFluctuations;
+    float m_flNextLightningSoundTime;
+    unsigned int m_bPlayLightingSound;
+    float m_flLightningEventMagnitude;
+    float m_flLightningScale;
+    float m_flLightningFluctuation;
+    float m_flLightningAngle;
+    unsigned long long m_flLightningEventPercentage;
+    CObjFromVFunc_9* VFunc_47(void* arg1, void* arg2, void* arg3);
+};
+class CTargetObj1 {
+public:
+    // vtable slot placeholders: VFunc_<n> only fixes slot n; real names unknown
+    unsigned long long unk0;  // vtable pointer slot; not in schema
+    CObjAt8* unk_8;  // +0x8; name unknown
+};
+static_assert(offsetof(CTargetObj1, unk_8) == 0x8, "CTargetObj1::unk_8 offset");
+class CObjAt8 {
+public:
+    // vtable slot placeholders: VFunc_<n> only fixes slot n; real names unknown
+    virtual void VFunc_0();
+    virtual void VFunc_1();
+    virtual void VFunc_2();
+    virtual void VFunc_3();
+    virtual void VFunc_4();
+    virtual void VFunc_5();
+    virtual void VFunc_6();
+    virtual void VFunc_7();
+    virtual void VFunc_8();
+    virtual CObjFromVFunc_9* VFunc_9(void*, void*, void*);
+};
+class CObjFromVFunc_9 {
+public:
+    // vtable slot placeholders: VFunc_<n> only fixes slot n; real names unknown
+    unsigned long long unk0;  // vtable pointer slot; not in schema
+    unsigned long long unk8;
+    unsigned long long unk10;
+    unsigned long long unk18;
+    unsigned long long unk20;
+    unsigned long long unk28;
+    unsigned long long unk30;
+    unsigned long long unk38;
+    unsigned long long unk40;
+    unsigned long long unk48;
+    unsigned long long unk50;
+    unsigned long long unk58;
+    unsigned long long unk60;
+    unsigned long long unk68;
+    unsigned long long unk70;
+    unsigned long long unk78;
+    unsigned long long unk80;
+    unsigned long long unk88;
+    unsigned long long unk90;
+    unsigned long long unk98;
+    unsigned long long unka0;
+    unsigned long long unka8;
+    unsigned long long unkb0;
+    unsigned long long unkb8;
+    unsigned long long unkc0;
+    unsigned long long unkc8;
+    unsigned long long unkd0;
+    unsigned long long unkd8;
+    unsigned long long unke0;
+    unsigned long long unke8;
+    unsigned long long unkf0;
+    unsigned long long unkf8;
+    unsigned long long unk100;
+    unsigned long long unk108;
+    unsigned long long unk110;
+    unsigned long long unk118;
+    unsigned long long unk120;
+    unsigned long long unk128;
+    unsigned long long unk130;
+    unsigned long long unk138;
+    unsigned long long unk140;
+    unsigned long long unk148;
+    unsigned long long unk150;
+    unsigned long long unk158;
+    unsigned long long unk160;
+    unsigned long long unk168;
+    char m_sub_170;
+};
+extern CObjFromVFunc_9* FUN_76ad40(void*, void*);
+CObjFromVFunc_9* C_DOTA_LightInfo::VFunc_47(void* arg1, void* arg2, void* arg3) {
+    if (this->m_CBodyComponent != 0) {
+        CObjFromVFunc_9* rv0 = this->m_CBodyComponent->unk_8->VFunc_9(arg1, arg2, arg3);
+        if (rv0 != 0) {
+            return FUN_76ad40(&rv0->m_sub_170, rv0);
+        }
+        return rv0;
+    }
+}

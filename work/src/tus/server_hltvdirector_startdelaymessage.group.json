@@ -1,0 +1,15 @@
+{
+ "src": "work/src/tus/server_hltvdirector_startdelaymessage.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x86b260",
+   "size": 177,
+   "cat": "game",
+   "sym": "?StartDelayMessage@CHLTVDirector@@UEAAXXZ"
+  }
+ ]
+}

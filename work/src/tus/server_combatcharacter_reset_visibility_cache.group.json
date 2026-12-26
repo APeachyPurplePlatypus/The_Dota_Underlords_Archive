@@ -1,0 +1,65 @@
+{
+ "src": "work/src/tus/server_combatcharacter_reset_visibility_cache.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x7b9c40",
+   "size": 951,
+   "cat": "game",
+   "sym": "?ResetVisibilityCache@CBaseCombatCharacter@@SAXPEAV1@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x7e36e0",
+   "size": 609,
+   "cat": "tier1",
+   "sym": "?Unlink@?$CUtlRBTree@UVisibilityCacheEntry_t@@GVCVisibilityCacheEntryLess@@V?$CUtlMemory@U?$UtlRBTreeNode_t@UVisibilityCacheEntry_t@@G@@G@@@@QEAAXG@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x7e4c20",
+   "size": 1169,
+   "cat": "tier1",
+   "sym": "?RemoveRebalance@?$CUtlRBTree@UVisibilityCacheEntry_t@@GVCVisibilityCacheEntryLess@@V?$CUtlMemory@U?$UtlRBTreeNode_t@UVisibilityCacheEntry_t@@G@@G@@@@QEAAXG@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x7e5af0",
+   "size": 375,
+   "cat": "tier1",
+   "sym": "?RotateLeft@?$CUtlRBTree@UVisibilityCacheEntry_t@@GVCVisibilityCacheEntryLess@@V?$CUtlMemory@U?$UtlRBTreeNode_t@UVisibilityCacheEntry_t@@G@@G@@@@QEAAXG@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x7e5c70",
+   "size": 376,
+   "cat": "tier1",
+   "sym": "?RotateRight@?$CUtlRBTree@UVisibilityCacheEntry_t@@GVCVisibilityCacheEntryLess@@V?$CUtlMemory@U?$UtlRBTreeNode_t@UVisibilityCacheEntry_t@@G@@G@@@@QEAAXG@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x7e27e0",
+   "size": 378,
+   "cat": "tier1",
+   "sym": "?InsertAllowDuplicates@?$CUtlRBTree@UVisibilityCacheEntry_t@@GVCVisibilityCacheEntryLess@@V?$CUtlMemory@U?$UtlRBTreeNode_t@UVisibilityCacheEntry_t@@G@@G@@@@QEAAGAEBUVisibilityCacheEntry_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x7e5df0",
+   "size": 618,
+   "cat": "tier1",
+   "sym": "?InsertRebalance@?$CUtlRBTree@UVisibilityCacheEntry_t@@GVCVisibilityCacheEntryLess@@V?$CUtlMemory@U?$UtlRBTreeNode_t@UVisibilityCacheEntry_t@@G@@G@@@@QEAAXG@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xc41a40",
+   "size": 317,
+   "cat": "game",
+   "sym": "??__Fg_VisibilityCache@@YAXXZ"
+  }
+ ],
+ "note": "The shipped CUtlRBTree::Unlink (0x7e36e0) does not receive the tree from its only caller 0x7b9c40: it is one static object. An object build passes it (958 B). All four tree functions that the caller reaches are members and match in this link. FVisible (0x7b98f0) is the real caller of InsertAllowDuplicates and does not match yet: ours tests gpGlobals in memory and keeps other registers. NewNode (0x7e4960) does not match either: the constant arguments of the LeafCodeInfo_t constructor (0x9bb70) are removed, because the link has one caller of it. Both are real neighbours without a row from this source."
+}

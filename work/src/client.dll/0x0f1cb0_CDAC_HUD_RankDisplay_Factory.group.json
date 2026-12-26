@@ -1,0 +1,15 @@
+{
+ "src": "work/src/client.dll/0x0f1cb0_CDAC_HUD_RankDisplay_Factory.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x0f1cb0",
+   "size": 214,
+   "cat": "game",
+   "sym": "?CreatePanel_CDAC_HUD_RankDisplay@@YAPEAVCPanel2D@panorama@@PEBDPEAVIUIPanel@2@@Z"
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "src": "work/src/tus/econ_asset_modifier_registrations.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/GL /Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /volatileMetadata-",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x5db70",
+   "size": 38,
+   "sym": "??__Es_CActivityModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5dba0",
+   "size": 38,
+   "sym": "??__Es_CAnnouncerModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5dbd0",
+   "size": 38,
+   "sym": "??__Es_CAnnouncerPreviewModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5dc00",
+   "size": 38,
+   "sym": "??__Es_CHudSkinModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5dc30",
+   "size": 38,
+   "sym": "??__Es_CAbilityNameModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5dc60",
+   "size": 38,
+   "sym": "??__Es_CSoundModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5dc90",
+   "size": 38,
+   "sym": "??__Es_CSpeechModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5dcc0",
+   "size": 38,
+   "sym": "??__Es_CChatWheelModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5dcf0",
+   "size": 38,
+   "sym": "??__Es_CParticleModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5dd20",
+   "size": 38,
+   "sym": "??__Es_CParticleCreateModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5dd50",
+   "size": 38,
+   "sym": "??__Es_CParticleSnapshotModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5dd80",
+   "size": 38,
+   "sym": "??__Es_CParticleControlPointModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5ddb0",
+   "size": 38,
+   "sym": "??__Es_CParticleCombinedRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5dde0",
+   "size": 38,
+   "sym": "??__Es_CEntityModelModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5de10",
+   "size": 38,
+   "sym": "??__Es_CEntityClientsideModelModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5de40",
+   "size": 38,
+   "sym": "??__Es_CEntityScaleModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5de70",
+   "size": 38,
+   "sym": "??__Es_CIconModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5dea0",
+   "size": 38,
+   "sym": "??__Es_CIconModifier_HeroRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5ded0",
+   "size": 38,
+   "sym": "??__Es_CIconModifier_HeroMinimapRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5df00",
+   "size": 38,
+   "sym": "??__Es_CInventoryIconModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5df30",
+   "size": 38,
+   "sym": "??__Es_CAbilityIconModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5df60",
+   "size": 38,
+   "sym": "??__Es_CCourierModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5df90",
+   "size": 38,
+   "sym": "??__Es_CCourierFlyingModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5dfc0",
+   "size": 38,
+   "sym": "??__Es_CHeroModelChangeModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5dff0",
+   "size": 38,
+   "sym": "??__Es_CLoadingScreenModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e020",
+   "size": 38,
+   "sym": "??__Es_CVersusScreenModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e050",
+   "size": 38,
+   "sym": "??__Es_CResponseCriteriaModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e080",
+   "size": 38,
+   "sym": "??__Es_CCustomKillEffectModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e0b0",
+   "size": 38,
+   "sym": "??__Es_CHexModelModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e0e0",
+   "size": 38,
+   "sym": "??__Es_CSoundscapeModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e110",
+   "size": 38,
+   "sym": "??__Es_CWeatherModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e140",
+   "size": 38,
+   "sym": "??__Es_CModelModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e170",
+   "size": 38,
+   "sym": "??__Es_CPortraitBackgroundModelModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e1a0",
+   "size": 38,
+   "sym": "??__Es_CPortraitBackgroundLightModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e1d0",
+   "size": 38,
+   "sym": "??__Es_CPortraitBackgroundCameraModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e200",
+   "size": 38,
+   "sym": "??__Es_CPortraitBackgroundParticleModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e230",
+   "size": 38,
+   "sym": "??__Es_CPortraitBackgroundMapModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e260",
+   "size": 38,
+   "sym": "??__Es_CBuffModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e290",
+   "size": 38,
+   "sym": "??__Es_CCursorPackModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e2c0",
+   "size": 38,
+   "sym": "??__Es_CStrangeControlPointModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e2f0",
+   "size": 38,
+   "sym": "??__Es_CPetModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e320",
+   "size": 38,
+   "sym": "??__Es_CHealthBarModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e350",
+   "size": 38,
+   "sym": "??__Es_CEntityHealthBarModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e380",
+   "size": 38,
+   "sym": "??__Es_CPortraitModifier_GameRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e3b0",
+   "size": 38,
+   "sym": "??__Es_CAdditionalWearableModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e3e0",
+   "size": 38,
+   "sym": "??__Es_CMapModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e410",
+   "size": 38,
+   "sym": "??__Es_CWeatherEffectModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e440",
+   "size": 38,
+   "sym": "??__Es_CTerrainParticleEffectModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e470",
+   "size": 38,
+   "sym": "??__Es_CArcanaLevelModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e4a0",
+   "size": 38,
+   "sym": "??__Es_CNamedValueModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e4d0",
+   "size": 38,
+   "sym": "??__Es_CNPCMaterialOverrideModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e500",
+   "size": 38,
+   "sym": "??__Es_CSkinChangeModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e530",
+   "size": 38,
+   "sym": "??__Es_CWaterMaterialOverrideModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e560",
+   "size": 38,
+   "sym": "??__Es_CColorCorrectionMaterialOverrideModifierRegistration@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5e590",
+   "size": 38,
+   "sym": "??__Es_CDefaultIdleExpresionModifierRegistration@@YAXXZ"
+  }
+ ],
+ "note": "One real neighbour does not match yet and has no row: CUtlStringMap::Insert (server.dll:0x9ca780, client.dll:0x920cd0, 523 B, guess: name), which every initializer calls. Its map argument is removed by the link because all 55 callers pass the same map; without the link the initializers set that argument. Open: shipped aligns the label behind EnsureCount to 16 bytes (the trace of a removed loop), ours does not; every instruction agrees."
+}

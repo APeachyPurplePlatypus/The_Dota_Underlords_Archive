@@ -1,0 +1,15 @@
+{
+ "src": "work/src/tus/server_ragdoll_low_violence.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x92de60",
+   "size": 292,
+   "cat": "game",
+   "sym": "?SetLowViolence@CRagdollLowViolenceManager@@QEAAXPEBUEventLevelInit_t@@@Z"
+  }
+ ]
+}

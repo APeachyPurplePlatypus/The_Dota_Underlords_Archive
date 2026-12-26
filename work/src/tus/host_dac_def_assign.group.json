@@ -1,0 +1,36 @@
+{
+ "src": "work/src/tus/host_dac_def_assign.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
+ "members": [
+  {
+   "module": "host.dll",
+   "rva": "0x1d9e70",
+   "size": 1668,
+   "cat": "game",
+   "sym": "??4DAC_ModifierData_t@@QEAAAEAU0@AEBU0@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1da6b0",
+   "size": 863,
+   "cat": "game",
+   "sym": "??4DAC_SynergyData_t@@QEAAAEAU0@AEBU0@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1daa10",
+   "size": 345,
+   "cat": "game",
+   "sym": "??4DAC_WaveData_t@@QEAAAEAU0@AEBU0@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1dab70",
+   "size": 2442,
+   "cat": "game",
+   "sym": "??4DACUnitDef@@QEAAAEAU0@AEBU0@@Z"
+  }
+ ]
+}

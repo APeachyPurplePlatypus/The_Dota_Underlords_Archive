@@ -1,0 +1,7 @@
+{
+  "src": "work/src/client.dll/0x094400_CDAC_DB_Control_BattlePass.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "members": [{"module": "client.dll", "rva": "0x094400", "size": 435, "sym": "?BSetProperty@CDAC_DB_Control_BattlePass@@UEAA_NVCPanoramaSymbol@panorama@@PEBD@Z"}]
+}

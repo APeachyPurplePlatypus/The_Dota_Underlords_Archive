@@ -1,0 +1,16 @@
+{
+ "src": "work/src/tus/server_trigger_multiple_activate.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x974020",
+   "size": 600,
+   "cat": "game",
+   "sym": "?ActivateMultiTrigger@CTriggerMultiple@@QEAAXPEAVCBaseEntity@@@Z"
+  }
+ ],
+ "note": "The empty output value is a local of the expanded FireOutput; a plain object drops its last stores (580 of 600 B), the link keeps them: work/notes/link-keeps-stores-of-expanded-locals.md."
+}

@@ -1,0 +1,36 @@
+{
+ "src": "work/src/tus/client_env_wind_world.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x8c0b80",
+   "size": 473,
+   "cat": "game",
+   "sym": "?ClientThink@C_EnvWind@@UEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8c0d60",
+   "size": 136,
+   "cat": "game",
+   "sym": "?UpdateOnRemove@C_EnvWind@@UEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8c0e00",
+   "size": 467,
+   "cat": "game",
+   "sym": "?SpawnFromKeyValues@C_EnvWindClientside@@UEAAXPEAVCEntityKeyValues@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8c0fe0",
+   "size": 441,
+   "cat": "game",
+   "sym": "?WindThink@C_EnvWindClientside@@SAXPEAV1@@Z"
+  }
+ ]
+}

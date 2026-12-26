@@ -1,0 +1,23 @@
+{
+ "src": "work/src/tus/server_entity_key_values_save_restore.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x731f50",
+   "size": 148,
+   "cat": "game",
+   "sym": "?Save@CEntityKeyValuesSaveRestoreOps@@UEAAXAEBUSaveRestoreFieldInfo_t@@PEAVISave@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x731ff0",
+   "size": 263,
+   "cat": "game",
+   "sym": "?Restore@CEntityKeyValuesSaveRestoreOps@@UEAAXAEBUSaveRestoreFieldInfo_t@@PEAVIRestore@@@Z"
+  }
+ ],
+ "note": "The real neighbour LogKeyValues (server.dll:0x732120, 881 B) stands in the source and does NOT match yet (5 forms, one swapped pair: the zero store of strKey and the load of the key count). It has no row. If its text changes, check this group again."
+}

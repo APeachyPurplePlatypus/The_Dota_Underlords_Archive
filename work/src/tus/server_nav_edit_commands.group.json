@@ -1,0 +1,297 @@
+{
+ "src": "work/src/tus/server_nav_edit_commands.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2",
+ "note": "CSoundEmitterSystem::EmitSound (server.dll 0x952180) is in the link as a real shipped function that does not match yet; it gets no row. It is there because the shipped function does not receive `this`, which only a link with its body shows. Control link without it: 7 of 8, EmitSound 0x952e70 has 483 B against 476. The three tables are shipped data that take the addresses of globals: the static field table of CBaseEntity (0x11f4c60, s_bAbsQueriesValid), the interface table (0xc72d60) and the factory object (0x11f4260). Control link without only the static field table of CBaseEntity: 7 of 8, EmitSound has 476 B, but the loads and moves before the first virtual call stand in front of the store to s_bAbsQueriesValid. The registrations 0x8aa90..0x8c070 (static ConCommand objects) are members because they take the addresses of the console commands 0x9e02a0..0x9e2410, as in the shipped module. Control link without them: all console commands are 4 B or more off (args is spilled and its home holds the result of EmitSound). The constructor 0x7e9b70 and the destructor of CBaseMultiplayerPlayer (0x7e9c40, recorded in work/src/server.dll/0x7e9c40_CBaseMultiplayerPlayer.cpp) are here because they bring the vtable of the class, as in the shipped module: DeathSound 0x8dfab0 and CorpseGib 0x7baba0 are virtual, and without a vtable the linker does not see their callers. Control link without the vtable: both store their unread parameter on entry, 47 B against 42 and 89 B against 85.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x9f7b60",
+   "size": 696,
+   "sym": "?CommandNavBeginDragSelecting@CNavEditor@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9f7e20",
+   "size": 380,
+   "sym": "?CommandNavEndDragSelecting@CNavEditor@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9f7fa0",
+   "size": 703,
+   "sym": "?CommandNavBeginDragDeselecting@CNavEditor@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9f87d0",
+   "size": 635,
+   "sym": "?CommandNavBeginShiftXY@CNavEditor@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9fdd70",
+   "size": 458,
+   "sym": "?CommandNavTogglePlaceMode@CNavEditor@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9f8a50",
+   "size": 431,
+   "sym": "?CommandNavEndShiftXY@CNavEditor@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x70f700",
+   "size": 40,
+   "sym": "?PlayPuntSound@CBreakableProp@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x952e70",
+   "size": 476,
+   "sym": "?EmitSound@CBaseEntity@@QEAA?AUSndOpEventGuid_t@@PEBDMPEAM@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9f7810",
+   "size": 488,
+   "sym": "?CommandNavStoreSelectedSet@CNavEditor@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9f7a00",
+   "size": 346,
+   "sym": "?CommandNavToggleInSelectedSet@CNavEditor@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9f8c00",
+   "size": 424,
+   "sym": "?CommandNavSelectBlockedAreas@CNavEditor@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9f8db0",
+   "size": 418,
+   "sym": "?CommandNavSelectObstructedAreas@CNavEditor@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9f8f60",
+   "size": 408,
+   "sym": "?CommandNavSelectStairs@CNavEditor@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9ff880",
+   "size": 378,
+   "sym": "?CommandNavCornerSelect@CNavEditor@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9e02a0",
+   "size": 314,
+   "sym": "?CC_Nav_RecallSelectedSet@@YAXAEBUCCommandContext@@AEBUCCommand@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9e03e0",
+   "size": 236,
+   "sym": "?CC_Nav_AddToSelectedSet@@YAXAEBUCCommandContext@@AEBUCCommand@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9e04d0",
+   "size": 392,
+   "sym": "?CC_Nav_AddToSelectedSetByID@@YAXAEBUCCommandContext@@AEBUCCommand@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9e0660",
+   "size": 335,
+   "sym": "?CC_Nav_RemoveFromSelectedSet@@YAXAEBUCCommandContext@@AEBUCCommand@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9e07f0",
+   "size": 218,
+   "sym": "?CC_Nav_ClearSelectedSet@@YAXAEBUCCommandContext@@AEBUCCommand@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9e08d0",
+   "size": 211,
+   "sym": "?CC_Nav_BeginSelecting@@YAXAEBUCCommandContext@@AEBUCCommand@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9e09b0",
+   "size": 211,
+   "sym": "?CC_Nav_EndSelecting@@YAXAEBUCCommandContext@@AEBUCCommand@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9e0de0",
+   "size": 211,
+   "sym": "?CC_Nav_BeginDeselecting@@YAXAEBUCCommandContext@@AEBUCCommand@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9e0ec0",
+   "size": 225,
+   "sym": "?CC_Nav_ToggleDeselecting@@YAXAEBUCCommandContext@@AEBUCCommand@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9e1260",
+   "size": 236,
+   "sym": "?CC_Nav_Unmark@@YAXAEBUCCommandContext@@AEBUCCommand@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9e1c70",
+   "size": 320,
+   "sym": "?CC_Nav_LadderFlip@@YAXAEBUCCommandContext@@AEBUCCommand@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8aa90",
+   "size": 71,
+   "sym": "??__Eg_nav_recall_selected_set@@YAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8aae0",
+   "size": 71,
+   "sym": "??__Eg_nav_add_to_selected_set@@YAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8ab30",
+   "size": 71,
+   "sym": "??__Eg_nav_add_to_selected_set_by_id@@YAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8ab80",
+   "size": 71,
+   "sym": "??__Eg_nav_remove_from_selected_set@@YAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8ac20",
+   "size": 71,
+   "sym": "??__Eg_nav_clear_selected_set@@YAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8ac70",
+   "size": 71,
+   "sym": "??__Eg_nav_begin_selecting@@YAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8acc0",
+   "size": 71,
+   "sym": "??__Eg_nav_end_selecting@@YAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8afe0",
+   "size": 71,
+   "sym": "??__Eg_nav_begin_deselecting@@YAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8b030",
+   "size": 71,
+   "sym": "??__Eg_nav_end_deselecting@@YAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8b080",
+   "size": 71,
+   "sym": "??__Eg_nav_toggle_deselecting@@YAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8b3f0",
+   "size": 71,
+   "sym": "??__Eg_nav_unmark@@YAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8bcb0",
+   "size": 71,
+   "sym": "??__Eg_nav_ladder_flip@@YAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9f72a0",
+   "size": 677,
+   "sym": "?CommandNavDeleteAllHull@CNavEditor@@QEAAXH@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9e2410",
+   "size": 623,
+   "sym": "?CC_Nav_Shift@@YAXAEBUCCommandContext@@AEBUCCommand@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8c070",
+   "size": 71,
+   "sym": "??__Eg_nav_shift@@YAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x855580",
+   "size": 30,
+   "sym": "?PlaySwimSound@CGameMovement@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x7c53e0",
+   "size": 320,
+   "sym": "?FallThink@CBaseCombatWeapon@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x7c5520",
+   "size": 241,
+   "sym": "?Materialize@CBaseCombatWeapon@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8dfab0",
+   "size": 42,
+   "cat": "game",
+   "sym": "?DeathSound@CBasePlayer@@UEAAXAEBVCTakeDamageInfo@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x7baba0",
+   "size": 85,
+   "cat": "game",
+   "sym": "?CorpseGib@CBaseCombatCharacter@@UEAA_NAEBVCTakeDamageInfo@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x7e9b70",
+   "size": 202,
+   "cat": "game",
+   "sym": "??0CBaseMultiplayerPlayer@@QEAA@XZ"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x952180",
+   "size": 1369,
+   "sym": "?EmitSound@CSoundEmitterSystem@@QEAA?AUSndOpEventGuid_t@@AEAVIRecipientFilter@@VCEntityIndex@@AEBUEmitSound_t@@@Z",
+   "cause": "1356 B against 1369 B, 5 forms: the shipped code gives each of the three parameter values its own stack slot and keeps the stores of their destructors, ours shares one slot"
+  }
+ ]
+}

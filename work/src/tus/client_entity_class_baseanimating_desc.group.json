@@ -1,0 +1,404 @@
+{
+ "src": "work/src/tus/client_entity_class_baseanimating_desc.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x0816a0",
+   "size": 700,
+   "sym": "?GetEntityClass_C_PointHintUIButtonHighlightModel@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x002bc0",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_PointHintUIButtonHighlightModel@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x081980",
+   "size": 700,
+   "sym": "?GetEntityClass_C_PointHintUIHighlightModel@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x002c10",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_PointHintUIHighlightModel@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2985a0",
+   "size": 697,
+   "sym": "?GetEntityClass_C_ViewmodelWeapon@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x025c60",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_ViewmodelWeapon@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x298870",
+   "size": 841,
+   "sym": "?GetEntityClass_C_BaseViewModel@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x025cb0",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_BaseViewModel@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x298bc0",
+   "size": 697,
+   "sym": "?GetEntityClass_C_BaseCombatWeapon@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x025c40",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_BaseCombatWeapon@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2fb7c0",
+   "size": 697,
+   "sym": "?GetEntityClass_CBaseProp@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x029600",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_CBaseProp@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2ff350",
+   "size": 700,
+   "sym": "?GetEntityClass_C_ClientRagdoll@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x02a330",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_ClientRagdoll@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2ff850",
+   "size": 700,
+   "sym": "?GetEntityClass_C_CombatWeaponClone@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x02a5d0",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_CombatWeaponClone@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x305e10",
+   "size": 697,
+   "sym": "?GetEntityClass_C_PhysicsProp@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x02b7b0",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_PhysicsProp@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x306ea0",
+   "size": 841,
+   "sym": "?GetEntityClass_C_DynamicPropClientside@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x02bd10",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_DynamicPropClientside@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x307240",
+   "size": 828,
+   "sym": "?GetEntityClass_C_BasePropDoor@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x02bd30",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_BasePropDoor@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x30daa0",
+   "size": 700,
+   "sym": "?GetEntityClass_C_DynamicProp@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x02c680",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_DynamicProp@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x30dd60",
+   "size": 841,
+   "sym": "?GetEntityClass_C_DynamicPropAlias_dynamic_prop@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x02c6a0",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_DynamicPropAlias_dynamic_prop@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x30e0c0",
+   "size": 841,
+   "sym": "?GetEntityClass_C_DynamicPropAlias_prop_dynamic_override@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x02c710",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_DynamicPropAlias_prop_dynamic_override@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x3101b0",
+   "size": 700,
+   "sym": "?GetEntityClass_C_PhysPropClientside@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x02cee0",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_PhysPropClientside@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x310820",
+   "size": 700,
+   "sym": "?GetEntityClass_C_ServerRagdoll@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x02cf00",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_ServerRagdoll@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x311810",
+   "size": 700,
+   "sym": "?GetEntityClass_C_LocalTempEntity@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x02d2a0",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_LocalTempEntity@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x607eb0",
+   "size": 841,
+   "sym": "?GetEntityClass_C_DAC_Banner@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x0312b0",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_DAC_Banner@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x60a7d0",
+   "size": 841,
+   "sym": "?GetEntityClass_C_DACBoardBuddy@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x0314d0",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_DACBoardBuddy@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x61a020",
+   "size": 841,
+   "sym": "?GetEntityClass_C_DAC_ChallengeMapChallenge@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x031900",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_DAC_ChallengeMapChallenge@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x61b9e0",
+   "size": 841,
+   "sym": "?GetEntityClass_C_DAC_ChallengeMapClaim@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x031ba0",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_DAC_ChallengeMapClaim@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x61bef0",
+   "size": 841,
+   "sym": "?GetEntityClass_C_DACMapProp@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x032060",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_DACMapProp@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x61c4f0",
+   "size": 841,
+   "sym": "?GetEntityClass_C_DAC_NPC@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x032300",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_DAC_NPC@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x62d5e0",
+   "size": 700,
+   "sym": "?GetEntityClass_C_DAC_Reward_Preview@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x032370",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_DAC_Reward_Preview@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x7a36f0",
+   "size": 700,
+   "sym": "?GetEntityClass_C_BaseVRHandAttachment@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x03f1d0",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_BaseVRHandAttachment@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x885f20",
+   "size": 700,
+   "sym": "?GetEntityClass_C_PropVRTrackedObject@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x054500",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_PropVRTrackedObject@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8861f0",
+   "size": 841,
+   "sym": "?GetEntityClass_C_PropHMDAvatar@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x053d10",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_PropHMDAvatar@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x886560",
+   "size": 841,
+   "sym": "?GetEntityClass_C_PropVRHand@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x054380",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_PropVRHand@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x893400",
+   "size": 828,
+   "sym": "?GetEntityClass_C_ServerRagdollAttached@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x0551a0",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_ServerRagdollAttached@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8ade00",
+   "size": 841,
+   "sym": "?GetEntityClass_C_VRHandModelOverride@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x059450",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_VRHandModelOverride@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x97e4c0",
+   "size": 841,
+   "sym": "?GetEntityClass_C_DevtestHierarchy@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x062260",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_DevtestHierarchy@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x97f190",
+   "size": 841,
+   "sym": "?GetEntityClass_C_DevtestHierarchyChild@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x062280",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_DevtestHierarchyChild@ClientEntityClassInit@@YAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x9815f0",
+   "size": 700,
+   "sym": "?GetEntityClass_C_DevtestHierarchy2@ClientEntityClassInit@@YAPEAVCEntityClass@@XZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x0622d0",
+   "size": 21,
+   "sym": "??__Eg_pEntityClass_C_DevtestHierarchy2@ClientEntityClassInit@@YAXXZ"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "src": "work/src/tus/client_render_callbacks_changed.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x277250",
+   "size": 110,
+   "cat": "game",
+   "sym": "?SkyStateChanged@C_EnvSky@@QEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5c73f0",
+   "size": 298,
+   "cat": "game",
+   "sym": "?OnDataChanged@C_EnvDeferredLight@@QEAAXH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5c7c10",
+   "size": 464,
+   "cat": "game",
+   "sym": "?IntensityLerpThink@C_EnvDeferredLight@@SAXPEAV1@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x5c7ff0",
+   "size": 286,
+   "cat": "game",
+   "sym": "?SpawnFromKeyValues@C_EnvDeferredLight@@UEAAXPEAVCEntityKeyValues@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x6e4340",
+   "size": 158,
+   "cat": "game",
+   "sym": "?OnDataChanged@C_DynamicPropClientside@@QEAAXH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x6e59a0",
+   "size": 190,
+   "cat": "game",
+   "sym": "?InputSetGlowOverride@C_DynamicProp@@QEAAXAEAUinputdata_t@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x6e5a60",
+   "size": 174,
+   "cat": "game",
+   "sym": "?InputSetGlowRange@C_DynamicProp@@QEAAXAEAUinputdata_t@@@Z"
+  }
+ ],
+ "note": "MarkChanged (0x2d3040) is in the source as the real callee; it is a vector growth instance and has no row, but has to match in this link (size 297)."
+}

@@ -1,0 +1,47 @@
+{
+ "src": "work/src/tus/server_tracking_projectile_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "Two abilities that call CreateTrackingProjectile (0x2ef230) on the global manager and SetParticleControlEnt (0x725f60). The shipped calls pass neither the manager nor the last two parameters of 0x725f60, so both bodies are in the link; neither matches itself. Controls: 0x2ef230 only declared 1 of 3 members match, 0x725f60 only declared 1 of 3, 0x2a34a0 left out 2 of 3, all present 3 of 3. If one of these bodies is corrected, check this group again.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a3a20",
+   "size": 371,
+   "cat": "game",
+   "sym": "?AddParticle@CDAC_Modifier@@QEAAXH_N0H00@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0dc1f0",
+   "size": 1976,
+   "cat": "game",
+   "sym": "?OnSpellStart@CDAC_Ability_Viper_ViperStrike@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x178360",
+   "size": 1887,
+   "cat": "game",
+   "sym": "?StrikeTarget@CDAC_Ability_Viper_3star@@UEAAXPEAVCDAC_NPC@@@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a34a0",
+   "cause": "968 B as shipped, one register pair (r9/r10: effect name and entity list) swapped in the first block; it is a real caller and the one that passes a varying priority, status, hero and overhead flag"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x725f60",
+   "cause": "Real body, not matching: one constructor of CMsgVector is a call in this link and expanded in the shipped code (inline limit). It is a real shipped function, called by every member."
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2ef230",
+   "cause": "CDAC_ProjectileManager::CreateTrackingProjectile: complete body, 1851 B against 1870 B; the shipped code reads g_pEntityList after the entry index in each handle lookup, ours before it"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "src": "work/src/tus/server_bot_buy_most_wanted_unit.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x2e85b0",
+   "size": 452,
+   "cat": "game",
+   "sym": "?BuyMostWantedUnit@CDAC_PB_Bot2@@QEAAXAEBV?$CUtlVector@UDACBotShopUnit_t@@V?$CUtlMemory@UDACBotShopUnit_t@@H@@@@@Z"
+  }
+ ],
+ "note": "One member. The object build differs in one order only: shipped loads the offset of the guard epoch before the store of m_bNeedsUnitRemap, the object build after it. No other function with a body of its own influences the member; the expanded helpers are inline functions and CUtlVector templates."
+}
