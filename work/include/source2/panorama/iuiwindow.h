@@ -33,7 +33,8 @@ public:
     virtual void Unk_20() = 0; // slot 20
     virtual void Unk_21() = 0; // slot 21
     virtual void Unk_22() = 0; // slot 22
-    virtual void Unk_23() = 0; // slot 23
+    // guess: name and parameter names; client.dll:0x160fba takes the focus from the chat entry with (null, false, true)
+    virtual void SetKeyFocusPanel(IUIPanel* pPanel, bool bUnk1, bool bUnk2) = 0; // slot 23 (+0xb8)
     virtual void Unk_24() = 0; // slot 24
     virtual void Unk_25() = 0; // slot 25
     virtual void Unk_26() = 0; // slot 26

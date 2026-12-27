@@ -22,6 +22,8 @@ public:
     // Starts the particle system, or remembers to do so when the scene has none yet. src: inline in client.dll:0x1cdb10 and 0x1a4320
     void StartParticles();
 
+    static panorama::CPanoramaSymbol GetStaticPanelType() { return s_symPanelType; } // guess: name
+
     // Remembers the control point for the particle system and builds the system again. guess: name
     // src: inline in client.dll:0x1763d0 (constructor of CDAC_UI_LeaderboardEntry) and 0x1a27f0..0x1a2fe0
     void SetControlPoint(int nControlPoint, const Vector& vecValue);
@@ -55,6 +57,8 @@ public:
         }
     };
     CControlPointMap m_mapControlPoints; // +0xb0 guess: name
+
+    static panorama::CPanoramaSymbol s_symPanelType; // src: client.dll:0x10a8fe4 (panel type "DACParticleScenePanel") guess: name
 };
 static_assert(offsetof(CDAC_UI_ParticleScenePanel, m_bStartActive) == 0x90, "CDAC_UI_ParticleScenePanel::m_bStartActive");
 static_assert(offsetof(CDAC_UI_ParticleScenePanel, m_hParticleSystem) == 0xa8, "CDAC_UI_ParticleScenePanel::m_hParticleSystem");
