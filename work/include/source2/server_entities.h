@@ -30,6 +30,14 @@
 #include "tier1/utlhashdict.h"
 #include "tier1/utlhashmap.h" // CDAC_NPC::m_mapPseudoRandom
 
+// src: public Source SDK eiface.h
+enum MapLoadType_t {
+    MapLoad_NewGame = 0,
+    MapLoad_LoadGame,
+    MapLoad_Transition,
+    MapLoad_Background,
+};
+
 // ---- Source 2 CGlobalVarsBase (server.dll gpGlobals @ 0x125e630) ----
 struct CGlobalVarsBase {
     float m_flRealTime;       // +0x00
@@ -47,7 +55,7 @@ struct CGlobalVarsBase {
     const char* m_pszMapName; // +0x38
     void* m_pReserved40;      // +0x40
     void* m_pReserved48;      // +0x48
-    int32_t m_nPaused;        // +0x50
+    MapLoadType_t m_eLoadType; // +0x50 CLogicAuto::Think 0x87dac0 has one output per value, CCommentarySystem 0x80abd0 leaves for 1 and 3; public Source SDK globalvars_base.h
     int32_t m_nReserved54;    // +0x54
     int32_t m_nMaxEdicts;     // +0x58
 
@@ -483,7 +491,7 @@ public:
     virtual void Touch(CBaseEntity* pOther); // slot 118 (+0x3b0)
     virtual void EndTouch(CBaseEntity* pOther); /* slot 119 (+0x3b8) */ virtual void EntSlot120();
     virtual void Blocked(CBaseEntity* pOther); // slot 121 (+0x3c8)
-    virtual void EntSlot122(); virtual void UpdateUnit(); virtual void EntSlot124();
+    virtual void EntSlot122(); virtual void Think(); /* slot 123 (+0x3d8): CLogicAuto 0x87dac0, CLogicRelay 0x75c740, CCommentaryAuto 0x810720; public Source SDK baseentity.h */ virtual void EntSlot124();
     virtual void PhysicsSimulate(); // slot 125 (+0x3e8)
     virtual void EntSlot126();
     virtual void PrePhysicsSimulate(); // slot 127 (+0x3f8)
@@ -1206,7 +1214,7 @@ public:
     void SetHealth(int nHealth) override; // slot 165: server.dll:0x2b7710
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x2af7f0
     CUtlVector<EUnitKeyword> GetKeywords(); // server.dll:0x2be1a0 guess: name; unit keyword list by value (rcx = this, rdx = hidden result) (h1)
-    void UpdateUnit() override; // src: guess - slot 123, 0x2b1910 updates unit state and checks regen
+    void Think() override; // slot 123, 0x2b1910 updates unit state and checks regen
     void RecalculateMaxHealth(); // server.dll:0x2b7320; guess: name
     // own vtable slots 210..232 (RTTI vtable server.dll:0xdb9ef8, 233 slots; work/notes/dac-vtable-and-type-map.md 1.2)
     virtual void Resurrect();                         // src: guess - slot 210 (+0x690), server.dll:0x2b6400 logs resurrection and resets life state
@@ -1431,7 +1439,7 @@ public:
     virtual bool IsRagdoll(); /* slot 246 (+0x7b0): 0x7c0f92 ignores a collision with a ragdoll; public Source SDK baseanimating.h */ virtual void AnimSlot247();
     virtual bool BecomeRagdollOnClient(const Vector& force, bool bForce = false); /* slot 248 (+0x7c0): 0x6f8700; public Source SDK baseanimating.h; guess: name of the second parameter (goes on although CanBecomeRagdoll, slot 249, says no) */ virtual bool CanBecomeRagdoll(); /* slot 249 (+0x7c8): 0x6f8718; public Source SDK baseanimating.h */ virtual bool IsRemovedAfterRagdoll(); /* slot 250 (+0x7d0): 0x6f8750, 0x6f892c: the entity gives up its physics object and removes itself two seconds later; guess: name */ virtual void ClampRagdollForce(const Vector& vecForceIn, Vector* vecForceOut); /* slot 251 (+0x7d8): 0x6f884e; public Source SDK baseanimating.h */ virtual void AnimSlot252();
     virtual const char* GetParticleEffectName(); // slot 253 (+0x7e8) guess: name from the CEconEntity override user (server.dll:0x6f2df0 precaches the returned particle system name)
-    virtual void AnimSlot254(); virtual void AnimSlot255(); virtual void AnimSlot256(); virtual void AnimSlot257(); virtual bool Dissolve(const char* pMaterialName, float flStartTime, bool bNPCOnly, int nDissolveType, Vector vDissolverOrigin, int nMagnitude); /* slot 258 (+0x810): 0x6f9700; public Source SDK baseanimating.h */ virtual void AnimSlot259();
+    virtual void Ignite(float flFlameLifetime, bool bNPCOnly = true, float flSize = 0.0f, bool bCalledByLevelDesigner = false); /* slot 254 (+0x7f0): 0x6f9690; public Source SDK baseanimating.h */ virtual void AnimSlot255(); virtual void AnimSlot256(); virtual void AnimSlot257(); virtual bool Dissolve(const char* pMaterialName, float flStartTime, bool bNPCOnly, int nDissolveType, Vector vDissolverOrigin, int nMagnitude); /* slot 258 (+0x810): 0x6f9700; public Source SDK baseanimating.h */ virtual void AnimSlot259();
 
     void BaseAnimatingSpawn(); // server.dll:0x6f2ea0
     void StudioFrameAdvanceManual(float flInterval); // server.dll:0x6f3ad0; public Source SDK baseanimating.cpp
@@ -1465,7 +1473,8 @@ public:
     bool m_bAnimGraphUpdateEnabled; // +0x67a
     CNetworkVar(uint8_t, m_nMuzzleFlashParity); // +0x67b
     float m_flDissolveStartTime; // +0x67c
-    uint8_t m_OnIgnite[232]; // +0x680
+    CEntityOutput m_OnIgnite; // +0x680
+    uint8_t m_nUnnamed6A8[192]; // +0x6a8 // RULE-EXCEPTION: filler-member, neither in the schema nor in the data description
     uint8_t m_Easings[56]; // +0x768
 };
 static_assert(offsetof(CBaseAnimating, m_nMuzzleFlashParity) == 0x67b, "CBaseAnimating::m_nMuzzleFlashParity");
@@ -2529,6 +2538,7 @@ public:
     virtual void PropSlot264(); virtual void PropSlot265(); virtual void PropSlot266(); virtual void PropSlot267();
     void OnPhysGunPickup(CBasePlayer* pPhysGunUser, int reason) override; // server.dll:0x70f0d0
     void OnPhysGunDrop(CBasePlayer* pPhysGunUser, int reason) override;   // server.dll:0x70f2a0
+    void Ignite(float flFlameLifetime, bool bNPCOnly, float flSize, bool bCalledByLevelDesigner) override; // slot 254, server.dll:0x709790; public Source SDK props.cpp
     void RampToDefaultFadeScale();              // server.dll:0x70ef70 (data description name)
     void InputBreak(inputdata_t& inputdata);                     // server.dll:0x70e100; public Source SDK props.cpp
     void BreakThink();                                           // server.dll:0x70f540; public Source SDK props.cpp
@@ -2758,6 +2768,9 @@ public:
         m_iSoundIndex = -1;
     }
     CSchemaClassBinding* Schema_DynamicBinding() override; // slot 0
+    void InputInsertSound(inputdata_t& inputdata); // server.dll:0x9562f0 (data description 0x955e70)
+    void InputEmitAISound(inputdata_t& inputdata); // server.dll:0x956460
+    void InputStopAISound(inputdata_t& inputdata); // server.dll:0x9566f0
 
     int32_t m_iSoundType;                    // +0x440 (not initialised by the constructor)
     int32_t m_iSoundContext;                 // +0x444

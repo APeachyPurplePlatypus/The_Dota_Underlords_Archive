@@ -11,7 +11,7 @@ extern CCommentarySystem* g_pCommentarySystem; // src: server.dll:0x126e618
 
 class CCommentaryAuto : public CBaseEntity {
 public:
-    void Think(); // vtable slot 123 (+0x3d8), server.dll:0x810720
+    void Think() override; // vtable slot 123 (+0x3d8), server.dll:0x810720
 
     CEntityOutput m_OnCommentaryNewGame;           // +0x440
     CEntityOutput m_OnCommentaryMidGame;           // +0x468

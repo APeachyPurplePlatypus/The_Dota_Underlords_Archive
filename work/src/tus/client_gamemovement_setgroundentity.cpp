@@ -14,7 +14,7 @@ extern CGameEntitySystem* g_pGameEntitySystem; // src: client.dll:0x111b040
 extern void SetGroundEntity(C_BaseEntity* pEntity, C_BaseEntity* pGround); // src: client.dll:0x8733d0
 
 static inline const Vector& GetAbsVelocity(C_BaseEntity* pEntity) {
-    pEntity->ComputeAbsVelocity();
+    pEntity->CalcAbsoluteVelocity();
     return pEntity->m_vecAbsVelocity;
 }
 
