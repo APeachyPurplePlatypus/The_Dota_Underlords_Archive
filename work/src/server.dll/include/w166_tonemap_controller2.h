@@ -11,7 +11,7 @@
 #include "pose_controller_inputs.h" // CEntityInputData / CEntityInputValue
 
 // src: server.dll:0x3c2130 (variant value to float conversion shared by the Tonemap/Fog float inputs; name unknown)
-bool FUN_003c2130(const CEntityInputValue* pValue, float* pOut);
+bool VariantToFloat(const CEntityInputValue* pValue, float* pOut);
 
 class CTonemapController2 : public CBaseEntity {
 public:
