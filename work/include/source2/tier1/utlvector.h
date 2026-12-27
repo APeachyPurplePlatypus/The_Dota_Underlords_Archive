@@ -18,7 +18,7 @@ inline void V_swap(T& x, T& y) {
 #endif
 // 2026-11-28 (i6): public SDK constructor CUtlVector(int growSize = 0, int initSize = 0), ~CUtlVector() { Purge(); },
 // and the SDK element-removal / insertion / count members (Remove, FindAndRemove, RemoveMultiple, SetCount, ...).
-// Existing bodies (AddToTail, GrowVector, InsertBefore, CopyArray, ...) are unchanged.
+// Existing bodies (AddToTail, GrowVector, InsertBefore, ...) are unchanged.
 
 template <class T, class A = CUtlMemory<T, int> >
 class CUtlVector {
@@ -186,11 +186,13 @@ int CUtlVector<T, A>::InsertMultipleBefore(int elem, int num) {
     return elem;
 }
 
+// src: the count call and the pointer test stand in AsyncCaption_t::LoadFromFile_Internal (server.dll:0x98e8a0, client.dll:0x8b9600) and in
+//      CGameNetworkStringTables::Init (server.dll:0x75b690, client.dll:0x71b610). guess: CopyConstruct in the loop; only the first of the two
+//      supports it, the public SDK assigns, and so does the private vector class of the second.
 template <class T, class A>
 void CUtlVector<T, A>::CopyArray(const T* pArray, int size) {
-    m_Size = 0;
-    if (size > 0) {
-        GrowVector(size);
+    SetCountNonDestructively(size);
+    if (pArray) {
         for (int i = 0; i < size; i++)
             CopyConstruct(&Element(i), pArray[i]);
     }
