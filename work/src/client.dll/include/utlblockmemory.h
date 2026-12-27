@@ -7,6 +7,22 @@ template <class T, class I>
 class CUtlBlockMemory {
 public:
     void ChangeSize(int nBlocks);
+    // src: public Source 2 SDK tier1/utlblockmemory.h (hl2sdk, branches cs2 and dota), as it stands there: the temporaries are read from
+    // `mem`, so `mem` keeps its own mask and shift. The two are bit-fields and cannot go through V_swap.
+    void Swap(CUtlBlockMemory& mem) {
+        V_swap(m_pMemory, mem.m_pMemory);
+        V_swap(m_nBlocks, mem.m_nBlocks);
+        {
+            int temp = mem.m_nIndexMask;
+            m_nIndexMask = mem.m_nIndexMask;
+            mem.m_nIndexMask = temp;
+        }
+        {
+            int temp = mem.m_nIndexShift;
+            m_nIndexShift = mem.m_nIndexShift;
+            mem.m_nIndexShift = temp;
+        }
+    }
 
     int BlockSize() const { return m_nIndexMask + 1; }
 
