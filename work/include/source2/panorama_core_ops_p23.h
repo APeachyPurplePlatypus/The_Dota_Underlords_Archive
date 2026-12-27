@@ -122,6 +122,7 @@ static_assert(sizeof(CPanel2DInitArgBase) == sizeof(CPanel2D), "CPanel2DInitArgB
 class CTextInputHandler : public CPanel2DInitArgBase {
 public:
     CTextInputHandler(void* pInitArg, const char* pszId); // 33 B
+    ~CTextInputHandler() override;
 };
 static_assert(sizeof(CTextInputHandler) == 0x20, "CTextInputHandler size");
 
