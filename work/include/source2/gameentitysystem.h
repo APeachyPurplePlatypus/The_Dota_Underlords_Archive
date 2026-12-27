@@ -93,6 +93,7 @@ public:
     CEntityInstance* FindEntityProcedural(const char* szName, CEntityInstance* pSearchingEntity = nullptr, CEntityInstance* pActivator = nullptr, CEntityInstance* pCaller = nullptr) override;
     void OnAddEntity(CEntityInstance* pEnt, CEntityHandle handle) override;
     void OnRemoveEntity(CEntityInstance* pEnt, CEntityHandle handle) override;
+    WorldGroupId_t GetSpawnGroupWorldId(uint32_t hSpawnGroup) override;
     void Spawn(int nCount, const EntitySpawnInfo_t* pInfo) override;
     int GetEntityCount();                                                                      // src: server.dll:0x85f1e0 callee (CGameEntitySystem)
 

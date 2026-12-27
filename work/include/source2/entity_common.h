@@ -15,6 +15,7 @@
 #include "tier1/utlhashtable.h"
 #include "tier0_threadtools.h"
 #include "entityindex.h"
+#include "world_group_id.h"
 
 class CUtlBuffer;
 
@@ -422,15 +423,13 @@ public:
     // EntitySpawnInfo_t *)"), 20 = OnSetDormant (the slot recorded as VFunc20: count, array, flag).
     // Slots 0..9 are the IEntityResourceManifestBuilder interface (RTTI base of CEntitySystem; slot 4 = the
     // six-argument BuildResourceManifest overload, slot 7 = AddRefKeyValues server.dll:0xb1ed00, slot 8 =
-    // ReleaseKeyValues server.dll:0xb2c840, recorded as a non-virtual member below); slots 11 and 16 are not named
-    // yet (16 returns a 4-byte class by value for a spawn group handle = the SDK's GetSpawnGroupWorldId; its types
-    // are not declared in the shared headers).
+    // ReleaseKeyValues server.dll:0xb2c840, recorded as a non-virtual member below).
     virtual void ClearEntityDatabase(ClearEntityDatabaseMode_t eMode); // slot 11 public SDK name and place (after the destructor). src: server.dll:0xb21720
     virtual CEntityInstance* FindEntityProcedural(const char* szName, CEntityInstance* pSearchingEntity = nullptr, CEntityInstance* pActivator = nullptr, CEntityInstance* pCaller = nullptr); // slot 12
     virtual void OnEntityParentChanged(CEntityInstance* pEntity, CEntityInstance* pNewParent); // slot 13
     virtual void OnAddEntity(CEntityInstance* pEnt, CEntityHandle handle);                      // slot 14
     virtual void OnRemoveEntity(CEntityInstance* pEnt, CEntityHandle handle);                   // slot 15
-    virtual void VSlot16();
+    virtual WorldGroupId_t GetSpawnGroupWorldId(uint32_t hSpawnGroup); // slot 16, public SDK name. src: server.dll:0x746cc0
     virtual void Spawn(int nCount, const EntitySpawnInfo_t* pInfo);                             // slot 17
     // guess: the names of slots 18, 19 and 21 follow the SDK declaration order between Spawn (17) and
     // OnSetDormant (20); parameter lists as in the SDK (the bodies are not reconstructed yet).
