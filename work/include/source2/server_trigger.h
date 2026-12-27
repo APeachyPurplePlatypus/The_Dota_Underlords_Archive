@@ -118,6 +118,7 @@ public:
     CBaseTrigger(); // server.dll:0x96f050 (schema class ops 0x9883e0, 0x449a00, 0x3cc1a0)
     void Spawn(const CEntityKeyValues* pKeyValues) override; // server.dll:0x96f220 (slot 7)
     void Activate(int nActivateType);                                         // server.dll:0x96f490 (238 B, slot 9)
+    void StartTouch(CBaseEntity* pOther) override;                            // server.dll:0x9700d0 (654 B, slot 117)
     void EndTouch(CBaseEntity* pOther) override;                              // server.dll:0x970360 (481 B, slot 119)
     bool IsTouching(const CBaseEntity* pOther) const;                         // server.dll:0x970550 (304 B)
     void FireToggleOutput();                                                  // server.dll:0x96f1b0 (106 B)
