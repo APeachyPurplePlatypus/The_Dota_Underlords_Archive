@@ -25,6 +25,10 @@ class CGradientColorStop; // src: mac552 __PRETTY_FUNCTION__ "const CUtlVector<p
 // CFillBrush::GetStartAndEndPoints / GetRadialGradientValues (client.dll:0xb32640).
 class CUILength {
 public:
+    // guess: name. Expanded in client.dll:0x23936b, 0x239392 and 0x16b1bf: the length is read after the vtable of the call that
+    // takes it, which a plain member access does not give.
+    float GetValue() const { return m_flValue; }
+
     float m_flValue;
     int32_t m_eType;
 };
