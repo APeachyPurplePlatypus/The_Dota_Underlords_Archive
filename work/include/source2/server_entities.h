@@ -1619,6 +1619,22 @@ struct Relationship_t {
 static_assert(sizeof(Relationship_t) == 0x14, "Relationship_t size");
 
 // ---- CBaseCombatCharacter (schema server.dll.json: sizeof 0xa38, 31 fields) ----
+// src: guess - server.dll:0x7c2930 and 0x7c29a0 invalidate an area from a different mesh.
+class CNavArea;
+class CNavMesh;
+extern CNavMesh* g_pTheNavMesh; // server.dll:0x1259f68
+
+struct CNavAreaReference
+{
+    CNavArea* area;
+    CNavMesh* mesh;
+
+    operator CNavArea*() const
+    {
+        return mesh != g_pTheNavMesh ? nullptr : area;
+    }
+};
+
 class CBaseCombatCharacter : public CBaseFlex {
 public:
     typedef CBaseCombatCharacter ThisClass;
@@ -1706,6 +1722,7 @@ public:
     virtual void ClearVehicleState(); // slot 381 (+0xbe8)
     virtual void ClearLastKnownArea(); /* slot 382 (+0xbf0): 0x7c2930; Spawn 0x7ba95d; public Source SDK basecombatcharacter.h */ virtual void CCSlot383();
     virtual void NotifyVehicleLeave(void* pUnused, IPlayerVehicle* pVeh); // slot 384 (+0xc00)
+    virtual void OnNavAreasRemoved(int count, CNavArea** areas); // slot 385 (+0xc08), server.dll:0x7c29a0; guess: name
 
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7, server.dll:0x7ba7c0 (531 B); public Source SDK basecombatcharacter.cpp
     void BaseCombatCharacterBecomeRagdoll(const CTakeDamageInfo& info, bool bForce); // server.dll:0x7c0be0
@@ -1736,8 +1753,14 @@ public:
     uint32_t m_hasBeenInjured; // +0x970 (datadesc: 4 B)
     DamageHistory m_damageHistory[MAX_DAMAGE_TEAMS]; // +0x978
     uint8_t m_aUnk9d8[0x10]; // +0x9d8 // RULE-EXCEPTION: filler-member, not in the schema, no reader found
-    IPlayerVehicle* m_pVehicle; // +0x9e8
-    void* m_pVehicleToken; // +0x9f0
+    union {
+        CNavAreaReference m_lastKnownArea; // +0x9e8
+        // Keep the previous field names used by 0x380240_CBasePlayer.cpp.
+        struct {
+            IPlayerVehicle* m_pVehicle;
+            void* m_pVehicleToken;
+        };
+    };
     int32_t m_registeredNavTeam; // +0x9f8
     int32_t m_navMeshID; // +0x9fc
     uint8_t m_footstepTimer[16]; // +0xa00
@@ -1844,7 +1867,7 @@ public:
     int FragCount() const { return m_iFrags; }            // public Source SDK player.h
     int ScriptGetUserID();                                // server.dll:0x3805e0
     bool ScriptIsPlayerNoclipping();                      // server.dll:0x4458d0
-    virtual void PSlot385(); virtual void PSlot386(); virtual void CreateViewModel(int iViewModel = 0); /* slot 387 (+0xc18): 0x8ddae0; public Source SDK player.h */ virtual void SetupVisibility(CBaseEntity* pViewEntity, struct vis_info_t* pVisInfo); /* slot 388 (+0xc20): 0x8df0e0; public Source SDK player.h */ virtual void PSlot389(); virtual bool IsRemovedOnDisconnect(); /* slot 390 (+0xc30): ClientDisconnect 0x84ee97, 0x84f181; guess: name */ virtual void PSlot391();
+    virtual void PSlot386(); virtual void CreateViewModel(int iViewModel = 0); /* slot 387 (+0xc18): 0x8ddae0; public Source SDK player.h */ virtual void SetupVisibility(CBaseEntity* pViewEntity, struct vis_info_t* pVisInfo); /* slot 388 (+0xc20): 0x8df0e0; public Source SDK player.h */ virtual void PSlot389(); virtual bool IsRemovedOnDisconnect(); /* slot 390 (+0xc30): ClientDisconnect 0x84ee97, 0x84f181; guess: name */ virtual void PSlot391();
     virtual void OnPlayerStateReset(const CEntityKeyValues* pKeyValues); // slot 392 (+0xc40)
     virtual void PSlot393(); virtual void PSlot394(); virtual void PSlot395();
     virtual void ShowViewPortPanel(const char* pszName, bool bShow = true, KeyValues* pData = nullptr); // slot 396 (+0xc60) server.dll:0x8e2be0: public Source SDK player.h; CGameRules::GoToIntermission 0x89b090 passes "scores"

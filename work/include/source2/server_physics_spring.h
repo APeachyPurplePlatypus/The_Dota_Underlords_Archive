@@ -8,6 +8,16 @@
 #include <stdint.h>
 
 #include "server_entities.h"
+#include "notify_manager.h"
+
+// src: public Source SDK notify.h; server.dll:0x8cf494..0x8cf4d3
+struct notify_teleport_params_t {
+    Vector prevOrigin;
+    QAngle prevAngles;
+    bool physicsRotate;
+};
+
+class IPhysConstraintHandle;
 
 class IPhysSpringEnv {
 public:
@@ -100,7 +110,10 @@ public:
     void InputSetDampingRatio(inputdata_t& inputdata); // server.dll:0x8ced30
     void InputSetRestLength(inputdata_t& inputdata);   // server.dll:0x8ced90
 
-    void* m_pSpring;               // +0x440
+    // src: RTTI slot 133, server.dll:0x8cf450; public Source SDK NotifySystemEvent
+    void NotifySystemEvent(CBaseEntity* pEntity, notify_system_event_t eventType, const notify_system_event_params_t& params);
+
+    IPhysConstraintHandle* m_pSpring; // +0x440
     float m_flFrequency;           // +0x448
     float m_flDampingRatio;        // +0x44c
     float m_flRestLength;          // +0x450
