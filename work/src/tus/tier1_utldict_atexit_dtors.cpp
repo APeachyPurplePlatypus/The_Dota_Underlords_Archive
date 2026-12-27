@@ -1,14 +1,13 @@
-// Atexit destructors (.text$yd) of the global CUtlDict objects of server.dll / client.dll: CUtlDict::RemoveAll, then
+// Atexit destructors (.text$yd) of the global CUtlDict objects of server.dll / client.dll: CUtlDict::Purge, then
 // ~CUtlRBTree (Purge and the memory).
-// RemoveAll is defined here because its last statement is the second caller of CUtlRBTree::Purge that keeps Purge out of line
-// (shipped: server.dll:0x297ee0 frees every key through IMemAlloc::Free, then jumps to the tree's Purge 0x1f9ec0).
-// The RemoveAll bodies themselves (server.dll:0x297ee0, 0x868370, 0xa583b0, client.dll:0x6b0b70, 0xbb92e0) do not match yet: Purge
-// of tier1/utlrbtree.h compiles to 200 B against 187 B (0x1f9ec0, PARKED.md) and is expanded in them.
+// CUtlDict::Purge is defined here because its last statement is the second caller of CUtlRBTree::Purge that keeps that one out
+// of line (shipped: server.dll:0x297ee0 frees every key through IMemAlloc::Free, then jumps to the tree's Purge 0x1f9ec0).
+// Purge itself is recorded here for BasicGameStatsRecord_t (server.dll:0x868370); the other element types are not proven well enough.
 // Recipe: tier1 container, 14.29.30148 valve /Ob3 /fp:fast.
 #include "../../include/source2/tier1/utldict.h"
 
 template <class T, class I>
-void CUtlDict<T, I>::RemoveAll() {
+void CUtlDict<T, I>::Purge() {
     I index = m_Elements.FirstInorder();
     while (index != m_Elements.InvalidIndex()) {
         g_pMemAlloc->Free((void*)m_Elements.Key(index));
