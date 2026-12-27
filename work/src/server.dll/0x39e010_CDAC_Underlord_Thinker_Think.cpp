@@ -17,7 +17,7 @@ static inline float GetServerCurTime() {
 
 class CDAC_Underlord_ThinkerOps : public CDAC_Underlord_Thinker {
 public:
-    void Think(); // server.dll:0x39e010 (guess: invokes m_pfnThink, SetNextThink(curtime, nullptr), updates modifier manager)
+    void Think() override; // server.dll:0x39e010 (invokes m_pfnThink, SetNextThink(curtime, nullptr), updates modifier manager)
 };
 
 // server.dll:0x39e010 (110 B)
