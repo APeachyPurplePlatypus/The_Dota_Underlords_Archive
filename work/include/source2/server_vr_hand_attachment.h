@@ -11,10 +11,14 @@ class CBaseVRHandAttachment : public CBaseAnimating {
 public:
     typedef CBaseVRHandAttachment ThisClass;
 
-    // Slots 260..278 follow the slots of CBaseAnimating; only 264 and 278 are studied.
+    // Slots 260..278 follow the slots of CBaseAnimating; only 264, 266 to 268 and 278 are studied.
     virtual void AttachmentSlot260(); virtual void AttachmentSlot261(); virtual void AttachmentSlot262(); virtual void AttachmentSlot263();
     virtual void OnOtherAttachmentDetached(CBaseVRHandAttachment* pOther); // slot 264 (+0x840): empty here, called at server.dll:0x7b70e7; guess: name
-    virtual void AttachmentSlot265(); virtual void AttachmentSlot266(); virtual void AttachmentSlot267(); virtual void AttachmentSlot268();
+    virtual void AttachmentSlot265();
+    // Called by the hand in every update (server.dll:0x91d120). guess: names
+    virtual void UpdateTransformFromHand(const Vector& vecOrigin, const QAngle& angles, float flScale); // slot 266 (+0x850): server.dll:0x7b73d0
+    virtual void OnTransformUpdated(); // slot 267 (+0x858): empty here
+    virtual bool IsFollowingHand();    // slot 268 (+0x860): server.dll:0x7b6880
     virtual void AttachmentSlot269(); virtual void AttachmentSlot270(); virtual void AttachmentSlot271(); virtual void AttachmentSlot272();
     virtual void AttachmentSlot273(); virtual void AttachmentSlot274(); virtual void AttachmentSlot275(); virtual void AttachmentSlot276();
     virtual void AttachmentSlot277();

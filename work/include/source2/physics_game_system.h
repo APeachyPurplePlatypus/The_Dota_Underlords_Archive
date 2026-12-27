@@ -9,6 +9,7 @@
 
 #include "world_group_id.h"
 #include "entity_common.h"
+#include "entityindex.h"
 #include "mathlib/vector.h"
 #include "resource_strong_handle.h"
 #include "scene_node_handle.h"
@@ -47,7 +48,8 @@ public:
     virtual void WorldSlot4() = 0; virtual void WorldSlot5() = 0; virtual void WorldSlot6() = 0; virtual void WorldSlot7() = 0;
     virtual void WorldSlot8() = 0; virtual void WorldSlot9() = 0; virtual void WorldSlot10() = 0; virtual void WorldSlot11() = 0;
     virtual void WorldSlot12() = 0; virtual void WorldSlot13() = 0; virtual void WorldSlot14() = 0; virtual void WorldSlot15() = 0;
-    virtual void WorldSlot16() = 0;
+    // slot 16 (+0x80): server.dll:0xad7e8, client.dll:0x252317. guess: names
+    virtual class IPhysAggregateInstance* CreateAggregate(const void* pAggregateData, const struct CTransform& transform, float flScale, uint32_t hOwner, int nMotionType) = 0;
     virtual void DestroyAggregate(class IPhysAggregateInstance* pAggregate) = 0; // slot 17 (+0x88): server.dll:0x787d07, guess: name
     virtual IPhysicsCollisionGroups* GetCollisionGroups() = 0; // slot 18 (+0x90): client.dll:0x70dc9a, guess: name
     virtual void WorldSlot19() = 0;
@@ -151,6 +153,18 @@ struct EventPostSpawnGroupUnload_t {
     uint32_t m_hSpawnGroup;          // +0x10 SpawnGroupHandle_t
 };
 
+// src: public Source SDK game/server/physics.cpp physicssound::impactsound_t; layout from server.dll:0x3fa590
+struct impactsound_t {
+    CHandle<class CBaseEntity> hGameData; // +0x00
+    CEntityIndex entityIndex{-1};   // +0x04
+    float volume;                 // +0x08
+    float impactSpeed;            // +0x0c
+    CUtlStringToken surfaceProps;    // +0x10
+    CUtlStringToken surfacePropsHit; // +0x14
+    Vector origin;                // +0x18
+};
+static_assert(sizeof(impactsound_t) == 0x24, "impactsound_t size");
+
 class CPhysicsGameSystem : public IGameSystem, public IPhysicsWorldEventListener { // bases: RTTI (server.dll:0xe36870)
 public:
     // Type name: RTTI .?AUPhysicsWorld_t@CPhysicsGameSystem@@ (vftable server.dll:0xe36eb8). guess: member names
@@ -190,6 +204,9 @@ public:
 
     // guess: names
     void NotifySlot119(const uint32_t* pSpawnGroup); // server.dll:0x3f9f50, null: every spawn group
+    // public Source SDK game/server/physics.cpp physicssound::AddImpactSound, here a member that owns the list
+    void AddImpactSound(void* pGameData, CEntityIndex entityIndex, class IPhysicsObjectBody* pObject, CUtlStringToken surfaceProps,
+                        CUtlStringToken surfacePropsHit, float volume, float impactSpeed); // server.dll:0x3fa590
     void NotifySlot120(const uint32_t* pSpawnGroup); // server.dll:0x3fa090, null: every spawn group
     void FlushSlot37(void* pArgument);               // server.dll:0x3fdf00
     void StepWorlds(void* pArgument); // server.dll:0x3fc1c0
@@ -201,6 +218,8 @@ public:
 
     void RemoveHierarchyConstraint(class CSkeletonInstance* pSkeleton); // server.dll:0x3fcdf0 guess: name
     void AddUpdater(class CSkeletonInstance* pSkeleton); // server.dll:0x3fcc40 guess: name
+    // Expanded in server.dll:0x7877c0 and client.dll:0x76a8c0, a function of its own in the Linux client (0x9ea1d0). guess: name
+    void InstallUpdater(class CSkeletonInstance* pSkeleton, class IPhysAggregateInstance* pAggregate);
     void RemoveUpdater(class CSkeletonInstance* pSkeleton) { m_vecUpdaters.FindAndFastRemove(pSkeleton); } // expanded in server.dll:0x787bf0 guess: name
     void QueueScaledNode(const CGameSceneNodeHandle& hNode) { m_vecScaledNodes.AddToTail(hNode); } // guess: name; expanded in server.dll:0x78c1e0
     void MoveHierarchyConstraint(class CSkeletonInstance* pSkeleton, bool bTeleport); // server.dll:0x3fd660 guess: name and the second parameter
@@ -255,7 +274,7 @@ private:
     CUtlVector<CSkeletonInstance*> m_vecUpdaters;             // +0xf0 server.dll:0x3fcc40 appends here
     CUtlVector<CSkeletonInstance*> m_vecHierarchyUpdaters;    // +0x108
     CUtlVector<void*> m_vecUnk120;                            // +0x120 guess: element type of the four vectors
-    CUtlVector<void*> m_vecUnk138;                            // +0x138
+    CUtlVector<impactsound_t> m_impactSounds;                 // +0x138 impact sounds of this frame; public SDK soundlist_t::impactSounds
     CUtlVector<void*> m_vecUnk150;                            // +0x150
     CUtlVector<void*> m_vecUnk168;                            // +0x168
     void* m_pUnk180;                                          // +0x180 not read yet

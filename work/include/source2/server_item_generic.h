@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "server_entities.h"
+#include "snd_op_event_guid.h"
 
 class ISchemaSystemTypeScope; // schemasystem/schemasystem.h
 class CItemGeneric;
@@ -109,11 +110,12 @@ public:
     void ItemTimeoutThink();                       // server.dll:0x871b10, set as think function at 0x870b27; guess: name
     bool CanBePickedUpBy(CBaseEntity* pOther);     // server.dll:0x871520; guess: name
     bool AllowPickupBy(CBaseEntity* pOther);       // server.dll:0x871640 (asks m_pAllowPickupScriptFunction); guess: name
+    void OnTriggerHelperStartTouch(CBaseEntity* pOther); // server.dll:0x870e20 (598 B); guess: name
     void OnTriggerHelperTouch(CBaseEntity* pOther); // server.dll:0x871110; guess: name
     void OnTriggerHelperEndTouch(CBaseEntity* pOther);              // inlined into CItemGenericTriggerHelper::EndTouch (0x872340); guess: name
     void FirePlayerPulled(CBaseEntity* pOther);                     // server.dll:0x873d20 (77 B)
 
-    uint64_t m_hAmbientSound;             // +0x878
+    SndOpEventGuid_t m_hAmbientSound;     // +0x878 empty value {0, -1}: server.dll:0x870250
     bool m_bHasTriggerRadius;             // +0x880
     bool m_bHasPickupRadius;              // +0x881
     uint8_t m_nRadiusFlagsRest[2];        // +0x882
@@ -161,8 +163,10 @@ public:
     CSchemaClassBinding* Schema_DynamicBinding() override; // slot 0
     static void Schema_RegisterFieldTypes(ISchemaSystemTypeScope* pScope); // guess name; inlined into the class ops 0x43f360 (op 0)
 
+    void StartTouch(CBaseEntity* pOther) override; // slot 117: server.dll:0x8722a0 (154 B)
     void EndTouch(CBaseEntity* pOther) override; // slot 119: server.dll:0x872340 (313 B)
     void InitTrigger(CItemGeneric* pParentItem, float flRadius); // server.dll:0x8720b0; guess: name
+    void ItemGenericTriggerHelperTouch(CBaseEntity* pOther); // src: server.dll:0x872480, name from the function table of the datamap
 
     CHandle<CItemGeneric> m_hParentItem; // +0x638 (constructed as -1 inline in 0x43f360)
 };

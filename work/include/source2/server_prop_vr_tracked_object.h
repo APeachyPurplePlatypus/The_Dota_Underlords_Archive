@@ -17,16 +17,16 @@
 //      server.dll:0x91fb20, 0x91fbf0)
 class IVRFlyListener {
 public:
-    virtual void VRFlyListenerSlot0(); // guess: numbered, no caller studied
-    virtual void VRFlyListenerSlot1(); // guess: numbered, no caller studied
+    virtual void OnVRFlyStarted(); // guess: name; ignores bit 30 of the collision layers when the flight does noclip
+    virtual void OnVRFlyStopped(); // guess: name; restores it
 };
 
 // src: RTTI .?AVIFakeVRMoveListener@@; vtable inside CPropVRTrackedObject server.dll:0xf6d438 (2 slots:
 //      server.dll:0x91fcb0, 0x91fd70)
 class IFakeVRMoveListener {
 public:
-    virtual void FakeVRMoveListenerSlot0(); // guess: numbered, no caller studied
-    virtual void FakeVRMoveListenerSlot1(); // guess: numbered, no caller studied
+    virtual void OnFakeVRMoveStarted(); // guess: name; ignores bit 30 of the collision layers
+    virtual void OnFakeVRMoveStopped(); // guess: name; restores it
 };
 
 // src: RTTI .?AVIVRHandSkeletonProxy@@; vtable inside CPropVRHand server.dll:0xf6ecc8 (8 slots)
@@ -48,7 +48,12 @@ class CPropVRTrackedObject : public CBaseAnimating, public IVRFlyListener, publi
 public:
     typedef CPropVRTrackedObject ThisClass;
 
+    void OnVRFlyStarted() override; // server.dll:0x91fb20 (196 B)
+    void OnVRFlyStopped() override; // server.dll:0x91fbf0 (179 B)
+    void OnFakeVRMoveStarted() override; // server.dll:0x91fcb0 (179 B)
+    void OnFakeVRMoveStopped() override; // server.dll:0x91fd70 (179 B)
     void UpdatePhysicalConstraint(); // server.dll:0x91ffc0 (299 B); guess: name
+    void UpdateWeldSoftness(); // slot 273 (+0x888), server.dll:0x9218d0 (442 B); guess: name
     void StorePhysicallyConstrainedTransform(); // vtable slot 272 (+0x880): server.dll:0x91fe80 (307 B); guess: name
     void Unk_212() override; // src: server.dll primary vtable 0xf6d468, slot 212 -> 0x920940
     // src: primary vtable following CBaseAnimating slots 0..259.
@@ -65,7 +70,8 @@ public:
 
     static datamap_t m_DataMap; // src: server.dll:0x11d6050 (the map the recorded data description of CPropVRTrackedObject fills; named by its entity class info)
     CPropVRTrackedObject(); // server.dll:0x91f730 (called by the inline CPropHMDAvatar constructor, schema class ops 0x916d10)
-    uint8_t m_OpaqueTrackedState[0x10];        // +0x7b0..+0x7c0 // RULE-EXCEPTION: filler-member, non-schema state between the listener bases and the first schema field
+    class IPhysicsObjectBody* m_pWeldBody;     // +0x7b0 guess: name and type; destroyed with the joint by the destructor 0x91f980
+    class IPhysicsHierarchyJoint* m_pWeldJoint; // +0x7b8 guess: name; server.dll:0x9218d0
     bool m_bShouldBePhysicallyConstrained;     // +0x7c0
     bool m_bFoundInitialSafeLocation;          // +0x7c1
     // src: constructor server.dll:0x91f730 (count, memory, grow size zeroed) and destructor 0x91fa92 (Purge, elements without
