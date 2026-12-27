@@ -23,15 +23,6 @@ using ParticleQueuedMsgTree_t = ParticleQueuedMsgMap_t::CTree;
 
 using IntU16Tree_t = CUtlRBTree<int, unsigned short, bool (*)(const int&, const int&)>;
 
-extern template unsigned int EventListenerTree_t::NewNode(const EventListenerMap_t::Node_t* pCopyFrom);
-extern template void EventListenerTree_t::InsertRebalance(unsigned int elem);
-
-extern template short ParticleQueuedMsgTree_t::NewNode(const ParticleQueuedMsgMap_t::Node_t* pCopyFrom);
-extern template void ParticleQueuedMsgTree_t::InsertRebalance(short elem);
-
-extern template unsigned short IntU16Tree_t::NewNode(const int* pCopyFrom);
-extern template void IntU16Tree_t::InsertRebalance(unsigned short elem);
-
 template <class T, class I, typename L, class M>
 I CUtlRBTree<T, I, L, M>::InsertAllowDuplicates(const T& value) {
     I parent = InvalidIndex();

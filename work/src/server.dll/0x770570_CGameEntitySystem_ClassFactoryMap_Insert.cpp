@@ -18,9 +18,6 @@ using EntityFactoryKeyLess_t = bool (*)(const char* const&, const char* const&);
 using EntityFactoryMap_t = CUtlMap<const char*, EntityFactoryEntry_t, int, EntityFactoryKeyLess_t>;
 using EntityFactoryTree_t = EntityFactoryMap_t::CTree;
 
-extern template int EntityFactoryTree_t::NewNode(const EntityFactoryMap_t::Node_t* pCopyFrom);
-extern template void EntityFactoryTree_t::InsertRebalance(int elem);
-
 template <>
 int EntityFactoryTree_t::InsertAllowDuplicates(const EntityFactoryMap_t::Node_t& value) {
     int parent = InvalidIndex();

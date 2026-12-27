@@ -35,24 +35,6 @@ using EconSchemaSymbolTree_t = EconSchemaSymbolMap_t::CTree;
 using EconItemSetMap_t = CUtlMap<const char*, CEconItemSetDefinition*, int, StrKeyLess_t>;
 using EconItemSetTree_t = EconItemSetMap_t::CTree;
 
-extern template int ByteVecPtrTree_t::NewNode(const ByteVecPtrMap_t::Node_t* pCopyFrom);
-extern template void ByteVecPtrTree_t::InsertRebalance(int elem);
-
-extern template int EntityHandleNameTree_t::NewNode(const EntityHandleNameMap_t::Node_t* pCopyFrom);
-extern template void EntityHandleNameTree_t::InsertRebalance(int elem);
-
-extern template int DecalEntryTree_t::NewNode(const DecalEntryMap_t::Node_t* pCopyFrom);
-extern template void DecalEntryTree_t::InsertRebalance(int elem);
-
-extern template int ItemLevelingVecTree_t::NewNode(const ItemLevelingVecMap_t::Node_t* pCopyFrom);
-extern template void ItemLevelingVecTree_t::InsertRebalance(int elem);
-
-extern template int EconSchemaSymbolTree_t::NewNode(const EconSchemaSymbolMap_t::Node_t* pCopyFrom);
-extern template void EconSchemaSymbolTree_t::InsertRebalance(int elem);
-
-extern template int EconItemSetTree_t::NewNode(const EconItemSetMap_t::Node_t* pCopyFrom);
-extern template void EconItemSetTree_t::InsertRebalance(int elem);
-
 template <>
 int ByteVecPtrTree_t::InsertAllowDuplicates(const ByteVecPtrMap_t::Node_t& value) {
     int parent = InvalidIndex();
