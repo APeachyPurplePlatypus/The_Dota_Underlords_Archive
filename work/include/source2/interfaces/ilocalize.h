@@ -64,8 +64,8 @@ public:
     virtual void FormatCurrency(char* pOut, int nOutBytes, int64_t nAmount, int nCurrency, bool bUnk) = 0;         // slot 49 (+0x188) // src: guess - "<invalid currency %d>"
     virtual void LocSlot50() = 0;
     virtual void LocSlot51() = 0;
-    virtual void LocSlot52() = 0;
-    virtual const char* GetLanguageName() = 0;                                                                     // slot 53 (+0x1a8) // src: guess - "-textlanguage" / "english"
+    virtual const char* GetLanguageName() = 0;                                                                     // slot 52 (+0x1a0) // guess: name; "english" - client.dll:0x206d20
+    virtual int GetLanguage() = 0;                                                                                 // slot 53 (+0x1a8) // guess: name; ELanguage, compared with 27 - client.dll:0x206d29
 };
 
 extern ILocalize* g_pLocalize; // src: client.dll:0x111bbe8, server.dll:0x12542e8
