@@ -37,7 +37,6 @@ public:
     bool OnShowUnderlordsPage();                                      // src: client.dll:0xea500 event "DACShowUnderlordsPage"
     bool OnShowSettingsPage();                                        // src: client.dll:0xea6c0 event "DACShowSettingsPage"
     bool OnShowChallengeWorldMapPage();                               // src: client.dll:0xbb870 event "DACShowChallengeWorldMapPage"
-    bool OnShowRewardsBattlePassPage();                                // src: client.dll:0xea8e0 event "DACShowRewardsBattlePassPage"
     bool OnShowRewardsBattlePassPageOpenPurchase(bool bOpenPurchase); // src: client.dll:0xea870 event "DACShowRewardsBattlePassPage_OpenPurchase"
 };
 
