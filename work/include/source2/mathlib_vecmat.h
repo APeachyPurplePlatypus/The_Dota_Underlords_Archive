@@ -26,6 +26,9 @@ __declspec(dllimport) float RandomFloat(float flMinVal, float flMaxVal); // src:
 
 void AngleQuaternion(const QAngle& angles, Quaternion& outQuat);
 void AngleQuaternion(const RadianEuler& angles, Quaternion& outQuat);
+bool operator==(const QAngle& a, const QAngle& b); // src: client.dll:0x08f040
+void QuaternionSlerp(const Quaternion& start, const Quaternion& end, float fraction, Quaternion& result); // src: client.dll:0xadbeb0
+void QuaternionAngles(const Quaternion& rotation, QAngle& angles); // src: client.dll:0xadafe0
 void QuaternionAlign(const Quaternion& p, const Quaternion& q, Quaternion& qt);
 void QuaternionMult(const Quaternion& p, const Quaternion& q, Quaternion& qt);
 Vector RandomVectorInUnitSphere();

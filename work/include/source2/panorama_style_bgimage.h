@@ -88,6 +88,7 @@ public:
     CUtlVector<CBackgroundImageLayer*> m_vecLayers; // +0x10..+0x28
 
     CStylePropertyBackgroundImage() {}
+    ~CStylePropertyBackgroundImage() override;
     CStylePropertyBackgroundImage(const CStylePropertyBackgroundImage& other); // src: client.dll:0xb4dd70
     void MergeInto(CStylePropertyBackgroundImage* pTarget) const; // src: client.dll:0xb41140 (slot 1) guess: name
 
