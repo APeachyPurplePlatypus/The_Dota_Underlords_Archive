@@ -72,7 +72,9 @@ public:
 #ifdef PROTOBUF_dac_5fgamemessages_2eproto__INCLUDED
     void SendDuosMessage(EDuosMessageType eType, EDuosMessageTargetType eTargetType, int nTarget); // src: client.dll:0x161620; guess: name
 #endif
+    void SendChatMessage(int nMessageID, bool bTeamOnly); // src: client.dll:0x1601c0 (makes a CMsgClientToServerChatMsg); guess: names
     bool OnToggleFlipBoard(); // src: client.dll:0x160af0 event "DACToggleFlipBoard"
+    bool OnEvaluateEndGame(); // src: client.dll:0x15f5a0 event "DACEvaluateEndGame"
     bool OnFinishEndGame(); // src: client.dll:0x15f6d0 event "DACFinishEndGame"
     bool OnStyleClassesChanged(const panorama::CPanelPtr<panorama::IUIPanel>& hPanel); // src: client.dll:0x154da0 event "StyleClassesChanged"
     bool OnSendBoardSpray(uint32_t nBoardSprayID, float flX, float flY); // src: client.dll:0x160820 event "DACSendBoardSpray"; guess: name
@@ -104,7 +106,7 @@ public:
 
     // src: child ids of client.dll:0x1513f4..0x151485; the element type is the use in client.dll:0x6caa9f and 0x6cac43
     bool m_bUnk58; // src: guess - initialized to true at 0x14e726
-    panorama::CPanel2D* m_pLayoutPanel; // src: guess - cleared at 0x14e758, used at 0x153502
+    panorama::CPanel2D* m_pHudModeDropDown;                     // +0x060 guess: name (given to ApplyHudModeSelection, client.dll:0x15366d); cleared at 0x14e758
     panorama::CPanel2D* m_pDebugItemList;                       // +0x068 guess: name (options with the attribute "DropdownType", 0x1545c0)
     uint8_t m_Opaque70[0x08];                                   // +0x070..+0x078 // RULE-EXCEPTION: filler-member, child panels that are not declared yet
     panorama::CPanel2D* m_pBotPersonalityList;                  // +0x078 guess: name (filled by 0x153710)
@@ -139,10 +141,16 @@ public:
     int m_nSelectedPlayerGold; // src: guess - client.dll:0x15a595 caches CMsgPublicPlayerState::gold()
     uint8_t m_Opaque19c[0x18]; // +0x19c..+0x1b4 // RULE-EXCEPTION: filler-member, members that are not declared yet
     CWorldMapSoundGuid m_hIntroSound; // +0x1b4 guess: name; the sound that fades out when the match outro starts (client.dll:0x185d10)
-    uint8_t m_Opaque1b8[0x28]; // +0x1b8..+0x1e0 // RULE-EXCEPTION: filler-member, members that are not declared yet
+    uint8_t m_Opaque1b8[0x09]; // +0x1b8..+0x1c1 // RULE-EXCEPTION: filler-member, members that are not declared yet
+    bool m_bPlayedEndGameMusic; // +0x1c1 guess: name (client.dll:0x15f678)
+    uint8_t m_Opaque1c2[0x1e]; // +0x1c2..+0x1e0 // RULE-EXCEPTION: filler-member, members that are not declared yet
     CUtlVector<panorama::CPanel2D*> m_vecBenchSlots; // +0x1e0 guess: name (classes "BenchSlotDragSourceHovered", "BenchSlotDragDestinationHovered")
     CUtlMap<PlayerSlot_t, bool, int, PlayerSlotLess> m_mapMutedPlayers; // +0x1f8 guess: name; a set value hides the player's chat (0x160cd3)
-    uint8_t m_Opaque228[0x38]; // +0x228..+0x260 // RULE-EXCEPTION: filler-member, members that are not declared yet
+    bool m_bUnk228;
+    bool m_bUnk229; // +0x229 the end of the game is not evaluated while it is set, OnFinishEndGame clears it (client.dll:0x15f5a6, 0x15f79b)
+    bool m_bUnk22a; // +0x22a the end of the game is not evaluated while it is set (client.dll:0x15f5b6)
+    bool m_bFinishedEndGame; // +0x22b guess: name (client.dll:0x15f6e6)
+    uint8_t m_Opaque22c[0x34]; // +0x22c..+0x260 // RULE-EXCEPTION: filler-member, members that are not declared yet
 };
 static_assert(sizeof(CDAC_UI_Hud) == 0x260, "CDAC_UI_Hud size"); // allocation size in the factory client.dll:0x14a770
 static_assert(offsetof(CDAC_UI_Hud, m_vecBenchSlots) == 0x1e0, "CDAC_UI_Hud::m_vecBenchSlots");
@@ -157,4 +165,4 @@ static_assert(offsetof(CDAC_UI_Hud, m_pPlayerProfile) == 0x140, "CDAC_UI_Hud::m_
 static_assert(offsetof(CDAC_UI_Hud, m_pOpponentPlayerProfile) == 0x150, "CDAC_UI_Hud::m_pOpponentPlayerProfile");
 
 extern CDAC_UI_Hud* g_pDACUIHud; // src: client.dll:0x1131c08 (stored by the constructor 0x14e953); guess: name
-static_assert(offsetof(CDAC_UI_Hud, m_pLayoutPanel) == 0x60, "HUD layout panel");
+static_assert(offsetof(CDAC_UI_Hud, m_pHudModeDropDown) == 0x60, "CDAC_UI_Hud::m_pHudModeDropDown");
