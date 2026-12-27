@@ -81,15 +81,17 @@ public:
     // src: public Source 2 SDK public/variant.h; server.dll:0xa3130, client.dll:0x255250. The body stands in variant_impl.h.
     bool AssignTo(CVariantBase* pDest) const;
 
-    // src: public Source 2 SDK public/variant.h (the copying form)
-    void CopyData(const char* pszSource) {
-        Clear();
+    // src: public Source 2 SDK public/variant.h. Without bForceCopy the value keeps the pointer.
+    void CopyData(const char* pszSource, bool bForceCopy = false) {
+        Free();
         m_type = FIELD_CSTRING;
-        if (pszSource) {
+        if (pszSource && bForceCopy) {
             int nLength = static_cast<int>(strlen(pszSource)) + 1;
-            m_pData = CValueAllocator::Allocate(nLength);
+            m_pszString = static_cast<const char*>(CValueAllocator::Allocate(nLength));
             memcpy(m_pData, pszSource, nLength);
             m_flags |= 1;
+        } else {
+            m_pszString = pszSource;
         }
     }
     template <typename T>
@@ -101,12 +103,6 @@ public:
         m_flags |= 1;
     }
 
-    // src: public Source 2 SDK public/variant.h (Free, type, payload); client.dll:0xa6b647
-    void SetCString(const char* pszValue) { // guess: name
-        Free();
-        m_type = FIELD_CSTRING;
-        m_pszString = pszValue;
-    }
     void SetFloat(float flValue) {
         Clear();
         m_flValue = flValue;

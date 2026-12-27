@@ -18,7 +18,7 @@ bool CVariantBase<CValueAllocator>::AssignTo(CVariantBase* pDest) const {
     pDest->Clear();
     switch (m_type) {
     case FIELD_CSTRING:
-        pDest->CopyData(m_pszString);
+        pDest->CopyData(m_pszString, true);
         return true;
     case FIELD_VECTOR2D:
         pDest->CopyData(*static_cast<const Vector2D*>(m_pData), FIELD_VECTOR2D);
