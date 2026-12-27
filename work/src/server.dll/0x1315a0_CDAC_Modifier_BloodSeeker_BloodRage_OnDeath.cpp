@@ -39,7 +39,7 @@ CModifierFunctionResult CDAC_Modifier_BloodSeeker_BloodRage::OnDeath(const CModi
             float flMaxHealth = pDead->GetMaxHealth();
             float flHeal = m_nHealPct * flMaxHealth * 0.01f;
             DACGameRules()->EmitSoundOnUnit(GetModifierParent(this), true, "Hero_Bloodseeker.bloodbath", nullptr, false);
-            FUN_2b6880(GetModifierParent(this), flHeal, GetModifierAbility(this), false, true, GetModifierCaster(this));
+            DAC_HealUnit(GetModifierParent(this), flHeal, GetModifierAbility(this), false, true, GetModifierCaster(this));
         }
     }
     return 0.0f;

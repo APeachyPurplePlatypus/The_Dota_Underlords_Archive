@@ -100,7 +100,7 @@ void CDAC_Modifier_Enchantress_NaturesAttendants::OnIntervalThink()
         CDAC_NPC* pUnit = ToDACNPC(vecHurtUnits[nChosen]);
         if (!pUnit)
             continue;
-        FUN_2b6880(pUnit, m_flHeal, GetModifierAbility(this), false, true, Server_ModifierGetCasterHelper(this));
+        DAC_HealUnit(pUnit, m_flHeal, GetModifierAbility(this), false, true, Server_ModifierGetCasterHelper(this));
         IsIllusion(pUnit);
 
         ++nHealingWisps;

@@ -255,7 +255,7 @@ void CDAC_Item_ArcaneBoots::OnSpellStart()
             CDAC_Modifier* pExisting = FUN_298c50(pUnit->m_pModifierManager, "modifier_arcane_boots_armor_buff", GetAbilityCasterOutOfLine(this));
             CDAC_NPC* pCaster = GetAbilityCasterOutOfLine(this);
             if (pExisting)
-                pExisting->FUN_2a42d0(&kv, pCaster, this);
+                pExisting->Refresh(&kv, pCaster, this);
             else
                 pUnit->AddNewModifier(pCaster, this, "modifier_arcane_boots_armor_buff", &kv, false);
         }
@@ -267,7 +267,7 @@ void CDAC_Item_ArcaneBoots::OnSpellStart()
             CDAC_Modifier* pExisting = FUN_298c50(pUnit->m_pModifierManager, "modifier_arcane_boots_spell_damage_buff", GetAbilityCasterOutOfLine(this));
             CDAC_NPC* pCaster = GetAbilityCasterOutOfLine(this);
             if (pExisting)
-                pExisting->FUN_2a42d0(&kv, pCaster, this);
+                pExisting->Refresh(&kv, pCaster, this);
             else
                 pUnit->AddNewModifier(pCaster, this, "modifier_arcane_boots_spell_damage_buff", &kv, false);
         }

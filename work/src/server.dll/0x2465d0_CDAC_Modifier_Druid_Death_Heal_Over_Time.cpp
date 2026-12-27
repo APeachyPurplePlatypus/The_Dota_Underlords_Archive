@@ -16,5 +16,5 @@ static_assert(offsetof(CDAC_Modifier_Druid_Death_Heal_Over_Time, m_nHealTick) ==
 void CDAC_Modifier_Druid_Death_Heal_Over_Time::FUN_2465d0()
 {
     int nHeal = m_nHealTick;
-    FUN_2b6880(GetModifierParent(this), (float)nHeal, GetModifierAbility(this), false, true, GetModifierCaster(this));
+    DAC_HealUnit(GetModifierParent(this), (float)nHeal, GetModifierAbility(this), false, true, GetModifierCaster(this));
 }

@@ -40,7 +40,7 @@ CModifierFunctionResult CDAC_Modifier_HeartOfTarrasque::OnDeath(const CModifierP
         CDAC_NPC** ppEnd = vecFriends.end();
         while (ppFriend != ppEnd) {
             CDAC_NPC* pFriend = *ppFriend;
-            FUN_2b6880(pFriend, (float)m_nDeathHealthBonus, GetParent(), false, true, Server_ModifierGetCasterHelper(this));
+            DAC_HealUnit(pFriend, (float)m_nDeathHealthBonus, GetParent(), false, true, Server_ModifierGetCasterHelper(this));
             ++ppFriend;
         }
     }
