@@ -68,6 +68,7 @@ static_assert(sizeof(CDAC_Item_BladeMail) == 0x5d8, "CDAC_Item_BladeMail size");
 class CDAC_Item_BlinkDagger : public CDAC_Item {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x231a00
+    void OnSpellStart() override; // slot 245: server.dll:0x231f80
 
     CUtlVector<int32_t> m_vecManaGain; // +0x578
     CUtlVector<float> m_vecSupportUntargetabilityDuration; // +0x590
@@ -360,6 +361,8 @@ static_assert(sizeof(CDAC_Item_CraggyCoat) == 0x578, "CDAC_Item_CraggyCoat size"
 class CDAC_Item_Dagon : public CDAC_Item {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x259bb0
+    void* FindBestTarget() override; // slot 218: server.dll:0x25a7d0
+    void OnSpellStart() override; // slot 245: server.dll:0x259df0
 
     CUtlVector<int32_t> m_vecAbilityDamage; // +0x578
     CUtlVector<int32_t> m_vecHealthTriggerPercentage; // +0x590
