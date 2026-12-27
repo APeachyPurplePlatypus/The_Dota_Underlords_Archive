@@ -1,15 +1,9 @@
 // src: RTTI CDAC_Ability_Omniknight_Purification; particle, sound and attachment names
 // Third group of functions that act on every unit found by FindUnitsInCellRange and call the small getters whose bodies the shipped link knew.
 #include "server_area_effect_callers_ltcg.cpp"
+#include "source2/dac_ability_lists.h"
 
 // Members as in dac_ability_lists.h
-class CDAC_Ability_Omniknight_Purification : public CDAC_Ability {
-public:
-    void OnSpellStart() override;
-
-    CUtlVector<int32_t> m_vecRadius; // +0x538
-    CUtlVector<int32_t> m_vecHeal;   // +0x550
-};
 
 // server.dll:0x118e30 (2098 B, slot 245). Heals the target and damages the enemies around it by the same amount.
 void CDAC_Ability_Omniknight_Purification::OnSpellStart()

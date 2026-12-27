@@ -127,6 +127,7 @@ void CDAC_Modifier_Lich_FrostShield::OnIntervalThink()
 // Members as in 0x114820
 class CDAC_Modifier_Treant_LeechSeed : public CDAC_Modifier {
 public:
+    void OnIntervalThink() override; // server.dll:0x114930
     CModifierFunctionResult OnDeath(const CModifierParams& params);
 
     int32_t m_nLeechDamage;     // +0x840
