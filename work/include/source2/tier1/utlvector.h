@@ -6,16 +6,6 @@
 // src: imp tier0.dll!V_qsort (server.dll IAT 0xc4caa8; C linkage: `_V_qsort` in the macOS build). The count is a
 //      size_t: with an int the register copy of the count is scheduled after the comparator and width arguments.
 extern "C" __declspec(dllimport) void V_qsort(void* pBase, size_t nNum, size_t nWidth, int (__cdecl* pfnCompare)(const void*, const void*));
-// src: public SDK tier0/basetypes.h V_swap
-#ifndef SOURCE2_V_SWAP_DEFINED
-#define SOURCE2_V_SWAP_DEFINED
-template <class T>
-inline void V_swap(T& x, T& y) {
-    T temp = x;
-    x = y;
-    y = temp;
-}
-#endif
 // 2026-11-28 (i6): public SDK constructor CUtlVector(int growSize = 0, int initSize = 0), ~CUtlVector() { Purge(); },
 // and the SDK element-removal / insertion / count members (Remove, FindAndRemove, RemoveMultiple, SetCount, ...).
 // Existing bodies (AddToTail, GrowVector, InsertBefore, ...) are unchanged.
@@ -33,7 +23,22 @@ public:
         : m_Size(numElements), m_Memory(pMemory, allocationCount) {}
     // src: server.dll:0x773f52 (the copied vector of a CUtlMap node is compared with the new one before the copy)
     CUtlVector(const CUtlVector& other) : m_Size(0) { *this = other; }
+    // src: public Source 2 SDK tier1/utlvector.h CUtlVector::Swap
+    void Swap(CUtlVector& vec) {
+        m_Memory.Swap(vec.m_Memory);
+        V_swap(m_Size, vec.m_Size);
+    }
+    // guess: the SDK has no move constructor; a returned local vector is swapped with an empty one, whose pointer is then tested
+    //        and freed: host.dll:0x1c5200, client.dll:0x6201f0, 0x10ec90, server.dll:0x2184d0, 0x2d1640, 0x32a8a0
+    CUtlVector(CUtlVector&& moveFrom) noexcept : m_Size(0), m_Memory(0, 0) { Swap(moveFrom); }
     CUtlVector& operator=(const CUtlVector& other);
+    // guess: the SDK has no move assignment; an assigned temporary exchanges its contents with the target after a self test:
+    //        server.dll:0x2a3dec (target is a member: full exchange of grow size, pointer, allocation count, size), 0x0fcd6f, 0x25a8af
+    CUtlVector& operator=(CUtlVector&& moveFrom) noexcept {
+        if (this != &moveFrom)
+            Swap(moveFrom);
+        return *this;
+    }
     ~CUtlVector() { Purge(); }
     void CopyFrom(const CUtlVector& other);
 
@@ -435,6 +440,9 @@ class CUtlVectorFixedGrowable : public CUtlVector<T, CUtlMemoryFixedGrowable<T, 
 
 public:
     CUtlVectorFixedGrowable(int growSize = 0) : BaseClass(growSize, MAX_SIZE) {}
+    // guess: copied, never moved (not in the SDK, no shipped by-value use known): the elements can stand inside the object, so exchanging pointers would be wrong. Declaring the copies keeps the compiler from adding moves.
+    CUtlVectorFixedGrowable(const CUtlVectorFixedGrowable&) = default;
+    CUtlVectorFixedGrowable& operator=(const CUtlVectorFixedGrowable&) = default;
 };
 static_assert(sizeof(CUtlVectorFixedGrowable<void*, 1>) == 0x20, "CUtlVectorFixedGrowable<void*,1> size mismatch");
 static_assert(sizeof(CUtlVectorFixedGrowable<void*, 2>) == 0x28, "CUtlVectorFixedGrowable<void*,2> size mismatch");
@@ -447,6 +455,9 @@ class CUtlVectorFixed : public CUtlVector<T, CUtlMemoryFixed<T, MAX_SIZE> > {
 public:
     CUtlVectorFixed(int growSize = 0, int initSize = 0) : BaseClass(growSize, initSize) {}
     CUtlVectorFixed(T* pMemory, int numElements) : BaseClass(pMemory, numElements) {}
+    // guess: copied, never moved (not in the SDK, no shipped by-value use known): the elements stand inside the object. Declaring the copies keeps the compiler from adding moves.
+    CUtlVectorFixed(const CUtlVectorFixed&) = default;
+    CUtlVectorFixed& operator=(const CUtlVectorFixed&) = default;
 };
 
 #endif // SOURCE2_TIER1_UTLVECTOR_H
