@@ -2,7 +2,8 @@
 //      (server.dll:0x2463c0): str "heal_tick" -> +0x840 (GetInt).
 // Recipe: game area, 14.29.30037 valve /d2OptimizeMagicStatics- /fp:fast.
 
-#include "include/w185_dac_modifier_heal.h"
+#include "include/dac_modifier_heal.h"
+#include "include/w189_dac_modifier_calls.h"
 
 class CDAC_Modifier_Druid_Death_Heal_Over_Time : public CDAC_Modifier {
 public:

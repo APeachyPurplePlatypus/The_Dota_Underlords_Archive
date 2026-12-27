@@ -11,6 +11,8 @@
 #include <string.h>
 
 #include "server_entities.h"
+#include "entity_io_output.h"
+#include "tier1/utlvector.h"
 #include "vscript/hscript.h"
 
 extern "C" {
@@ -79,36 +81,6 @@ extern IDebugOverlayTrigger* g_pTriggerDebugOverlay;           // src: server.dl
 extern Vector g_TriggerVec3Origin;                             // src: server.dll:0x12557a0
 extern QAngle g_TriggerQAngleZero;                             // src: server.dll:0x12557b0
 
-struct CTriggerVariant {
-    CTriggerVariant() {
-        m_nType = 0;
-        m_nFlags = 0;
-        m_pData = nullptr;
-    }
-    ~CTriggerVariant() {
-        if (m_nFlags & 1u) {
-            g_pMemAlloc->Free(m_pData);
-        }
-    }
-
-    void* m_pData;     // +0x00
-    uint16_t m_nType;  // +0x08
-    uint16_t m_nFlags; // +0x0a
-    uint32_t m_nFlagsHigh; // +0x0c
-};
-static_assert(sizeof(CTriggerVariant) == 0x10, "CTriggerVariant size");
-
-struct CTriggerIOOutput {
-    void FireOutputInternal(CBaseEntity* pActivator, CBaseEntity* pCaller, const CTriggerVariant* pVariant, float flDelay); // src: server.dll:0xb34c20
-    void FireOutput(CBaseEntity* pActivator, CBaseEntity* pCaller, float flDelay = 0.0f) {
-        CTriggerVariant var;
-        FireOutputInternal(pActivator, pCaller, &var, flDelay);
-    }
-
-    uint64_t m_aOutputData[5]; // +0x00..+0x28
-};
-static_assert(sizeof(CTriggerIOOutput) == 0x28, "CTriggerIOOutput size");
-
 // ---- CBaseToggle (schema server.dll.json: sizeof 0x6b8, 16 fields, base CBaseModelEntity) ----
 class CBaseToggle : public CBaseModelEntity {
 public:
@@ -138,6 +110,7 @@ static_assert(offsetof(CBaseToggle, m_sMaster) == 0x6b0, "CBaseToggle::m_sMaster
 static_assert(sizeof(CBaseToggle) == 0x6b8, "CBaseToggle size");
 
 struct datamap_t;
+struct inputdata_t;
 // ---- CBaseTrigger (schema server.dll.json: sizeof 0x7e0, 11 fields, base CBaseToggle) ----
 class CBaseTrigger : public CBaseToggle {
 public:
@@ -145,6 +118,8 @@ public:
     CBaseTrigger(); // server.dll:0x96f050 (schema class ops 0x9883e0, 0x449a00, 0x3cc1a0)
     void Spawn(const CEntityKeyValues* pKeyValues) override; // server.dll:0x96f220 (slot 7)
     void Activate(int nActivateType);                                         // server.dll:0x96f490 (238 B, slot 9)
+    void EndTouch(CBaseEntity* pOther) override;                              // server.dll:0x970360 (481 B, slot 119)
+    bool IsTouching(const CBaseEntity* pOther) const;                         // server.dll:0x970550 (304 B)
     void FireToggleOutput();                                                  // server.dll:0x96f1b0 (106 B)
     int32_t DrawDebugTextOverlays(uint64_t nOverlayBits, uint32_t nFlags);    // server.dll:0x96f670 (334 B)
 
@@ -154,16 +129,33 @@ public:
     void ScriptEnable();                  // server.dll:0x8937c0
     void ScriptDisable();                 // server.dll:0x8937d0
 
+    // src: public Source SDK triggers.h names and order. Slots 217..222 are proven by the data description (0x96e750), whose
+    //      input entries call them; slot 216 is CTriggerImpact's think function "Disable" (0x980ed0); slot 215 is its
+    //      counterpart (clears m_bDisabled) and the target of ScriptEnable; slot 223 tests m_hFilter.
+    virtual void Enable();                                // slot 215 (+0x6b8): server.dll:0x96f3a0
+    virtual void Disable();                               // slot 216 (+0x6c0): server.dll:0x96f580
+    virtual void InputEnable(inputdata_t& inputdata);     // slot 217 (+0x6c8): server.dll:0x8937c0
+    virtual void InputDisable(inputdata_t& inputdata);    // slot 218 (+0x6d0): server.dll:0x8937d0
+    virtual void InputToggle(inputdata_t& inputdata);     // slot 219 (+0x6d8): server.dll:0x9706f0
+    virtual void InputTouchTest(inputdata_t& inputdata);  // slot 220 (+0x6e0): server.dll:0x96f1b0
+    virtual void InputStartTouch(inputdata_t& inputdata); // slot 221 (+0x6e8): server.dll:0x970010
+    virtual void InputEndTouch(inputdata_t& inputdata);   // slot 222 (+0x6f0): server.dll:0x970020
+    virtual bool UsesFilter();                            // slot 223 (+0x6f8): server.dll:0x3a3690
+    virtual bool PassesTriggerFilters(CBaseEntity* pOther); // slot 224 (+0x700): server.dll:0x96fd50
+    virtual void TriggerSlot225(CBaseEntity* pOther);     // slot 225 (+0x708): server.dll:0x970030, fires m_OnStartTouchAll; guess: placeholder name
+    virtual void TriggerSlot226(CBaseEntity* pOther);     // slot 226 (+0x710): server.dll:0x970080, fires m_OnEndTouchAll; guess: placeholder name
+
     bool m_bDisabled;                         // +0x6b8
     int64_t m_iFilterName;                    // +0x6c0
     CBaseHandle m_hFilter;                    // +0x6c8
-    CTriggerIOOutput m_OnStartTouch;          // +0x6d0..+0x6f8
-    CTriggerIOOutput m_OnStartTouchAll;       // +0x6f8..+0x720
-    CTriggerIOOutput m_OnEndTouch;            // +0x720..+0x748
-    CTriggerIOOutput m_OnEndTouchAll;         // +0x748..+0x770
-    CTriggerIOOutput m_OnTouching;            // +0x770..+0x798
-    CTriggerIOOutput m_OnNotTouching;         // +0x798..+0x7c0
-    CUtlVectorRaw m_hTouchingEntities;        // +0x7c0..+0x7d8
+    CEntityIOOutput m_OnStartTouch;           // +0x6d0..+0x6f8
+    CEntityIOOutput m_OnStartTouchAll;        // +0x6f8..+0x720
+    CEntityIOOutput m_OnEndTouch;             // +0x720..+0x748
+    CEntityIOOutput m_OnEndTouchAll;          // +0x748..+0x770
+    CEntityIOOutput m_OnTouching;             // +0x770..+0x798
+    CEntityIOOutput m_OnNotTouching;          // +0x798..+0x7c0
+    // src: the data description (0x96e750) saves it as a vector of entity handles; the schema has only its 24 bytes
+    CUtlVector<CHandle<CBaseEntity>> m_hTouchingEntities; // +0x7c0..+0x7d8
     bool m_bClientSidePredicted;              // +0x7d8
 };
 static_assert(offsetof(CBaseTrigger, m_bDisabled) == 0x6b8, "CBaseTrigger::m_bDisabled");

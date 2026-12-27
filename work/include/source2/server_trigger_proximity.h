@@ -10,6 +10,7 @@
 #include <stdint.h>
 
 #include "server_trigger.h"
+#include "entity_io.h"
 
 extern "C" {
 __declspec(dllimport) void Warning(const char* pMsg, ...);
@@ -37,11 +38,7 @@ void Server_TriggerProxBaseEndTouch(CBaseEntity* pSelf, CBaseEntity* pOther); //
 // ---- CTriggerProximity (schema server.dll.json: sizeof 0x820, 5 fields, base CBaseTrigger) ----
 class CTriggerProximity : public CBaseTrigger {
 public:
-    // slots 210..214 are CBaseModelEntity's (server_entities.h)
-    virtual void TpSlot215();
-    virtual void TpSlot216(); virtual void TpSlot217(); virtual void TpSlot218(); virtual void TpSlot219();
-    virtual void TpSlot220(); virtual void TpSlot221(); virtual void TpSlot222(); virtual void TpSlot223();
-    virtual bool PassesTriggerFilters(CBaseEntity* pOther); // slot 224 (+0x700)
+    bool PassesTriggerFilters(CBaseEntity* pOther) override; // slot 224 (+0x700)
 
     void Activate(int nActivateType) override; // slot 9; server.dll:0x980980 (256 B)
     void EndTouch(CBaseEntity* pOther);   // server.dll:0x980b20 (104 B)
@@ -51,7 +48,7 @@ public:
     const char* m_iszMeasureTarget;          // +0x7e8
     float m_fRadius;                         // +0x7f0
     int32_t m_nTouchers;                     // +0x7f4
-    CTriggerIOOutput m_NearestEntityDistance;// +0x7f8..+0x820
+    CEntityOutputTemplate<float> m_NearestEntityDistance; // +0x7f8..+0x820
 };
 static_assert(offsetof(CTriggerProximity, m_hMeasureTarget) == 0x7e0, "CTriggerProximity::m_hMeasureTarget");
 static_assert(offsetof(CTriggerProximity, m_iszMeasureTarget) == 0x7e8, "CTriggerProximity::m_iszMeasureTarget");

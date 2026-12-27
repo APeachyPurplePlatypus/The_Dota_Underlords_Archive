@@ -23,6 +23,7 @@
 #include <stdint.h>
 #include "../../../include/source2/server_entities.h"
 #include "../../../include/source2/dac_modifier.h"
+#include "dac_modifier_heal.h"
 
 // ---- Entity handle lookups (w184 header with the w193 identity/instance split; with w184's one-step
 //      EntityListInstance server.dll 0x340e20 is one register off). The lookup chain is __forceinline: shipped code
@@ -704,12 +705,6 @@ void FUN_2bce50(CDAC_NPC* pUnit);
 // server.dll:0x2b65f0: deals flDamage from pAttacker to pVictim for pAbility (the three ints' names are unknown;
 // same declaration as work/src/server.dll/include/w189_dac_modifier_decls.h).
 void FUN_2b65f0(CDAC_NPC* pAttacker, CDAC_NPC* pVictim, CDAC_Ability* pAbility, float flDamage, int nArg4, int nArg5, int nArg6);
-// server.dll:0x2b6880 (guess: name): heals pUnit by flAmount for pAbility (the two bools' names are unknown; same declaration as
-// work/src/server.dll/include/w185_dac_modifier_heal.h).
-// Third parameter is a CBaseEntity* (guess: name pInflictor): mac552 server 0x56dbf0 (str "Heal >10k! Unit %d, healer %d, ...")
-// reads its entity identity for a handle and converts it with dynamic_cast<CDAC_Ability*> from CBaseEntity (helper
-// 0x350310); lifesteal handlers pass the attacked unit, heal ticks pass the ability.
-void DAC_HealUnit(CDAC_NPC* pUnit, float flAmount, CBaseEntity* pInflictor, bool bArg4, bool bArg5, CDAC_NPC* pHealer);
 // server.dll:0x2bfec0 (205 B + chunks): finds the named talent of the unit's player through CDACGameRules (team byte
 // +0x23f selects the player); null when the unit is null or the player does not have it (w192). The result is a
 // CDAC_Talent (server.dll:0x394c00 reads its KeyValues at +0x58; class in work/include/source2/server_dac_talent.h).

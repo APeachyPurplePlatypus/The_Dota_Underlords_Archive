@@ -481,7 +481,7 @@ public:
     virtual void Event_KilledOther(CBaseEntity* pVictim, const CTakeDamageInfo& info);   // slot 99 (+0x318): called on the attacker by Event_Killed
     virtual bool IsTriggered(CBaseEntity* pActivator); // slot 100 (+0x320): public Source SDK baseentity.h; the base body 0x951f0 returns true, CMultiSource (0x882a00) and CBaseDMStart (0x969050) override it
     virtual float GetDelay(); /* slot 101 (+0x328): 0xa2310 returns 0, CBaseToggle 0x3c6790 its m_flWait; public Source SDK baseentity.h */ virtual void DecalTrace(class CGameTrace* pTrace, const char* decalName); /* slot 102 (+0x330): 0x3a5370; public Source SDK baseentity.h */ virtual void EntSlot103(); virtual void EntSlot104(); virtual void EntSlot105();
-    virtual void OnTargetTriggered(void* pArg); // slot 106 (+0x350)
+    virtual bool IsNetClient() const; /* slot 106 (+0x350): the base body 0x95290 returns false, the one of the player vtables 0x951f0 returns true; asked at 0x962bb9; public Source SDK baseentity.h */
     virtual IServerVehicle* GetServerVehicle(); // slot 107 (+0x358): 0x7c0e90 (VPhysicsShadowCollision), 0x7c4700; public Source SDK baseentity.h
     virtual bool HasVisibleModel() const; // slot 108, server.dll:0x7d8400 (inferred)
     virtual void EntSlot109(); virtual void EntSlot110();
@@ -819,11 +819,15 @@ public:
     CUtlString m_sFixedSpawnGroupName;            // +0x4f8
     float m_flTimeoutInterval;                    // +0x500
     bool m_bStreamingStarted;                     // +0x504
-    uint8_t m_bUnloadingStarted[59];              // +0x505..+0x540
+    bool m_bUnloadingStarted;                     // +0x505
+    uint8_t m_nUnknown506[14];                    // +0x506..+0x514 // RULE-EXCEPTION: filler-member, meaning unknown
+    uint32_t m_hSpawnGroup;                       // +0x514 guess: name; written at server.dll:0xa6b9f7, read at 0xa6c0d0 and 0xa6c0e9
+    uint8_t m_nUnknown518[40];                    // +0x518..+0x540 // RULE-EXCEPTION: filler-member, meaning unknown
 };
 static_assert(offsetof(CInfoSpawnGroupLoadUnload, m_iszSpawnGroupName) == 0x4e0, "CInfoSpawnGroupLoadUnload::m_iszSpawnGroupName");
 static_assert(offsetof(CInfoSpawnGroupLoadUnload, m_sFixedSpawnGroupName) == 0x4f8, "CInfoSpawnGroupLoadUnload::m_sFixedSpawnGroupName");
 static_assert(offsetof(CInfoSpawnGroupLoadUnload, m_flTimeoutInterval) == 0x500, "CInfoSpawnGroupLoadUnload::m_flTimeoutInterval");
+static_assert(offsetof(CInfoSpawnGroupLoadUnload, m_hSpawnGroup) == 0x514, "CInfoSpawnGroupLoadUnload::m_hSpawnGroup");
 static_assert(sizeof(CInfoSpawnGroupLoadUnload) == 0x540, "CInfoSpawnGroupLoadUnload size");
 
 // ---- CTriggerCamera (schema server.dll.json: sizeof 0x4d0, 22 fields) ----
@@ -918,7 +922,7 @@ public:
     virtual bool IsAbilityReady();                     // slot 212 (+0x6a0)
     virtual bool IsCastOnEnemy();                      // slot 213 (+0x6a8): guess: base true, only CDAC_Ability_Wisp_Tether (ally-target) returns false
     virtual bool IsItem();                             // slot 214 (+0x6b0): guess: name; false in all 209 ability classes (server.dll:0x95290), true in all 115 item classes (0x951f0)
-    virtual int GetAbilityCastRange();                 // slot 215 (+0x6b8): 0xc9ed0 (recorded name)
+    virtual int GetAbilityCastRange(const Vector& vecLocation, CBaseEntity* pTarget); // slot 215 (+0x6b8): 0xc9ed0 (recorded name); arguments: 0x3146d7, 0xc9570 pass vec3_origin and null; guess: their names
     virtual float GetAbilityDuration();                // slot 216 (+0x6c0): 0xcd840 (recorded name)
     virtual int GetAbilityTargetType();                // slot 217 (+0x6c8): guess: constant -1 (base) / 0 / 1 / 2 per ability class, 135 overrides
     virtual void* FindBestTarget();                    // slot 218 (+0x6d0): base returns null, 69 overrides
@@ -955,7 +959,7 @@ public:
     virtual void OnOwnerSpawned();                     // slot 247 (+0x7b8): guess: 0xccc00 tail-calls RefreshIntrinsicModifier
     virtual void OnCombatStart();                      // slot 248 (+0x7c0): guess: base empty, no override; called for every ability of a unit by the combat-start path
     virtual void OnCombatEnd();                        // slot 249 (+0x7c8): guess: base empty, no override; called for every ability of a unit by the round-end path
-    virtual int GetAbilityManaCost();                  // slot 250 (+0x7d0): 0xcca30 (recorded name)
+    virtual int GetAbilityManaCost(int nLevel);        // slot 250 (+0x7d0): 0xcca30 (recorded name); argument: 0x3146bb, 0xc9570 pass -1; guess: its name
     virtual int GetAbilityDamage();                    // slot 251 (+0x7d8): 0xccab0 (recorded name)
     virtual int GetManaCost(int nLevel);               // slot 252 (+0x7e0): guess: name; 0xccb30 scales slot 250 by a factor of the owning NPC, 0xce2e0 stores the result as an integer; CDAC_Item override 0xb6840
     virtual void SetOverrideManaCost(int nManaCost);   // slot 253 (+0x7e8): 0xb4e90 `m_nOverrideManaCost = nManaCost`
@@ -1592,7 +1596,7 @@ public:
     float m_flAllowResponsesEndTime; // +0x820
     float m_flLastFlexAnimationTime; // +0x824
     bool m_bUpdateLayerPriorities; // +0x828 one byte: server.dll:0x943ed0
-    uint8_t m_nTail829[15]; // +0x829 // RULE-EXCEPTION: filler-member, the size 0x838 is from the schema, no access to this range is known
+    class IChoreoAnimNodeInstance* m_pChoreoAnimNode; // +0x830 guess: name; server.dll:0x7e7396
 };
 static_assert(offsetof(CBaseFlex, m_SceneEvents) == 0x7c8, "CBaseFlex::m_SceneEvents");
 static_assert(offsetof(CBaseFlex, m_ActiveChoreoScenes) == 0x808, "CBaseFlex::m_ActiveChoreoScenes");
@@ -1943,7 +1947,7 @@ public:
     virtual void PSlot492(); virtual void PSlot493(); virtual void PSlot494(); virtual void PSlot495(); virtual void PSlot496();
     virtual void PSlot497(); virtual void PSlot498(); virtual void PSlot499(); virtual void PSlot500(); virtual void PSlot501(); virtual void ClearUseEntity(CBaseEntity* pUseEntity); /* slot 502 (+0xfb0): 0x8f0a20, Event_Killed 0x8e1ca1; public Source SDK player.h */
     virtual bool IsObserver(); // slot 503 (+0xfb8)
-    virtual void PickupObject(CBaseEntity* pObject, bool bLimitMassAndSize, void* pExtra); // slot 504 (+0xfc0): 0x95180 is empty; public Source SDK player.h; guess: third parameter
+    virtual void PickupObject(CBaseEntity* pObject, bool bLimitMassAndSize, int nValue); // slot 504 (+0xfc0): 0x95180 is empty; public Source SDK player.h; guess: third parameter, an int in r9d at server.dll:0x8d0aa5 and 0x926c2a
     virtual void PSlot505(); virtual void PSlot506(); virtual void PSlot507(); virtual void PSlot508(); virtual void PSlot509();
     virtual void UpdateGeigerCounter(); // slot 510 (+0xff0) server.dll:0x8e68f0: Source SDK player.cpp CBasePlayer::UpdateGeigerCounter (m_flgeigerDelay / m_flgeigerRange, GEIGERDELAY 0.25, random->RandomInt(0, 3))
     virtual void UpdateAutoaimTarget(); // slot 511 (+0xff8) server.dll:0x8f00e0; guess: name (the block of SDK CHL2_Player::UpdateWeaponPosture)

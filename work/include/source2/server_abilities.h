@@ -88,9 +88,9 @@ public:
 
     DACAbilityID_t GetAbilityID() override;                      // slot 211, server.dll:0x0b4e20 (61 B)
     int GetAbilityDamage() override;                             // slot 251, server.dll:0x0ccab0 (116 B)
-    int GetAbilityManaCost() override;                           // slot 250, server.dll:0x0cca30 (120 B)
+    int GetAbilityManaCost(int nLevel) override;                 // slot 250, server.dll:0x0cca30 (120 B)
     float GetAbilityCooldown(int nLevel) override;               // slot 227, server.dll:0x0cd8d0 (121 B)
-    int GetAbilityCastRange() override;                          // slot 215, server.dll:0x0c9ed0 (123 B)
+    int GetAbilityCastRange(const Vector& vecLocation, CBaseEntity* pTarget) override; // slot 215, server.dll:0x0c9ed0 (123 B)
     float GetAbilityDuration() override;                         // slot 216, server.dll:0x0cd840 (134 B)
     void UpdateOnRemove();                                       // server.dll:0x0c9830 (143 B)
     void ActivateAbility();                                      // server.dll:0x0ce510 (155 B)
