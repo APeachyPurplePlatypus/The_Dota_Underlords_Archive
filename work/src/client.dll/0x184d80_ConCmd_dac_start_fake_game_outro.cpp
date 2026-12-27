@@ -16,10 +16,9 @@ static void PlayMatchOutroMusic(CDAC_UI_Hud* pHud) {
         pHud->m_hIntroSound.m_nGuid = 0;
     }
 
-    bool& bOutroMusicPlayed = reinterpret_cast<bool&>(pHud->m_Opaque1b8[0x09]);
-    if (!bOutroMusicPlayed) {
+    if (!pHud->m_bPlayedEndGameMusic) {
         g_pUIEngine->UISoundSystem()->PlaySound("DAC_Music.WinMatch", 2, 1.0f, 0.5f, 1.0f);
-        bOutroMusicPlayed = true;
+        pHud->m_bPlayedEndGameMusic = true;
     }
 }
 
@@ -29,8 +28,8 @@ void ConCmd_dac_start_fake_game_outro() {
     if (!pHud)
         return;
 
-    reinterpret_cast<bool&>(pHud->m_Opaque1b8[0x09]) = false;
-    reinterpret_cast<bool&>(pHud->m_Opaque228[0x01]) = false;
+    pHud->m_bPlayedEndGameMusic = false;
+    pHud->m_bUnk229 = false;
     if (pHud->m_pMatchIntro) {
         StartFakeGameOutro(pHud->m_pMatchIntro);
         pHud = g_pDACUIHud;
