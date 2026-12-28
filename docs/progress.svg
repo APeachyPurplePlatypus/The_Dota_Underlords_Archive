@@ -3,13 +3,13 @@
 <rect width="1080" height="540" rx="20" fill="#101923"/>
 <g font-family="Segoe UI,Arial,sans-serif" fill="#f5f7fa">
 <text x="30" y="42" font-size="17" font-weight="700" fill="#b4c5d6" text-anchor="start">FUNCTIONS MATCHED</text>
-<text x="30" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">74.20%</text>
-<text x="30" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">109,589 / 147,704</text>
+<text x="30" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">74.18%</text>
+<text x="30" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">109,573 / 147,704</text>
 <text x="555" y="42" font-size="17" font-weight="700" fill="#b4c5d6" text-anchor="start">CODE BYTES MATCHED</text>
-<text x="555" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">62.00%</text>
-<text x="555" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">17,088,215 / 27,563,844</text>
+<text x="555" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">61.98%</text>
+<text x="555" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">17,084,815 / 27,563,844</text>
 <text x="30" y="200" font-size="24" font-weight="700" fill="#f5f7fa" text-anchor="start">client.dll</text>
-<text x="1050" y="200" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">48,850 / 68,732   ·   71.07%</text>
+<text x="1050" y="200" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">48,840 / 68,732   ·   71.06%</text>
 <rect x="30" y="215" width="13" height="28" rx="2" fill="#4deeb9"/>
 <rect x="46" y="215" width="13" height="28" rx="2" fill="#4cecb8"/>
 <rect x="62" y="215" width="13" height="28" rx="2" fill="#4dedb9"/>
@@ -44,9 +44,9 @@
 <rect x="526" y="215" width="13" height="28" rx="2" fill="#4dedb9"/>
 <rect x="542" y="215" width="13" height="28" rx="2" fill="#4ceab7"/>
 <rect x="558" y="215" width="13" height="28" rx="2" fill="#3b9081"/>
-<rect x="574" y="215" width="13" height="28" rx="2" fill="#377872"/>
+<rect x="574" y="215" width="13" height="28" rx="2" fill="#377772"/>
 <rect x="590" y="215" width="13" height="28" rx="2" fill="#398278"/>
-<rect x="606" y="215" width="13" height="28" rx="2" fill="#398379"/>
+<rect x="606" y="215" width="13" height="28" rx="2" fill="#398378"/>
 <rect x="622" y="215" width="13" height="28" rx="2" fill="#3a8b7e"/>
 <rect x="638" y="215" width="13" height="28" rx="2" fill="#3b9081"/>
 <rect x="654" y="215" width="13" height="28" rx="2" fill="#387d75"/>
@@ -75,7 +75,7 @@
 <rect x="1022" y="215" width="13" height="28" rx="2" fill="#47cfa7"/>
 <rect x="1038" y="215" width="13" height="28" rx="2" fill="#4ae0b1"/>
 <text x="30" y="295" font-size="24" font-weight="700" fill="#f5f7fa" text-anchor="start">server.dll</text>
-<text x="1050" y="295" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">44,373 / 61,900   ·   71.68%</text>
+<text x="1050" y="295" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">44,367 / 61,900   ·   71.68%</text>
 <rect x="30" y="310" width="13" height="28" rx="2" fill="#4defba"/>
 <rect x="46" y="310" width="13" height="28" rx="2" fill="#4deeb9"/>
 <rect x="62" y="310" width="13" height="28" rx="2" fill="#4deeba"/>
@@ -85,9 +85,9 @@
 <rect x="126" y="310" width="13" height="28" rx="2" fill="#3fa58d"/>
 <rect x="142" y="310" width="13" height="28" rx="2" fill="#388178"/>
 <rect x="158" y="310" width="13" height="28" rx="2" fill="#47d1a8"/>
-<rect x="174" y="310" width="13" height="28" rx="2" fill="#42b295"/>
+<rect x="174" y="310" width="13" height="28" rx="2" fill="#41b195"/>
 <rect x="190" y="310" width="13" height="28" rx="2" fill="#44be9c"/>
-<rect x="206" y="310" width="13" height="28" rx="2" fill="#40ac91"/>
+<rect x="206" y="310" width="13" height="28" rx="2" fill="#40ab91"/>
 <rect x="222" y="310" width="13" height="28" rx="2" fill="#388077"/>
 <rect x="238" y="310" width="13" height="28" rx="2" fill="#3a8b7e"/>
 <rect x="254" y="310" width="13" height="28" rx="2" fill="#3d9c88"/>
