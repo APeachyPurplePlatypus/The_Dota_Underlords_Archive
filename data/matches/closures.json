@@ -219403,6 +219403,31 @@
   "fdfd531e20be0285": [
     "work/src/client.dll/0x89b440_SchemaTypeOps_89b440.cpp"
   ],
+  "fe12718a1dc90df0": [
+    "work/include/source2/entity_class_init.h",
+    "work/include/source2/entity_common.h",
+    "work/include/source2/entity_event.h",
+    "work/include/source2/entity_script_scope.h",
+    "work/include/source2/entityindex.h",
+    "work/include/source2/fieldtype.h",
+    "work/include/source2/gamesystem_factory.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/bitvec.h",
+    "work/include/source2/tier1/utldelegate.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlscratchmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/include/source2/variant.h",
+    "work/include/source2/vscript/hscript.h",
+    "work/include/source2/vscript/script_scope.h",
+    "work/src/server.dll/0xb1a540_CEntityInstance_UpdateOnRemove.cpp"
+  ],
   "fe158c4869e6c9c0": [
     "work/include/source2/tier0_memalloc_iface.h",
     "work/include/source2/tier1/utlmemory.h",
