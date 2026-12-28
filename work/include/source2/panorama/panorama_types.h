@@ -176,7 +176,7 @@ enum EStyleRepaint : int;
 enum EStyleFlags : int;
 enum EFocusMoveDirection : uint8_t; // passed in a byte register (client.dll:0xafc3a0)
 enum EMouseCanActivate : uint8_t; // returned in a byte register (client.dll:0xaf7bda)
-enum ScrollBehavior_t : int;
+enum ScrollBehavior_t : uint8_t; // passed in a byte register (client.dll:0xaf8680)
 enum RegisterJSType_t : int;
 enum EPanelEventSource_t : uint8_t; // underlying type from panorama_events_p22.h (1-byte event argument)
 

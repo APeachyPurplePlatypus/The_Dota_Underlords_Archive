@@ -11,6 +11,7 @@
 #include "client_ui_canvas.h" // panorama::CRenderPanel
 #include "client_dac_db_page_home.h"
 #include "client_ui_page.h"
+#include "client_notification_subtype.h"
 #include "client_player_slot.h"
 #include "panorama_panel2d.h"
 #include "tier1/utlmap.h"
@@ -18,6 +19,9 @@
 #include "tier1/utlvector.h"
 
 class CDAC_UI_ParticleScenePanel;
+class item_definition_index_t;             // econ_item_definition_index.h
+enum EDuosMessageType : int32_t;           // client_panorama_uievent_factories.h
+enum EDuosMessageTargetType : int32_t;     // client_panorama_uievent_factories.h
 
 // src: RTTI .?AVCDAC_UI_Poster_BattlePass_Level@@ (vtable client.dll:0xd3f4e0), constructor 0x1d39e0, factory 0x1d3950 (0x30 bytes);
 //      str "file://{resources}/layout/dac_ui_poster_battlepass_level.xml"
@@ -174,13 +178,29 @@ public:
 static_assert(offsetof(CDAC_UI_NonoGram_Puzzle, m_nChallengeID) == 0x58, "CDAC_UI_NonoGram_Puzzle::m_nChallengeID");
 static_assert(sizeof(CDAC_UI_NonoGram_Puzzle) == 0x60, "CDAC_UI_NonoGram_Puzzle size");
 
+// guess: names. What the container last showed for one notification. src: client.dll:0x1b74c0 (copy), 0x19e63a (new entry), 0x19e715 (time)
+struct ShownNotification_t {
+    CUtlVector<SNotificationSubtype> m_vecSubtypes; // +0x00
+    double m_flTime;                                // +0x18 Plat_FloatTime
+    bool m_bUnk20;                                  // +0x20 not read yet
+};
+static_assert(sizeof(ShownNotification_t) == 0x28, "ShownNotification_t size");
+
 // src: RTTI .?AVCDAC_UI_NotificationContainer@@ (vtable client.dll:0xd365b0), constructor 0x1992e0, factory 0x199250 (0xb0 bytes);
 //      str "file://{resources}/layout/dac_ui_notification_container.xml"
 class CDAC_UI_NotificationContainer : public panorama::CPanel2D {
 public:
     CDAC_UI_NotificationContainer(panorama::CPanel2D* pParent, const char* pchPanelID); // src: client.dll:0x1992e0
 
+    virtual ~CDAC_UI_NotificationContainer() override; // src: client.dll:0x199830
+
     // Handlers registered by the constructor. guess: names from the events, parameter names from the dialog variables.
+    bool OnTeammateDuosMessage(uint32_t nSender, EDuosMessageType eMessage, EDuosMessageTargetType eTarget, uint32_t nTarget); // src: client.dll:0x199bd0
+    bool OnPlayerCombinedHero(uint32_t nNotificationID, PlayerSlot_t playerSlot, uint32_t nUnk3, uint32_t nUnk4, uint32_t nUnk5,
+                              bool bUnk6); // src: client.dll:0x19b770 event "DACPlayerCombinedHero"
+    bool OnPlayerSelectedTalent(uint32_t nNotificationID, PlayerSlot_t playerSlot, item_definition_index_t nTalent); // src: client.dll:0x19c860
+    bool OnNotificationChanged(uint32_t nNotificationID, const CUtlVector<SNotificationSubtype>& vecSubtypes); // src: client.dll:0x19e520
+    bool OnDebugShowNotification(uint32_t nUnk1); // src: client.dll:0x19cb30 event "DACDebugShowNotification"; guess: parameter type
     bool OnPlayerEliminated(uint32_t nNotificationID, PlayerSlot_t playerSlot, uint32_t nFinalPosition, PlayerSlot_t eliminatorSlot,
                             bool bKnockout); // src: client.dll:0x19c0d0 event "DACPlayerEliminated"
     bool OnItemChangedOwner(uint32_t nNotificationID, PlayerSlot_t oldPlayerSlot, PlayerSlot_t newPlayerSlot,
@@ -194,10 +214,12 @@ public:
 
     // guess: name. Makes the notification from a layout snippet, or returns null.
     panorama::CPanel2D* CreateNotification(const char* pszSnippet, uint32_t nNotificationID, bool bEvent); // src: client.dll:0x19a200
+    bool ShowsLocalPlayer() const; // src: client.dll:0x199760; guess: name
     void HideNotification(panorama::CPanel2D* pNotification); // src: client.dll:0x199f50 (class "Hiding"); guess: name
     void UpdateNotifications(); // src: client.dll:0x19ace0; guess: name
 
     // guess: name. Whether the container shows the notifications of a player.
+    // src: the same expansion in client.dll:0x19c410 (at 0x19c4fc), 0x19c5c0 (at 0x19c695) and 0x199760
     bool ShowsPlayer(PlayerSlot_t playerSlot) const { return m_vecPlayerSlots.Find(playerSlot) != -1; }
 
     int32_t m_nPlayerSlot; // +0x20 guess: name (constructor -1)
@@ -207,7 +229,7 @@ public:
     panorama::CPanel2D* m_pEventNotificationContainer; // +0x48 child "EventNotificationContainer"
     CUtlVector<panorama::CPanel2D*> m_vecPending; // +0x50 guess: name and element type
     CUtlVector<panorama::CPanel2D*> m_vecEvents; // +0x68 guess: name and element type
-    CUtlMap<int32_t, int32_t, unsigned short> m_mapPlayers; // +0x80 guess: name, key and value types (tier1/utlmap.h)
+    CUtlMap<int32_t, ShownNotification_t, unsigned short> m_mapShownNotifications; // +0x80 guess: name; by notification id
     bool m_bFieldA8; // +0xa8 constructor false
     int32_t m_nDebugWinStreak; // +0xac guess: name (constructor -1; a positive value replaces the player's win streak once)
 };

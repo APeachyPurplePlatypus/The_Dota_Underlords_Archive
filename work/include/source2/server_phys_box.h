@@ -34,12 +34,16 @@ enum { // public Source SDK physobj.h names; the bits are the shipped ones
 class CPhysBox : public CBreakable {
 public:
     typedef CBreakable BaseClass;
+    bool HasSpawnFlags(uint32_t nFlags) const { return (m_spawnflags & nFlags) != 0; } // public Source SDK baseentity.h
+    void UseInput(void* pInputData) override; // slot 115, server.dll:0x8d09e0 (236 B)
     void VPhysicsUpdate(IPhysicsObjectBody* pPhysics) override;                 // server.dll:0x8d0f50 (223 B)
     void VPhysicsCollision(int index, gamevcollisionevent_t* pEvent) override; // server.dll:0x8d1330 (230 B)
     bool CreateVPhysics() override;                                            // server.dll:0x8d0710 (561 B)
     int OnTakeDamage(const CTakeDamageInfo& info) override;            // server.dll:0x8d1750 (495 B)
     void EnableMotion();                                                       // server.dll:0x8d0d40 (216 B)
     int32_t DrawDebugTextOverlays(uint64_t nBits, int32_t nFlags); // server.dll:0x8d0ad0 (246 B)
+    void InputWake(inputdata_t& inputdata);          // server.dll:0x8d0bd0 (170 B)
+    void InputSleep(inputdata_t& inputdata);         // server.dll:0x8d0c80 (176 B)
     void InputDisableMotion(inputdata_t& inputdata); // server.dll:0x8d0e20
     void OnPhysGunPickup(CBasePlayer* pPhysGunUser, int reason) override; // server.dll:0x8d1030 (489 B)
     void OnPhysGunDrop(CBasePlayer* pPhysGunUser, int reason) override;   // server.dll:0x8d1220 (263 B)

@@ -1,10 +1,8 @@
-// src: RTTI (.?AVCEconLootListDefinition@@, .?AVCDACViewRender@@, .?AVCDAC_UI_Shop@@,
-//            .?AVCDAC_UI_NotificationContainer@@) in client.dll (build 552)
+// src: RTTI (.?AVCEconLootListDefinition@@, .?AVCDACViewRender@@, .?AVCDAC_UI_Shop@@) in client.dll (build 552)
 // r22 batch 1: Priority 1 clean client.dll destructors.
 //   client.dll:0x8f8440 (712 B) CEconLootListDefinition::~CEconLootListDefinition
 //   client.dll:0x6cee30 (513 B) CDACViewRender::~CDACViewRender
 //   client.dll:0x212910 (371 B) CDAC_UI_Shop::~CDAC_UI_Shop
-//   client.dll:0x199830 (376 B) CDAC_UI_NotificationContainer::~CDAC_UI_NotificationContainer
 
 #include <stddef.h>
 #include <stdint.h>
@@ -145,48 +143,4 @@ static_assert(offsetof(CDAC_UI_Shop, m_ListenerNode) == 0x160, "m_ListenerNode")
 
 CDAC_UI_Shop::~CDAC_UI_Shop() {
     g_pDACShopPanel = nullptr;
-}
-
-// --- client.dll:0x199830 (376 B) ---
-// src: RTTI (.?AVCDAC_UI_NotificationContainer@@)
-class CDACNotifPanelBase {
-public:
-    virtual ~CDACNotifPanelBase();
-};
-
-struct NotifTreeContainer_t {
-    uint64_t m_nReserved00;           // +0x00
-    CUtlMemory<uint8_t, int> m_Elems; // +0x08..+0x17
-    uint64_t m_nState18;              // +0x18
-
-    void RemoveAll(); // src: client.dll:0x1b6f40
-    ~NotifTreeContainer_t() {
-        RemoveAll();
-    }
-};
-
-class CDAC_UI_NotificationContainer : public CDACNotifPanelBase {
-public:
-    uint8_t m_State08[0x20];       // +0x08..+0x27 // RULE-EXCEPTION: filler-member, opaque notification container prefix
-    CUtlVector<void*> m_vecItems0; // +0x28..+0x3f
-    uint8_t m_State40[0x10];       // +0x40..+0x4f // RULE-EXCEPTION: filler-member, opaque field
-    CUtlVector<void*> m_vecItems1; // +0x50..+0x67
-    CUtlVector<void*> m_vecItems2; // +0x68..+0x7f
-    NotifTreeContainer_t m_Tree;   // +0x80..+0x9f
-
-    virtual ~CDAC_UI_NotificationContainer();
-};
-static_assert(offsetof(CDAC_UI_NotificationContainer, m_vecItems0) == 0x28, "m_vecItems0");
-static_assert(offsetof(CDAC_UI_NotificationContainer, m_vecItems1) == 0x50, "m_vecItems1");
-static_assert(offsetof(CDAC_UI_NotificationContainer, m_vecItems2) == 0x68, "m_vecItems2");
-static_assert(offsetof(CDAC_UI_NotificationContainer, m_Tree) == 0x80, "m_Tree");
-
-CDAC_UI_NotificationContainer::~CDAC_UI_NotificationContainer() {}
-
-// Force out-of-line emission (non-inline dtors already emitted; also ensure CDACShopSecondaryBase stays live)
-void ForceEmitR22a(CEconLootListDefinition* a, CDACViewRender* b, CDAC_UI_Shop* c, CDAC_UI_NotificationContainer* d) {
-    a->~CEconLootListDefinition();
-    b->~CDACViewRender();
-    c->~CDAC_UI_Shop();
-    d->~CDAC_UI_NotificationContainer();
 }

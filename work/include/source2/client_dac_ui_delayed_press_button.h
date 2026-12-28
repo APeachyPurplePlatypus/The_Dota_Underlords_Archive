@@ -30,6 +30,15 @@ public:
     CDelayedBtnString m_sOnReleased; // +0x28
     CDelayedBtnString m_sOnTapped;   // +0x30
     float m_flMinHoldDuration;       // +0x38
+    bool m_bPressed;                 // +0x3c guess: name (set by the button down, cleared by the button up)
+    bool m_bWaitingForHold;          // +0x3d guess: name (true until the event DACTapTimerFinished arrives)
+
+    bool OnMouseButtonDown(const panorama::MouseData_t& code) override; // src: client.dll:0x11e780 (slot 14)
+    bool OnMouseButtonUp(const panorama::MouseData_t& code) override;   // src: client.dll:0x11e6c0 (slot 15)
+    // Handlers registered by the factory client.dll:0x11dcf0
+    bool OnTapTimerFinished(); // src: client.dll:0x11e7f0 event "DACTapTimerFinished"
+    bool OnDACMouseOver();     // src: client.dll:0x11e880 event "DACOnMouseOver"
+    bool OnDACMouseOut();      // src: client.dll:0x11e910 event "DACOnMouseOut"
 
     bool BSetProperty(panorama::CPanoramaSymbol symName, const char* pszValue); // src: client.dll:0x11e460
 };
@@ -37,3 +46,4 @@ static_assert(offsetof(CDAC_UI_DelayedPressButton, m_sOnHeld) == 0x20, "CDAC_UI_
 static_assert(offsetof(CDAC_UI_DelayedPressButton, m_sOnReleased) == 0x28, "CDAC_UI_DelayedPressButton::m_sOnReleased");
 static_assert(offsetof(CDAC_UI_DelayedPressButton, m_sOnTapped) == 0x30, "CDAC_UI_DelayedPressButton::m_sOnTapped");
 static_assert(offsetof(CDAC_UI_DelayedPressButton, m_flMinHoldDuration) == 0x38, "CDAC_UI_DelayedPressButton::m_flMinHoldDuration");
+static_assert(sizeof(CDAC_UI_DelayedPressButton) == 0x40, "CDAC_UI_DelayedPressButton size");

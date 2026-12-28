@@ -66,8 +66,9 @@ I CUtlRBTree<T, I, L, M>::Insert(const T& insert, int nMode) {
     return RBTree_InsertAt(*this, parent, leftchild, insert);
 }
 
-// CEconItemSchema::m_mapTags, tag name -> handle: server.dll:0x7706e0 (404 B; called at 0x9b97ea), client.dll:0x725990
-typedef CUtlMap<const char*, unsigned int, int> TagMap_t;
+// CEconItemSchema::m_mapTags, tag name -> handle: server.dll:0x7706e0 (404 B; called at 0x9b97ea), client.dll:0x725990.
+// src: str of the NewNode that both call (server.dll:0xeed8b0, client.dll:0xe4e270): key "char const *", value and index "int"
+typedef CUtlMap<const char*, int, int> TagMap_t;
 template int CUtlRBTree<TagMap_t::Node_t, int, TagMap_t::CKeyLess>::Insert(const TagMap_t::Node_t&, int);
 
 // A set of names, the value is a bool that is set to true: client.dll:0x7254b0 (404 B; called at 0x707a7c and 0x7cf034)

@@ -55,7 +55,7 @@ void C_BaseEntity::OnPostDataChanged(int nUpdateType) {
 // client.dll:0x7cc940 (114 B)
 void C_BaseEntity::EstimateAbsVelocity(Vector* pOut) {
     if (this && IsPlayer() && static_cast<C_BasePlayer*>(this)->m_bIsLocalPlayer) {
-        ComputeAbsVelocity();
+        CalcAbsoluteVelocity();
         pOut->x = m_vecAbsVelocity.x;
         pOut->y = m_vecAbsVelocity.y;
         pOut->z = m_vecAbsVelocity.z;

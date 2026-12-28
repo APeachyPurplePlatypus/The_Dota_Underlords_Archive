@@ -143,6 +143,7 @@ public:
     void OnLobbyCreated(GCSDK::CSOID owner, const GCSDK::CSharedObject* pLobby, const GCSDK::CSharedObject* pStaticLobby,
                         const GCSDK::CSharedObject* pDynamicLobby); // server.dll:0x31d9e0
     void SOCreated(GCSDK::CSOID owner, const GCSDK::CSharedObject* pObject, int32_t eEvent) override;   // server.dll:0x31d350
+    void SOUpdated(GCSDK::CSOID owner, const GCSDK::CSharedObject* pObject, int32_t eEvent) override;   // server.dll:0x31d470
     void SODestroyed(GCSDK::CSOID owner, const GCSDK::CSharedObject* pObject, int32_t eEvent) override; // server.dll:0x31d610
     // src: guess - server.dll:0x31e060 dispatches shared object changes by type and operation
     void OnSharedObjectChanged(GCSDK::CSOID owner, const GCSDK::CSharedObject* pObject, int32_t operation);

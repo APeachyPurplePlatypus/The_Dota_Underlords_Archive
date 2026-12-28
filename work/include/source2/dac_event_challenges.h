@@ -164,6 +164,9 @@ struct EventChallengeSlot_t {
 
     bool ParseBody(KeyValues3* pKV, const CDACEventDefinition* pEvent, CUtlString* pError); // src: server.dll:0x193280, guess: name
 
+    // guess: name. src: client.dll:0x11086d reads the tag through the constructed argument, as for a parameter by value
+    bool HasTag(CUtlSymbol tag) const { return m_vecTags.HasElement(tag); }
+
     CUtlString m_sName;                          // +0x00
     CUtlVector<CUtlSymbol> m_vecTags;            // +0x08 "tags"
     CUtlString m_sUnk20;                         // +0x20 guess: meaning not known

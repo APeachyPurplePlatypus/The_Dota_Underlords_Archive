@@ -6,6 +6,7 @@
 #define SOURCE2_NO_GLOBAL_DELETE
 #endif
 #include "client_dac_ui_underlord_scene_panel.h"
+#include "panorama/drag_start_callbacks.h"
 #include "panorama/panelptr.h"
 #include "tier1/utlstring.h"
 #include "tier1/utlvector.h"
@@ -78,6 +79,7 @@ public:
     bool BSetProperty(panorama::CPanoramaSymbol symName, const char* pszValue) override; // src: client.dll:0x239790
 
     bool OnUpdate();                                                       // src: client.dll:0x239520 (DACHudUpdate and DACMainUpdate)
+    bool OnDragStart(const panorama::CPanelPtr<panorama::IUIPanel>& hPanel, panorama::IDragStartCallbacks* pDrag); // src: client.dll:0x239270 event "DragStart"
     bool OnDragEnd(const panorama::CPanelPtr<panorama::IUIPanel>& hPanel); // src: client.dll:0x239460 event "DragEnd"; guess: parameter
 
     void UpdateDragPosition(); // src: client.dll:0x239670; guess: name

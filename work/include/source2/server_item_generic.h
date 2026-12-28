@@ -1,6 +1,6 @@
 #pragma once
 // src: RTTI (.?AVCItemGeneric@@, .?AVCItem@@ in server.dll, COL off=0x0);
-//      schema (work/schemas/server.dll.json: CItem 0x878 [8 fields], CItemGeneric 0x9e8 [33 fields], base CBaseAnimating 0x7a8);
+//      schema (work/schemas/server.dll.json: CItem 0x878 [8 fields], CItemGeneric 0x9e8 [33 fields], base CBaseAnimating 0x7a0 + pickup interface);
 //      reads server_entities.h read-only.
 // Standalone Source 2 server CItem / CItemGeneric header.
 
@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "server_entities.h"
+#include "snd_op_event_guid.h"
 
 class ISchemaSystemTypeScope; // schemasystem/schemasystem.h
 class CItemGeneric;
@@ -54,9 +55,10 @@ struct CThinkContextHash {
 void Server_ItemSetThink(CBaseEntity* pSelf, void* pfnThink, float flTime, CThinkContextHash hContext, void* pUnused); // src: server.dll:0x3a5850
 void Server_ItemRemoveEntity(void* pMgr, CBaseEntity* pEntity);                                                    // src: server.dll:0xb2b7e0
 
-class IItemPickupInterface {
+// src: guess - retain the script pickup extension on the secondary physics pickup interface.
+class IItemPickupInterface : public CDefaultPlayerPickupVPhysics {
 public:
-    virtual void OnPlayerPickupScript(CBaseEntity* pActivator); // slot 0 (+0x00)
+    virtual void OnPlayerPickupScript(CBaseEntity* pActivator);
 };
 static_assert(sizeof(IItemPickupInterface) == 0x08, "IItemPickupInterface size");
 
@@ -77,6 +79,7 @@ public:
     virtual void OnGenericItemTimeout();                                    // slot 267 (+0x858); server.dll:0x95180; guess: name
     virtual void PickupBy(CBaseEntity* pOther);                             // slot 268 (+0x860); server.dll:0x871840; guess: name
 
+    void OnPhysGunPickup(CBasePlayer* pPhysGunUser, int reason) override; // secondary slot 2, server.dll:0x873d70
     void ItemTouch(CBaseEntity* pOther);                                    // server.dll:0x873850; public Source SDK item_world.cpp
 
     CEntityOutput m_OnPlayerTouch;      // +0x7a8
@@ -88,7 +91,7 @@ public:
     QAngle m_vOriginalSpawnAngles;      // +0x85c
     bool m_bPhysStartAsleep;            // +0x868
     uint8_t m_nPhysSleepRest[7];        // +0x869
-    uint64_t m_nItemTail70;             // +0x870
+    void* m_pConstraint;               // +0x870, passed to DestroyConstraint
 };
 static_assert(offsetof(CItem, m_OnPlayerTouch) == 0x7a8, "CItem::m_OnPlayerTouch");
 static_assert(offsetof(CItem, m_OnPlayerPickup) == 0x800, "CItem::m_OnPlayerPickup");
@@ -109,11 +112,12 @@ public:
     void ItemTimeoutThink();                       // server.dll:0x871b10, set as think function at 0x870b27; guess: name
     bool CanBePickedUpBy(CBaseEntity* pOther);     // server.dll:0x871520; guess: name
     bool AllowPickupBy(CBaseEntity* pOther);       // server.dll:0x871640 (asks m_pAllowPickupScriptFunction); guess: name
+    void OnTriggerHelperStartTouch(CBaseEntity* pOther); // server.dll:0x870e20 (598 B); guess: name
     void OnTriggerHelperTouch(CBaseEntity* pOther); // server.dll:0x871110; guess: name
     void OnTriggerHelperEndTouch(CBaseEntity* pOther);              // inlined into CItemGenericTriggerHelper::EndTouch (0x872340); guess: name
     void FirePlayerPulled(CBaseEntity* pOther);                     // server.dll:0x873d20 (77 B)
 
-    uint64_t m_hAmbientSound;             // +0x878
+    SndOpEventGuid_t m_hAmbientSound;     // +0x878 empty value {0, -1}: server.dll:0x870250
     bool m_bHasTriggerRadius;             // +0x880
     bool m_bHasPickupRadius;              // +0x881
     uint8_t m_nRadiusFlagsRest[2];        // +0x882
@@ -161,8 +165,10 @@ public:
     CSchemaClassBinding* Schema_DynamicBinding() override; // slot 0
     static void Schema_RegisterFieldTypes(ISchemaSystemTypeScope* pScope); // guess name; inlined into the class ops 0x43f360 (op 0)
 
+    void StartTouch(CBaseEntity* pOther) override; // slot 117: server.dll:0x8722a0 (154 B)
     void EndTouch(CBaseEntity* pOther) override; // slot 119: server.dll:0x872340 (313 B)
     void InitTrigger(CItemGeneric* pParentItem, float flRadius); // server.dll:0x8720b0; guess: name
+    void ItemGenericTriggerHelperTouch(CBaseEntity* pOther); // src: server.dll:0x872480, name from the function table of the datamap
 
     CHandle<CItemGeneric> m_hParentItem; // +0x638 (constructed as -1 inline in 0x43f360)
 };

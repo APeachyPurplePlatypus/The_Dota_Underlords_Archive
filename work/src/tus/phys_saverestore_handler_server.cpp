@@ -46,3 +46,15 @@ void CPhysSaveRestoreBlockHandler::PostRestore() {
 
     RemoveListenerEntity(g_pWorldEntitySystem, this);
 }
+
+// server.dll:0x8ca1f0 (377 B)
+void CPhysSaveRestoreBlockHandler::OnEntityDeleted(CEntityInstance* pEntity) {
+    if (!pEntity)
+        return;
+
+    unsigned short iQueue = m_QueuedRestores.FindKey(reinterpret_cast<CSharedBaseEntity*>(pEntity));
+    if (iQueue != m_QueuedRestores.InvalidIndex()) {
+        delete m_QueuedRestores[iQueue];
+        m_QueuedRestores.RemoveAt(iQueue);
+    }
+}
