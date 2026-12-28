@@ -22,7 +22,7 @@ void CDAC_Modifier_Warlock_Shadow_Word::OnIntervalThink() {
     if (!LookupModifierParent(this)->InSameTeam(LookupModifierCaster(this))) {
         FUN_2b65f0(GetModifierCaster(this), GetModifierParent(this), GetModifierAbility(this), m_nDamageTick * m_flTickInterval, k_nDamageTypeMagical, 0, 0);
     } else {
-        FUN_2b6880(GetModifierParent(this), m_nHealTick * m_flTickInterval, GetModifierAbility(this), false, true, GetModifierCaster(this));
+        DAC_HealUnit(GetModifierParent(this), m_nHealTick * m_flTickInterval, GetModifierAbility(this), false, true, GetModifierCaster(this));
     }
 }
 

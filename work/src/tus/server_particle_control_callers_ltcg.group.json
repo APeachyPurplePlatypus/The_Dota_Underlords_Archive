@@ -1,0 +1,81 @@
+{
+ "src": "work/src/tus/server_particle_control_callers_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "Callers of SetParticleControl (0x723500). Its body must be in the link: the shipped callers drop the store to 0x114dde0 between two calls, share one stack slot between the vectors and store constant parts of a vector before a loop, which the compiler does only when it knows that the callee reads the vector and nothing else. The manager is reached through GameParticleManager() as in the recorded callers; with the plain global the link drops the parameter. Forms of 0x16b760, counted before each link: 3 before (parked for this callee), retry 1 of 2, retry 2 of 2 = match. Control: 0x723500 only declared, 0x16b760 does not match. If one of these bodies is corrected, check this group again. Link 3: 0x1275d0 form 1 of 5 (never tried before); 0xd9820 (parked after 5 forms, store below the manager load) and 0x38c9e0 (parked after 5 forms, lone zero of the vector) each retry 1 of 2. Result of link 3: 0xd9820 matches. Link 4: 0x1275d0 form 2 of 5, 0x38c9e0 retry 2 of 2 (parent looked up first, a local). The members of callers6 are in this link because 0x158180 calls 0x723500 and, with 0x11a120, SetParticleControlEnt with other arguments: with 0x1275d0 as its only caller the link makes the arguments constants of the callee. Result of link 4: 0x38c9e0 matches; 0x1275d0 is taken out (2 of 5 forms, load of g_pEntityList above two stores). Link 5: 0x132d80 form 1 of 5; link 6: form 2. Result of link 6: all 7 match. Control for the final state, 0x723500 only declared: 0x16b760 and 0x132d80 do not match, the other five do. Control link with the same source, the non-matching neighbours only declared: 0 of 7 members match; these stop matching: 0x2a3a20, 0x16b760, 0x0d9820, 0x38c9e0, 0x11a120, 0x158180, 0x132d80. So the neighbours stay.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a3a20",
+   "size": 371,
+   "cat": "game",
+   "sym": "?AddParticle@CDAC_Modifier@@QEAAXH_N0H00@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x16b760",
+   "size": 621,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Snapfire_Magma_Thinker@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xd9820",
+   "size": 805,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Batrider_StickyNapalm@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x38c9e0",
+   "size": 602,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Hobgen_Afterburn@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x11a120",
+   "size": 1736,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_LoneDruid_SpiritBear_Entangle_Effect@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x158180",
+   "size": 1741,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Shadow_Demon_Purge_Slow@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x132d80",
+   "size": 918,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_ArcWarden_MagneticFieldAura@@UEAAXPEAVKeyValues@@@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a34a0",
+   "size": 968,
+   "sym": "?CreateModifierParticles@CDAC_Modifier@@QEAAXXZ",
+   "cause": "CreateModifierParticles (968 B, ours 968 B): complete body, one register pair (r9/r10: effect name and entity list) swapped in the first block; it is a real caller of AddParticle and the one that passes a varying priority, status, hero and overhead flag"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x725f60",
+   "size": 2057,
+   "sym": "?SetParticleControlEnt@CGameParticleManager@@QEAA_NVParticleIndex_t@@HPEAVCBaseEntity@@HPEBDVVector@@_NPEAVIRecipientFilter@@@Z",
+   "cause": "SetParticleControlEnt (2057 B, ours 1231 B): complete body. The constructors of CMsgVector, of the particle message and of the recipient filter and the destructor of the message are calls in this link and expanded in the shipped code (inline limit)"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x723500",
+   "size": 1361,
+   "sym": "?SetParticleControl@CGameParticleManager@@QEAA_NHHAEBVVector@@@Z",
+   "cause": "SetParticleControl (1361 B, ours 746 B): complete body. The constructors of CMsgVector, of the particle message and of the recipient filter and the destructor of the message are calls in this link and expanded in the shipped code (inline limit)"
+  }
+ ]
+}

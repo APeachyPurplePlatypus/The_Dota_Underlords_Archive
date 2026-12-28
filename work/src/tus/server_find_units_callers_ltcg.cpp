@@ -19,6 +19,7 @@
 #include "source2/dac_pathfinder.h"
 #include "source2/server_dac_ability_cast.h"
 #include "source2/tier1/keyvalues.h"
+#include "source2/dac_ability_lists.h"
 
 void Server_SceneNodeUpdateWorldSpace(CGameSceneNode* pNode); // src: server.dll:0x0b49a0
 
@@ -60,10 +61,6 @@ static inline float GetModifierMaximumPtr(CDAC_ModifierManager* pManager, int nF
 }
 
 // server.dll:0x118a80 (939 B)
-class CDAC_Ability_Omniknight_Purification : public CDAC_Ability {
-public:
-    void* FindBestTarget() override;
-};
 
 void* CDAC_Ability_Omniknight_Purification::FindBestTarget()
 {
@@ -96,17 +93,6 @@ void* CDAC_Ability_Omniknight_Purification::FindBestTarget()
 }
 
 // server.dll:0x0e39b0 (1,432 B)
-class CDAC_Ability_Tiny_Toss : public CDAC_Ability {
-public:
-    Vector GetCastTargetPosition() override;
-
-    CUtlVector<int32_t> m_vecSpecial0; // +0x538
-    CUtlVector<int32_t> m_vecSpecial1; // +0x550
-    CUtlVector<int32_t> m_vecSpecial2; // +0x568
-    CDAC_NPC* m_pLandingTarget;        // +0x580
-};
-static_assert(offsetof(CDAC_Ability_Tiny_Toss, m_pLandingTarget) == 0x580,
-              "CDAC_Ability_Tiny_Toss::m_pLandingTarget");
 
 Vector CDAC_Ability_Tiny_Toss::GetCastTargetPosition()
 {
@@ -126,7 +112,7 @@ Vector CDAC_Ability_Tiny_Toss::GetCastTargetPosition()
         DACCellSearchOptions_t opts;
         CDAC_PathfindingCell* pCell = g_DACPathfinder.FindOpenCell(CopyEntityAbsOrigin(pEnemy), 1, opts);
         if (pCell) {
-            m_pLandingTarget = pEnemy;
+            m_pTarget = pEnemy;
             return BoardPositionToWorld(pCell->m_Position);
         }
     }
@@ -135,7 +121,7 @@ Vector CDAC_Ability_Tiny_Toss::GetCastTargetPosition()
         DACCellSearchOptions_t opts;
         CDAC_PathfindingCell* pCell = g_DACPathfinder.FindOpenCell(CopyEntityAbsOrigin(pEnemy), 1, opts);
         if (pCell) {
-            m_pLandingTarget = pEnemy;
+            m_pTarget = pEnemy;
             return BoardPositionToWorld(pCell->m_Position);
         }
     }
@@ -143,7 +129,7 @@ Vector CDAC_Ability_Tiny_Toss::GetCastTargetPosition()
     DACCellSearchOptions_t opts(CopyEntityAbsOrigin(GetAbilityParentEntity(this)));
     CDAC_PathfindingCell* pCell = g_DACPathfinder.FindOpenCell(CopyEntityAbsOrigin(GetAbilityParentEntity(this)), 8, opts);
     if (pCell) {
-        m_pLandingTarget = nullptr;
+        m_pTarget = nullptr;
         return BoardPositionToWorld(pCell->m_Position);
     }
     return vec3_invalid;

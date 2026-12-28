@@ -8,7 +8,7 @@
 // server.dll:0x298c50: finds a modifier by name on a unit's modifier manager (same declaration as
 // Server_DACFindModifierByName in work/include/source2/server_dac_modifier_combat_ops.h).
 CDAC_Modifier* FUN_298c50(CDAC_ModifierManager* pManager, const char* pszName, CDAC_NPC* pCaster);
-// server.dll:0x2a42d0 (466 B) is the non-virtual member CDAC_Modifier::FUN_2a42d0 of dac_modifier.h.
+// server.dll:0x2a42d0 (466 B) is the non-virtual member CDAC_Modifier::Refresh of dac_modifier.h.
 
 class CDAC_Modifier_Puzzle_ForceKillCount : public CDAC_Modifier {
 public:
@@ -26,7 +26,7 @@ CModifierFunctionResult CDAC_Modifier_Puzzle_ForceKillCount::OnCombatStart(const
         KeyValues kv("modifier_refresh");
         kv.SetInt("stack_count", pBrawny->m_iStackCount);
         kv.SetInt("duration", (int)pBrawny->GetDuration());
-        pBrawny->FUN_2a42d0(&kv, nullptr, nullptr);
+        pBrawny->Refresh(&kv, nullptr, nullptr);
     }
     return 0.0f;
 }
