@@ -40,6 +40,8 @@ public:
     virtual void SetObstacleEntity(uint32_t nObstacleId, CBaseEntity* pEntity); // slot 0: server.dll:0xa1b5c0 (212 B)
     virtual void Unk_1();                                                       // slot 1: server.dll:0xa1b6b0
 
+    void DebugDraw(); // src: server.dll:0xa1bb10; guess: name
+
     NavObstacleBlockHashMap_t m_ObstacleMap; // +0x08
     CountdownTimer m_Timer;                  // +0x28: server.dll:0xa1b4f0 starts it
     int m_nUnknown38;                        // +0x38
