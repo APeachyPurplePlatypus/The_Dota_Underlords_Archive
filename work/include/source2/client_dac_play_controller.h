@@ -8,14 +8,17 @@
 
 class CDAC_PlayController {
 public:
-    int32_t m_nUnk00; // +0x00 zeroed by the constructor
-    int32_t m_nUnk04; // +0x04 1 in the constructor
+    int32_t m_eMatchMode; // +0x00 zeroed by the constructor (EDACMatchMode, compared with the field match_mode at client.dll:0x17c6cd)
+    int32_t m_eGameMode;  // +0x04 1 in the constructor (EDACGameMode, compared with the field game_mode at client.dll:0x17c6c7)
     int32_t m_nUnk08; // +0x08 0 in the constructor
 #ifdef PROTOBUF_dac_5fgcmessages_5fcommon_2eproto__INCLUDED
     CMsgGameModeSettings m_GameModeSettings; // +0x10
 #else
-    uint64_t m_aGameModeSettings[7]; // +0x10 CMsgGameModeSettings
+    uint64_t m_aGameModeSettings[5]; // +0x10 CMsgGameModeSettings
 #endif
+    uint64_t m_nUnk38;                         // +0x38 not read yet
+    bool m_bUnk40;                             // +0x40 not read yet
+    int32_t m_nUnk44;                          // +0x44 not read yet
     int32_t m_nUnk48;                          // +0x48 not read yet
     uint32_t m_unSpectateAccountID;            // +0x4c (client.dll:0x17e35e)
     CUtlVector<uint32_t> m_vecInvitedAccounts; // +0x50 emptied by every leave and join; the invite job adds to it (client.dll:0x0ffbc0 removes)

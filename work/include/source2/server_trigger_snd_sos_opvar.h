@@ -19,6 +19,8 @@ public:
     CSchemaClassBinding* Schema_DynamicBinding() override; // slot 0
     void InitOpvar(); // src: server.dll:0x9730a0
     void Spawn();     // server.dll:0x9732d0 (27 B)
+    void UpdateOpvar(); // server.dll:0x9737e0; guess: name
+    void WaitOver();    // src: server.dll:0x835590 (shared body); guess: name, as CTriggerMultiple::MultiWaitOver
 
     CUtlVector<CBaseHandle> m_hTouchingPlayers; // +0x7e0..+0x7f8
     Vector m_flPosition;                        // +0x7f8

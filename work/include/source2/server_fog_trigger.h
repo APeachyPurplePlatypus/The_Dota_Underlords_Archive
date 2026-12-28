@@ -22,11 +22,7 @@ void Server_FogListFindAndRemove(void* pFogList, const CEntityHandle* pHandle); 
 class CFogTrigger : public CBaseTrigger {
 public:
     CSchemaClassBinding* Schema_DynamicBinding() override; // slot 0
-    // slots 210..214 are CBaseModelEntity's (server_entities.h)
-    virtual void FtSlot215();
-    virtual void FtSlot216(); virtual void FtSlot217(); virtual void FtSlot218(); virtual void FtSlot219();
-    virtual void FtSlot220(); virtual void FtSlot221(); virtual void FtSlot222(); virtual void FtSlot223();
-    virtual bool PassesTriggerFilters(CBaseEntity* pOther); // slot 224 (+0x700)
+    bool PassesTriggerFilters(CBaseEntity* pOther) override; // slot 224 (+0x700)
 
     void Spawn(CEntityKeyValues* pKV);    // server.dll:0x3cbd10 (105 B)
     void StartTouch(CBaseEntity* pOther); // server.dll:0x3cbd80 (79 B)

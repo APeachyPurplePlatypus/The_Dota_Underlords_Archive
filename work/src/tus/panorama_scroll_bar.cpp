@@ -235,7 +235,6 @@ bool CBaseScrollBar::OnDragScroll(int nPos, int nStart)
 
 // client.dll:0xbab890 (594 B). Not recorded, does not match: 625 B. The shipped code forms the pointer to the whole object before the three
 // flick steps, ours only for the event. The text has only calls that the shipped function makes. It matters for EventScrollFlickTimeout.
-// Draft: work/nearmiss/client.dll/0xbab890_CBaseScrollBar_OnDragScrollEnd.cpp.
 bool CBaseScrollBar::OnDragScrollEnd(int nPos, float flVelocity)
 {
     int nCurrent = static_cast<int>(GetDisplayedScrollPos());
