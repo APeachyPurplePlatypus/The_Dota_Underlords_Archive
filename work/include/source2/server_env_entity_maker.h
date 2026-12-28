@@ -7,10 +7,30 @@
 extern const Vector vec3_invalid; // src: server.dll:0x1134bf0 (FLT_MAX in each component); Source SDK mathlib name
 extern QAngle vec3_angle;         // src: server.dll:0x12557b0
 
+class CPointTemplate;
+struct inputdata_t; // source2/variant.h
+
+// src: public Source SDK env_entity_maker.cpp SF_ENTMAKER_*
+enum {
+    SF_ENTMAKER_AUTOSPAWN = 0x0001,
+    SF_ENTMAKER_WAITFORDESTRUCTION = 0x0002,
+    SF_ENTMAKER_IGNOREFACING = 0x0004,
+    SF_ENTMAKER_CHECK_FOR_SPACE = 0x0008,
+    SF_ENTMAKER_CHECK_PLAYER_LOOKING = 0x0010,
+};
+
 class CEnvEntityMaker : public CPointEntity {
 public:
     void SpawnEntity(Vector vecAlternateOrigin = vec3_invalid, QAngle vecAlternateAngles = vec3_angle); // src: server.dll:0x81e9e0
     void SpawnEntityFromScript(); // src: server.dll:0x81eb80
+    bool HasRoomToSpawn();        // server.dll:0x81edb0; public Source SDK name
+    bool IsPlayerLooking();       // server.dll:0x81f190; public Source SDK name
+    void CheckSpawnThink();       // server.dll:0x81f330 (data description 0x81d970)
+    CPointTemplate* FindTemplate();                              // server.dll:0x81e1b0
+    void InputForceSpawn(inputdata_t& inputdata);               // server.dll:0x81f440 (data description 0x81d970)
+    void InputForceSpawnAtEntityOrigin(inputdata_t& inputdata); // server.dll:0x81f520 (data description 0x81d970)
+
+    bool HasSpawnFlags(uint32_t nFlags) const { return (m_spawnflags & nFlags) != 0; } // public Source SDK baseentity.h
 
     Vector m_vecEntityMins;               // +0x440
     Vector m_vecEntityMaxs;               // +0x44c

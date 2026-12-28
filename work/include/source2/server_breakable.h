@@ -19,6 +19,7 @@ public:
     void Break(CBaseEntity* pBreaker); // expanded in 0x8427c0; public Source SDK func_break.cpp
     bool UpdateHealth(int iNewHealth, CBaseEntity* pActivator); // server.dll:0x8427c0; public Source SDK func_break.cpp
     void DamageSound(); // server.dll:0x841c80; public Source SDK func_break.cpp
+    void InputSetMass(inputdata_t& inputdata); // server.dll:0x8426e0 (data description 0x840420)
     void Event_Killed(const CTakeDamageInfo& info) override; // slot 98, server.dll:0x843fc0
     int OnTakeDamage(const CTakeDamageInfo& info) override; // slot 96, server.dll:0x843140
     bool TraceAttack(const CTakeDamageInfo& info, const Vector& vecDir, class CGameTrace* ptr) override; // slot 142, server.dll:0x842ab0

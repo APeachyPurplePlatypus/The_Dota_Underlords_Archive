@@ -40,6 +40,7 @@ struct CNetworkedSequenceOperation {
 static_assert(sizeof(CNetworkedSequenceOperation) == 0x40, "sequence operation size");
 
 class C_BaseEntity;
+struct AnimationOperation_t; // animation_operation.h
 
 // src: schema (work/schemas/client.dll.json CAnimationLayer, sizeof 176, 15 fields)
 class CAnimationLayer {
@@ -49,13 +50,18 @@ public:
     void animationLayerOrderChanged(C_BaseEntity* pEntity, const int32_t* pNewValue);    // src: client.dll:0x5e0290 guess: parameter names
     void animationLayerCycleReset();                                                     // src: client.dll:0x5e01b0
 
+    // The layer as one operation; its weight follows the fade in and fade out of the sequence. guess: name
+    void GetOperation(AnimationOperation_t* pOperation) const; // src: client.dll:0x5e0b50
+    static const int ANIM_LAYER_FIXED_WEIGHT = 0x80; // guess: name; client.dll:0x5e0b82 skips the fades when it is set
+    bool IsWeightFixed() const { return (m_nFlags & ANIM_LAYER_FIXED_WEIGHT) != 0; } // guess: name
+
     void* m_pVtable;              // +0x00
     void* m_pOwner;               // +0x08
     void* m_pChainer;             // +0x10
     CNetworkedSequenceOperation m_op; // +0x18
     int32_t m_nOrder;             // +0x58 (prediction map, 0x5dfc70)
     CNetworkedQuantizedFloat m_flPlaybackRate; // +0x60
-    uint32_t m_bLooping;          // +0x78 (offset 120, span 4)
+    bool m_bLooping;              // +0x78 (one byte is compared, client.dll:0x5e0b8d)
     int32_t m_nNewSequenceParity; // +0x7c (offset 124, span 4)
     int32_t m_nFlags;             // +0x80 (offset 128, span 4)
     uint32_t m_bSequenceFinished; // +0x84 (offset 132, span 4)
