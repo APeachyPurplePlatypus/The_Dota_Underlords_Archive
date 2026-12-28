@@ -35933,6 +35933,12 @@
   "29782d2d1ff0229c": [
     "work/src/server.dll/0x35c240_CDAC_Ability_Anessix_MartyrsBoon_OnSpawn.cpp"
   ],
+  "29807d42dd8d5881": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/mathlib_vmatrix.h",
+    "work/src/server.dll/0xb90c70_mathlib_matrix_inverse.cpp"
+  ],
   "298a53b4f91689de": [
     "work/include/source2/client_entities.h",
     "work/include/source2/entity_common.h",
@@ -37590,6 +37596,13 @@
     "work/include/source2/variant.h",
     "work/include/source2/vscript/hscript.h",
     "work/src/server.dll/0x3d4200_CPostProcessingVolume_Activate.cpp"
+  ],
+  "2bbb911e0f7c082d": [
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utllinkedlist.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstablehashtable.h",
+    "work/src/server.dll/0xb9d1a0_CUtlHashtable_uint32_Find.cpp"
   ],
   "2bc1559c2fda6283": [
     "work/src/host.dll/0x1114b0_protobuf_gcsdk_gcmessages_AddDescriptorsImpl.cpp",
@@ -65164,6 +65177,11 @@
     "work/include/source2/tier1/utlvector.h",
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x21c590_DACTalentBrowserChangeRound_MakeEvent.cpp"
+  ],
+  "4cb653776f4fd496": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/src/server.dll/0xb8dfd0_mathlib_quat_vectors.cpp"
   ],
   "4cc000b1c9eff3ca": [
     "work/src/client.dll/0xb33270_panorama_AppendStylePercent.cpp",
@@ -101879,6 +101897,13 @@
     "work/include/source2/tier1_containers.h",
     "work/src/server.dll/0x962ff0_CSceneManagerFactory_Create.cpp"
   ],
+  "779ffc46298a7eb0": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector_inlines.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/mathlib_vector_inlines.h",
+    "work/src/server.dll/0xb91e20_GjkSimplex_GetWitnessPoints.cpp"
+  ],
   "77ac2088d79e4b53": [
     "work/include/source2/tier0_memalloc.h",
     "work/include/source2/tier0_memalloc_iface.h",
@@ -135509,6 +135534,12 @@
     "work/include/source2/vscript/hscript.h",
     "work/src/server.dll/0x96f1b0_CBaseTrigger.cpp"
   ],
+  "9d7f4076f3deeab2": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector_inlines.h",
+    "work/include/source2/mathlib_types.h",
+    "work/src/server.dll/0xb89fa0_CalcDistanceToLineSegment.cpp"
+  ],
   "9d8b148acc47891d": [
     "work/include/source2/client_entities.h",
     "work/include/source2/entity_common.h",
@@ -139570,6 +139601,12 @@
     "work/include/source2/tier1/utlstring.h",
     "work/include/source2/tier1/utlvector.h",
     "work/src/tus/server_dac_servercore_wave7.cpp"
+  ],
+  "a160769e523e1ff4": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector_inlines.h",
+    "work/include/source2/mathlib_types.h",
+    "work/src/server.dll/0xb89eb0_CalcDistanceToLineSegment2D.cpp"
   ],
   "a17285df95d16d6b": [
     "work/src/client.dll/0x5e6b70_ConditionalCall_FUN_5e6a50.cpp"
@@ -202288,6 +202325,13 @@
     "work/include/source2/variant.h",
     "work/src/server.dll/0x927fd0_CPhysicsProp_GetBreakConditions.cpp"
   ],
+  "e66098da9a518d5d": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector4d.h",
+    "work/include/source2/mathlib/vector_inlines.h",
+    "work/include/source2/mathlib_types.h",
+    "work/src/server.dll/0xb91b60_mathlib_barycentric.cpp"
+  ],
   "e66329f68314d9de": [
     "work/src/server.dll/0x260cf0_CDAC_Modifier_GlovesOfHaste.cpp"
   ],
@@ -222268,6 +222312,11 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/unknown_field_set.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
+  ],
+  "fb1d8683cda1dec6": [
+    "work/include/source2/mathlib/transform_simd.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/src/server.dll/0xb8fa10_TransformLerp.cpp"
   ],
   "fb293db467c362a4": [
     "work/include/source2/mathlib/vector.h",
