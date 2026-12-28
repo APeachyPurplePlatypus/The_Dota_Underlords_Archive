@@ -309,6 +309,7 @@ public:
     int AddListener(IGameEventListener2* listener, CGameEventDescriptor* descriptor, int nListenerType); // src: server.dll:0x74d0b0
     CGameEventDescriptor* GetEventDescriptor(const char* name, int* pCookie);            // src: server.dll:0x74d900, client.dll:0x70bf80 (287B)
     void DebugMsg(IGameEvent* event);                                                    // src: server.dll:0x74ba10, client.dll:0x70a090 (315B)
+    void DebugMsg(IGameEvent* event, class CUtlString& out);                             // src: server.dll:0x74bb50, client.dll:0x70a1d0 (488B x2, 7ch); guess: name
 
     CGameEventDescriptorVector m_GameEvents;             // +0x08 src: gameeventmanager.cpp
     CUtlVectorMemAlloc<CGameEventCallback*> m_Listeners; // +0x20 src: gameeventmanager.cpp

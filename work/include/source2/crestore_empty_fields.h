@@ -9,15 +9,21 @@
 #include <stdint.h>
 
 #include "source2/crestore_g11.h"
+#include "source2/mathlib_types.h"
+#include "source2/tier1/utlhashtable.h"
+#include "source2/tier1/utlstring.h"
 
 extern "C" __declspec(dllimport) void Warning(const char* pMsg, ...);
+extern "C" __declspec(dllimport) void Msg(const char* pMsg, ...);
 extern int32_t RestoreFieldTypeSize(uint8_t nFieldType);
 
 struct EmptyFieldDesc_t;
 
 struct EmptyDatamap_t {
-    EmptyFieldDesc_t* m_pDataDesc;
-    int32_t m_nDataNumFields;
+    EmptyFieldDesc_t* m_pDataDesc;  // +0x00
+    int32_t m_nDataNumFields;       // +0x08
+    const char* m_pszClassName;     // +0x10
+    EmptyDatamap_t* m_pBaseMap;     // +0x18
 };
 
 struct EmptyFieldInfo_t {
@@ -157,6 +163,43 @@ public:
     virtual bool IsGameRestore();                                                                      // slot 66 (+0x210)
     virtual void EmptyFieldsClient(void* pBaseData, EmptyFieldDesc_t* pFields, int32_t fieldCount);    // server/client variant hook
 };
+
+class CResourceNameTable;
+
+// src: server.dll:0xa57b21..0xa57b5a (0x10 B entry: classname, saveentityindex, restoreentityindex); guess: name
+struct SaveRestoreLookupEntry_t {
+    CUtlString m_sClassName;          // +0x00
+    int32_t m_nSaveEntityIndex;       // +0x08
+    int32_t m_nRestoreEntityIndex;    // +0x0c
+};
+static_assert(sizeof(SaveRestoreLookupEntry_t) == 0x10, "SaveRestoreLookupEntry_t size");
+
+// Landmark transform / CRestoreLookupTable payload at CGameSaveRestoreInfo::m_pFieldCache (+0x358);
+// src: server.dll:0x7280e8..0x728178 (ctor, sizeof 0xa8), 0xa57910..0xa57b8f (table rebuild),
+//      0x72bc8f..0x72bced (landmark assignment); guess: name
+struct SaveRestoreLandmarkTransform_t {
+    CUtlVector<SaveRestoreLookupEntry_t> m_vecEntries;     // +0x00 (0x18 B)
+    CUtlHashtable<int32_t, int32_t> m_SaveToRestoreMap;    // +0x18 (0x20 B, m_nMinSize=0x20 at +0x2c, m_bSizeLocked at +0x30)
+    CUtlString m_sLandmarkName;                            // +0x38 (0x08 B)
+    matrix3x4_t m_matLandmarkToWorld;                      // +0x40 (0x30 B)
+    matrix3x4_t m_matWorldToLandmark;                      // +0x70 (0x30 B)
+    bool m_bHasLandmark;                                   // +0xa0 (0x01 B)
+};
+static_assert(offsetof(SaveRestoreLandmarkTransform_t, m_SaveToRestoreMap) == 0x18, "m_SaveToRestoreMap");
+static_assert(offsetof(SaveRestoreLandmarkTransform_t, m_sLandmarkName) == 0x38, "m_sLandmarkName");
+static_assert(offsetof(SaveRestoreLandmarkTransform_t, m_matLandmarkToWorld) == 0x40, "m_matLandmarkToWorld");
+static_assert(offsetof(SaveRestoreLandmarkTransform_t, m_matWorldToLandmark) == 0x70, "m_matWorldToLandmark");
+static_assert(offsetof(SaveRestoreLandmarkTransform_t, m_bHasLandmark) == 0xa0, "m_bHasLandmark");
+static_assert(sizeof(SaveRestoreLandmarkTransform_t) == 0xa8, "SaveRestoreLandmarkTransform_t size");
+
+extern void AngleMatrix(const QAngle& angles, const Vector& position, matrix3x4_t& matrix); // src: server.dll:0xb889b0
+extern void QuaternionMatrix(const Quaternion& q, const Vector& pos, matrix3x4_t& matrix); // src: server.dll:0xb8da10
+extern void ConcatTransforms(const matrix3x4_t& in1, const matrix3x4_t& in2, matrix3x4_t& out); // src: server.dll:0xb8ad30
+extern void MatrixQuaternion(const matrix3x4_t& mat, Quaternion& q); // src: server.dll:0xb8cdc0
+extern void MatrixAngles(const matrix3x4_t& matrix, QAngle& angles); // src: server.dll:0xb8c030
+extern const char* ResourceNameTable_GetString(const CResourceNameTable* pTable, int32_t nIndex); // src: server.dll:0xbd0a40; guess: name
+extern Vector vec3_invalid; // src: server.dll:0x1134bf0
+extern const QAngle vec3_angle; // src: server.dll:0x12557b0
 
 // MI mirrors CRestore (CRestoreHeaderReader 0x40 B + secondary interface at +0x40).
 class CRestoreEmptyFields : public CRestoreHeaderReader, public IRestoreEmptyFields {
