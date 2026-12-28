@@ -48738,6 +48738,18 @@
     "work/include/source2/client_fake_spawn_group.h",
     "work/src/client.dll/0x2c7900_CFakeSpawnGroup.cpp"
   ],
+  "3847df63b47aa41f": [
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/kv3.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlbuffer_inlines.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/tus/kv3_binary_v1_unserializer.cpp"
+  ],
   "38534ae813549bc0": [
     "work/include/source2/client_dac_input.h",
     "work/include/source2/tier1/utlstring.h",
@@ -99770,6 +99782,16 @@
     "work/include/source2/tier0_memalloc_iface.h",
     "work/src/tus/client_base_combat_character_dtor_r31.cpp"
   ],
+  "75161127de2c26b3": [
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/kv3.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/tus/kv3_stringpool_add.cpp"
+  ],
   "752638e61e7d7695": [
     "work/include/source2/client_entities.h",
     "work/include/source2/entity_common.h",
@@ -124629,6 +124651,18 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/unknown_field_set.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
+  ],
+  "903fab2d2a9922b9": [
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/kv3.h",
+    "work/include/source2/tier1/kv3_context.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/tus/kv3_table_and_value.cpp"
   ],
   "9042f6fe857b97a1": [
     "work/include/source2/appframework/iappsystem.h",
