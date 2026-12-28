@@ -72,6 +72,13 @@ public:
     bool Contains2D(const Vector& pos, float flTol) const; // src: server.dll:0xbb4880
     float GetZ(float x, float y) const;                    // src: server.dll:0xbb3d60
 
+    float GetMaxVertexDistance() const;                    // src: server.dll:0xbb1520 (430 B, 4 chunks); guess: name
+    float GetDistSqrToPoint(const Vector& pos) const;      // src: server.dll:0xbb1a50 (507 B, 3 chunks); guess: name
+    void ComputeCenter();                                  // src: server.dll:0xbb1c50 (840 B, 3 chunks); guess: name
+    int GetClosestCorner2D(const Vector2D& pos) const;     // src: server.dll:0xbb24b0 (572 B, 3 chunks); guess: name
+    float GetMaxCornerDist2DSqr(const Vector& pos) const;  // src: server.dll:0xbb3450 (379 B, 1 chunk); guess: name
+    bool Contains2DWithHullMask(const Vector& pos, const uint8_t* pMask, float flTol) const; // src: server.dll:0xbb49e0 (368 B, 1 chunk); guess: name
+
     bool IsPointInside(const Vector& pos) const;           // src: server.dll:0xbb23a0 (85 B)
     bool ContainsPoly(const CNavPoly* pOther) const;       // src: server.dll:0xbb2400 (161 B)
     void ProjectPoint(const void* pIn, bool bFlag, void* pOut) const; // src: server.dll:0xbb43c0 (50 B)
@@ -351,18 +358,32 @@ private:
 };
 static_assert(sizeof(NavMeshSpatialGrid_t) == 0x30, "NavMeshSpatialGrid_t size");
 
-// src: server.dll:0xba6b30, 0xba9360 (area ID hashtable at CNavMesh+0xd0: m_pEntries@0xd0, m_nTableSize@0xd8, m_nUsed@0xe0)
+// src: server.dll:0xba6130 (ctor), 0xba6b30, 0xba9360 (area ID CUtlHashtable at CNavMesh+0xd0..+0xf0, sizeof == 0x20:
+//      m_pEntries@0x00, m_nTableSize@0x08, m_nHashMask@0x0c, m_nUsedCount@0x10, m_nMinSize@0x14=0x20, m_bAllowDupes@0x18)
 struct NavMeshAreaHashTable_t {
     void* m_pEntries;
     int m_nTableSize;
     int m_nHashMask;
     int m_nUsedCount;
-    int m_nFreeHead;
-    void* m_pBucketMemory;
-    int m_nBucketAlloc;
-    int m_nBucketGrow;
+    int m_nMinSize;
+    bool m_bAllowDupes;
 };
-static_assert(sizeof(NavMeshAreaHashTable_t) == 0x28, "NavMeshAreaHashTable_t size");
+static_assert(sizeof(NavMeshAreaHashTable_t) == 0x20, "NavMeshAreaHashTable_t size");
+
+// src: server.dll:0xbbf110 (place name slice passed from CNavMesh+0x80 into PlaceDirectory::Save); guess: name
+struct NavPlaceNames_t {
+    const char** m_ppNames; // +0x00
+    uint32_t m_nCount;      // +0x08
+};
+
+// src: server.dll:0xbbf110 (459 B, 5 chunks); public Source SDK nav_mesh.h PlaceDirectory
+class PlaceDirectory {
+public:
+    void Save(const NavPlaceNames_t* pPlaces, CUtlBuffer& fileBuffer) const;
+
+    CUtlVector<int> m_directory; // +0x00
+    bool m_hasUnnamedAreas;      // +0x18
+};
 
 // A set of areas without duplicates. src: public Source SDK 2013 nav_mesh.h NavAreaVector; guess: class name
 // guess: name. The vector is a member and not the base: with a base the loop of server.dll:0x9dcf80 and 0x9dfda0 has one counter less.
@@ -450,7 +471,11 @@ public:
     uint32_t m_nReserved8c;                  // +0x8c
     uint64_t m_aReserved90[2];               // +0x90..+0xa0
     NavMeshSpatialGrid_t m_SpatialGrid;      // +0xa0..+0xd0
-    NavMeshAreaHashTable_t m_AreaHashTable;  // +0xd0..+0xf8
+    NavMeshAreaHashTable_t m_AreaHashTable;  // +0xd0..+0xf0
+    bool m_isLoaded;                         // +0xf0 SDK name (cleared in CNavMesh ctor/Reset 0xba63b8, 0xbabd05)
+    bool m_isAnalyzed;                       // +0xf1 SDK name (1 in ctor/Reset, cleared by ClearAnalyzed 0xbac1e0, tested in Save 0xbc4a7d)
+    mutable bool m_bNavFileWritable;         // +0xf2 (0 in ctor/Reset, cached to 1 in IsNavFileWritable 0xbc5080); guess: name
+    uint32_t m_nReservedF4;                  // +0xf4 (0 in ctor 0xba6207)
     int m_nLadderCount;                      // +0xf8
     int m_nLadderReserve;                    // +0xfc
     CNavLadder** m_ppLadders;                // +0x100
@@ -463,6 +488,9 @@ static_assert(offsetof(CNavMesh, m_generationParams) == 0x128, "CNavMesh::m_gene
 static_assert(sizeof(CNavMesh) == 0x1b8, "CNavMesh size");
 static_assert(offsetof(CNavMesh, m_pPlaceProvider) == 0x40, "CNavMesh::m_pPlaceProvider offset");
 static_assert(offsetof(CNavMesh, m_selectedSet) == 0x68, "CNavMesh::m_selectedSet offset");
+static_assert(offsetof(CNavMesh, m_isLoaded) == 0xf0, "CNavMesh::m_isLoaded offset");
+static_assert(offsetof(CNavMesh, m_isAnalyzed) == 0xf1, "CNavMesh::m_isAnalyzed offset");
+static_assert(offsetof(CNavMesh, m_bNavFileWritable) == 0xf2, "CNavMesh::m_bNavFileWritable offset");
 static_assert(offsetof(CNavMesh, m_nLadderCount) == 0xf8, "CNavMesh::m_nLadderCount offset");
 static_assert(offsetof(CNavMesh, m_ppLadders) == 0x100, "CNavMesh::m_ppLadders offset");
 

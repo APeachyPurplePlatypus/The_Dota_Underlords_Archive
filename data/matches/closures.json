@@ -74134,6 +74134,20 @@
     "work/include/source2/tier0_memalloc_iface.h",
     "work/src/client.dll/0x885b80_CStrAutoEncode_PopulateUTF32.cpp"
   ],
+  "553a925e09f3334c": [
+    "work/include/source2/appframework/iappsystem.h",
+    "work/include/source2/appsysteminfo.h",
+    "work/include/source2/filesystem.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector_inlines.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_poly_geometry.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/tus/navlib_poly_tri_queries.cpp"
+  ],
   "553ec5669864c036": [
     "work/include/source2/tier0_memalloc_iface.h",
     "work/include/source2/tier1/utlmemory.h",
@@ -74305,6 +74319,16 @@
     "work/include/source2/tier1/utlmemory.h",
     "work/include/source2/tier1/utlvector.h",
     "work/src/tus/server_entity_dtors_wave33.cpp"
+  ],
+  "555d1e231d1e288b": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0/basetypes.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/tus/navlib_poly_queries.cpp"
   ],
   "55857894f82a11c7": [
     "work/include/source2/server_dac_gm_classic.h",
@@ -96730,6 +96754,17 @@
     "work/include/source2/tier1/utlmemory.h",
     "work/include/source2/tier1/utlvector.h",
     "work/src/server.dll/0x2cdb70_CDAC_Pathfinder_Dtor.cpp"
+  ],
+  "711eff9143bd96e8": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector_inlines.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0/basetypes.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/tus/navlib_poly_geometry.cpp"
   ],
   "71260faa8e4d7b42": [
     "work/include/source2/client_command_args.h",
@@ -135645,6 +135680,21 @@
     "work/include/source2/tier1_containers.h",
     "work/include/source2/variant.h",
     "work/src/server.dll/0x354990_CDAC_Item_AnessixsGift.cpp"
+  ],
+  "9ce709c2edf4b4b5": [
+    "work/include/source2/appframework/iappsystem.h",
+    "work/include/source2/appsysteminfo.h",
+    "work/include/source2/filesystem.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_poly_geometry.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/tus/navlib_mesh_io.cpp"
   ],
   "9ce8fab546a7a179": [
     "work/include/source2/tier0_memalloc.h",
