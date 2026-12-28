@@ -13,6 +13,7 @@ class CActivityToSequenceMapping {
 public:
     // A tuple of a sequence and its weight, sorted by activity
     struct SequenceTuple {
+        SequenceTuple() : seqnum(-1) {} // src: server.dll:0xba1a40 (new SequenceTuple[total] fills seqnum with -1)
         HSequence seqnum;
         int weight;
     };
