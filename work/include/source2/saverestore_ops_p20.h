@@ -87,6 +87,8 @@ struct CAttributeDict {
         m_pNext = nullptr;
     }
 
+    int GetIntValue(uint32_t nKey, int nDefaultValue, bool* pbMissing); // src: server.dll:0x435f10, client.dll:0x5ddf50; guess: name
+
     CAttributeDict* m_pNext;  // +0x00 guess: name; searched when this one lacks the key (client.dll:0x5de0a0)
     CAttributeDictList m_List; // +0x08
     uint64_t m_nTailState;    // +0x30
