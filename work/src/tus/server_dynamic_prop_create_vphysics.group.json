@@ -1,0 +1,45 @@
+{
+  "src": "work/src/tus/server_dynamic_prop_create_vphysics.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x71a070",
+      "size": 306,
+      "cat": "game",
+      "sym": "?CreateVPhysics@CDynamicProp@@UEAA_NXZ"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x3dfcf0",
+      "size": 314,
+      "cat": "game",
+      "sym": "??4VPhysicsCollisionAttribute_t@@QEAAAEAU0@AEBU0@@Z"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x973e20",
+      "size": 191,
+      "cat": "game",
+      "sym": "?Spawn@CScriptTriggerMultipleOps@@QEAAXPEAVCEntityKeyValues@@@Z"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x9745f0",
+      "size": 179,
+      "cat": "game",
+      "sym": "?Spawn@CScriptTriggerOnceOps@@QEAAXPEAVCEntityKeyValues@@@Z"
+    }
+  ],
+  "neighbours": [
+    {
+      "module": "server.dll",
+      "rva": "0x804110",
+      "size": 942,
+      "sym": "?Server_CollisionSetSolidBounds@@YAXPEAUCCollisionProperty@@PEAVCEntityKeyValues@@HAEBVVector@@2@Z",
+      "cause": "Our 0x804110 keeps the address of the collision attribute in a register (lea r15, [collision + 0x10]) where the shipped body forms it at each use, so one more register is saved and the names of the others move."
+    }
+  ]
+}
