@@ -7,8 +7,35 @@
 #include <stdint.h>
 
 #include "client_entities.h"
+#include "tier1/utlvector.h"
 
 class ISchemaSystemTypeScope;
+
+// The enumerations of the schema, client.dll
+enum ValueRemapperInputType_t {
+    InputType_PlayerShootPosition = 0,
+    InputType_PlayerShootPositionAroundAxis = 1,
+};
+enum ValueRemapperMomentumType_t {
+    MomentumType_None = 0,
+    MomentumType_Friction = 1,
+    MomentumType_SpringTowardSnapValue = 2,
+    MomentumType_SpringAwayFromSnapValue = 3,
+};
+enum ValueRemapperHapticsType_t {
+    HaticsType_Default = 0, // the spelling of the schema
+    HaticsType_None = 1,
+};
+enum ValueRemapperRatchetType_t {
+    RatchetType_Absolute = 0,
+    RatchetType_EachEngage = 1,
+};
+enum ValueRemapperOutputType_t {
+    OutputType_AnimationCycle = 0,
+    OutputType_RotationX = 1,
+    OutputType_RotationY = 2,
+    OutputType_RotationZ = 3,
+};
 
 struct CValueRemapperGlobalVars {
     uint8_t m_Opaque00[0x0c];          // +0x00..+0x0c // RULE-EXCEPTION: filler-member, opaque CGlobalVarsBase prefix before frametime (+0x0c)
@@ -53,7 +80,7 @@ public:
     uint8_t m_nAlign4F5[3];            // +0x04f5..+0x04f8
     int32_t m_nOutputType;             // +0x04f8 (1272)
     uint32_t m_nAlign4FC;              // +0x04fc
-    CUtlVectorRaw m_hOutputEntities;   // +0x0500 (1280, 24 B)
+    CUtlVector<CHandle<C_BaseEntity> > m_hOutputEntities; // +0x0500 (1280, 24 B)
     int32_t m_nHapticsType;            // +0x0518 (1304)
     int32_t m_nMomentumType;           // +0x051c (1308)
     float m_flMomentumModifier;        // +0x0520 (1312)
@@ -71,8 +98,14 @@ public:
     Vector m_vecPreviousTestPoint;     // +0x0548 (1352)
     uint32_t m_nAlign554;              // +0x0554
 
+    // guess: the three names. The point a hand uses, the hand nearest to the line (-1: none), and the value of a point on the line or
+    // around the axis
+    bool GetHandTestPoint(C_BasePlayer* pPlayer, int nHand, Vector* pTestPoint); // src: client.dll:0x8794e0
+    int FindClosestHand(C_BasePlayer* pPlayer, Vector* pTestPoint);              // src: client.dll:0x879600
+    bool GetValueOfTestPoint(const Vector& vecTestPoint, float* pflValue);       // src: client.dll:0x8798e0
     bool UpdateRemapValue(float flFrameTime); // src: client.dll:0x87a300
     void UpdateMomentum(float flFrameTime);   // src: client.dll:0x87a900
+    void UpdateOutputs(float flValue);        // src: client.dll:0x87ad10 guess: name
 
     void OnDataChanged(int32_t nUpdateType);  // src: client.dll:0x8792f0
     void ClientThink() override;              // src: client.dll:0x8793d0
