@@ -3,13 +3,13 @@
 <rect width="1080" height="540" rx="20" fill="#101923"/>
 <g font-family="Segoe UI,Arial,sans-serif" fill="#f5f7fa">
 <text x="30" y="42" font-size="17" font-weight="700" fill="#b4c5d6" text-anchor="start">FUNCTIONS MATCHED</text>
-<text x="30" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">74.35%</text>
-<text x="30" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">109,825 / 147,704</text>
+<text x="30" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">74.36%</text>
+<text x="30" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">109,828 / 147,704</text>
 <text x="555" y="42" font-size="17" font-weight="700" fill="#b4c5d6" text-anchor="start">CODE BYTES MATCHED</text>
 <text x="555" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">62.08%</text>
-<text x="555" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">17,111,795 / 27,563,844</text>
+<text x="555" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">17,112,505 / 27,563,844</text>
 <text x="30" y="200" font-size="24" font-weight="700" fill="#f5f7fa" text-anchor="start">client.dll</text>
-<text x="1050" y="200" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">49,033 / 68,732   ·   71.34%</text>
+<text x="1050" y="200" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">49,036 / 68,732   ·   71.34%</text>
 <rect x="30" y="215" width="13" height="28" rx="2" fill="#4deeb9"/>
 <rect x="46" y="215" width="13" height="28" rx="2" fill="#4cecb8"/>
 <rect x="62" y="215" width="13" height="28" rx="2" fill="#4dedb9"/>
@@ -18,7 +18,7 @@
 <rect x="110" y="215" width="13" height="28" rx="2" fill="#3fa28b"/>
 <rect x="126" y="215" width="13" height="28" rx="2" fill="#3a8c7e"/>
 <rect x="142" y="215" width="13" height="28" rx="2" fill="#42b697"/>
-<rect x="158" y="215" width="13" height="28" rx="2" fill="#3d9b87"/>
+<rect x="158" y="215" width="13" height="28" rx="2" fill="#3d9c88"/>
 <rect x="174" y="215" width="13" height="28" rx="2" fill="#3d9c88"/>
 <rect x="190" y="215" width="13" height="28" rx="2" fill="#3fa48d"/>
 <rect x="206" y="215" width="13" height="28" rx="2" fill="#3c9181"/>
