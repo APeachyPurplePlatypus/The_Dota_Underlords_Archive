@@ -1,0 +1,24 @@
+{
+ "src": "work/src/client.dll/0x0f39d0_CMagnifingScrollList_OnVisibleRectChanged.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0xf39d0",
+   "size": 409,
+   "cat": "game",
+   "sym": "?OnVisibleRectChanged@CMagnifingScrollList@panorama@@UEAAXAEBUPanelRect_t@2@@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "client.dll",
+   "rva": "0xf3bb0",
+   "size": 958,
+   "sym": "?GetVisibleRange@CMagnifingScrollList@panorama@@QEAAXAEBUPanelRect_t@2@MMPEAH1@Z",
+   "cause": "Ours is 986 B: the shipped code divides twice by the scale, ours multiplies by one reciprocal; the distance test in the loop differs. Control: with it only declared the caller passes the width and the height and differs."
+  }
+ ]
+}
