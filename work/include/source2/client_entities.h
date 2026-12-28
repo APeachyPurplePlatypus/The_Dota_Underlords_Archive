@@ -383,7 +383,8 @@ public:
     // pointers one by one, so the tail holds members of its own.
     CGameSceneNode* m_pNextSibling; // +0x0058, server.dll:0x75b310
     void* m_pAlignedData;           // +0x0060, src: guess - tagged allocation released by the destructor
-    uint8_t m_Unk0068[16];          // +0x0068 // RULE-EXCEPTION: filler-member, no schema field and no reader found
+    uint8_t m_Unk0068[8];           // +0x0068 // RULE-EXCEPTION: filler-member, no schema field and no reader found
+    void* m_pInterpState;           // +0x0070 guess: name (passed to EvalInterpolatedNodeTransform in client.dll:0x764dd0)
     CGameSceneNodeHandle m_hParent; // +0x0078
     CNetworkOriginCellCoordQuantizedVector m_vecOrigin; // +0x0088 (104 B)
     uint64_t m_vecOriginState; // +0x00f0 (schema m_vecOrigin span 112 B)
@@ -407,6 +408,7 @@ public:
     uint8_t m_vRenderOrigin[16]; // +0x0150
 };
 static_assert(offsetof(CGameSceneNode, m_pAlignedData) == 0x60, "CGameSceneNode allocation offset");
+static_assert(offsetof(CGameSceneNode, m_pInterpState) == 0x70, "CGameSceneNode::m_pInterpState offset");
 static_assert(offsetof(CGameSceneNode, m_pOwner) == 0x40, "CGameSceneNode::m_pOwner offset");
 static_assert(sizeof(CGameSceneNode) == 0x160, "CGameSceneNode size");
 
