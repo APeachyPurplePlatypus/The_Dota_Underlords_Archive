@@ -11,6 +11,7 @@
 #include <math.h>
 
 #include "server_entities.h"
+#include "entity_io.h"
 
 extern "C" {
 __declspec(dllimport) void Warning(const char* pMsg, ...);
@@ -27,8 +28,14 @@ class CPointAngularVelocitySensor : public CBaseEntity {
 public:
     void Spawn(CEntityKeyValues* pKV); // server.dll:0x912850 (268 B)
     void Activate(int nActivateType);  // server.dll:0x912960 (348 B, slot 9)
+    void Think() override;             // slot 123, server.dll:0x913350 (652 B)
+    void InputTest(inputdata_t& inputdata);             // server.dll:0x913840 (197 B)
+    void InputTestWithInterval(inputdata_t& inputdata); // server.dll:0x9135e0 (596 B)
 
     float SampleAngularVelocity(CBaseEntity* pEntity); // server.dll:0x913010 (827 B), Source SDK name
+    int CompareToThreshold(CBaseEntity* pEntity, float flThreshold, bool bFireVelocityOutput); // expanded in the three callers
+    void FireCompareOutput(int nCompareResult, CEntityInstance* pActivator); // server.dll:0x913910 (317 B)
+    void DrawDebugLines();                                                   // server.dll:0x912ac0
 
     CBaseHandle m_hTargetEntity;          // +0x440
     float m_flThreshold;                  // +0x444
@@ -41,7 +48,7 @@ public:
     Vector m_vecAxis;                     // +0x468..+0x474
     bool m_bUseHelper;                    // +0x474
     uint8_t m_nAlign475[3];               // +0x475..+0x478
-    CEntityOutput m_AngularVelocity;      // +0x478..+0x4a0
+    CEntityOutputTemplate<float> m_AngularVelocity; // +0x478..+0x4a0
     CEntityOutput m_OnLessThan;           // +0x4a0..+0x4c8
     CEntityOutput m_OnLessThanOrEqualTo;  // +0x4c8..+0x4f0
     CEntityOutput m_OnGreaterThan;        // +0x4f0..+0x518
@@ -54,3 +61,40 @@ static_assert(offsetof(CPointAngularVelocitySensor, m_lastOrientation) == 0x45c,
 static_assert(offsetof(CPointAngularVelocitySensor, m_AngularVelocity) == 0x478, "CPointAngularVelocitySensor::m_AngularVelocity");
 static_assert(offsetof(CPointAngularVelocitySensor, m_OnEqualTo) == 0x540, "CPointAngularVelocitySensor::m_OnEqualTo");
 static_assert(sizeof(CPointAngularVelocitySensor) == 0x568, "CPointAngularVelocitySensor size");
+
+extern ConVar g_debug_angularsensor; // src: server.dll:0x128aa00 (str "g_debug_angularsensor")
+
+// The value m_nLastFireResult has before anything was fired.
+#define AVELOCITY_SENSOR_NO_LAST_RESULT -2
+
+//-----------------------------------------------------------------------------
+// Compares the given entity's angular velocity to the threshold velocity.
+// Returns -1 if less than, 0 if equal to, or 1 if greater than the threshold.
+//-----------------------------------------------------------------------------
+inline int CPointAngularVelocitySensor::CompareToThreshold(CBaseEntity* pEntity, float flThreshold, bool bFireVelocityOutput)
+{
+    if (pEntity == nullptr) {
+        return 0;
+    }
+
+    float flAngVelocity = SampleAngularVelocity(pEntity);
+
+    if (g_debug_angularsensor.GetBool()) {
+        DrawDebugLines();
+    }
+
+    if (bFireVelocityOutput && (flAngVelocity != m_flLastAngVelocity)) {
+        m_AngularVelocity.Set(flAngVelocity, pEntity, this);
+        m_flLastAngVelocity = flAngVelocity;
+    }
+
+    if (flAngVelocity > flThreshold) {
+        return 1;
+    }
+
+    if (flAngVelocity == flThreshold) {
+        return 0;
+    }
+
+    return -1;
+}

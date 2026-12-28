@@ -6,6 +6,7 @@
 #include <stdint.h>
 
 #include "gameeventlistener.h"
+#include "gcsdk_shared_object_cache.h"
 #include "gcsdk_shared_object_listener.h"
 #include "panorama/panelptr.h"
 #include "steam_callback.h"
@@ -31,6 +32,14 @@ public:
     CDACDialogVariableHandlers();           // expanded in client.dll:0xe5780
     ~CDACDialogVariableHandlers() override; // src: client.dll:0xe5960
     void RegisterHandlers();                // src: client.dll:0xe5b70; guess: name
+
+    // src: vtables client.dll:0xd12d38 (slot 1) and 0xd12d08 (slots 0 to 4): all but SOUpdated are the empty body client.dll:0x74100
+    void FireGameEvent(IGameEvent* pEvent) override {}
+    void SOCreated(GCSDK::CSOID owner, const GCSDK::CSharedObject* pObject, int32_t eEvent) override {}
+    void SOUpdated(GCSDK::CSOID owner, const GCSDK::CSharedObject* pObject, int32_t eEvent) override; // src: client.dll:0xe6600
+    void SODestroyed(GCSDK::CSOID owner, const GCSDK::CSharedObject* pObject, int32_t eEvent) override {}
+    void SOCacheSubscribed(GCSDK::CSOID owner, int32_t eEvent) override {}
+    void SOCacheUnsubscribed(GCSDK::CSOID owner, int32_t eEvent) override {}
 
     void OnPersonaStateChange(PersonaStateChange_t* pParam); // src: client.dll:0xe69c0; guess: name
 
@@ -64,6 +73,7 @@ private:
 static_assert(sizeof(CRotatingTextBuffer) == 0x804, "CRotatingTextBuffer size");
 
 // guess: every function name
+CDACDialogVariableHandlers& GetDACDialogVariableHandlers(); // src: client.dll:0xe5780
 void AddDialogVariablePanel(DialogVariablePanelVector_t& vecPanels, panorama::IUIPanel* pPanel, const char* pszVariable); // src: client.dll:0xe7430
 const char* FormatItemPrice(uint32_t unAmount);                                                                          // src: client.dll:0xe6160
 

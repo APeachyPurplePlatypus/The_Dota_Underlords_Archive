@@ -16,7 +16,9 @@
 #include <intrin.h>
 #include <stdint.h>
 
+#ifndef _PROCESSTHREADSAPI_H_ // <windows.h> before this header declares it with DWORD
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId(); // src: imp:KERNEL32.dll!GetCurrentThreadId
+#endif
 
 // src: public/tier0/threadtools.h:167 (#define ThreadMemoryBarrier() _ReadWriteBarrier())
 // RULE-EXCEPTION: pragma-steering, public/tier0/threadtools.h:167 ThreadMemoryBarrier()

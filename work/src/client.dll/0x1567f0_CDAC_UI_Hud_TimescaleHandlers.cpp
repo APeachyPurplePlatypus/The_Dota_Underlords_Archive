@@ -8,13 +8,13 @@
 bool CDAC_UI_Hud::FUN_001567f0(float flFactor) {
     ConVarRef host_timescale("host_timescale");
     host_timescale.SetValue(flFactor * host_timescale.GetFloat());
-    FUN_00154bd0();
+    UpdateTimescaleButtons();
     return true;
 }
 
 bool CDAC_UI_Hud::FUN_00156850() {
     ConVarRef host_timescale("host_timescale");
     host_timescale.SetValue(1.0f);
-    FUN_00154bd0();
+    UpdateTimescaleButtons();
     return true;
 }
