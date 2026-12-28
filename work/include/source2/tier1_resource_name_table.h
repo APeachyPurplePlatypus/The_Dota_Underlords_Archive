@@ -24,6 +24,9 @@ class CResourceSymbolTable {
 public:
     int GetNumStrings() const { return m_nStringsCount; }
     const char* String(const CResourceSymbol& id) const; // src: server.dll:0xbe9550
+    CResourceSymbol Find(const char* pString) const;     // src: server.dll:0xbe9410, client.dll:0xc04600
+    CResourceSymbol AddString(const char* pString);      // src: server.dll:0xbe8ef0, client.dll:0xc040e0
+    void RemoveAll();                                    // src: server.dll:0xbe94c0, client.dll:0xc046b0
 
     void* m_pHashBuckets;       // +0x00 src: server.dll:0xbe950e
     int m_nBucketCount;         // +0x08 src: server.dll:0xbe950b
@@ -55,7 +58,10 @@ static_assert(sizeof(CResourceSymbolTable) == 0x80, "CResourceSymbolTable size")
 struct CResourceBaseNameString {
     char* m_pString; // +0x00
 
+    CResourceBaseNameString() : m_pString(nullptr) {}
     const char* Get() const { return m_pString ? m_pString : ""; }
+    void Purge();                                         // src: server.dll:0xbdd1b0
+    CResourceBaseNameString& operator=(const char* pStr); // src: server.dll:0xbdc7b0, client.dll:0xbf6550
 };
 static_assert(sizeof(CResourceBaseNameString) == 0x08, "CResourceBaseNameString size");
 
@@ -153,6 +159,8 @@ public:
     explicit CLZSS(int nWindowSize = 4096) : m_nWindowSize(nWindowSize) {}
 
     unsigned char* Compress(const unsigned char* pInput, int inputlen, unsigned int* pOutputSize, bool bNoHeader = false);
+    unsigned int GetActualSize(const unsigned char* pInput); // src: server.dll:0xbfd8b0
+    unsigned int SafeUncompress(const unsigned char* pInput, unsigned char* pOutput, unsigned int unBufSize); // src: server.dll:0xbfd8d0
 
     void* m_pHashTable; // +0x00
     void* m_pHashLinks; // +0x08
@@ -163,7 +171,10 @@ static_assert(offsetof(CLZSS, m_nWindowSize) == 0x10, "CLZSS::m_nWindowSize offs
 // src: server.dll:0xbd0c80, client.dll:0xbf2710 (sizeof 0x198; embedded at CSaveRestoreData + 0x3b8)
 class CResourceNameTable {
 public:
-    void WriteToBitBuf(bf_write& outBuf); // src: server.dll:0xbd0c80, client.dll:0xbf2710 (1757B)
+    void WriteToBitBuf(bf_write& outBuf);        // src: server.dll:0xbd0c80, client.dll:0xbf2710 (1757B)
+    bool ReadFromBitBuf(class bf_read& inBuf);   // src: server.dll:0xbd1360, client.dll:0xbf2df0 (1916B)
+    int32_t AddResourceName(const char* pszName); // src: server.dll:0xbd06f0, client.dll:0xbf2180 (683B); guess: name
+    void InsertMultipleBefore(int elem, int num); // src: server.dll:0xbd0a60 (CUtlVector<ResourceNameTableEntry_t>::InsertMultipleBefore)
 
     int m_nEntryCount;                    // +0x00
     ResourceNameTableEntry_t* m_pEntries; // +0x08

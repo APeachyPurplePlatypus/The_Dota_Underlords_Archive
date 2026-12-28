@@ -257,6 +257,12 @@ void bf_write::WriteVarInt64( uint64_t data )
 	}
 }
 
+// ---- server.dll:0xbdeb40 (bf_read::SetOverflowFlag, inlined in bitbuf.cpp callers) ----
+void bf_read::SetOverflowFlag()
+{
+	m_bOverflow = true;
+}
+
 // ---- client.dll:0xc09260 (619 B, 5 chunks) ----
 // src: public SDK tier1/bitbuf.cpp bf_write::WriteBitsFromBuffer
 bool bf_write::WriteBitsFromBuffer( bf_read *pIn, int nBits )
