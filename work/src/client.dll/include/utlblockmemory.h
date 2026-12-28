@@ -25,6 +25,11 @@ public:
     }
 
     int BlockSize() const { return m_nIndexMask + 1; }
+    int NumAllocated() const { return m_nBlocks * BlockSize(); }
+    void Grow(int num = 1) { ChangeSize(m_nBlocks + num); }
+    T& operator[](I i) { return m_pMemory[i >> m_nIndexShift][i & static_cast<int>(m_nIndexMask)]; }
+    const T& operator[](I i) const { return m_pMemory[i >> m_nIndexShift][i & static_cast<int>(m_nIndexMask)]; }
+    void Purge() {}
 
     T** m_pMemory;      // +0x00
     int m_nBlocks;      // +0x08
