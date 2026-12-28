@@ -194,6 +194,7 @@ public:
 
     // guess: name. Makes the notification from a layout snippet, or returns null.
     panorama::CPanel2D* CreateNotification(const char* pszSnippet, uint32_t nNotificationID, bool bEvent); // src: client.dll:0x19a200
+    bool ShowsLocalPlayer() const; // src: client.dll:0x199760; guess: name
     void HideNotification(panorama::CPanel2D* pNotification); // src: client.dll:0x199f50 (class "Hiding"); guess: name
     void UpdateNotifications(); // src: client.dll:0x19ace0; guess: name
 
