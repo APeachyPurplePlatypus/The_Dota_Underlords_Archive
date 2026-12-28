@@ -191535,6 +191535,21 @@
     "work/include/source2/vscript/hscript.h",
     "work/src/tus/server_dac_ability_deleting_dtors.cpp"
   ],
+  "df63c4e9dac3255c": [
+    "work/include/source2/gameevent_analysis.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/tier1_string_less.h",
+    "work/include/source2/tier1/utldict.h",
+    "work/include/source2/tier1/utlmap.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/include/source2/tier1/utlsymbol.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0x74ef90_CC_GameEvents_Analyze.cpp"
+  ],
   "df69b1e5afbae710": [
     "work/include/source2/panorama/iuiengine.h",
     "work/include/source2/panorama/iuiimagemanager.h",
