@@ -5,7 +5,6 @@
 
 #define FVPHYSICS_DMG_SLICE 0x0001 // public Source SDK vphysics_interface.h
 
-inline bool HasSpawnFlags(const CBaseEntity* pEntity, uint32_t nFlags) { return (pEntity->m_spawnflags & nFlags) != 0; }
 
 // public Source SDK physics_shared.cpp
 inline void PhysSetGameFlags(IPhysicsObjectBody* pPhys, unsigned short gameFlags) {
@@ -35,10 +34,10 @@ bool CPhysBox::CreateVPhysics() {
         PhysSetGameFlags(pPhysics, FVPHYSICS_DMG_SLICE);
 
     // Wake it up if not asleep
-    if (!HasSpawnFlags(this, SF_PHYSBOX_ASLEEP))
+    if (!HasSpawnFlags(SF_PHYSBOX_ASLEEP))
         pPhysics->Wake();
 
-    if (HasSpawnFlags(this, SF_PHYSBOX_MOTIONDISABLED) || m_damageToEnableMotion > 0 || m_flForceToEnableMotion > 0)
+    if (HasSpawnFlags(SF_PHYSBOX_MOTIONDISABLED) || m_damageToEnableMotion > 0 || m_flForceToEnableMotion > 0)
         EntityDisableMotion(this);
 
     return true;

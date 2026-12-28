@@ -30,7 +30,14 @@
 
 void Server_SceneNodeUpdateWorldSpace(CGameSceneNode* pNode); // src: server.dll:0x0b49a0
 void FUN_2b4580(CDAC_NPC* pUnit, float flMana);               // src: guess - server.dll:0x2b4580
-CBaseEntity* FUN_3a4080(const CBaseEntity* pEntity);          // src: guess - server.dll:0x3a4080 (GetMoveParent)
+
+// server.dll:0x3a4080 (22 B, a leaf without .pdata, so it cannot have a row). src: public SDK CBaseEntity::GetMoveParent
+// It stays a call in the loops of 0xedd50 and 0x306190 and is expanded behind three tests.
+CBaseEntity* FUN_3a4080(const CBaseEntity* pEntity)
+{
+    CGameSceneNode* pParent = pEntity->m_pGameSceneNode->m_pParent;
+    return pParent ? static_cast<CBaseEntity*>(pParent->m_pOwner) : nullptr;
+}
 
 static inline const Vector& EntityAbsOrigin(const CBaseEntity* pEntity)
 {
@@ -477,14 +484,16 @@ void* CDAC_Ability_Lich_FrostShield::FindBestTarget()
     for (CDAC_NPC* pUnit : vecAllies) {
         if (EntityFromHandle(pUnit->m_hSummonOwner) && !pUnit->m_bSpecialSummon)
             continue;
-        if (pUnit->m_iHealth < 100)
-            continue;
-        if (static_cast<float>(pUnit->m_iHealth) > static_cast<float>(pUnit->GetMaxHealth()) * 0.99f)
+        const bool bNeedsNoShield = pUnit->m_iHealth < 100
+            || static_cast<float>(pUnit->m_iHealth) > static_cast<float>(pUnit->GetMaxHealth()) * 0.99f;
+        if (bNeedsNoShield)
             continue;
         int32_t nRadius = GetLevelSpecialValue(m_vecRadius, m_iLevel);
+        const Vector& vecUnitOrigin = EntityAbsOrigin(pUnit);
+        const CBaseEntity* pMoveParent = FUN_3a4080(this);
         CUtlVector<CDAC_NPC*> vecEnemies = FindUnitsInCellRange(
-            FUN_3a4080(this)->m_iTeamNum,
-            EntityAbsOrigin(pUnit),
+            pMoveParent->m_iTeamNum,
+            vecUnitOrigin,
             nRadius,
             2,
             0x37,
@@ -498,9 +507,11 @@ void* CDAC_Ability_Lich_FrostShield::FindBestTarget()
         if (EntityFromHandle(pUnit->m_hSummonOwner) && !pUnit->m_bSpecialSummon)
             continue;
         int32_t nRadius = GetLevelSpecialValue(m_vecRadius, m_iLevel);
+        const Vector& vecUnitOrigin = EntityAbsOrigin(pUnit);
+        const CBaseEntity* pMoveParent = FUN_3a4080(this);
         CUtlVector<CDAC_NPC*> vecEnemies = FindUnitsInCellRange(
-            FUN_3a4080(this)->m_iTeamNum,
-            EntityAbsOrigin(pUnit),
+            pMoveParent->m_iTeamNum,
+            vecUnitOrigin,
             nRadius,
             2,
             0x37,

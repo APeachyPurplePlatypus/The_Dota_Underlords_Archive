@@ -3,6 +3,7 @@
 // the module calls its out-of-line operator new here (server.dll:0x993470)
 #define SOURCE2_NO_GLOBAL_NEW
 #define SOURCE2_NO_GLOBAL_DELETE
+#define SOURCE2_UTLSYMBOLLARGE_USER_COPY
 #include "source2/entity_event_queue.h"
 
 // guess: name. The entity2 library's own pointer to the global variables (same layout as CGlobalVarsBase)
@@ -36,7 +37,7 @@ static float GetEntitySystemTime() {
     return g_pEntitySystemGlobals->GetCurTime();
 }
 
-void CEntitySystemEventQueue::AddEvent(CEntityHandle hTarget, const CUtlSymbolLarge& iszTargetInput, CEntityInstance* pActivator,
+void CEntitySystemEventQueue::AddEvent(CEntityHandle hTarget, CUtlSymbolLarge iszTargetInput, CEntityInstance* pActivator,
                                        CEntityInstance* pCaller, const CVariant& value, float flDelay, int nOutputID) {
     EventQueuePrioritizedEvent_t* pEvent = new EventQueuePrioritizedEvent_t;
     pEvent->m_flFireTime = GetEntitySystemTime() + flDelay;
@@ -46,12 +47,12 @@ void CEntitySystemEventQueue::AddEvent(CEntityHandle hTarget, const CUtlSymbolLa
     pEvent->m_iTargetInput = iszTargetInput;
     SetHandlePartsFromEntity(pEvent->m_pActivator, pActivator);
     SetHandlePartsFromEntity(pEvent->m_pCaller, pCaller);
-    value.FUN_000a3130(&pEvent->m_VariantValue);
+    value.AssignTo(&pEvent->m_VariantValue);
     pEvent->m_iOutputID = nOutputID;
     AddEvent(pEvent);
 }
 
-void CEntitySystemEventQueue::AddEvent(int32_t nTargetType, const CUtlSymbolLarge& iszTarget, const CUtlSymbolLarge& iszTargetInput,
+void CEntitySystemEventQueue::AddEvent(int32_t nTargetType, CUtlSymbolLarge iszTarget, CUtlSymbolLarge iszTargetInput,
                                        CEntityInstance* pActivator, CEntityInstance* pCaller, const CVariant& value, float flDelay,
                                        int nOutputID) {
     EventQueuePrioritizedEvent_t* pEvent = new EventQueuePrioritizedEvent_t;
@@ -62,7 +63,7 @@ void CEntitySystemEventQueue::AddEvent(int32_t nTargetType, const CUtlSymbolLarg
     pEvent->m_iTargetInput = iszTargetInput;
     SetHandlePartsFromEntity(pEvent->m_pActivator, pActivator);
     SetHandlePartsFromEntity(pEvent->m_pCaller, pCaller);
-    value.FUN_000a3130(&pEvent->m_VariantValue);
+    value.AssignTo(&pEvent->m_VariantValue);
     pEvent->m_iOutputID = nOutputID;
     AddEvent(pEvent);
 }

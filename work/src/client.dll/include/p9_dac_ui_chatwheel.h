@@ -20,6 +20,8 @@ public:
 
     void OnLayoutTraverse(float flWidth, float flHeight) override; // src: client.dll:0x117190 slot 7
     bool OnHudUpdate();  // src: client.dll:0x1164e0 event "DACHudUpdate"
+    void Hide();                 // src: client.dll:0x117090; guess: name, after the command "dac_chat_wheel_hide"
+    int GetPhraseUnderPointer(); // src: client.dll:0x117bf0; guess: name (index into m_vecPhrases, or below 0)
     // guess: name. Last call of the constructor: reads the "chat_wheel_type" attribute (default "DefaultChatWheel")
     // and rebuilds the phrase entries.
     void BuildPhrases(); // src: client.dll:0x117970

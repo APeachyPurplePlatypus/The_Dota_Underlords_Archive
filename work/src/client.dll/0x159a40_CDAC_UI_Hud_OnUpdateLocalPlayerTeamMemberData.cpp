@@ -11,7 +11,7 @@ extern PlayerSlot_t g_LocalPlayerSlot; // src: client.dll:0x115a7d9
 
 // client.dll:0x159a40; event "DACUpdateLocalPlayerTeamMemberData"
 bool CDAC_UI_Hud::OnUpdateLocalPlayerTeamMemberData() {
-    if (!m_pUnkc0 || !g_pGameRules)
+    if (!m_pPlayerStateContainer || !g_pGameRules)
         return true;
 
     PlayerSlot_t selected = g_LocalPlayerSlot;

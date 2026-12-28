@@ -30,8 +30,8 @@ public:
     Vector m_vDamageForce;                             // +0x800
     bool m_thinkAlways;                                // +0x80c
     float m_hurtThinkPeriod;                           // +0x810
-    CTriggerIOOutput m_OnHurt;                         // +0x818
-    CTriggerIOOutput m_OnHurtPlayer;                   // +0x840
+    CEntityIOOutput m_OnHurt;                         // +0x818
+    CEntityIOOutput m_OnHurtPlayer;                   // +0x840
     CUtlVector<CHandle<CBaseEntity>> m_hurtEntities;   // +0x868
 };
 static_assert(offsetof(CTriggerHurt, m_flOriginalDamage) == 0x7e0, "CTriggerHurt::m_flOriginalDamage");

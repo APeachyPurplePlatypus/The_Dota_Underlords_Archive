@@ -34,6 +34,8 @@ enum { // public Source SDK physobj.h names; the bits are the shipped ones
 class CPhysBox : public CBreakable {
 public:
     typedef CBreakable BaseClass;
+    bool HasSpawnFlags(uint32_t nFlags) const { return (m_spawnflags & nFlags) != 0; } // public Source SDK baseentity.h
+    void UseInput(void* pInputData) override; // slot 115, server.dll:0x8d09e0 (236 B)
     void VPhysicsUpdate(IPhysicsObjectBody* pPhysics) override;                 // server.dll:0x8d0f50 (223 B)
     void VPhysicsCollision(int index, gamevcollisionevent_t* pEvent) override; // server.dll:0x8d1330 (230 B)
     bool CreateVPhysics() override;                                            // server.dll:0x8d0710 (561 B)

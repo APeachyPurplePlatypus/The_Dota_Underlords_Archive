@@ -15,6 +15,7 @@ void Server_LogicAutoBaseActivate(CBaseEntity* pSelf, int32_t nActivateType); //
 class CLogicAuto : public CBaseEntity {
 public:
     void Activate(int32_t nActivateType); // server.dll:0x87da50 (104 B)
+    void Think() override;                // slot 123, server.dll:0x87dac0 (853 B)
 
     CEntityOutput m_OnMapSpawn;         // +0x440
     CEntityOutput m_OnDemoMapSpawn;     // +0x468

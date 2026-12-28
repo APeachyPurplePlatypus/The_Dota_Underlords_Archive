@@ -1,0 +1,151 @@
+{
+ "src": "work/src/tus/server_dagon_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "FindBestTarget and OnSpellStart of Dagon on top of server_particle_control_callers_ltcg and server_find_units_callers_ltcg (see their notes for the neighbours). Forms: 0x25a7d0 1 of 5, 0x259df0 2 of 5, both strict on a private copy of the vector header before; this link on the shared header repeats the last form. Control link with the same source, the non-matching neighbours only declared: 2 of 14 members match; these stop matching: 0x2a3a20, 0x16b760, 0x0d9820, 0x38c9e0, 0x11a120, 0x158180, 0x132d80, 0x0e39b0, 0x118a80, 0x2c10c0, 0x25a7d0, 0x259df0. So the neighbours stay.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a3a20",
+   "size": 371,
+   "cat": "game",
+   "sym": "?AddParticle@CDAC_Modifier@@QEAAXH_N0H00@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x16b760",
+   "size": 621,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Snapfire_Magma_Thinker@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xd9820",
+   "size": 805,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Batrider_StickyNapalm@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x38c9e0",
+   "size": 602,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Hobgen_Afterburn@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x11a120",
+   "size": 1736,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_LoneDruid_SpiritBear_Entangle_Effect@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x158180",
+   "size": 1741,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Shadow_Demon_Purge_Slow@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x132d80",
+   "size": 918,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_ArcWarden_MagneticFieldAura@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0ca640",
+   "size": 1161,
+   "cat": "game",
+   "sym": "?FUN_0ca640@@YAHPEAVCDAC_NPC@@HHHH@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x1f5360",
+   "size": 503,
+   "cat": "game",
+   "sym": "?FUN_1f5360@@YAXAEAV?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@AEBUDACCellRangeFilter_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xe39b0",
+   "size": 1432,
+   "sym": "?GetCastTargetPosition@CDAC_Ability_Tiny_Toss@@UEAA?AVVector@@XZ",
+   "cat": "game"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x118a80",
+   "size": 939,
+   "sym": "?FindBestTarget@CDAC_Ability_Omniknight_Purification@@UEAAPEAXXZ",
+   "cat": "game"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2c10c0",
+   "size": 840,
+   "sym": "?OnCreated@CDAC_Modifier_UnderlordExtraHype@@UEAAXPEAVKeyValues@@@Z",
+   "cat": "game"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x25a7d0",
+   "size": 639,
+   "cat": "game",
+   "sym": "?FindBestTarget@CDAC_Item_Dagon@@UEAAPEAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x259df0",
+   "size": 2524,
+   "cat": "game",
+   "sym": "?OnSpellStart@CDAC_Item_Dagon@@UEAAXXZ"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a34a0",
+   "size": 968,
+   "sym": "?CreateModifierParticles@CDAC_Modifier@@QEAAXXZ",
+   "cause": "CreateModifierParticles (968 B, ours 968 B): complete body, one register pair (r9/r10: effect name and entity list) swapped in the first block; it is a real caller of AddParticle and the one that passes a varying priority, status, hero and overhead flag"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x725f60",
+   "size": 2057,
+   "sym": "?SetParticleControlEnt@CGameParticleManager@@QEAA_NVParticleIndex_t@@HPEAVCBaseEntity@@HPEBDVVector@@_NPEAVIRecipientFilter@@@Z",
+   "cause": "SetParticleControlEnt (2057 B, ours 1231 B): complete body. The constructors of CMsgVector, of the particle message and of the recipient filter and the destructor of the message are calls in this link and expanded in the shipped code (inline limit)"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x723500",
+   "size": 1361,
+   "sym": "?SetParticleControl@CGameParticleManager@@QEAA_NHHAEBVVector@@@Z",
+   "cause": "SetParticleControl (1361 B, ours 746 B): complete body. The constructors of CMsgVector, of the particle message and of the recipient filter and the destructor of the message are calls in this link and expanded in the shipped code (inline limit)"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xcaba0",
+   "size": 605,
+   "sym": "?SortUnitsVectorByFindRules@@YAXPEAV?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@W4EUnitFindOrder@@VVector@@@Z",
+   "cause": "SortUnitsVectorByFindRules (605 B, ours 598 B): complete body, identical as a plain object. Not recorded because its callee 0x201190 (sort of the standard library) does not match"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xcae00",
+   "size": 478,
+   "sym": "?FindUnits@@YA?AV?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@HHHHVVector@@W4EUnitFindOrder@@@Z",
+   "cause": "FindUnits (478 B, ours 1023 B): complete body. This link expands SortUnitsVectorByFindRules in it, shipped calls it; the same source matches in server_unit_search_ltcg.group.json"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xcb4f0",
+   "size": 533,
+   "sym": "?FindUnitsInRadius@@YA?AV?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@HAEBVVector@@H@Z",
+   "cause": "FindUnitsInRadius (533 B, ours 898 B): complete body. This link expands SortUnitsVectorByFindRules in it, shipped calls it; the same source matches in server_unit_search_ltcg.group.json"
+  }
+ ]
+}
