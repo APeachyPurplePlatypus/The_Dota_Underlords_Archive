@@ -8,9 +8,6 @@
 using QualityMap_t = CUtlMap<int, CEconItemQualityDefinition, int, CDefLess<int>>;
 using QualityTree_t = QualityMap_t::CTree;
 
-extern template int QualityTree_t::NewNode(const QualityMap_t::Node_t* pCopyFrom);
-extern template void QualityTree_t::InsertRebalance(int elem);
-
 template <class T, class I, typename L, class M>
 inline I CUtlRBTree<T, I, L, M>::InsertAllowDuplicates(const T& value) {
     I parent = InvalidIndex();

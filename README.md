@@ -1,6 +1,6 @@
 # The Dota Underlords Archive
 
-**109,914 of 147,704 functions matched** across the Windows x64 client, server and host in build 552. The matches cover **62.12% of inventoried code bytes**. There are 37,790 functions left to match.
+**110,112 of 147,704 functions matched** across the Windows x64 client, server and host in build 552. The matches cover **62.24% of inventoried code bytes**. There are 37,592 functions left to match.
 
 ![Function coverage by address for the client, server and host](docs/progress.svg)
 
@@ -18,21 +18,21 @@ A DLL is a library of code that Windows loads for a program. This archive tracks
 
 | Match records | Functions matched | Coverage | Code bytes matched | Byte coverage |
 |---|---:|---:|---:|---:|
-| [Client](data/matches/client.jsonl) | 49,119 / 68,732 | 71.46% | 7,144,095 / 12,511,522 | 57.10% |
-| [Server](data/matches/server.jsonl) | 44,429 / 61,900 | 71.78% | 7,468,710 / 12,283,439 | 60.80% |
-| [Host](data/matches/host.jsonl) | 16,366 / 17,072 | 95.86% | 2,509,392 / 2,768,883 | 90.63% |
-| **Total** | **109,914 / 147,704** | **74.42%** | **17,122,197 / 27,563,844** | **62.12%** |
+| [Client](data/matches/client.jsonl) | 49,211 / 68,732 | 71.60% | 7,155,732 / 12,511,522 | 57.19% |
+| [Server](data/matches/server.jsonl) | 44,522 / 61,900 | 71.93% | 7,482,542 / 12,283,439 | 60.92% |
+| [Host](data/matches/host.jsonl) | 16,379 / 17,072 | 95.94% | 2,516,175 / 2,768,883 | 90.87% |
+| **Total** | **110,112 / 147,704** | **74.55%** | **17,154,449 / 27,563,844** | **62.24%** |
 
 The dashboard counts each inventoried function once per module and relative virtual address. Byte coverage weights larger functions more heavily. These figures measure matching progress and do not indicate how much of the game is playable.
 
 ## How to read a match
 
-The records distinguish **28,045** matches with fully resolved references, **75,139** with masked references and **6,730** unbound records. The totals above include all three tiers. Each JSONL line describes one function. Look up its source using the `src` field when available.
+The records distinguish **28,062** matches with fully resolved references, **75,320** with masked references and **6,730** unbound records. The totals include all three tiers. A single C++ function can span several inventory entries. Use the `chain_root` field to group them and `src` to find the source when available.
 
 - Browse [reconstructed C++](work/src), [shared headers](work/include/source2) and [generated C++](work/protos/gen).
 - Check [source dependencies](data/matches/closures.json) using the record’s `closure_id`.
 - Read the [bytematch guide](docs/bytematch.md) to compare compiled code or run the standalone example.
 
-This snapshot combines local revisions `f900adf8` and `31d13d1a`. Some records refer to external dependencies, local toolchains or generated groups. The archive excludes reference binaries, build outputs, private logs and vendored libraries.
+The initial snapshot combined local revisions `f900adf8` and `31d13d1a`. Some records refer to external dependencies, local toolchains or generated groups. The archive excludes reference binaries, build outputs, private logs and vendored libraries.
 
 To refresh the graphic after updating the match records, run `python tools/progress.py PATH_TO_LOCAL_INVENTORY` from the repository root.

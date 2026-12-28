@@ -27,6 +27,18 @@ class InfoForResourceTypeCPhysAggregateData; // guess: name; the resource is "ma
 // it may be IVPhysics2World.
 class IPhysicsSpawnGroupWorld;
 
+class IPhysicsObjectBody;
+
+// src: public Source SDK vphysics_interface.h
+struct physrecreateparams_t {
+    IPhysicsObjectBody* pOldObject;
+    IPhysicsObjectBody* pNewObject;
+};
+struct physprerestoreparams_t {
+    int recreatedObjectCount;
+    physrecreateparams_t recreatedObjectList[1];
+};
+
 // The second base of CPhysicsGameSystem (RTTI name)
 class IPhysicsWorldEventListener {
 public:
@@ -115,7 +127,8 @@ public:
     virtual void WorldSlot195() = 0; virtual void WorldSlot196() = 0; virtual void WorldSlot197() = 0; virtual void WorldSlot198() = 0;
     virtual void WorldSlot199() = 0; virtual void WorldSlot200() = 0; virtual void WorldSlot201() = 0; virtual void WorldSlot202() = 0;
     virtual void WorldSlot203() = 0; virtual void WorldSlot204() = 0; virtual void WorldSlot205() = 0; virtual void WorldSlot206() = 0;
-    virtual void WorldSlot207() = 0; virtual void WorldSlot208() = 0; virtual void WorldSlot209() = 0; virtual void WorldSlot210() = 0;
+    virtual void WorldSlot207() = 0; virtual void WorldSlot208() = 0; virtual void WorldSlot209() = 0;
+    virtual void PreRestore(const physprerestoreparams_t& params) = 0; // slot 210 (+0x690): server.dll:0x8c95c1; guess: name after the public SDK IPhysicsEnvironment
     virtual void WorldSlot211() = 0;
     virtual void PostRestore() = 0; // slot 212 (+0x6a0): server.dll:0x8c9b9f; guess: name after the public SDK IPhysicsEnvironment
 };
