@@ -123,6 +123,7 @@ public:
     virtual void Unk_63() = 0; // slot 63
     virtual void Unk_64() = 0; // slot 64
     virtual bool Unk_65(EFocusMoveDirection eDir) = 0; // slot 65 (+0x208): asked when a root panel cannot move the focus (client.dll:0xafc3a0)
+    virtual bool BIsVRWindow() = 0; // slot 66 (+0x210) guess: name; selects the "_vr" convars of the drag scroll (client.dll:0xbab890)
 };
 
 } // namespace panorama

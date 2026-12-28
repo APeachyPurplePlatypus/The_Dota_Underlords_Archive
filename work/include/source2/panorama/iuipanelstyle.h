@@ -13,6 +13,7 @@ struct VMatrix;
 namespace panorama {
 
 class IImageSourceRef;
+struct TransitionProperties_t; // transition_properties.h
 
 // guess: names. One layer of a "background-image" style. Partial: only the image is known (client.dll:0xaf7730).
 class CBackgroundImageLayer {
@@ -26,8 +27,12 @@ class IUIPanelStyle {
 public:
     virtual void Slot0() = 0; virtual void Slot1() = 0;
     virtual bool HasProperty(CStyleSymbol symProperty) = 0; // slot 2 (+0x10) client.dll:0xaf7763
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0; virtual void Slot5() = 0; virtual void Slot6() = 0; virtual void Slot7() = 0;
+    // slots 3, 5, 6: public SDK panel2d.h names; client.dll:0x21a5e0, 0x65cae0 and 0xb863d0. guess: the suffix of slot 6
+    virtual void GetPosition(CUILength* pX, CUILength* pY, CUILength* pZ, bool bIncludeUIScaleFactor) = 0;
+    virtual void Slot4() = 0;
+    virtual void SetPosition(CUILength x, CUILength y, CUILength z, bool bPreScaledByUIScaleFactor) = 0;
+    virtual void SetPositionWithoutTransition(CUILength x, CUILength y, CUILength z, bool bPreScaledByUIScaleFactor) = 0;
+    virtual void Slot7() = 0;
     virtual void Slot8() = 0; virtual void Slot9() = 0; virtual void Slot10() = 0;
     virtual void GetPerspective(float* pflPerspective) = 0; // slot 11 (+0x58) guess: name (the percent basis of z, client.dll:0xb45e10)
     virtual void Slot12() = 0; virtual void Slot13() = 0; virtual void Slot14() = 0; virtual void Slot15() = 0;
@@ -35,7 +40,8 @@ public:
     virtual void GetMouseTransform(VMatrix* pMatrix) = 0; // slot 19 (+0x98) client.dll:0xafc101
     virtual void Slot20() = 0;
     virtual void GetOpacity(float* pflOpacity) = 0; // slot 21 (+0xa8) guess: name (compared with 0.1 at client.dll:0x1d20bc)
-    virtual void Slot22() = 0; virtual void Slot23() = 0;
+    virtual void SetOpacity(float flOpacity) = 0;   // slot 22 (+0xb0) client.dll:0xafef40
+    virtual void Slot23() = 0;
     virtual void Slot24() = 0; virtual void Slot25() = 0; virtual void Slot26() = 0; virtual void Slot27() = 0;
     virtual void Slot28() = 0; virtual void Slot29() = 0; virtual void Slot30() = 0; virtual void Slot31() = 0;
     virtual void Slot32() = 0; virtual void Slot33() = 0; virtual void Slot34() = 0; virtual void Slot35() = 0;
@@ -79,6 +85,14 @@ public:
     virtual void Slot110() = 0; virtual void Slot111() = 0;
     // slot 112 (+0x380) client.dll:0xb65eb1: the style "clip: radial( x y, start, angle )". guess: names
     virtual void SetClipRadial(bool bUnk, const CUILength& centerX, const CUILength& centerY, float flStartAngle, float flAngle) = 0;
+    virtual void Slot113() = 0; virtual void Slot114() = 0; virtual void Slot115() = 0; virtual void Slot116() = 0;
+    virtual void Slot117() = 0; virtual void Slot118() = 0; virtual void Slot119() = 0; virtual void Slot120() = 0;
+    virtual bool BIsVisibilityCollapsed() = 0; // slot 121 (+0x3c8) client.dll:0x077850 guess: name
+    virtual void Slot122() = 0; virtual void Slot123() = 0; virtual void Slot124() = 0;
+    virtual const TransitionProperties_t* GetTransitionProperties(CStyleSymbol symProperty) = 0; // slot 125 (+0x3e8) client.dll:0xbab590
+    virtual void Slot126() = 0; virtual void Slot127() = 0;
+    virtual bool BHasOwnProperty(CStyleSymbol symProperty) = 0; // slot 128 (+0x400) client.dll:0xaf63a0 guess: name
+    virtual void ClearProperty(CStyleSymbol symProperty) = 0;   // slot 129 (+0x408) client.dll:0xaf63a0 guess: name
 };
 
 } // namespace panorama

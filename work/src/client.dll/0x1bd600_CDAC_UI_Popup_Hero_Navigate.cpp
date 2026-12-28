@@ -3,7 +3,6 @@
 #include "source2/client_panorama_panel_state_handlers.h"
 #include "source2/dac_definitions.h"
 #include "source2/dac_game_manager.h"
-#include "source2/panorama_scroll_exact_p23.h"
 
 // src: public Source SDK inputsystem/ButtonCode.h
 enum ButtonCode_t {
@@ -44,23 +43,18 @@ bool CDAC_UI_Popup_Hero::OnNextHero() {
 
 // client.dll:0x1bd6c0
 bool CDAC_UI_Popup_Hero::OnKeyDown(const panorama::KeyData_t& code) {
-    // The two scroll steps keep their recorded names (OnScrollLeft / OnScrollRight, panorama_scroll_exact_p23.h).
-    panorama::CPanel2DScrollStepOps* pScrollPanel;
-
     switch (code.m_nKeyCode) {
     case KEY_ESCAPE:
         ClosePopup(false);
         break;
     case KEY_UP:
-        pScrollPanel = static_cast<panorama::CPanel2DScrollStepOps*>(m_pBodyRightContainer);
-        if (pScrollPanel)
-            pScrollPanel->OnScrollLeft();
+        if (m_pBodyRightContainer)
+            m_pBodyRightContainer->EventScrollUp();
         break;
     case KEY_DOWN:
     case KEY_SPACE:
-        pScrollPanel = static_cast<panorama::CPanel2DScrollStepOps*>(m_pBodyRightContainer);
-        if (pScrollPanel)
-            pScrollPanel->OnScrollRight();
+        if (m_pBodyRightContainer)
+            m_pBodyRightContainer->EventScrollDown();
         break;
     case KEY_RIGHT:
         OnNextHero();
