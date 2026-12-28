@@ -15,6 +15,7 @@
 #include "server_dac_modifier_healing_aura.h"
 #include "server_dac_modifier_assassins_blind.h"
 #include "server_dac_modifier_naga_skin.h"
+#include "server_dac_modifier_primordial_bonus.h"
 #include "server_dac_modifier_puzzle_no_other_killer.h"
 #include "server_dac_modifier_vengefulspirit_3star.h"
 #include "server_dac_modifier_viper_corrosive_skin.h"
@@ -340,15 +341,6 @@ public:
     int32_t m_nPierceDamagePct; // +0x840 "pierce_damage_pct"
 };
 static_assert(sizeof(CDAC_Modifier_Deadeye_Bonus) == 0x848, "CDAC_Modifier_Deadeye_Bonus size");
-
-class CDAC_Modifier_Primordial_Bonus : public CDAC_Modifier {
-public:
-    int32_t m_nDamage; // +0x840 "damage" (0xd00c0)
-    float m_flMaleficeDuration; // +0x844 "malefice_duration" (0xd00c0)
-    float m_flTickRate; // +0x848 "tick_rate" (0xd00c0)
-    float m_flStunDuration; // +0x84c "stun_duration" (0xd00c0)
-};
-static_assert(sizeof(CDAC_Modifier_Primordial_Bonus) == 0x850, "CDAC_Modifier_Primordial_Bonus size");
 
 class CDAC_Modifier_Spawn_Anim : public CDAC_Modifier {};
 static_assert(sizeof(CDAC_Modifier_Spawn_Anim) == 0x840, "CDAC_Modifier_Spawn_Anim size");
