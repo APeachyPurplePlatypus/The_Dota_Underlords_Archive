@@ -7,6 +7,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <string.h>
 
 #include "mathlib_types.h"
 #include "particleslib.h"
@@ -61,6 +62,13 @@ struct ParticleEffectListVector_t {
     int32_t m_Size;
     CUtlDirectMemory<ParticleEffectList_t, int32_t> m_Memory;
 
+    void ShiftElementsLeft(int nElem, int nNum = 1) { // public SDK tier1/utlvector.h CUtlVector::ShiftElementsLeft
+        int nNumToMove = m_Size - nElem - nNum;
+        if (nNumToMove > 0 && nNum > 0) {
+            memmove(&m_Memory[nElem], &m_Memory[nElem + nNum],
+                    static_cast<size_t>(nNumToMove) * sizeof(ParticleEffectList_t));
+        }
+    }
     void Remove(int nElem); // src: client.dll:0xbc3e50 (232 B)
 };
 static_assert(sizeof(ParticleEffectListVector_t) == 0x18, "ParticleEffectListVector_t size");
@@ -73,12 +81,37 @@ public:
     virtual void OnEffectRemoved() = 0;                          // slot 2 (+0x10)
 };
 
-// src: client.dll:0xbc29c0, 0xbc3e50, 0xbc4730
+// src: client.dll:0xbc29c0, 0xbc38d0, 0xbc3e50, 0xbc4730, 0xbc48e0, 0xbc4a90
 class CParticleProperty {
 public:
+    CNewParticleEffect* CreateInternal(
+        CWeakHandle<InfoForResourceTypeIParticleSystemDefinition> hDef,
+        int eAttachType,
+        bool bAutoDestroy,
+        int nAttachmentPoint,
+        Vector vOriginOffset,
+        void* pOwnerOverride); // src: client.dll:0xbc2a50
+    CNewParticleEffect* Create(
+        CWeakHandle<InfoForResourceTypeIParticleSystemDefinition> hDef,
+        int eAttachType,
+        bool bAutoDestroy,
+        int nAttachmentPoint,
+        Vector vOriginOffset,
+        void* pOwnerOverride); // src: client.dll:0xbc38d0 (675 B)
     void ReplaceParticleEffectAttachment(void* pEntity, int nOldAttachment, int nNewAttachment);
     void SetControlPointOffset(CNewParticleEffect* pEffect, int nControlPoint, const Vector& vOffset);
+    void StopEmission(CNewParticleEffect* pEffect = nullptr, bool bWakeOnStop = false, bool bDestroyAsleep = false,
+                      bool bForceRemoveInstantly = false, bool bPlayEndCap = false); // src: client.dll:0xbc48e0 (422 B, 5ch)
+    void StopEmissionAndDestroyImmediately(CNewParticleEffect* pEffect = nullptr);   // src: client.dll:0xbc4a90 (462 B, 5ch)
     // public SDK names (public/particle_property.h)
+    int GetParticleEffectIndex(CNewParticleEffect* pEffect) const {
+        for (int i = 0; i < m_ParticleEffects.m_Size; ++i) {
+            if (m_ParticleEffects.m_Memory.m_pMemory[i].m_pParticleEffect == pEffect) {
+                return i;
+            }
+        }
+        return -1;
+    }
     int GetParticleEffectCount(); // src: client.dll:0x637d00
     CNewParticleEffect* GetParticleEffectFromIdx(int idx) { // expanded in client.dll:0x64dfa0
         if (idx >= m_ParticleEffects.m_Size) {

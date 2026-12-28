@@ -1,0 +1,74 @@
+{
+ "src": "work/src/tus/server_dac_dagon_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "Object build of 0x239420: 1071 B, shipped 1051 B. 0x239420: 3 earlier forms, form 4 of 5 (retry 1 of 2) = match, in two links: with the real body of 0x723500 as well (group server_particle_control_callers_ltcg, 8 of 8 members) and without it (this group). Solved blocker: the shipped code builds the owner handle once and looks it up twice with the particle name read between the two; taking caster and name into locals before the call gives that order. 0x259df0 shows the same order twice. Base group: Callers of SetParticleControlEnt (0x725f60), abilities. The shipped calls do not pass its last two parameters; the body in the link shows the compiler that they are never varied. AddParticle (0x2a3a20) and its caller 0x2a34a0 stand in the same source; the abilities do not call them. Controls: 0x725f60 only declared 1 of 6 members match, 0x2a34a0 left out 5 of 6, both present 6 of 6. If the body of 0x725f60 is corrected, check this group again.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a3a20",
+   "size": 371,
+   "cat": "game",
+   "sym": "?AddParticle@CDAC_Modifier@@QEAAXH_N0H00@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x174300",
+   "size": 447,
+   "cat": "game",
+   "sym": "?OnAbilityPhaseStart@CDAC_Ability_Luna_Eclipse@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0f04c0",
+   "size": 708,
+   "cat": "game",
+   "sym": "?OnAbilityPhaseStart@CDAC_Ability_KeeperOfTheLight_Illuminate@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x17c0a0",
+   "size": 720,
+   "cat": "game",
+   "sym": "?OnAbilityPhaseStart@CDAC_Ability_Magnus_3star@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x124240",
+   "size": 934,
+   "cat": "game",
+   "sym": "?OnProjectileHit@CDAC_Ability_Windrunner_Powershot@@UEAA_NAEBUDACProjectileHitInfo_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x237d70",
+   "size": 972,
+   "cat": "game",
+   "sym": "?OnSpellStart@CDAC_Item_BlinkDaggerOld@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x239420",
+   "size": 1051,
+   "cat": "game",
+   "sym": "?OnSpellStart@CDAC_Item_DagonOLD@@UEAAXXZ"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a34a0",
+   "size": 968,
+   "sym": "?CreateModifierParticles@CDAC_Modifier@@QEAAXXZ",
+   "cause": "CreateModifierParticles (968 B, ours 968 B): complete body, one register pair (r9/r10: effect name and entity list) swapped in the first block; it is a real caller of AddParticle and the one that passes a varying priority, status, hero and overhead flag"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x725f60",
+   "size": 2057,
+   "sym": "?SetParticleControlEnt@CGameParticleManager@@QEAA_NVParticleIndex_t@@HPEAVCBaseEntity@@HPEBDVVector@@_NPEAVIRecipientFilter@@@Z",
+   "cause": "SetParticleControlEnt (2057 B, ours 1231 B): complete body. The constructors of CMsgVector, of the particle message and of the recipient filter and the destructor of the message are calls in this link and expanded in the shipped code (inline limit)"
+  }
+ ]
+}

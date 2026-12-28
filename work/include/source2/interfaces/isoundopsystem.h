@@ -20,8 +20,8 @@ struct SoundEventGuid_t;
 class ISoundOpSystem : public IAppSystem {
 public:
     virtual void SosSlot11() = 0;
-    virtual uint32_t StartSoundEvent(uint32_t* pOutGuid, const char* pszEventName, CEntityIndex nEntIndex = CEntityIndex(-1),
-                                     bool bUnk = true, int16_t nFilter = -1, void* pParams = nullptr, int nFlags = 0) = 0; // slot 12 (+0x60) // src: guess - client.dll:0x9e3e6
+    virtual uint32_t* StartSoundEvent(uint32_t* pOutGuid, const char* pszEventName, CEntityIndex nEntIndex = CEntityIndex(-1),
+                                      bool bUnk = true, int16_t nFilter = -1, void* pParams = nullptr, int nFlags = 0) = 0; // slot 12 (+0x60) // src: guess - client.dll:0x9e3e6, 0xbca830 (returns sret pOutGuid)
     virtual void StopSoundEvent(uint32_t nGuid) = 0;                                                                       // slot 13 (+0x68) // src: guess - tail-calls 0x6de40 with 0.0f, 0
     // src: guess - client.dll:0x2c72a0 dispatches queued stops via +0x70 and +0x78.
     virtual void StopSoundByHash(uint32_t nEventHash, int nEntityIndex) = 0;
@@ -37,7 +37,7 @@ public:
     virtual void SosSlot24() = 0;
     virtual void SetSoundEventParam(uint32_t nGuid, uint32_t nHash, void* pValue, int nType) = 0;                          // slot 25 (+0xc8) // src: guess - 4 args, checks guid != 0
     virtual void SosSlot26() = 0;
-    virtual void SetSoundEventPublicParam(uint32_t nGuid, const char* pszField, void* pValue, int nType) = 0;              // slot 27 (+0xd8) // src: guess - passes "public"
+    virtual void SetSoundEventPublicParam(uint32_t nGuid, const char* pszField, void* pValue, int16_t nType) = 0;          // slot 27 (+0xd8) // src: guess - passes "public" (client.dll:0xbca830)
     virtual void SosSlot28() = 0;
     virtual void SosSlot29() = 0;
     virtual void SosSlot30() = 0;
