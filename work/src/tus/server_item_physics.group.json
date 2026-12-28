@@ -1,0 +1,38 @@
+{
+  "src": "work/src/tus/server_item_physics.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x872d60",
+      "size": 632,
+      "cat": "game",
+      "sym": "?CreateItemVPhysicsObject@CItem@@UEAA_NXZ"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x8720b0",
+      "size": 490,
+      "cat": "game",
+      "sym": "?InitTrigger@CItemGenericTriggerHelper@@QEAAXPEAVCItemGeneric@@M@Z"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x3dfcf0",
+      "size": 314,
+      "cat": "game",
+      "sym": "??4VPhysicsCollisionAttribute_t@@QEAAAEAU0@AEBU0@@Z"
+    }
+  ],
+  "neighbours": [
+    {
+      "module": "server.dll",
+      "rva": "0x803d60",
+      "size": 930,
+      "sym": "?CollisionProp_VPhysicsInitBBox@@YAPEAVIPhysAggregateInstance@@PEAUCCollisionProperty@@HHAEBVVector@@1@Z",
+      "cause": "Our 0x803d60 keeps the address of the collision attribute in a register where the shipped body forms it at each use, so the registers of the others move (same cause as 0x804110)."
+    }
+  ]
+}
