@@ -5138,6 +5138,31 @@
   "065587e34e7d6d3d": [
     "work/src/client.dll/batch7_client_stl_sort.cpp"
   ],
+  "0659416c7af14cac": [
+    "work/include/source2/activity_to_sequence.h",
+    "work/include/source2/appframework/iappsystem.h",
+    "work/include/source2/appsysteminfo.h",
+    "work/include/source2/filesystem.h",
+    "work/include/source2/interfaces/ianimationsystem.h",
+    "work/include/source2/interfaces/iapp_system.h",
+    "work/include/source2/kv3_transfer_load_context.h",
+    "work/include/source2/studio_animation.h",
+    "work/include/source2/studio_hdr.h",
+    "work/include/source2/studio_sequence.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/keyvalues.h",
+    "work/include/source2/tier1/utlhash.h",
+    "work/include/source2/tier1/utlhashdict.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlsymbol.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/tus/activity_to_sequence.cpp"
+  ],
   "0664a4f5778a2e45": [
     "work/include/source2/tier0_memalloc_iface.h",
     "work/include/source2/tier1/utlmemory.h",
@@ -65899,6 +65924,26 @@
     "work/include/source2/variant.h",
     "work/src/client.dll/0x30fbe0_C_ParticleSystem_SchemaClassOps.cpp"
   ],
+  "4a5b9c4cc2320e70": [
+    "work/include/source2/color.h",
+    "work/include/source2/kv3_transfer_load.h",
+    "work/include/source2/kv3_transfer_load_context.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/resource_strong_handle.h",
+    "work/include/source2/studio_hdr.h",
+    "work/include/source2/studio_sequence.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/kv3.h",
+    "work/include/source2/tier1/utlhash.h",
+    "work/include/source2/tier1/utlhashdict.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/tus/studio_bodygroups.cpp"
+  ],
   "4a6958936cd9f628": [
     "work/include/source2/panorama/iuiengine.h",
     "work/include/source2/panorama/iuiinputengine.h",
@@ -114207,6 +114252,14 @@
     "work/include/source2/variant.h",
     "work/src/server.dll/0x87da50_CLogicAuto.cpp"
   ],
+  "8122edde5389213e": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xbcc0a0_PhysPartInput_AddCapsule.cpp"
+  ],
   "8126344aad624224": [
     "work/src/client.dll/0x7b5400_ConditionalForward_7b5400.cpp"
   ],
@@ -115253,6 +115306,16 @@
     "work/include/source2/tier1/utlrbtree.h",
     "work/include/source2/tier1/utlstring.h",
     "work/src/tus/dac_challenge_config_string_map_dtor.cpp"
+  ],
+  "8258d8db172dbc97": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/tus/utlvector_growth_vphysics_types.cpp"
   ],
   "825983fc1d610cef": [
     "work/include/source2/tier0_memalloc_iface.h",
@@ -147055,6 +147118,12 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/unknown_field_set.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
+  ],
+  "a35b476529f03566": [
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xba4840_CUtlVector_Int16_SetCountNonDestructively.cpp"
   ],
   "a363140f1158f440": [
     "work/include/source2/panorama/iuiengine.h",
@@ -189498,6 +189567,29 @@
     "work/src/client.dll/0x2c7f80_CSpawnGroupMgrGameSystem_AllocateSpawnGroup.cpp",
     "work/src/tus/include/utlrbtree_insert_body.h"
   ],
+  "cd6cf8b4ac21ddd4": [
+    "work/include/source2/activity_to_sequence.h",
+    "work/include/source2/appframework/iappsystem.h",
+    "work/include/source2/appsysteminfo.h",
+    "work/include/source2/interfaces/ianimationsystem.h",
+    "work/include/source2/interfaces/iapp_system.h",
+    "work/include/source2/kv3_transfer_load_context.h",
+    "work/include/source2/studio_animation.h",
+    "work/include/source2/studio_hdr.h",
+    "work/include/source2/studio_sequence.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/utlhash.h",
+    "work/include/source2/tier1/utlhashdict.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlsymbol.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/tus/studio_activity.cpp"
+  ],
   "cd6fce3d14f8fd60": [
     "work/include/source2/gcsdk_client_so_partial.h",
     "work/include/source2/gcsdk_job.h",
@@ -205903,6 +205995,20 @@
   ],
   "e0cdd091f1e37706": [
     "work/src/server.dll/0x183d20_CCtor_183d20_ctor.cpp"
+  ],
+  "e0cf03b619fca343": [
+    "work/include/source2/client_softbody_attr_executor.h",
+    "work/include/source2/interfaces/istringtokensystem.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/kv3.h",
+    "work/include/source2/tier1/kv3_context.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/tus/surface_properties_load.cpp"
   ],
   "e0d5ebf7f5707ed2": [
     "work/include/source2/base_temp_entity_list_node.h",
