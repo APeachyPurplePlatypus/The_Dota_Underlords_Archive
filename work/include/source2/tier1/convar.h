@@ -370,7 +370,9 @@ public:
     bool IsValid() const; // src: client.dll:0xbfacb0
     bool GetBool() const { return m_pConVarState->m_Value.m_nValue != 0; } // src: client.dll:0x1fcf85
     const char* GetString() const { return m_pConVarState->m_Value.m_pszString; } // src: client.dll:0x1fd45c
+    int GetInt() const { return m_pConVarState->m_Value.m_nValue; } // public SDK; src: client.dll:0x20840a, 0x207dae
     float GetFloat() const { return m_pConVarState->m_Value.m_fValue; }
+    const char* GetDefault() const { return m_pConVarState->m_pszDefaultValue; } // public SDK; src: client.dll:0x1fd6c3, 0x20a764
 
     IConVar* m_pConVar;     // +0x00
     ConVar* m_pConVarState; // +0x08

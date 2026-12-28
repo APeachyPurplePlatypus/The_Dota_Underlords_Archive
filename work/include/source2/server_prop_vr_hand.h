@@ -38,6 +38,10 @@ public:
     // Read the transform of an attachment, looked up once; false without one. guess: names
     bool UpdateUseTransform();  // server.dll:0x91c200
     bool UpdateHoldTransform(); // server.dll:0x91c300
+    void StorePhysicallyConstrainedTransform(); // slot 272, server.dll:0x91ceb0 (609 B); guess: name
+    void UpdateHandAttachments(); // slot 274, server.dll:0x91d120 (415 B); guess: name
+    void UpdateHandAttachments(const Vector& vecOrigin, const QAngle& angles, float flScale); // expanded in slot 274; guess: name
+    matrix3x4_t GetOriginTransform(); // expanded in slot 274; guess: name
     // Slots 282..286 of the vtable; they can be virtual once slots 270..281 are declared.
     matrix3x4_t GetHoverTransform(); // server.dll:0x91c6b0 (309 B), slot 286; guess: name
     Vector GetUseForwardVector(); // server.dll:0x91c420 (111 B)
