@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "dac_game_manager.h"
 #include "tier1/utlvector.h"
 
 struct InitUtilsKey_t {
@@ -169,12 +170,69 @@ static_assert(offsetof(CDACBuildRBTree, m_Root) == 0x18, "CDACBuildRBTree::m_Roo
 static_assert(offsetof(CDACBuildRBTree, m_NumElements) == 0x1a, "CDACBuildRBTree::m_NumElements");
 static_assert(offsetof(CDACBuildRBTree, m_FirstFree) == 0x1c, "CDACBuildRBTree::m_FirstFree");
 
-class CDACGameManager {
+// The definition tables, one handle per scripts/*.vdacdefs file. src: CDACGameManager::Init (host.dll:0x1c2100) fills them.
+// guess: names of the key classes, of the template parameters and of CDACResourceBinding.
+struct DACPuzzleDef;
+class DACAbilityID_t;
+class DACNoID_t;
+class DACPuzzleID_t;
+class DACSynergyID_t;
+class DACWaveID_t;
+class DACUnitID_t;
+class DACStreetfightID_t;
+class DACUnderlordBuildID_t;
+class DACBotID_t;
+class DACBotDifficultyID_t;
+class DACBotPersonalityID_t;
+template <class T, class TKey>
+class CDACBalanceCollection; // dac_balance_collection.h
+
+template <class T, class TKey>
+struct CDACResourceBinding {
+    CDACBalanceCollection<T, TKey>* m_pData;
+};
+
+class CDACGameManager : public IDACGameManager {
 public:
-    uint8_t m_OpaqueHead[0x28]; // RULE-EXCEPTION: filler-member, opaque prefix before m_BuildTree at +0x28
-    CDACBuildRBTree m_BuildTree; // +0x28
+    CUtlVector<void*> m_vecRegisteredSystems; // +0x08
+    int32_t m_nConnectCount;                  // +0x20
+    CDACBuildRBTree m_BuildTree;              // +0x28
+    int32_t m_nServerDefinitionSet;           // +0x50
+    int32_t m_nClientDefinitionSet;           // +0x54
+    bool m_bServerActive;                     // +0x58
+    void* m_pResourceTypeManager;             // +0x60
+    void* m_pCachedLists;                     // +0x68
+    CDACResourceBinding<DAC_AbilityData_t, DACAbilityID_t>* m_hAbilities; // +0x70
+    CDACResourceBinding<DACItemDef, DACAbilityID_t>* m_hItems; // +0x78
+    CDACResourceBinding<DAC_ModifierData_t, DACNoID_t>* m_hModifiers; // +0x80
+    CDACResourceBinding<DACPuzzleDef, DACPuzzleID_t>* m_hPuzzles; // +0x88
+    CDACResourceBinding<DAC_SynergyData_t, DACSynergyID_t>* m_hSynergies; // +0x90
+    CDACResourceBinding<DACTutorialDef_State, DACNoID_t>* m_hTutorialStates; // +0x98
+    CDACResourceBinding<DAC_WaveData_t, DACWaveID_t>* m_hWaves; // +0xa0
+    CDACResourceBinding<DACUnitDef, DACUnitID_t>* m_hUnits; // +0xa8
+    CDACResourceBinding<CDACStreetfightDef, DACStreetfightID_t>* m_hStreetfights; // +0xb0
+    CDACResourceBinding<UnderlordBuild_t, DACUnderlordBuildID_t>* m_hUnderlordBuilds; // +0xb8
+    CDACResourceBinding<DAC_BotData_t, DACBotID_t>* m_hBots; // +0xc0
+    CDACResourceBinding<DAC_BotDifficulty_t, DACBotDifficultyID_t>* m_hBotDifficulties; // +0xc8
+    CDACResourceBinding<DAC_BotPersonality_t, DACBotPersonalityID_t>* m_hBotPersonalities; // +0xd0
+
+    virtual const DAC_AbilityData_t* FindAbilityDefinitionByName(const char* pszName) override; // 0x1be6c0
+    virtual const DACItemDef* FindItemDefinitionByName(const char* pszName) override; // 0x1bea30
+    virtual const DAC_ModifierData_t* FindModifierDefinitionByName(const char* pszName) override; // 0x1bedb0
+    virtual const void* FindPuzzleDefinitionByName(const char* pszName) override; // 0x1bf140
+    virtual const DAC_SynergyData_t* FindSynergyDefinitionByName(const char* pszName) override; // 0x1bf4d0
+    virtual const DACTutorialDef_State* FindTutorialStateByName(const char* pszName) override; // 0x1bf860
+    virtual const DAC_WaveData_t* FindWaveDefinitionByName(const char* pszName) override; // 0x1bfbf0
+    virtual const DACUnitDef* FindUnitDefinitionByName(const char* pszName) override; // 0x1bff80
+    virtual const CDACStreetfightDef* FindStreetfightDefinitionByName(const char* pszName) override; // 0x1c0310
+    virtual const UnderlordBuild_t* FindUnderlordBuildByName(const char* pszName) override; // 0x1c06a0
+    virtual const DAC_BotData_t* FindBotDefinitionByName(const char* pszName) override; // 0x1c0a30
+    virtual const DAC_BotDifficulty_t* FindBotDifficultyByName(const char* pszName) override; // 0x1c0dc0
+    virtual const DAC_BotPersonality_t* FindBotPersonalityByName(const char* pszName) override; // 0x1c1150
 
     void AddChangeHandler(void* pHandler);   // src: host.dll:0x1c3800 (243B, 5 chunks)
     void RemoveUnderlordBuild(void* pBuild); // src: host.dll:0x1c3900 (192B, 3 chunks)
 };
 static_assert(offsetof(CDACGameManager, m_BuildTree) == 0x28, "CDACGameManager::m_BuildTree");
+static_assert(offsetof(CDACGameManager, m_hAbilities) == 0x70, "CDACGameManager::m_hAbilities");
+static_assert(offsetof(CDACGameManager, m_hBotPersonalities) == 0xd0, "CDACGameManager::m_hBotPersonalities");
