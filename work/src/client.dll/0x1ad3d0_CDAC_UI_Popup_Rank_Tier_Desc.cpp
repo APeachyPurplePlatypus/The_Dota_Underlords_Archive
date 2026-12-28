@@ -5,7 +5,7 @@
 
 bool CDAC_UI_Popup_Rank_Tier_Desc::OnKeyDown(const CRankTierDescInputEvent& ev) {
     if (ev.m_nButtonCode == 0x46) {
-        ClosePopup(false);
+        ClosePopup(nullptr);
         return true;
     }
     return false;

@@ -236,6 +236,12 @@ public:
 class C_PropVRHand : public C_PropVRTrackedObject, public IVRHandSkeletonProxy {
 public:
     void ClientThink() override; // slot 126: client.dll:0x889a00
+    virtual void v274(); virtual void v275(); virtual void v276();
+    // slot 277 (+0x8a8) client.dll:0x074440 (false); guess: name and arguments. The value remapper asks with (1, 0) whether the hand
+    // uses it (client.dll:0x8795f4)
+    virtual bool IsInputHeld(int nInput, int nArg);
+    virtual Vector GetUseForwardVector(); // slot 278 (+0x8b0) client.dll:0x889c90
+    virtual Vector GetUseOrigin();       // slot 279 (+0x8b8) client.dll:0x889d80 guess: name; the last column of m_matUseTransform
 
     void* m_pHandSkeletonState;                  // +0x998
     int32_t m_nHandSkeletonFlags;                // +0x9a0
@@ -303,7 +309,6 @@ public:
 
     void OnDataChanged(int32_t nUpdateType);
     bool ShouldShowHand();
-    Vector GetUseForwardVector();
 };
 static_assert(offsetof(C_PropVRHand, m_hAttachments) == 0xe08, "C_PropVRHand::m_hAttachments");
 static_assert(offsetof(C_PropVRHand, m_matUseTransform) == 0xf68, "C_PropVRHand::m_matUseTransform");

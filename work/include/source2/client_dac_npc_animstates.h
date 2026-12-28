@@ -10,6 +10,7 @@
 #include "client_entities.h"
 
 #include "studio_sequence.h" // HSequence: the one 4-byte sequence handle (was the private CAnimStateHSequence)
+#include "source2/client_dac_round_manager.h"
 
 class IAnimStateController {
 public:
@@ -41,13 +42,6 @@ public:
 static_assert(offsetof(IAnimStateDacNpc, m_bNoticeFlagA) == 0x963, "IAnimStateDacNpc::m_bNoticeFlagA");
 static_assert(offsetof(IAnimStateDacNpc, m_bSpawnComplete) == 0x9ca, "IAnimStateDacNpc::m_bSpawnComplete");
 static_assert(offsetof(IAnimStateDacNpc, m_bDeadOrHidden) == 0xb00, "IAnimStateDacNpc::m_bDeadOrHidden");
-
-class CAnimStateRoundManager {
-public:
-    bool IsNoticePhaseActive(); // src: client.dll:0x6828b0
-};
-
-extern CAnimStateRoundManager* g_pAnimStateRoundMgr; // src: client.dll:0x115a7f8
 
 class C_DAC_NPC_AnimState_Spawning {
 public:

@@ -81,6 +81,8 @@ public:
     bool OnEventDataUpdated(EventID_t nEventID); // src: client.dll:0xa8a10 event "DACEventDataUpdated"
     void UpdateZones();                          // src: client.dll:0xa7c90; guess: name
     bool OnScenePanelSpawnGroupLoaded(uint32_t nSpawnGroup); // src: client.dll:0xabe10 event "DACScenePanelSpawnGroupLoaded"
+    bool OnCityCrawlCompleteEverything();        // src: client.dll:0xb2a50 event "DACCityCrawlCompleteEverything"
+    void CompleteZone(int nZone);                // src: client.dll:0xb1e50; guess: name
     bool OnZoomToIntroNodes();                   // src: client.dll:0xb1760 event "DACChallengeMapZoomToIntroNodes"
     bool OnPlayFireworkAtEntity(uint16_t nZone); // src: client.dll:0xb0400 event "DACChallengeMapPlayFireworkAtEntity"
     C_BaseEntity* FindZoneEntity(int nZone);     // src: client.dll:0xac200; guess: name
