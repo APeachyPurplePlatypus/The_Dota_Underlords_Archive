@@ -1,8 +1,8 @@
 # The Dota Underlords Archive
 
-**97,152 of 147,704 functions confirmed** across the Windows x64 client, server and host in build 552. They cover **53.78% of inventoried code bytes**.
+**97,267 of 147,704 functions confirmed** across the Windows x64 client, server and host in build 552. They cover **53.83% of inventoried code bytes**.
 
-Not counted in these figures: 6,730 records without a build recipe and 7,165 records of generated protobuf code that match only beside a helper file of the project. 36,657 functions have no record yet.
+Not counted in these figures: 6,730 records without a build recipe and 7,165 records of generated protobuf code that match only beside a helper file of the project. 36,542 functions have no record yet.
 
 ![Function coverage by address for the client, server and host](docs/progress.svg)
 
@@ -20,16 +20,16 @@ A DLL is a library of code that Windows loads for a program. This archive tracks
 
 | Match records | Functions confirmed | Coverage | Code bytes confirmed | Byte coverage | No build recipe | Only with a helper file |
 |---|---:|---:|---:|---:|---:|---:|
-| [Client](data/matches/client.jsonl) | 44,036 / 68,732 | 64.07% | 6,231,779 / 12,511,522 | 49.81% | 3,029 | 2,556 |
-| [Server](data/matches/server.jsonl) | 39,374 / 61,900 | 63.61% | 6,512,683 / 12,283,439 | 53.02% | 2,953 | 2,665 |
+| [Client](data/matches/client.jsonl) | 44,107 / 68,732 | 64.17% | 6,241,243 / 12,511,522 | 49.88% | 3,029 | 2,556 |
+| [Server](data/matches/server.jsonl) | 39,418 / 61,900 | 63.68% | 6,517,872 / 12,283,439 | 53.06% | 2,953 | 2,665 |
 | [Host](data/matches/host.jsonl) | 13,742 / 17,072 | 80.49% | 2,079,253 / 2,768,883 | 75.09% | 748 | 1,944 |
-| **Total** | **97,152 / 147,704** | **65.77%** | **14,823,715 / 27,563,844** | **53.78%** | **6,730** | **7,165** |
+| **Total** | **97,267 / 147,704** | **65.85%** | **14,838,368 / 27,563,844** | **53.83%** | **6,730** | **7,165** |
 
 The dashboard counts each inventoried function once per module and relative virtual address. Byte coverage weights larger functions more heavily. These figures measure matching progress and do not indicate how much of the game is playable.
 
 ## How to read a match
 
-The confirmed records are 28,139 matches with fully resolved references and 69,013 with masked references. [`tools/proof_class.py`](tools/proof_class.py) decides which records count, and [this list](data/own-helper-rows.tsv) names those that need a helper file. A listed record counts again once it is bound to a recipe without extra sources. A single C++ function can span several inventory entries. Use the `chain_root` field to group them and `src` to find the source when available.
+The confirmed records are 28,242 matches with fully resolved references and 69,025 with masked references. [`tools/proof_class.py`](tools/proof_class.py) decides which records count, and [this list](data/own-helper-rows.tsv) names those that need a helper file. A listed record counts again once it is bound to a recipe without extra sources. A single C++ function can span several inventory entries. Use the `chain_root` field to group them and `src` to find the source when available.
 
 - Browse [reconstructed C++](work/src), [shared headers](work/include/source2) and [generated C++](work/protos/gen).
 - Check [source dependencies](data/matches/closures.json) using the record’s `closure_id`.
