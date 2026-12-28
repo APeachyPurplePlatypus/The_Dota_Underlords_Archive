@@ -11138,6 +11138,23 @@
     "work/include/source2/tier1/utlvector.h",
     "work/src/tus/gc_client_typecache.cpp"
   ],
+  "0df2c2ea4063fefd": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x0d0f70_DACPlayDuosSetMatchType_CreateEventFromString.cpp"
+  ],
   "0df30b81bc83b6ed": [
     "work/include/source2/panorama/iuiengine.h",
     "work/include/source2/panorama/iuipanel.h",
@@ -34360,6 +34377,23 @@
   "281240a25742102e": [
     "work/src/server.dll/0x796a80_FUN_00796a80.cpp"
   ],
+  "2834157ba3ff9fbc": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x1baa70_HeroPopupSetHeroRank_CreateEventFromString.cpp"
+  ],
   "2838843c073e8e06": [
     "work/include/source2/anim_tag_listener.h",
     "work/include/source2/anim_tag_listener_helper.h",
@@ -57284,6 +57318,23 @@
     "work/src/tus/include/utlrbtree_insert_mode.h",
     "work/src/tus/shared_flex_scenefile_rbtree.cpp"
   ],
+  "43db2f881525b107": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x146470_DACStartTutorial_CreateEventFromString.cpp"
+  ],
   "43e0bf2cc3087229": [
     "work/include/source2/anim_tag_listener.h",
     "work/include/source2/anim_tag_listener_helper.h",
@@ -61289,6 +61340,31 @@
     "work/include/source2/tier1_containers.h",
     "work/include/source2/variant.h",
     "work/src/client.dll/0x7b91e0_DebugPrintAnimationLayer.cpp"
+  ],
+  "48710920a953aa1d": [
+    "work/include/source2/client_panorama_uievent_factories.h",
+    "work/include/source2/client_player_slot.h",
+    "work/include/source2/dac_event_arg_types.h",
+    "work/include/source2/dac_shareddefs.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuiimagemanager.h",
+    "work/include/source2/panorama/iuiinputengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama/scroll_bar.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/panorama_panel2d.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x136510_DACPublicPlayerStateUpdated_CreateEventFromString.cpp"
   ],
   "48741a2e04371424": [
     "work/src/server.dll/0x016dc0_dyninit_string_token_sweep.cpp"
@@ -68236,6 +68312,23 @@
     "work/include/source2/tier1/utlvector.h",
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x5e81c0_C_BaseAnimating_StraightLine.cpp"
+  ],
+  "4fca3015fc45d8e0": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x092570_DACCarouselMoveRight_CreateEventFromString.cpp"
   ],
   "4fce44eccc04027f": [
     "work/include/source2/bitmap_texcomp_loader.h",
@@ -79104,6 +79197,23 @@
     "work/include/source2/tier1/utlvector.h",
     "work/src/server.dll/0x20f210_LoadKV3IntVector.cpp"
   ],
+  "5c8d349ee5c98367": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x229170_DACUnderlordTabSelect_CreateEventFromString.cpp"
+  ],
   "5c90327063c6e30a": [
     "work/include/source2/appframework/iappsystem.h",
     "work/include/source2/appsysteminfo.h",
@@ -87890,6 +88000,31 @@
     "work/include/source2/tier1/utlvector.h",
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x207b20_CDAC_UI_Settings_Panel_Handlers.cpp"
+  ],
+  "67e67c84b7fb5e46": [
+    "work/include/source2/client_panorama_uievent_factories.h",
+    "work/include/source2/client_player_slot.h",
+    "work/include/source2/dac_event_arg_types.h",
+    "work/include/source2/dac_shareddefs.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuiimagemanager.h",
+    "work/include/source2/panorama/iuiinputengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama/scroll_bar.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/panorama_panel2d.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x137e60_DACSpectatePlayer_CreateEventFromString.cpp"
   ],
   "67e87221d6c79741": [
     "work/protos/gen/base_gcmessages.pb.cc",
@@ -104927,6 +105062,23 @@
   "7c57409159d6194b": [
     "work/src/server.dll/0x94c6f0_CSoundOpvarSetEntity_DataDesc_v2.cpp",
     "work/src/server.dll/include/w183_datadesc.h"
+  ],
+  "7c64ed55458495c3": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x204870_DACEnableCustomGraphics_CreateEventFromString.cpp"
   ],
   "7c6805bb455d99f2": [
     "work/include/source2/tier0_memalloc_iface.h",
@@ -135292,6 +135444,31 @@
     "work/src/server.dll/include/w174_dac_entity_lookup.h",
     "work/src/server.dll/include/w192_dac_kv_modifier.h"
   ],
+  "9e439b3203489e61": [
+    "work/include/source2/client_panorama_uievent_factories.h",
+    "work/include/source2/client_player_slot.h",
+    "work/include/source2/dac_event_arg_types.h",
+    "work/include/source2/dac_shareddefs.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuiimagemanager.h",
+    "work/include/source2/panorama/iuiinputengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama/scroll_bar.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/panorama_panel2d.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x210410_DACShowPlayerTooltip_CreateEventFromString.cpp"
+  ],
   "9e4dbd46eaefae28": [
     "work/include/source2/anim_tag_listener.h",
     "work/include/source2/anim_tag_listener_helper.h",
@@ -155252,6 +155429,23 @@
     "work/include/source2/vscript/hscript.h",
     "work/src/server.dll/0x704de0_CBaseModelEntity_InputSkin.cpp"
   ],
+  "b19767b42ae59dae": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x242570_DACZooPage_CreateEventFromString.cpp"
+  ],
   "b19bdd08595b4f46": [
     "work/src/server.dll/0x2b09f0_CDAC_NPC_Unregister.cpp"
   ],
@@ -168779,6 +168973,23 @@
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x5f4c10_GetPoseParameterDebugName.cpp"
   ],
+  "bf3b1ffde9f50159": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x130fc0_DACSendBoardSpray_CreateEventFromString.cpp"
+  ],
   "bf3b3d9425d337b4": [
     "work/include/source2/anim_tag_listener.h",
     "work/include/source2/anim_tag_listener_helper.h",
@@ -182192,6 +182403,23 @@
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x93c150_CUI_EconItemImage_Factory.cpp"
   ],
+  "ceed58b6c48fba4c": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x1f4770_DACChangeScoreboardRound_CreateEventFromString.cpp"
+  ],
   "ceee758926e95102": [
     "work/include/source2/client_entities.h",
     "work/include/source2/entity_common.h",
@@ -188527,6 +188755,26 @@
     "work/include/source2/tier0_memalloc_iface.h",
     "work/include/source2/tier1/utlmemory.h",
     "work/src/tus/tier1_utldict_dtors_wave2.cpp"
+  ],
+  "d73a0608708df098": [
+    "work/include/source2/client_notification_subtype.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_arglist_types.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/panorama_event_parse5.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x1001a0_DACPurchaseSuccessful_CreateEventFromString.cpp"
   ],
   "d745f4abb391920a": [
     "work/src/client.dll/0x8171c0_ConditionalForward_8171c0.cpp"
@@ -197174,6 +197422,35 @@
     "work/include/source2/tier1/utlvector.h",
     "work/include/source2/tier1_containers.h",
     "work/src/tus/panorama_scroll_exact_p23.cpp"
+  ],
+  "e26d6352b598421b": [
+    "work/include/source2/client_dac_streetfight_id.h",
+    "work/include/source2/client_notification_subtype.h",
+    "work/include/source2/client_panorama_uievent_factories.h",
+    "work/include/source2/client_player_slot.h",
+    "work/include/source2/dac_event_arg_types.h",
+    "work/include/source2/dac_shareddefs.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuiimagemanager.h",
+    "work/include/source2/panorama/iuiinputengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama/scroll_bar.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_arglist_types.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/panorama_event_parse5.h",
+    "work/include/source2/panorama_panel2d.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x147f60_DACLaunchStreetfight_CreateEventFromString.cpp"
   ],
   "e27acfc386ae4fb6": [
     "work/include/source2/client_entities.h",
