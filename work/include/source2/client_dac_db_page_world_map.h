@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "client_dac_ui_underlord_scene_panel.h" // CDAC_UI_ScenePanel
+#include "client_dac_challenge_map_camera.h"
 #include "client_entities.h"
 #include "client_sound_guid.h"
 #include "client_ui_page.h"
@@ -32,23 +33,6 @@ public:
 };
 
 extern IWorldMapSoundSystem* g_pWorldMapSoundSystem; // src: client.dll:0x111bd30
-
-// The camera of the map, 0x328 bytes from zeroed memory. guess: every name in this class.
-class CChallengeMapCamera {
-public:
-    static void* operator new(size_t nSize) {
-        void* pMem = g_pMemAlloc->Alloc(nSize);
-        if (pMem)
-            memset(pMem, 0, nSize);
-        return pMem;
-    }
-    CChallengeMapCamera();                     // src: client.dll:0xa6d30
-    void SetScene(CDAC_UI_ScenePanel* pScene); // src: client.dll:0xa3220
-    void MoveTo(Vector vTarget, float flUnk1, float flUnk2, float flUnk3, void* pUnk4, float flUnk5); // src: client.dll:0xa4830
-
-    uint8_t m_Opaque00[0x328]; // RULE-EXCEPTION: filler-member, opaque camera state
-};
-static_assert(sizeof(CChallengeMapCamera) == 0x328, "CChallengeMapCamera size");
 
 class CDAC_DB_Page_Challenge_World_Map : public CDAC_DB_Page {
 public:

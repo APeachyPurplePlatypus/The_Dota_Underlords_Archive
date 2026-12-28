@@ -87,7 +87,7 @@ static_assert(offsetof(EventPostSpawnGroupLoad_t, m_vecEntities) == 0x18, "Event
 struct CSpawnGroupCompletionCallback {
     CEntityHandle m_hOwner; // +0x00
     CUtlDelegate<void(SpawnGroupHandle_t, const CUtlVector<CEntityHandle>&)> m_Callback; // +0x08
-    uint64_t m_unk18;       // +0x18 meaning not known
+    uint32_t m_nCallbackId; // +0x18 guess: name (assigned from m_nNextCallbackId++ in server.dll:0x742190)
 };
 static_assert(sizeof(CSpawnGroupCompletionCallback) == 0x20, "CSpawnGroupCompletionCallback size");
 
@@ -97,7 +97,7 @@ struct CSpawnGroupEntityCallback {
     CBaseEntity* m_pEntity;         // +0x08
     CEntityKeyValues* m_pKeyValues; // +0x10 one reference is held
     CUtlDelegate<void(CBaseEntity*, CEntityKeyValues*)> m_Callback; // +0x18
-    uint64_t m_unk28;               // +0x28 meaning not known
+    uint32_t m_nCallbackId;         // +0x28 guess: name (assigned from m_nNextCallbackId++ in server.dll:0x742330)
 };
 static_assert(sizeof(CSpawnGroupEntityCallback) == 0x30, "CSpawnGroupEntityCallback size");
 
@@ -139,8 +139,26 @@ public:
     void SetGameSystemGlobal(IGameSystem* pSystem) override;
     void v36() override; void v37() override;
 
+    int FindOrAddGroup(SpawnGroupHandle_t hSpawnGroup); // server.dll:0x742540, client.dll:0x701710; guess: name
+
+    // These two work on g_pSpawnGroupCompletionCallbackGameSystem and do not read `this`; their callers leave rcx unset.
+    // guess: names
+    uint32_t AddSpawnGroupCompletionCallback(
+        SpawnGroupHandle_t hSpawnGroup,
+        CEntityInstance* pOwner,
+        const CUtlDelegate<void(SpawnGroupHandle_t, const CUtlVector<CEntityHandle>&)>& callback); // server.dll:0x742190, client.dll:0x701360
+    uint32_t AddSpawnGroupEntityCallback(
+        SpawnGroupHandle_t hSpawnGroup,
+        CBaseEntity* pEntity,
+        CEntityKeyValues* pKeyValues,
+        CEntityInstance* pOwner,
+        const CUtlDelegate<void(CBaseEntity*, CEntityKeyValues*)>& callback); // server.dll:0x742330, client.dll:0x701500
+
     CSpawnGroupUtlVector<CSpawnGroupCallbackEntry> m_Callbacks; // +0x18..+0x30
-    uint64_t m_nReserved30;                                     // +0x30
+    uint32_t m_nNextCallbackId;                                 // +0x30 guess: name
 };
 static_assert(offsetof(CSpawnGroupCompletionCallbackGameSystem, m_Callbacks) == 0x18, "m_Callbacks offset");
+static_assert(offsetof(CSpawnGroupCompletionCallbackGameSystem, m_nNextCallbackId) == 0x30, "m_nNextCallbackId offset");
 static_assert(sizeof(CSpawnGroupCompletionCallbackGameSystem) == 0x38, "CSpawnGroupCompletionCallbackGameSystem size");
+
+extern CSpawnGroupCompletionCallbackGameSystem* g_pSpawnGroupCompletionCallbackGameSystem; // src: server.dll:0x1289b88, client.dll:0x11621b8; guess: name
