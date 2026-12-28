@@ -38,7 +38,7 @@ void CBaseCombatWeapon::Use(CBaseEntity* pActivator, CBaseEntity* pCaller) {
         OnPickedUp(pPlayer);
         return;
     }
-    pPlayer->PickupObject(this, true, nullptr);
+    pPlayer->PickupObject(this, true, 0);
 }
 
 // server.dll:0x7c7700 (84 B)
