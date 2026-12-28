@@ -1,10 +1,12 @@
 # The Dota Underlords Archive
 
-**109,248 of 147,704 functions matched** across the Windows x64 client, server and host in build 552. The matches cover **61.71% of inventoried code bytes**. There are 38,456 functions left to match.
+**96,358 of 147,704 functions confirmed** across the Windows x64 client, server and host in build 552. They cover **53.35% of inventoried code bytes**.
+
+Not counted in these figures: 6,730 records without a build recipe and 7,165 records of generated protobuf code that match only beside a helper file of the project. 37,451 functions have no record yet.
 
 ![Function coverage by address for the client, server and host](docs/progress.svg)
 
-Each row runs from lower to higher addresses. Each of its 64 blocks represents roughly the same number of functions within that module. Brighter blocks have a higher share of matches.
+Each row runs from lower to higher addresses. Each of its 64 blocks represents roughly the same number of functions within that module. Brighter blocks have a higher share of confirmed functions.
 
 ## What the three DLLs do
 
@@ -16,23 +18,23 @@ A DLL is a library of code that Windows loads for a program. This archive tracks
 
 ## Matches by module
 
-| Match records | Functions matched | Coverage | Code bytes matched | Byte coverage |
-|---|---:|---:|---:|---:|
-| [Client](data/matches/client.jsonl) | 48,765 / 68,732 | 70.95% | 7,098,673 / 12,511,522 | 56.74% |
-| [Server](data/matches/server.jsonl) | 44,104 / 61,900 | 71.25% | 7,395,567 / 12,283,439 | 60.21% |
-| [Host](data/matches/host.jsonl) | 16,379 / 17,072 | 95.94% | 2,516,037 / 2,768,883 | 90.87% |
-| **Total** | **109,248 / 147,704** | **73.96%** | **17,010,277 / 27,563,844** | **61.71%** |
+| Match records | Functions confirmed | Coverage | Code bytes confirmed | Byte coverage | No build recipe | Only with a helper file |
+|---|---:|---:|---:|---:|---:|---:|
+| [Client](data/matches/client.jsonl) | 43,660 / 68,732 | 63.52% | 6,176,385 / 12,511,522 | 49.37% | 3,029 | 2,556 |
+| [Server](data/matches/server.jsonl) | 38,974 / 61,900 | 62.96% | 6,453,191 / 12,283,439 | 52.54% | 2,953 | 2,665 |
+| [Host](data/matches/host.jsonl) | 13,724 / 17,072 | 80.39% | 2,076,182 / 2,768,883 | 74.98% | 748 | 1,944 |
+| **Total** | **96,358 / 147,704** | **65.24%** | **14,705,758 / 27,563,844** | **53.35%** | **6,730** | **7,165** |
 
 The dashboard counts each inventoried function once per module and relative virtual address. Byte coverage weights larger functions more heavily. These figures measure matching progress and do not indicate how much of the game is playable.
 
 ## How to read a match
 
-The records distinguish **28,014** matches with fully resolved references, **74,491** with masked references and **6,743** unbound records. The totals above include all three tiers. Each JSONL line describes one function. Look up its source using the `src` field when available.
+The confirmed records are 28,090 matches with fully resolved references and 68,268 with masked references. [`tools/proof_class.py`](tools/proof_class.py) decides which records count, and [this list](data/own-helper-rows.tsv) names those that need a helper file. A listed record counts again once it is bound to a recipe without extra sources. A single C++ function can span several inventory entries. Use the `chain_root` field to group them and `src` to find the source when available.
 
 - Browse [reconstructed C++](work/src), [shared headers](work/include/source2) and [generated C++](work/protos/gen).
 - Check [source dependencies](data/matches/closures.json) using the record’s `closure_id`.
 - Read the [bytematch guide](docs/bytematch.md) to compare compiled code or run the standalone example.
 
-This snapshot combines local revisions `f900adf8` and `31d13d1a`. Some records refer to external dependencies, local toolchains or generated groups. The archive excludes reference binaries, build outputs, private logs and vendored libraries.
+The initial snapshot combined local revisions `f900adf8` and `31d13d1a`. Some records refer to external dependencies, local toolchains or generated groups. The archive excludes reference binaries, build outputs, private logs and vendored libraries.
 
 To refresh the graphic after updating the match records, run `python tools/progress.py PATH_TO_LOCAL_INVENTORY` from the repository root.

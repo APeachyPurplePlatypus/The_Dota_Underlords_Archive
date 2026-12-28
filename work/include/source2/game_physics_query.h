@@ -118,7 +118,7 @@ public:
     virtual void PbSlot114(); virtual void PbSlot115(); virtual void PbSlot116(); virtual void PbSlot117(); virtual void PbSlot118(); virtual void PbSlot119();
     virtual void PbSlot120(); virtual void PbSlot121(); virtual void PbSlot122(); virtual void PbSlot123(); virtual void PbSlot124(); virtual void PbSlot125();
     virtual void PbSlot126(); virtual void PbSlot127(); virtual void PbSlot128(); virtual void PbSlot129(); virtual void PbSlot130(); virtual void PbSlot131();
-    virtual void PbSlot132(); virtual void PbSlot133(); virtual void PbSlot134(); virtual void PbSlot135(); virtual void PbSlot136(); virtual void PbSlot137();
+    virtual void PbSlot132(); virtual void PbSlot133(); virtual void PbSlot134(); virtual void PbSlot135(); virtual uint32_t GetGameFlags(); /* slot 136 (+0x440) server.dll:0x705744; public Source SDK vphysics_interface.h */ virtual void PbSlot137();
     virtual void PbSlot138(); virtual void PbSlot139();
     virtual uint32_t GetEntityHandle(); // slot 140 (+0x460) client.dll:0x711ddf
     virtual void PbSlot141(); virtual void PbSlot142(); virtual void PbSlot143(); virtual void PbSlot144(); virtual void PbSlot145(); virtual void PbSlot146();

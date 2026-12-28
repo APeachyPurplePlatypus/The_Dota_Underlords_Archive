@@ -1,28 +1,29 @@
-// src: str "C:\buildworker\dac_rel_win64\build\src\public\tier1\utlrbtree.h"
-//      server.dll:0x770570 / client.dll:0x724ac0 (363 B) CGameEntitySystem +0x2070 class factory map InsertAllowDuplicates
-//      called by server.dll:0x741bf0/0x741caa (inserts class name -> { IEntityFactory*, int priority }, node stride 0x28)
+// src: str "C:\buildworker\dac_rel_win64\build\src\public\tier1\utlrbtree.h"; assert text of the NewNode that both call
+//      (server.dll:0xeed690, client.dll:0xe4db50): CUtlMap<char const *,struct CGameEntitySystem::SpawnGroupEntityFilterInfo_t,int,...>
+//      server.dll:0x770570 / client.dll:0x724ac0 (363 B) InsertAllowDuplicates of the map at CGameEntitySystem +0x2070
+//      called by server.dll:0x741bf0/0x741caa (inserts name -> { pointer, int }, node stride 0x28)
 #include <stdint.h>
 
 #include "source2/tier1/utlmap.h"
 
-class IEntityFactory;
+class ISpawnGroupEntityFilter; // spawn_group_entity_filter.h
 
-// src: guess - CGameEntitySystem +0x2070 map value (factory pointer + registration priority, server.dll:0x741caa)
-struct EntityFactoryEntry_t {
-    IEntityFactory* m_pFactory;
-    int32_t m_nPriority;
+// Only the nested struct; the class itself is in gameentitysystem.h, which does not have the struct.
+class CGameEntitySystem {
+public:
+    struct SpawnGroupEntityFilterInfo_t {
+        ISpawnGroupEntityFilter* m_pFilter; // guess: name and type, after the name of the struct
+        int32_t m_nPriority;                // guess: name (server.dll:0x741caa)
+    };
 };
-static_assert(sizeof(EntityFactoryEntry_t) == 16, "EntityFactoryEntry_t size");
+static_assert(sizeof(CGameEntitySystem::SpawnGroupEntityFilterInfo_t) == 16, "SpawnGroupEntityFilterInfo_t size");
 
-using EntityFactoryKeyLess_t = bool (*)(const char* const&, const char* const&);
-using EntityFactoryMap_t = CUtlMap<const char*, EntityFactoryEntry_t, int, EntityFactoryKeyLess_t>;
-using EntityFactoryTree_t = EntityFactoryMap_t::CTree;
-
-extern template int EntityFactoryTree_t::NewNode(const EntityFactoryMap_t::Node_t* pCopyFrom);
-extern template void EntityFactoryTree_t::InsertRebalance(int elem);
+using EntityFilterKeyLess_t = bool (*)(const char* const&, const char* const&);
+using EntityFilterMap_t = CUtlMap<const char*, CGameEntitySystem::SpawnGroupEntityFilterInfo_t, int, EntityFilterKeyLess_t>;
+using EntityFilterTree_t = EntityFilterMap_t::CTree;
 
 template <>
-int EntityFactoryTree_t::InsertAllowDuplicates(const EntityFactoryMap_t::Node_t& value) {
+int EntityFilterTree_t::InsertAllowDuplicates(const EntityFilterMap_t::Node_t& value) {
     int parent = InvalidIndex();
     bool left = false;
 

@@ -19,5 +19,5 @@
    "sym": "?InputTrigger@CLogicRelay@@QEAAXAEAUinputdata_t@@@Z"
   }
  ],
- "note": "CLogicRelay::Think and InputTrigger, both of the public logicrelay.cpp, in one link-time build. The link keeps the last stores to the empty value of the expanded FireOutput; the object build drops them (work/notes/link-keeps-stores-of-expanded-locals.md)."
+ "note": "CLogicRelay::Think and InputTrigger, both of the public logicrelay.cpp, in one link-time build. The link keeps the last stores to the empty value of the expanded FireOutput; the object build drops them."
 }

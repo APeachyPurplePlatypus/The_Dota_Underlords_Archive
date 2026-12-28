@@ -24,10 +24,14 @@ void EntityKVRemoveKey(CEntityKeyValues* pKV, uint32_t nKeyHash);               
 const char* EntityIdentityGetDebugName(CEntityIdentity* pIdentity);                  // src: server.dll:0xb155d0
 } // namespace EnvTiltDetail
 
+// src: server.dll:0x9896d0 (1,099 B); public Source SDK UTIL_ScreenTilt
+void UTIL_ScreenTilt(CBaseEntity* pPlayer, QAngle angTilt, float flDuration, float flTiltTime, int32_t nCommand, bool bEaseInOut);
+
 // ---- CEnvTilt (schema server.dll.json: sizeof 0x450, 4 fields, base CPointEntity 0x440) ----
 class CEnvTilt : public CPointEntity {
 public:
     void Spawn(CEntityKeyValues* pKV); // server.dll:0x833df0 (250 B)
+    void ApplyTilt(int32_t nCommand);  // server.dll:0x833ef0 (592 B)
 
     float m_Duration;  // +0x440
     float m_Radius;    // +0x444
