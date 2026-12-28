@@ -1,0 +1,23 @@
+{
+ "src": "work/src/tus/server_logic_relay.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x75c740",
+   "size": 139,
+   "cat": "game",
+   "sym": "?Think@CLogicRelay@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x75ca90",
+   "size": 314,
+   "cat": "game",
+   "sym": "?InputTrigger@CLogicRelay@@QEAAXAEAUinputdata_t@@@Z"
+  }
+ ],
+ "note": "CLogicRelay::Think and InputTrigger, both of the public logicrelay.cpp, in one link-time build. The link keeps the last stores to the empty value of the expanded FireOutput; the object build drops them (work/notes/link-keeps-stores-of-expanded-locals.md)."
+}
