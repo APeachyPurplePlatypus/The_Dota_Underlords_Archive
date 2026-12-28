@@ -21022,6 +21022,16 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
   ],
+  "18d630ecc1f67b4a": [
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/keyvalues.h",
+    "work/include/source2/tier1/tier1_keyvalues_errorspew.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/tus/tier1_keyvalues_tokenreader.cpp"
+  ],
   "18d6787fa78be861": [
     "work/include/source2/gameeventlistener.h",
     "work/include/source2/gameeventmanager.h",
@@ -46217,6 +46227,16 @@
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x73cab0_CLoopModeGame_OnClientPauseSimulate.cpp"
   ],
+  "337a491127695af6": [
+    "work/include/source2/tier0/basetypes.h",
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/include/source2/tier1/utltshash.h",
+    "work/src/tus/tier1_mempool.cpp"
+  ],
   "337e67089b87a654": [
     "work/include/source2/tier0_memalloc_iface.h",
     "work/src/server.dll/0xc3a070_AtexitDestroyBatch9.cpp"
@@ -65235,6 +65255,16 @@
     "work/include/source2/variant.h",
     "work/src/client.dll/0x30f820_CLogicRelay_SchemaClassOps.cpp"
   ],
+  "49af3c53ebf9f4ea": [
+    "work/include/source2/color.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/keyvalues.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/tus/tier1_keyvalues_canon.cpp"
+  ],
   "49b2744d46bf7a58": [
     "work/include/source2/client_entities.h",
     "work/include/source2/dac_definitions.h",
@@ -75125,6 +75155,10 @@
     "work/include/source2/tier1/utlvector.h",
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0xb1fa00_AsyncPanoramaQuitWithError_CreateEventFromString.cpp"
+  ],
+  "5394632f1a628fc0": [
+    "work/include/source2/tier0/bufferstring.h",
+    "work/src/tus/tier1_resourcename_normalize.cpp"
   ],
   "539ac9384df3b59a": [
     "work/include/source2/client_dac_hud_item_display.h",
@@ -198545,6 +198579,14 @@
     "work/include/source2/tier1_containers.h",
     "work/include/source2/variant.h",
     "work/src/client.dll/0x7c0260_C_AI_BaseNPC_OnSceneObjectCreated.cpp"
+  ],
+  "d921e1a9f7febbc3": [
+    "work/include/source2/tier0/basetypes.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/memblockallocator.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/tus/tier1_memblockallocator.cpp"
   ],
   "d938653a481be887": [
     "work/protos/gen/gcsdk_gcmessages.pb.cc",
