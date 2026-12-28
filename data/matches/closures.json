@@ -36332,12 +36332,6 @@
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x940e30_GenericTextEntryPopupButtonClicked_MakeEvent.cpp"
   ],
-  "294c38dde31beda9": [
-    "work/include/source2/tier0_memalloc_iface.h",
-    "work/include/source2/tier1/utlmemory.h",
-    "work/include/source2/tier1/utlvector.h",
-    "work/src/host.dll/0x1c5200_CDACGameDefsData_GetItems.cpp"
-  ],
   "29569f0708a87849": [
     "work/include/source2/panorama/iuiengine.h",
     "work/include/source2/panorama/iuipanel.h",
