@@ -45,6 +45,7 @@ public:
 
     void ClearOptions();                           // src: client.dll:0xb605e0; guess: name
     void AddOption(CPanel2D* pOption);             // src: client.dll:0xb5e460; guess: name
+    void RemoveOption(const char* pchID);          // src: client.dll:0xb60670; guess: name
     void SetSelected(const char* id, bool notify); // src: guess - client.dll:0xb60960
     void UpdateSelection(bool notify); // src: guess - client.dll:0xb5fae0
     void UpdateSelection(bool bNotify, bool bForce); // src: client.dll:0xb60a20; guess: name
