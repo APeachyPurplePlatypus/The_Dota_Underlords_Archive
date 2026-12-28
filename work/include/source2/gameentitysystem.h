@@ -93,6 +93,7 @@ public:
     CEntityInstance* FindEntityProcedural(const char* szName, CEntityInstance* pSearchingEntity = nullptr, CEntityInstance* pActivator = nullptr, CEntityInstance* pCaller = nullptr) override;
     void OnAddEntity(CEntityInstance* pEnt, CEntityHandle handle) override;
     void OnRemoveEntity(CEntityInstance* pEnt, CEntityHandle handle) override;
+    WorldGroupId_t GetSpawnGroupWorldId(uint32_t hSpawnGroup) override;
     void Spawn(int nCount, const EntitySpawnInfo_t* pInfo) override;
     // public Source SDK names (game/server/mapentities.cpp); src: client.dll:0x705170 / server.dll:0x746320 (hands `this` on), and
     // client.dll:0x705400 / server.dll:0x7465b0, called by Spawn with the depth count and the number of entities of each depth

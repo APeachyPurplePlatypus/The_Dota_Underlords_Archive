@@ -1,10 +1,6 @@
 # The Dota Underlords Archive
 
-<<<<<<< HEAD
-**110,005 of 147,704 functions matched** across the Windows x64 client, server and host in build 552. The matches cover **62.19% of inventoried code bytes**. There are 37,699 functions left to match.
-=======
-**110,000 of 147,704 functions matched** across the Windows x64 client, server and host in build 552. The matches cover **62.19% of inventoried code bytes**. There are 37,704 functions left to match.
->>>>>>> origin/main
+**110,172 of 147,704 functions matched** across the Windows x64 client, server and host in build 552. The matches cover **62.25% of inventoried code bytes**. There are 37,532 functions left to match.
 
 ![Function coverage by address for the client, server and host](docs/progress.svg)
 
@@ -22,27 +18,16 @@ A DLL is a library of code that Windows loads for a program. This archive tracks
 
 | Match records | Functions matched | Coverage | Code bytes matched | Byte coverage |
 |---|---:|---:|---:|---:|
-<<<<<<< HEAD
-| [Client](data/matches/client.jsonl) | 49,130 / 68,732 | 71.48% | 7,146,278 / 12,511,522 | 57.12% |
-| [Server](data/matches/server.jsonl) | 44,496 / 61,900 | 71.88% | 7,480,409 / 12,283,439 | 60.90% |
-| [Host](data/matches/host.jsonl) | 16,379 / 17,072 | 95.94% | 2,516,175 / 2,768,883 | 90.87% |
-| **Total** | **110,005 / 147,704** | **74.48%** | **17,142,862 / 27,563,844** | **62.19%** |
-=======
-| [Client](data/matches/client.jsonl) | 49,129 / 68,732 | 71.48% | 7,146,044 / 12,511,522 | 57.12% |
-| [Server](data/matches/server.jsonl) | 44,492 / 61,900 | 71.88% | 7,479,750 / 12,283,439 | 60.89% |
-| [Host](data/matches/host.jsonl) | 16,379 / 17,072 | 95.94% | 2,516,175 / 2,768,883 | 90.87% |
-| **Total** | **110,000 / 147,704** | **74.47%** | **17,141,969 / 27,563,844** | **62.19%** |
->>>>>>> origin/main
+| [Client](data/matches/client.jsonl) | 49,211 / 68,732 | 71.60% | 7,155,732 / 12,511,522 | 57.19% |
+| [Server](data/matches/server.jsonl) | 44,545 / 61,900 | 71.96% | 7,484,996 / 12,283,439 | 60.94% |
+| [Host](data/matches/host.jsonl) | 16,416 / 17,072 | 96.16% | 2,518,495 / 2,768,883 | 90.96% |
+| **Total** | **110,172 / 147,704** | **74.59%** | **17,159,223 / 27,563,844** | **62.25%** |
 
 The dashboard counts each inventoried function once per module and relative virtual address. Byte coverage weights larger functions more heavily. These figures measure matching progress and do not indicate how much of the game is playable.
 
 ## How to read a match
 
-<<<<<<< HEAD
-The records distinguish **28,051** matches with fully resolved references, **75,224** with masked references and **6,730** unbound records. The totals include all three tiers. A single C++ function can span several inventory entries. Use the `chain_root` field to group them and `src` to find the source when available.
-=======
-The records distinguish **28,051** matches with fully resolved references, **75,219** with masked references and **6,730** unbound records. The totals above include all three tiers. Each JSONL line describes one function. Look up its source using the `src` field when available.
->>>>>>> origin/main
+The records distinguish **28,070** matches with fully resolved references, **75,372** with masked references and **6,730** unbound records. The totals include all three tiers. A single C++ function can span several inventory entries. Use the `chain_root` field to group them and `src` to find the source when available.
 
 - Browse [reconstructed C++](work/src), [shared headers](work/include/source2) and [generated C++](work/protos/gen).
 - Check [source dependencies](data/matches/closures.json) using the record’s `closure_id`.

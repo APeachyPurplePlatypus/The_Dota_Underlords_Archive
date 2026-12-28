@@ -6,9 +6,6 @@
 using EventChallengeSlotMap_t = CUtlMap<const char*, const EventChallengeSlot_t*, int, bool (*)(const char* const&, const char* const&)>;
 using EventChallengeSlotTree_t = EventChallengeSlotMap_t::CTree;
 
-extern template int EventChallengeSlotTree_t::NewNode(const EventChallengeSlotMap_t::Node_t* pCopyFrom);
-extern template void EventChallengeSlotTree_t::InsertRebalance(int elem);
-
 template <>
 int EventChallengeSlotTree_t::InsertAllowDuplicates(const EventChallengeSlotMap_t::Node_t& value) {
     int parent = InvalidIndex();
