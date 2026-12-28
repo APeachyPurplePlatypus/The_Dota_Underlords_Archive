@@ -8,22 +8,16 @@
 #include <stdint.h>
 
 #include "server_entities.h"
+#include "server_timers.h"
+#include "tier1/utlhashtable.h"
 
-#pragma pack(push, 4)
-struct NavObstacleBlockEntry_t {
-    uint32_t m_nHash;       // +0x00
-    uint32_t m_nKey;        // +0x04
-    uint32_t m_nNext;       // +0x08
-    CEntityHandle m_hEnt;   // +0x0c
-    uint32_t m_nBlockFlags; // +0x10
+struct NavObstacleBlock_t {
+    uint32_t m_nNext;       // +0x00
+    CEntityHandle m_hEnt;   // +0x04
+    uint32_t m_nBlockFlags; // +0x08
 };
-#pragma pack(pop)
-static_assert(sizeof(NavObstacleBlockEntry_t) == 20, "NavObstacleBlockEntry_t size");
-static_assert(offsetof(NavObstacleBlockEntry_t, m_hEnt) == 0x0c, "NavObstacleBlockEntry_t::m_hEnt");
 
-struct NavObstacleBlockHashMap_t {
-    NavObstacleBlockEntry_t* m_pEntries;
-
+struct NavObstacleBlockHashMap_t : CUtlHashtable<uint32_t, NavObstacleBlock_t> {
     int32_t Find(uint32_t nKey, uint32_t nHash); // src: server.dll:0xa496d0
 
     static uint32_t HashKey(uint32_t n) {
@@ -40,9 +34,16 @@ struct NavObstacleBlockHashMap_t {
 // ---- CNavObstacleBlockMgr (server.dll:0xa1b5c0) ----
 class CNavObstacleBlockMgr {
 public:
-    virtual ~CNavObstacleBlockMgr();
-    void SetObstacleEntity(uint32_t nObstacleId, CBaseEntity* pEntity); // server.dll:0xa1b5c0 (212 B)
+    CNavObstacleBlockMgr() : m_nUnknown38(-1) {} // expanded in server.dll:0xa19f90
+    ~CNavObstacleBlockMgr() {}                   // expanded in server.dll:0xa1a4e0
+
+    virtual void SetObstacleEntity(uint32_t nObstacleId, CBaseEntity* pEntity); // slot 0: server.dll:0xa1b5c0 (212 B)
+    virtual void Unk_1();                                                       // slot 1: server.dll:0xa1b6b0
 
     NavObstacleBlockHashMap_t m_ObstacleMap; // +0x08
+    CountdownTimer m_Timer;                  // +0x28: server.dll:0xa1b4f0 starts it
+    int m_nUnknown38;                        // +0x38
 };
 static_assert(offsetof(CNavObstacleBlockMgr, m_ObstacleMap) == 0x08, "CNavObstacleBlockMgr::m_ObstacleMap");
+static_assert(sizeof(NavObstacleBlockHashMap_t::Entry_t) == 0x14, "NavObstacleBlockHashMap_t entry size");
+static_assert(sizeof(CNavObstacleBlockMgr) == 0x40, "CNavObstacleBlockMgr size");

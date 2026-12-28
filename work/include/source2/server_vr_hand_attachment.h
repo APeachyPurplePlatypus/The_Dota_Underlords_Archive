@@ -1,0 +1,42 @@
+#pragma once
+// src: RTTI .?AVCBaseVRHandAttachment@@, .?AVCVRHandModelOverride@@; schema work/schemas/server.dll.json (both sizeof 0x7f8);
+//      member names: data description server.dll:0x065a80
+#include "network_entity_handle.h"
+#include "networkvar.h"
+#include "server_entities.h"
+
+class CPropVRHand;
+
+class CBaseVRHandAttachment : public CBaseAnimating {
+public:
+    typedef CBaseVRHandAttachment ThisClass;
+
+    // Slots 260..278 follow the slots of CBaseAnimating; only 264 and 278 are studied.
+    virtual void AttachmentSlot260(); virtual void AttachmentSlot261(); virtual void AttachmentSlot262(); virtual void AttachmentSlot263();
+    virtual void OnOtherAttachmentDetached(CBaseVRHandAttachment* pOther); // slot 264 (+0x840): empty here, called at server.dll:0x7b70e7; guess: name
+    virtual void AttachmentSlot265(); virtual void AttachmentSlot266(); virtual void AttachmentSlot267(); virtual void AttachmentSlot268();
+    virtual void AttachmentSlot269(); virtual void AttachmentSlot270(); virtual void AttachmentSlot271(); virtual void AttachmentSlot272();
+    virtual void AttachmentSlot273(); virtual void AttachmentSlot274(); virtual void AttachmentSlot275(); virtual void AttachmentSlot276();
+    virtual void AttachmentSlot277();
+    virtual void OnDetachedFromHand(CPropVRHand* pHand); // slot 278 (+0x8b0): server.dll:0x7b7a30 (515 B); guess: name
+
+    void DetachFromHand(); // server.dll:0x7b6f30 (481 B); guess: name (clears m_bIsAttached, fires m_OnDetachedFromHand)
+
+    CEntityIOOutput m_OnAttachedToHand;   // +0x7a0
+    CEntityIOOutput m_OnDetachedFromHand; // +0x7c8
+
+    class NetworkVar_m_hAttachedHand {
+    public:
+        static void NetworkStateChanged(void* pVar) {
+            NetworkVarStateChanged<ThisClass>(pVar, offsetof(ThisClass, m_hAttachedHand), ChangeAccessorFieldPathIndex_t());
+        }
+    };
+    CNetworkEntityHandle<CPropVRHand, NetworkVar_m_hAttachedHand> m_hAttachedHand; // +0x7f0
+    CNetworkVar(bool, m_bIsAttached);                                              // +0x7f4
+};
+static_assert(offsetof(CBaseVRHandAttachment, m_hAttachedHand) == 0x7f0, "m_hAttachedHand");
+static_assert(sizeof(CBaseVRHandAttachment) == 0x7f8, "CBaseVRHandAttachment size");
+
+class CVRHandModelOverride : public CBaseVRHandAttachment {
+};
+static_assert(sizeof(CVRHandModelOverride) == 0x7f8, "CVRHandModelOverride size");

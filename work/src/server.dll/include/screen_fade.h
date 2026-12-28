@@ -4,7 +4,7 @@
 #include "../../../include/source2/server_entities.h"
 
 // src: public Source SDK shake.h FFADE_*
-enum { FFADE_IN = 0x0001, FFADE_OUT = 0x0002, FFADE_STAYOUT = 0x0008, FFADE_PURGE = 0x0010 };
+enum { FFADE_IN = 0x0001, FFADE_OUT = 0x0002, FFADE_MODULATE = 0x0004, FFADE_STAYOUT = 0x0008, FFADE_PURGE = 0x0010 };
 
 // src: public Source SDK shake.h ScreenFade_t (duration and hold time as 7.9 fixed point)
 struct ScreenFade_t {
@@ -17,6 +17,8 @@ static_assert(sizeof(ScreenFade_t) == 10, "ScreenFade_t size");
 const int SCREENFADE_FRACBITS = 9;
 
 void UTIL_ScreenFadeWrite(const ScreenFade_t& fade, CBaseEntity* pEntity); // src: server.dll:0x989b20 (public SDK name)
+
+void UTIL_ScreenFadeAll(const Color& color, float fadeTime, float fadeHold, int flags); // server.dll:0x989db0
 
 inline unsigned short FixedUnsigned16(float value, float scale) {
     int output = static_cast<int>(value * scale);

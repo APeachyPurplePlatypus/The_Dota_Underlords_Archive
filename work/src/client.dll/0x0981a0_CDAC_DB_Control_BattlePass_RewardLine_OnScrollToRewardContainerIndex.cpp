@@ -10,7 +10,7 @@ public:
 };
 
 const float k_flScrollRetryDelay = 0.05f;                          // guess: name (the panel has no layout yet)
-const uint8_t k_nScrollToGroup = 3;                                // guess: name (a ScrollBehavior_t value)
+const panorama::ScrollBehavior_t k_eScrollToGroup = static_cast<panorama::ScrollBehavior_t>(3); // guess: name
 
 // client.dll:0x981a0
 bool CDAC_DB_Control_BattlePass_RewardLine::OnScrollToRewardContainerIndex(int nGroup) {
@@ -18,6 +18,6 @@ bool CDAC_DB_Control_BattlePass_RewardLine::OnScrollToRewardContainerIndex(int n
         panorama::UIEngine()->DispatchEventAsync(k_flScrollRetryDelay, DACBattlePassScrollToRewardContainerIndex::MakeEvent(this, nGroup));
         return true;
     }
-    m_pScrollList->ScrollToChild(nGroup, k_nScrollToGroup, false);
+    m_pScrollList->ScrollToItem(nGroup, k_eScrollToGroup, false);
     return true;
 }

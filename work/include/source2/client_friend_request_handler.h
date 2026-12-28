@@ -8,6 +8,7 @@
 
 #define SOURCE2_NO_GLOBAL_DELETE
 #include "tier0_memalloc.h"
+#include "client_ui_close_popup.h"
 
 struct CFriendUtlString {
     char* m_pString; // +0x00
@@ -35,23 +36,15 @@ struct CFriendListenerVector {
 
 extern CFriendListenerVector g_FriendGCListeners; // src: client.dll:0x10c9f20
 
-struct CFriendRequestSub18 {
-    uint8_t m_Opaque00[0x10]; // +0x00..+0x10 // RULE-EXCEPTION: filler-member, opaque friend request callback state (sizeof 0x10)
-
-    void Reset(); // src: client.dll:0x940c20
-    ~CFriendRequestSub18() { Reset(); }
-};
-static_assert(sizeof(CFriendRequestSub18) == 0x10, "CFriendRequestSub18 size");
-
 class CFriendRequestHandler {
 public:
     CFriendUtlString m_strA;     // +0x08
     CFriendUtlString m_strB;     // +0x10
-    CFriendRequestSub18 m_Sub18; // +0x18..+0x28
+    ScopedPopup_t m_Popup;       // +0x18 guess: name
 
     virtual ~CFriendRequestHandler(); // src: client.dll:0x1806d0
 };
 static_assert(offsetof(CFriendRequestHandler, m_strA) == 0x08, "CFriendRequestHandler::m_strA");
 static_assert(offsetof(CFriendRequestHandler, m_strB) == 0x10, "CFriendRequestHandler::m_strB");
-static_assert(offsetof(CFriendRequestHandler, m_Sub18) == 0x18, "CFriendRequestHandler::m_Sub18");
+static_assert(offsetof(CFriendRequestHandler, m_Popup) == 0x18, "CFriendRequestHandler::m_Popup");
 static_assert(sizeof(CFriendRequestHandler) == 0x28, "CFriendRequestHandler size");

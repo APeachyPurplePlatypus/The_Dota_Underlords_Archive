@@ -16,7 +16,7 @@ public:
     int32_t m_nWatchedEventId; // +0x30 (+0x10 from CGameEventListener at +0x20)
     // Three null pointers set by the constructor client.dll:0x943630; the destructor 0x943aa0 does not release them.
     union { void* m_pUnk38; void* m_pRootUnk38; class CUI_PopupManager* m_pPopupManager; }; // +0x38 the popup manager (client.dll:0x1d948d gives it to a new popup)
-    union { void* m_pUnk40; void* m_pRootUnk40; }; // +0x40
+    union { void* m_pUnk40; void* m_pRootUnk40; class CUI_TooltipManager* m_pTooltipManager; }; // +0x40 the tooltip manager (client.dll:0x235b0f calls its handler 0x947490)
     union { void* m_pUnk48; void* m_pRootUnk48; }; // +0x48
 
     void HandleWatchedEvent(); // src: client.dll:0x943bc0

@@ -9,7 +9,7 @@
 inline CDAC_Modifier::CDAC_Modifier() {
     m_pFactory = nullptr;
     m_bMarkedForDeletion = false;
-    m_nAuraRefreshMask = 0x33333;
+    m_pAuraFactory = reinterpret_cast<IModifierFactory*>(0x33333);
     m_iStackCount = 0;
     memset(m_ModifierFunctions, 0, sizeof(m_ModifierFunctions));
     m_iAttributes = 0;

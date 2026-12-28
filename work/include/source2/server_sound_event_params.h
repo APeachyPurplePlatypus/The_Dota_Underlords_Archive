@@ -182,6 +182,10 @@ public:
         m_StopEvents.Insert(guidCopy.m_nGuid, pInfo);
     }
 
+    // src: str "CSoundOpGameSystem::SetLibraryStackField: ..." (server.dll:0x4067a0). guess: all parameter names
+    void SetLibraryStackField(IRecipientFilter& filter, const char* pszStack, const char* pszOperator, const char* pszField,
+                              const SoundEventFieldValue_t& value, int nIndex);
+
     // src: server.dll:0x4065d0 (sends the parameter to the clients of the filter)
     bool SendSoundEventParam(IRecipientFilter* pFilter, SndOpEventGuid_t guid, uint32_t nFieldHash, const SoundEventFieldValue_t* pValue,
                              int nIndex, bool bQuiet);
