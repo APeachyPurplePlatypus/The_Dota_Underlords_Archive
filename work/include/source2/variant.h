@@ -14,6 +14,7 @@
 //      spelling chosen to avoid a clash with server_fog.h.
 #include <stddef.h>
 #include <stdint.h>
+#include <string.h>
 
 #include "tier0_memalloc.h"
 #include "fieldtype.h"
@@ -24,6 +25,7 @@ typedef struct HSCRIPT__* HSCRIPT; // as in vscript/hscript.h
 // src: public Source 2 SDK public/variant.h (the default allocator frees through the process allocator).
 class CVariantDefaultAllocator {
 public:
+    static void* Allocate(uint32_t nSize) { return g_pMemAlloc->Alloc(nSize); }
     static void Free(void* pMemory) { g_pMemAlloc->Free(pMemory); }
 };
 
@@ -38,7 +40,17 @@ public:
     explicit CVariantBase(const char* pszValue) : m_type(FIELD_CSTRING), m_flags(0) { m_pszString = pszValue; }
     // src: public Source 2 SDK public/variant.h; server.dll:0xb19cc2 (type and flags in one store)
     explicit CVariantBase(HSCRIPT hScript) : m_type(FIELD_HSCRIPT), m_flags(0) { m_pData = hScript; }
+    // src: public Source 2 SDK public/variant.h; client.dll:0xa688a0 (type FIELD_INT32, flags 0)
+    explicit CVariantBase(int32_t nValue) : m_type(FIELD_INT32), m_flags(0) { m_nValue = nValue; }
+    // src: public Source 2 SDK public/variant.h; client.dll:0x277df0, server.dll:0x3b8950 (types FIELD_FLOAT32 and FIELD_BOOLEAN)
+    explicit CVariantBase(float flValue) : m_type(FIELD_FLOAT32), m_flags(0) { m_flValue = flValue; }
+    explicit CVariantBase(bool bValue) : m_type(FIELD_BOOLEAN), m_flags(0) { m_bValue = bValue; }
+    // src: public Source 2 SDK public/variant.h; client.dll:0xa6b632 (type and flags are cleared, the payload is not)
+    CVariantBase(const CVariantBase& variant) : m_type(0), m_flags(0) { variant.AssignTo(this); }
     ~CVariantBase() { Clear(); }
+
+    // src: public Source 2 SDK public/variant.h; client.dll:0xa6e6e2 (null for a value of another type)
+    operator HSCRIPT() const { return m_type == FIELD_HSCRIPT ? static_cast<HSCRIPT>(m_pData) : nullptr; }
 
     void Free() {
         if (m_flags & 1) {
@@ -55,7 +67,41 @@ public:
     //      or a type without a conversion: str "No conversion from %s to string at the moment!\n"; the stack
     //      annotation formatter 0xb351d0 tests the result). guess: name.
     bool ToString(char* pszBuf, int nBufSize) const;
-    void FUN_000a3130(CVariantBase* pDest) const; // src: server.dll:0xa3130 (copies this value into pDest; name unknown)
+    // src: public Source 2 SDK public/variant.h; client.dll:0xa688a0 (the static buffer is 0x1130a70)
+    const char* ToString() const {
+        if (m_type == FIELD_CSTRING)
+            return m_pszString;
+        if (m_type == FIELD_STRING)
+            return m_pszString ? m_pszString : "";
+        static char s_szBuf[512];
+        ToString(s_szBuf, sizeof(s_szBuf));
+        return s_szBuf;
+    }
+    // Copies this value into pDest; strings, vectors and angles get memory of their own.
+    // src: public Source 2 SDK public/variant.h; server.dll:0xa3130, client.dll:0x255250. The body stands in variant_impl.h.
+    bool AssignTo(CVariantBase* pDest) const;
+
+    // src: public Source 2 SDK public/variant.h. Without bForceCopy the value keeps the pointer.
+    void CopyData(const char* pszSource, bool bForceCopy = false) {
+        Free();
+        m_type = FIELD_CSTRING;
+        if (pszSource && bForceCopy) {
+            int nLength = static_cast<int>(strlen(pszSource)) + 1;
+            m_pszString = static_cast<const char*>(CValueAllocator::Allocate(nLength));
+            memcpy(m_pData, pszSource, nLength);
+            m_flags |= 1;
+        } else {
+            m_pszString = pszSource;
+        }
+    }
+    template <typename T>
+    void CopyData(const T& source, fieldtype_t type) {
+        Clear();
+        m_type = type;
+        m_pData = CValueAllocator::Allocate(sizeof(T));
+        *static_cast<T*>(m_pData) = source;
+        m_flags |= 1;
+    }
 
     void SetFloat(float flValue) {
         Clear();

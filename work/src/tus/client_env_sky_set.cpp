@@ -28,13 +28,6 @@ static inline void AssignStrongHandle(HMaterialStrong& hMaterial, const HMateria
     }
 }
 
-static inline void SetNetworkColor(CNetworkColor32& color, Color newColor) { // guess: name; the four bytes in one step
-    int32_t& nCurrent = *reinterpret_cast<int32_t*>(&color.m_Value);
-    int32_t nNew = *reinterpret_cast<const int32_t*>(&newColor);
-    if (nCurrent != nNew)
-        nCurrent = nNew;
-}
-
 // client.dll:0x276fe0 (612 B)
 void C_EnvSky::SetSky(const CWeakHandle<InfoForResourceTypeIMaterial2>& hSkyMaterial, const QAngle& angSky, Color tintColor,
                       int nFogType, float flFogMinStart, float flFogMinEnd, float flFogMaxStart, float flFogMaxEnd) {
@@ -43,7 +36,10 @@ void C_EnvSky::SetSky(const CWeakHandle<InfoForResourceTypeIMaterial2>& hSkyMate
     m_angSky = angSky;
     m_bSkyObjectCreated = true;
     m_nFogType = nFogType;
-    SetNetworkColor(m_vTintColor, tintColor);
+    int32_t& nCurrentTint = *reinterpret_cast<int32_t*>(&m_vTintColor.m_Value); // the four bytes in one step
+    int32_t nNewTint = *reinterpret_cast<const int32_t*>(&tintColor);
+    if (nCurrentTint != nNewTint)
+        nCurrentTint = nNewTint;
     m_flFogMinStart = flFogMinStart;
     m_flFogMinEnd = flFogMinEnd;
     m_flFogMaxStart = flFogMaxStart;

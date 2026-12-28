@@ -12,11 +12,7 @@
 
 class CTriggerPlayerMovement : public CBaseTrigger {
 public:
-    // slots 210..214 are CBaseModelEntity's (server_entities.h)
-    virtual void TmSlot215();
-    virtual void TmSlot216(); virtual void TmSlot217(); virtual void TmSlot218(); virtual void TmSlot219();
-    virtual void TmSlot220(); virtual void TmSlot221(); virtual void TmSlot222(); virtual void TmSlot223();
-    virtual bool PassesTriggerFilters(CBaseEntity* pOther); // slot 224 (+0x700)
+    bool PassesTriggerFilters(CBaseEntity* pOther) override; // slot 224 (+0x700)
 
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x981ba0 (196 B)
     // src: public SDK baseentity.h spawn flag accessors (CBaseEntity in the SDK)

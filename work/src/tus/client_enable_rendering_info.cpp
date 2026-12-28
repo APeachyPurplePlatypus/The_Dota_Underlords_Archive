@@ -31,16 +31,12 @@ void CRenderGameSystem::SetRenderCallbackSplitscreenFlags(RenderCallbackEntry_t*
     }
 }
 
-static inline bool IsRenderingEnabled(const CRenderComponent* pRender) { // guess: name
-    return pRender->m_bEnableRendering && pRender->m_bInterpolationReadyToDraw;
-}
-
 // client.dll:0x252df0 (289 B) guess: name
 void SetEnableRenderingInfo(CRenderComponent* pRender, const EnableRenderingInfo_t* pInfo) {
     if (pRender->m_bEnableRendering != pInfo->m_bEnableRendering) {
-        bool bWasEnabled = IsRenderingEnabled(pRender);
+        bool bWasEnabled = pRender->m_bEnableRendering && pRender->m_bInterpolationReadyToDraw;
         pRender->m_bEnableRendering = pInfo->m_bEnableRendering;
-        bool bEnabled = IsRenderingEnabled(pRender);
+        bool bEnabled = pRender->m_bEnableRendering && pRender->m_bInterpolationReadyToDraw;
         if (bWasEnabled != bEnabled) {
             int nCount = pRender->m_vecRenderCallbacks.Count();
             for (int i = 0; i < nCount; ++i) {

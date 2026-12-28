@@ -16,7 +16,6 @@ extern CGameEntitySystem* g_pGameEntitySystem; // src: client.dll:0x111b040
 extern int LOG_PREDICTION_CHANNEL; // src: client.dll:0x115d60c; guess: name
 
 // public Source SDK datamap.h; names in the tables at client.dll:0xda8d30 and 0xda8d70
-enum { TD_OFFSET_NORMAL = 0, TD_OFFSET_PACKED, TD_OFFSET_COUNT };
 enum { FIELD_EMBEDDED = 10, FTYPEDESC_PRIVATE = 0x0200 };
 
 struct ValueName_t { // guess: name

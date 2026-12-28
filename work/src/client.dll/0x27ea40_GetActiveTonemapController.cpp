@@ -6,14 +6,10 @@ class CEntityClass;
 namespace ClientEntityClassInit { extern CEntityClass* g_pEntityClass_C_TonemapController2; } // src: client.dll:0x114a7c8
 extern C_BasePlayer* g_pLocalPlayers[]; // src: client.dll:0x11622d8
 
-static inline C_BasePlayer* GetLocalPlayer(int nSlot) { // guess: name
-    return nSlot == -1 ? g_pLocalPlayers[0] : g_pLocalPlayers[nSlot];
-}
-
 // client.dll:0x27ea40 (324 B) guess: name. The controller of the player whose view is shown: the observed one in the modes in-eye (4) and
 // chase (5).
 C_TonemapController2* GetActiveTonemapController(int nSlot) {
-    C_BasePlayer* pPlayer = GetLocalPlayer(nSlot);
+    C_BasePlayer* pPlayer = nSlot == -1 ? g_pLocalPlayers[0] : g_pLocalPlayers[nSlot];
     if (!pPlayer)
         return nullptr;
     if (pPlayer->GetObserverMode() == 4 || pPlayer->GetObserverMode() == 5) {

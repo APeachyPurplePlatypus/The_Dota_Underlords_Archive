@@ -7,6 +7,7 @@
 #include "source2/client_entities.h"
 #include "source2/entity_common.h"
 #include "source2/entity_io_output.h"
+#include "source2/entity_script_component.h"
 #include "source2/entity_script_scope.h"
 #include "source2/tier1/utlvector.h"
 
@@ -23,24 +24,6 @@ struct CEntityOutputSymbolTable {
 };
 
 extern CEntityOutputSymbolTable* g_pEntityOutputSymbolTable; // src: server.dll:0x12538a0
-
-struct CScriptNativeOutputs {
-    int32_t m_nCount;              // +0x00
-    int32_t m_nCapacity;           // +0x04
-    CEntityIOOutput m_Outputs[1];  // +0x08
-};
-static_assert(offsetof(CScriptNativeOutputs, m_Outputs) == 0x08, "CScriptNativeOutputs::m_Outputs");
-
-class CScriptComponent : public CEntityComponent, public CScriptScope {
-public:
-    void FindOutputs(const char* pszName, CUtlVector<CEntityIOOutput*>* pOut);
-
-    CEntityInstance* m_pEntity;             // +0x20
-    CScriptNativeOutputs* m_pNativeOutputs; // +0x28
-    CUtlSymbolLarge m_scriptClassName;      // +0x30
-};
-static_assert(offsetof(CScriptComponent, m_pNativeOutputs) == 0x28, "CScriptComponent::m_pNativeOutputs");
-static_assert(sizeof(CScriptComponent) == 0x38, "CScriptComponent size");
 
 void CScriptComponent::FindOutputs(const char* pszName, CUtlVector<CEntityIOOutput*>* pOut) {
     CUtlSymbolLarge symName = g_pEntityOutputSymbolTable->Find(pszName);

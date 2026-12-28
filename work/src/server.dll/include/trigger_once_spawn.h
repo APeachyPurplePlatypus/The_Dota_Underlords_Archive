@@ -20,7 +20,7 @@ class CTriggerMultiple : public CBaseTrigger {
 public:
     static void MultiTouch(CBaseEntity* pSelf, CBaseEntity* pOther); // src: server.dll:0x973fe0
 
-    CTriggerIOOutput m_OnTrigger; // +0x7e0
+    CEntityIOOutput m_OnTrigger; // +0x7e0
 };
 static_assert(offsetof(CTriggerMultiple, m_OnTrigger) == 0x7e0, "CTriggerMultiple::m_OnTrigger");
 static_assert(sizeof(CTriggerMultiple) == 0x808, "CTriggerMultiple size");

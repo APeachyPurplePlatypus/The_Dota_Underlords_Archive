@@ -7,14 +7,7 @@
 
 #include "source2/client_dac_db_page_home.h"
 #include "source2/dac_client_simulation.h"
-#include "source2/econ_item_def.h"
-#include "source2/econ_item_system.h"
-
-class CDACItemDefinition : public CEconItemDefinition {
-public:
-    int32_t m_nGlobalLoadoutSlot;      // +0x1a0 str "global_loadout_slot" (client.dll:0x6a7d85)
-};
-static_assert(offsetof(CDACItemDefinition, m_nGlobalLoadoutSlot) == 0x1a0, "CDACItemDefinition::m_nGlobalLoadoutSlot");
+#include "source2/econ_item_view_styles.h"
 
 bool CDAC_DB_Page_Home_OnEquipLoadoutSuccess(CDAC_DB_Page_Home* pSelf, uint32_t nEventArg, uint32_t nItemDefIndex) {
     (void)pSelf;

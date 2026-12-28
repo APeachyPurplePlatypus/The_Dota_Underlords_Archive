@@ -48,7 +48,7 @@ bool CDAC_UI_Popup_Item::OnItemPopupSetPrevious() {
 // src: CDAC_UI_Popup_Item vtable slot 8 (0xd3bda8 + 0x40)
 bool CDAC_UI_Popup_Item::OnKeyDown(const panorama::KeyData_t& code) {
     if (code.m_nKeyCode == KEY_ESCAPE) {
-        ClosePopup(false);
+        ClosePopup(nullptr);
         return true;
     }
     if (code.m_nKeyCode == KEY_RIGHT) {

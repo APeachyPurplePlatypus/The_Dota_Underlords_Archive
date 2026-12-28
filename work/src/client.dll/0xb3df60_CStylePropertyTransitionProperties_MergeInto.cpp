@@ -42,7 +42,10 @@ static inline bool BParseImmediate(char* pchValue, bool* pbImmediate) {
     return true;
 }
 
-static inline bool BCanTransitionProperty(CStyleSymbol symProperty) { // guess: name
+// Expanded twice in client.dll:0xb3e300, at 0xb3e454 (property of an entry) and at 0xb3e760 (list of properties): the same seven
+// calls, each time on a copy of the symbol that lives across the calls, which is what an argument passed by value gives. So it is one
+// function called twice. guess: name
+static inline bool BCanTransitionProperty(CStyleSymbol symProperty) {
     if (!UIEngine()->UIStyleFactory()->BRegisteredProperty(symProperty))
         return false;
     CStyleProperty* pProperty = UIEngine()->UIStyleFactory()->CreateStyleProperty(symProperty);

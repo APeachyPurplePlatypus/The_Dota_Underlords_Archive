@@ -87,6 +87,17 @@ inline IMemAlloc* UtlMemory_GetInitializedAlloc() {
 }
 
 // ---- CUtlMemory ----
+// src: public SDK public/mathlib/mathlib.h V_swap (Source SDK 2013; FORCEINLINE there)
+#ifndef SOURCE2_V_SWAP_DEFINED
+#define SOURCE2_V_SWAP_DEFINED
+template <class T>
+inline void V_swap(T& x, T& y) {
+    T temp = x;
+    x = y;
+    y = temp;
+}
+#endif
+
 template <class T, class I = int>
 class CUtlMemory {
 public:
@@ -129,6 +140,12 @@ public:
     }
     // src: public SDK; client.dll 0xc70750 / host.dll 0x2cbfa0 (~CUtlVector -> Purge, then ~CUtlMemory -> Purge)
     ~CUtlMemory() { Purge(); }
+    // src: public SDK tier1/utlmemory.h CUtlMemory::Swap (Source SDK 2013), same member order
+    void Swap(CUtlMemory& mem) {
+        V_swap(m_nGrowSize, mem.m_nGrowSize);
+        V_swap(m_pMemory, mem.m_pMemory);
+        V_swap(m_nAllocationCount, mem.m_nAllocationCount);
+    }
 
     T& operator[](I i) { return m_pMemory[i]; }
     const T& operator[](I i) const { return m_pMemory[i]; }

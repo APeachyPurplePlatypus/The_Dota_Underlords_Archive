@@ -44,8 +44,7 @@ inline CBaseEntity* FindEntityByName(CBaseEntity* pStartEntity, const char* szNa
 
 void FireTargets(const char* targetName, CBaseEntity* pActivator, CBaseEntity* pCaller, USE_TYPE useType, float value);
 
-// src: public Source SDK baseentity.h HasSpawnFlags, RemoveSpawnFlags
-inline bool HasSpawnFlags(const CBaseEntity* pEntity, uint32_t nFlags) { return (pEntity->m_spawnflags & nFlags) != 0; }
+// src: public Source SDK baseentity.h RemoveSpawnFlags
 inline void RemoveSpawnFlags(CBaseEntity* pEntity, uint32_t nFlags) {
     SetNetworkVar<CBaseEntity_NetworkVar_m_spawnflags>(pEntity->m_spawnflags, pEntity->m_spawnflags & ~nFlags);
 }
@@ -55,7 +54,7 @@ void CPhysBox::VPhysicsUpdate(IPhysicsObjectBody* pPhysics) {
     BaseClass::VPhysicsUpdate(pPhysics);
 
     // if this is the first time we have moved, fire our target
-    if (HasSpawnFlags(this, SF_PHYSBOX_ASLEEP)) {
+    if (HasSpawnFlags(SF_PHYSBOX_ASLEEP)) {
         if (!pPhysics->IsAsleep()) {
             m_OnAwakened.FireOutput(this, this);
             FireTargets(m_target.String(), this, this, USE_TOGGLE, 0);
