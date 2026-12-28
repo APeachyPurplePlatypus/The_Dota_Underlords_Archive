@@ -9,6 +9,7 @@
 
 class CDAC_DB_Page_Map_Prop_Editor : public CDAC_DB_Page {
 public:
+    bool OnDiscardChanges(); // src: client.dll:0x0cf100 event "DACMapPropEditorDiscardChanges"
     CDAC_HUD_ItemDisplay* m_pEditorPanel; // +0x28 guess: name
 
     void EnsureEditorPanel(); // src: client.dll:0x0ce9c0 guess: name
