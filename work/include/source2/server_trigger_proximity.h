@@ -42,6 +42,7 @@ public:
 
     void Activate(int nActivateType) override; // slot 9; server.dll:0x980980 (256 B)
     void EndTouch(CBaseEntity* pOther);   // server.dll:0x980b20 (104 B)
+    void MeasureThink();                  // server.dll:0x980b90 (function table of the data description)
 
     CBaseHandle m_hMeasureTarget;            // +0x7e0
     uint32_t m_nAlign7e4;                    // +0x7e4
