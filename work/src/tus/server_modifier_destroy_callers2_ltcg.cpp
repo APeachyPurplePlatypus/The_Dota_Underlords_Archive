@@ -2,6 +2,7 @@
 // More callers of 0x2a2d00. The bodies of 0x2a2d00 (does not match) and 0x2a4660 and the caller that passes true come with the first source.
 #include "server_remove_modifier_by_name_ltcg.cpp"
 #include "source2/server_entity_effects.h"
+#include "source2/dac_ability_lists.h"
 
 void DestroyModifierMarkedForDeletion(CDAC_Modifier* pModifier); // src: server.dll:0x2a30d0
 
@@ -57,11 +58,6 @@ void RemoveAllModifiers(CDAC_ModifierManager* pManager, int nFlags, bool bDelete
         DeleteMarkedModifiers(pManager);
 }
 
-class CDAC_Ability_EmberSpirit_SleightOfFist : public CDAC_Ability {
-public:
-    void FUN_161810(); // server.dll:0x161810
-};
-
 class CDAC_Modifier_EmberSpirit_SleightOfFist_Caster : public CDAC_Modifier {
 public:
     void OnDestroy() override;
@@ -76,7 +72,7 @@ void CDAC_Modifier_EmberSpirit_SleightOfFist_Caster::OnDestroy()
     RemoveModifierByName(GetModifierParent(this)->m_pModifierManager, "modifier_ember_spirit_sleight_of_fist_caster_invulnerability");
     CDAC_Ability_EmberSpirit_SleightOfFist* pAbility = dynamic_cast<CDAC_Ability_EmberSpirit_SleightOfFist*>(GetModifierAbility(this));
     if (pAbility)
-        pAbility->FUN_161810();
+        pAbility->StrikeNextTarget();
 }
 
 class CDAC_Ability_Sniper_Assassinate : public CDAC_Ability {

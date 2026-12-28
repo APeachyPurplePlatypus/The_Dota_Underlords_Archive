@@ -12,5 +12,5 @@
    "sym": "?Think@CLogicAuto@@UEAAXXZ"
   }
  ],
- "note": "CLogicAuto::Think in a one-member link-time build. The link keeps the last stores to the empty value of the expanded FireOutput when another call follows; the object build drops them (work/notes/link-keeps-stores-of-expanded-locals.md)."
+ "note": "CLogicAuto::Think in a one-member link-time build. The link keeps the last stores to the empty value of the expanded FireOutput when another call follows; the object build drops them."
 }

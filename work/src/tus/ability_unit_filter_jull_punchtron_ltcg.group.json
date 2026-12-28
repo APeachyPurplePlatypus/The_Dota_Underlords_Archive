@@ -1,0 +1,51 @@
+{
+ "src": "work/src/tus/ability_unit_filter_jull_punchtron.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "CanCastOnTarget of the Punchtron with the unit filter 0x0ca640, whose unread type mask the shipped call does not pass, and the recorded callers of its source ability_unit_filter_callers. Counted before the link: link 1 = form 1 of 5 for 0x398480 (PARKED.md names it in a list, no form of it was compiled).",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x0ca640",
+   "size": 1161,
+   "cat": "game",
+   "sym": "?FUN_0ca640@@YAHPEAVCDAC_NPC@@HHHH@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xd7a40",
+   "size": 169,
+   "cat": "game",
+   "sym": "?CanCastOnTarget@CDAC_Ability_Spectre_SpectralDagger@@UEAA_NPEAVCDAC_NPC@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xdafd0",
+   "size": 169,
+   "cat": "game",
+   "sym": "?CanCastOnTarget@CDAC_Viper_NetherToxin@@UEAA_NPEAVCDAC_NPC@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x127520",
+   "size": 165,
+   "cat": "game",
+   "sym": "?CanCastOnTarget@CDAC_Ability_Lich_FrostShield@@UEAA_NPEAVCDAC_NPC@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x12fad0",
+   "size": 165,
+   "cat": "game",
+   "sym": "?IsValidTarget@CDAC_Ability_Warlock_Shadow_Word@@QEAA_NPEAVCDAC_NPC@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x398480",
+   "size": 361,
+   "cat": "game",
+   "sym": "?CanCastOnTarget@CDAC_Ability_Jull_Punchtron@@UEAA_NPEAVCDAC_NPC@@@Z"
+  }
+ ]
+}

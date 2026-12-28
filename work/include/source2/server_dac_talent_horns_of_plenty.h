@@ -9,12 +9,17 @@
 
 #include "server_dac_talent.h"
 
+struct CDACUnitState; // dac_unit_state.h
+
 // ---- CHornsOfPlentyTalent (base CDAC_Talent 0x68) ----
 class CHornsOfPlentyTalent : public CDAC_Talent {
 public:
     void ApplyToPlayer();                                                    // src: server.dll:0x350740
     void Init(PlayerSlot_t nPlayerSlot, DACTalentDetail::CTalentDefInfo* pDef);   // server.dll:0x350600 (56 B)
     void LoadKV() override;                                                  // server.dll:0x350590 (110 B)
+    // server.dll:0x350650 (233 B), slot 10 of the vtable; the slot has a placeholder without parameters in CDAC_Talent.
+    // guess: name, and the meaning of nRank: only the value 1 gets the offset
+    int32_t GetCombineOffset(const CDACUnitState* pUnitState, int nRank);
 
     int32_t m_nCombineOffset;   // +0x68
     int32_t m_nIncreaseAmount;  // +0x6c

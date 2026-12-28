@@ -4,9 +4,7 @@
 
 class CTriggerPush : public CBaseTrigger {
 public:
-    virtual void TriggerSlot215(); virtual void TriggerSlot216(); virtual void TriggerSlot217(); virtual void TriggerSlot218(); virtual void TriggerSlot219();
-    virtual void TriggerSlot220(); virtual void TriggerSlot221(); virtual void TriggerSlot222(); virtual void TriggerSlot223();
-    virtual bool PassesTriggerFilters(CBaseEntity* pOther); // slot 224 (+0x700)
+    bool PassesTriggerFilters(CBaseEntity* pOther) override; // slot 224 (+0x700)
     void StartTouch(CBaseEntity* pOther); // server.dll:0x979dd0 (305 B, slot 117)
 
     Vector m_vecPushDir;          // +0x7e0

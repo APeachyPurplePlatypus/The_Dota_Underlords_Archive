@@ -23,9 +23,7 @@ public:
         m_vDamageForce.Zero();
     }
     CSchemaClassBinding* Schema_DynamicBinding() override; // slot 0
-    virtual void TriggerSlot215(); virtual void TriggerSlot216(); virtual void TriggerSlot217(); virtual void TriggerSlot218(); virtual void TriggerSlot219();
-    virtual void TriggerSlot220(); virtual void TriggerSlot221(); virtual void TriggerSlot222(); virtual void TriggerSlot223();
-    virtual bool PassesTriggerFilters(CBaseEntity* pOther); // slot 224 (+0x700)
+    bool PassesTriggerFilters(CBaseEntity* pOther) override; // slot 224 (+0x700)
     void Spawn(CEntityKeyValues* pKeyValues);               // server.dll:0x971550 (348 B, slot 7)
     void RadiationThink();                                  // server.dll:0x971820; public Source SDK triggers.h
     int HurtAllTouchers(float dt);                          // server.dll:0x9723e0; public Source SDK triggers.h
