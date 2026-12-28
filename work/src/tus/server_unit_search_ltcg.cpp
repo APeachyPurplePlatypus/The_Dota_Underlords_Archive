@@ -68,7 +68,9 @@ CUtlVector<CDAC_NPC*> FindUnits(int nTeam, int nTeamFilter, int nTypeFilter, int
     return vecUnits;
 }
 
-// src: guess - functor matching DACCellRangeFilter_t for Euclidean radius filtering in server.dll:0x0cb4f0
+// src: guess - name of the filter record of 0x0cb4f0. The parallel case is server.dll:0x1f5360, which gets such a record by pointer and runs the
+// same loop with a cell range. The shipped 0x0cb4f0 copies the origin before the loop (0x0cb57b), as a record that holds it by value does; four forms
+// with the test written out in the loop do not match.
 struct DACRadiusFilter_t {
     int m_nTeamFilter;
     int m_nTypeFilter;

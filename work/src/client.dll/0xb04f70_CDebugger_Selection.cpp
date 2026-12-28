@@ -5,7 +5,7 @@
 #include "include/panorama_debugger.h"
 #include "include/panorama_style_text_layout.h"
 #include "source2/tier0/basetypes.h"
-#include "source2/tier1/utldelegate.h"
+#include "source2/panorama/multiple_base_delegate.h"
 
 namespace panorama {
 
@@ -61,20 +61,12 @@ extern CPanoramaSymbol g_Event_JSConsoleOutput;     // src: client.dll:0x104c32c
 
 const EStyleFlags k_EStyleFlagInspected = static_cast<EStyleFlags>(0x20); // guess: name
 
-// The delegate maker of tier1/utldelegate.h for a class with two bases, in the form the panorama headers pass on.
+// guess: name. src: the same steps (engine test, probe, delegate, copy of the event, engine slot +0x170) stand expanded in
+// client.dll:0x64fb70 (call at 0x64fbef), 0xb7ba60 (0xb7bace) and five times in 0xb01f70 (0xb020be, 0xb02104, 0xb0214a, 0xb0218c,
+// 0xb021ce). The register twin (slot +0x168) is shipped out of line 34 times (0x18cba0..0x18e640).
+// Written out at the five calls, client.dll:0xb01f70 keeps its size but the object and the engine change registers.
 template <class T, typename R, typename... Args>
-inline CUtlAbstractDelegate MakeMultipleBaseDelegate(T* pObject, R (T::*pfnMethod)(Args...)) {
-    union {
-        void (utldelegate::GenericClass::*m_pfnBound)();
-        void* m_pfnCode;
-    } cast;
-    void* pThis = utldelegate::SimplifyMemFunc<sizeof(pfnMethod)>::Convert(pObject, pfnMethod, cast.m_pfnBound);
-    return CUtlAbstractDelegate(pThis, cast.m_pfnCode);
-}
-
-// guess: name (public SDK: UnregisterForUnhandledEvent(event, pObject, pfnMethod)).
-template <class T, typename R, typename... Args>
-inline void StopListening(const CPanoramaSymbol& symEvent, T* pObject, R (T::*pfnMethod)(Args...)) {
+inline void UnregisterForUnhandledEvent(const CPanoramaSymbol& symEvent, T* pObject, R (T::*pfnMethod)(Args...)) {
     if (UIEngine())
         UIEngine()->UnregisterForUnhandledEvent(symEvent, MakeMultipleBaseDelegate(pObject, pfnMethod));
 }
@@ -88,11 +80,11 @@ CDebugger::~CDebugger() {
         UIEngine()->UIInputEngine()->SetPanelPicking(false);
         m_bPicking = false;
     }
-    StopListening(g_Event_Refresh, this, &CDebugger::OnRefresh);
-    StopListening(g_Event_InMemoryFileUpdate, this, &CDebugger::OnInMemoryFileUpdate);
-    StopListening(g_Event_InMemoryFilesSaved, this, &CDebugger::OnInMemoryFilesSaved);
-    StopListening(g_Event_ReloadStyleFile, this, &CDebugger::OnReloadStyleFile);
-    StopListening(g_Event_JSConsoleOutput, this, &CDebugger::OnJSConsoleOutput);
+    UnregisterForUnhandledEvent(g_Event_Refresh, this, &CDebugger::OnRefresh);
+    UnregisterForUnhandledEvent(g_Event_InMemoryFileUpdate, this, &CDebugger::OnInMemoryFileUpdate);
+    UnregisterForUnhandledEvent(g_Event_InMemoryFilesSaved, this, &CDebugger::OnInMemoryFilesSaved);
+    UnregisterForUnhandledEvent(g_Event_ReloadStyleFile, this, &CDebugger::OnReloadStyleFile);
+    UnregisterForUnhandledEvent(g_Event_JSConsoleOutput, this, &CDebugger::OnJSConsoleOutput);
     DispatchEvent(PanoramaDebuggerClosed(), nullptr);
 }
 
