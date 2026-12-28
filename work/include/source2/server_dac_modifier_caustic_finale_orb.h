@@ -7,6 +7,7 @@
 class CDOTA_Modifier_SandKing_CausticFinaleOrb : public CDAC_Modifier {
 public:
     void OnCreated(KeyValues* pKV) override;                       // slot 68, server.dll:0x136d20
+    void OnIntervalThink() override;                               // slot 67, server.dll:0x137140
     CModifierFunctionResult OnDeath(const CModifierParams& params); // server.dll:0x137000
 
     CUtlVector<int32_t> m_vecRadiusCell;    // +0x840
