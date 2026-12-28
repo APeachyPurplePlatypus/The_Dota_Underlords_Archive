@@ -809,6 +809,18 @@
     "work/include/source2/client_dac_ui.h",
     "work/src/client.dll/0x67aad0_CDACClientUI_Dashboard.cpp"
   ],
+  "013394b203c28c88": [
+    "work/include/source2/particleslib_radix.h",
+    "work/include/source2/tier0/basetypes.h",
+    "work/include/source2/tier0/dbg.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlsortvector.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlstringbuilder.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0xbc0b80_CreateTextInputSuggest.cpp"
+  ],
   "015942b1b9014492": [
     "work/include/source2/client_entities.h",
     "work/include/source2/entity_common.h",
@@ -33120,6 +33132,24 @@
   ],
   "25f71348c034b13b": [
     "work/src/server.dll/0x16e6c0_CDAC_ShadowShaman_MassSerpentWard.cpp"
+  ],
+  "26105d7d6f8fd8cb": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/particleslib.h",
+    "work/include/source2/particleslib_prop.h",
+    "work/include/source2/resource_name_info.h",
+    "work/include/source2/resource_strong_handle.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlobjectreference.h",
+    "work/include/source2/tier1/utlorderedmap.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0xbc38d0_CParticleProperty_Create.cpp"
   ],
   "261ad6cdee19ca2d": [
     "work/include/source2/entity2_variant_schema.h",
@@ -144189,6 +144219,35 @@
     "work/src/client.dll/include/p8_dac_ui_party.h",
     "work/src/client.dll/include/p8_event_registration.h"
   ],
+  "a4c09aef55174d5b": [
+    "work/include/source2/base_temp_entity_list_node.h",
+    "work/include/source2/entity_common.h",
+    "work/include/source2/entity_event.h",
+    "work/include/source2/entityindex.h",
+    "work/include/source2/fieldtype.h",
+    "work/include/source2/gamesystem_factory.h",
+    "work/include/source2/loopmodegame.h",
+    "work/include/source2/particleslib_radix.h",
+    "work/include/source2/tier0/basetypes.h",
+    "work/include/source2/tier0/dbg.h",
+    "work/include/source2/tier0/vprof.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/bitvec.h",
+    "work/include/source2/tier1/utldelegate.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlscratchmemory.h",
+    "work/include/source2/tier1/utlsortvector.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlstringbuilder.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/include/source2/variant.h",
+    "work/src/client.dll/0xbc0c30_CRadixTrieBase_FindBestMatchingParentNode.cpp"
+  ],
   "a4c788767f256c44": [
     "work/include/source2/anim_tag_listener.h",
     "work/include/source2/anim_tag_listener_helper.h",
@@ -150409,6 +150468,19 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h"
   ],
+  "aaa82e0d9fb1fafd": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/particleslib.h",
+    "work/include/source2/particleslib_prop.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlobjectreference.h",
+    "work/include/source2/tier1/utlorderedmap.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/src/tus/particleslib_prop.cpp"
+  ],
   "aaa9a5a1d43a713d": [
     "work/include/source2/client_dac_input.h",
     "work/include/source2/client_panorama_uievent_factories.h",
@@ -153696,6 +153768,23 @@
   "adf687822e57e238": [
     "work/include/source2/client_schema_registration.h",
     "work/src/client.dll/0x97dba0_CSchemaRegistration_client.cpp"
+  ],
+  "adfe35af907e4d7d": [
+    "work/include/source2/appframework/iappsystem.h",
+    "work/include/source2/appsysteminfo.h",
+    "work/include/source2/particleslib_radix.h",
+    "work/include/source2/tier0/basetypes.h",
+    "work/include/source2/tier0/dbg.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/convar.h",
+    "work/include/source2/tier1/splitscreenslot.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlsortvector.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlstringbuilder.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0xbc0620_tenfoot_text_hotspots.cpp"
   ],
   "ae0cefead4ae76a9": [
     "work/include/source2/client_panorama_event_parser_base.h",
@@ -172922,6 +173011,20 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/unknown_field_set.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
+  ],
+  "c0ba8d3217174627": [
+    "work/include/source2/appframework/iappsystem.h",
+    "work/include/source2/appsysteminfo.h",
+    "work/include/source2/entityindex.h",
+    "work/include/source2/interfaces/iapp_system.h",
+    "work/include/source2/interfaces/isoundopsystem.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0xbca4b0_CParticleSoundQueue.cpp",
+    "work/src/client.dll/include/tslist_queue.h"
   ],
   "c0bdd0cdcc4ff575": [
     "work/include/source2/shared_engine_helpers_g13.h",
@@ -206752,6 +206855,20 @@
     "work/include/source2/variant.h",
     "work/include/source2/vscript/hscript.h",
     "work/src/server.dll/0x7d0f30_CBaseEntity_ShouldIgnoreDamage.cpp"
+  ],
+  "e84fcefe08d8a35d": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/particleslib.h",
+    "work/include/source2/particleslib_bounds.h",
+    "work/include/source2/particleslib_prop.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlobjectreference.h",
+    "work/include/source2/tier1/utlorderedmap.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/src/client.dll/0xbc48e0_CParticleProperty_StopEmission.cpp"
   ],
   "e85d1441abc9fed8": [
     "work/src/host.dll/0x1bebf0_CDACGameManager_GetCachedObj2.cpp"
