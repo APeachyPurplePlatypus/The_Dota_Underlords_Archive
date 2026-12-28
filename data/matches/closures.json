@@ -37835,6 +37835,9 @@
     "work/include/source2/resource_strong_handle.h",
     "work/src/client.dll/0x8a3d70_CViewRender_Shutdown.cpp"
   ],
+  "2a324a43e3032f89": [
+    "work/src/client.dll/0xa31430_stb_dxt.cpp"
+  ],
   "2a35521be8af1c68": [
     "work/src/server.dll/0x138a50_CDAC_Modifier_BlackDragon_SplashAttack.cpp"
   ],
@@ -46928,6 +46931,33 @@
     "work/include/source2/tier1/utlvector.h",
     "work/include/source2/tier1_containers.h",
     "work/src/server.dll/0xba13c0_GotoSequence.cpp"
+  ],
+  "345900efb7bbedde": [
+    "work/include/source2/entity_common.h",
+    "work/include/source2/entity_event.h",
+    "work/include/source2/entity_event_queue.h",
+    "work/include/source2/entity_handle_parts.h",
+    "work/include/source2/entityindex.h",
+    "work/include/source2/fieldtype.h",
+    "work/include/source2/gamesystem_factory.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector4d.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/bitvec.h",
+    "work/include/source2/tier1/utldelegate.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlscratchmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/include/source2/variant.h",
+    "work/include/source2/world_group_id.h",
+    "work/src/tus/entity2_event_queue_insert.cpp"
   ],
   "3460f97d44394201": [
     "work/include/source2/appframework/iappsystem.h",
@@ -110765,6 +110795,17 @@
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x7a3400_C_BaseCombatCharacter_StraightLine.cpp"
   ],
+  "7da1aa4dc95a3a66": [
+    "work/include/source2/networksystem/networkfieldscratchdata.h",
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/fmtstr.h",
+    "work/include/source2/tier1/memstack.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0xa56100_CNetworkFieldScratchData_Init.cpp"
+  ],
   "7da50a3dc4362a75": [
     "work/include/source2/entity_common.h",
     "work/include/source2/entity_event.h",
@@ -135954,6 +135995,30 @@
     "work/include/source2/tier1/utlvector.h",
     "work/src/tus/server_client_octree_ops2.cpp"
   ],
+  "9877ac1b766e030b": [
+    "work/include/source2/entity_common.h",
+    "work/include/source2/entity_event.h",
+    "work/include/source2/entity_event_queue.h",
+    "work/include/source2/entity_handle_parts.h",
+    "work/include/source2/entityindex.h",
+    "work/include/source2/fieldtype.h",
+    "work/include/source2/gamesystem_factory.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/bitvec.h",
+    "work/include/source2/tier1/utldelegate.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlscratchmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/include/source2/variant.h",
+    "work/include/source2/world_group_id.h",
+    "work/src/tus/entity2_event_queue_string.cpp"
+  ],
   "98799e2080d14ae0": [
     "work/include/source2/entity_common.h",
     "work/include/source2/entity_event.h",
@@ -151521,15 +151586,6 @@
     "work/src/client.dll/include/p5_panorama_buttons.h",
     "work/src/client.dll/include/panorama_dispatch_event.h",
     "work/src/client.dll/include/text_input_daisywheel.h"
-  ],
-  "a813b7112ca21f5c": [
-    "work/include/source2/networksystem/networkfieldscratchdata.h",
-    "work/include/source2/tier0_memalloc.h",
-    "work/include/source2/tier0_memalloc_iface.h",
-    "work/include/source2/tier1/memstack.h",
-    "work/include/source2/tier1/utlmemory.h",
-    "work/include/source2/tier1/utlvector.h",
-    "work/src/client.dll/0xa56100_CNetworkFieldScratchData_Init.cpp"
   ],
   "a81e433b83058ca7": [
     "work/include/source2/client_entities.h",
