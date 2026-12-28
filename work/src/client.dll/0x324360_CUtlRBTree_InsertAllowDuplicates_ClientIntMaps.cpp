@@ -51,24 +51,6 @@ using UInt64Tree_t = UInt64Map_t::CTree;
 using UIntStringMap_t = CUtlMap<unsigned int, CUtlString, int, UIntKeyLess_t>;
 using UIntStringTree_t = UIntStringMap_t::CTree;
 
-extern template int DatamapPtrTree_t::NewNode(const DatamapPtrMap_t::Node_t* pCopyFrom);
-extern template void DatamapPtrTree_t::InsertRebalance(int elem);
-
-extern template int CameraTypeTree_t::NewNode(const CameraTypeMap_t::Node_t* pCopyFrom);
-extern template void CameraTypeTree_t::InsertRebalance(int elem);
-
-extern template int KButtonTree_t::NewNode(const KButtonMap_t::Node_t* pCopyFrom);
-extern template void KButtonTree_t::InsertRebalance(int elem);
-
-extern template int CaptionRepeatTree_t::NewNode(const CHudCloseCaption::CaptionRepeat* pCopyFrom);
-extern template void CaptionRepeatTree_t::InsertRebalance(int elem);
-
-extern template int UInt64Tree_t::NewNode(const UInt64Map_t::Node_t* pCopyFrom);
-extern template void UInt64Tree_t::InsertRebalance(int elem);
-
-extern template int UIntStringTree_t::NewNode(const UIntStringMap_t::Node_t* pCopyFrom);
-extern template void UIntStringTree_t::InsertRebalance(int elem);
-
 template <>
 int DatamapPtrTree_t::InsertAllowDuplicates(const DatamapPtrMap_t::Node_t& value) {
     int parent = InvalidIndex();

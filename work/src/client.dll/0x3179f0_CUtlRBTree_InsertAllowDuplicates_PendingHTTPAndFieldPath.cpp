@@ -17,12 +17,6 @@ using PendingHTTPRequestTree_t = PendingHTTPRequestMap_t::CTree;
 using FieldPathPtrMap_t = CUtlMap<CFieldPath, unsigned char*, unsigned short, FieldPathLess_t>;
 using FieldPathPtrTree_t = FieldPathPtrMap_t::CTree;
 
-extern template unsigned short PendingHTTPRequestTree_t::NewNode(const PendingHTTPRequestMap_t::Node_t* pCopyFrom);
-extern template void PendingHTTPRequestTree_t::InsertRebalance(unsigned short elem);
-
-extern template unsigned short FieldPathPtrTree_t::NewNode(const FieldPathPtrMap_t::Node_t* pCopyFrom);
-extern template void FieldPathPtrTree_t::InsertRebalance(unsigned short elem);
-
 template <>
 unsigned short PendingHTTPRequestTree_t::InsertAllowDuplicates(const PendingHTTPRequestMap_t::Node_t& value) {
     unsigned short parent = InvalidIndex();
