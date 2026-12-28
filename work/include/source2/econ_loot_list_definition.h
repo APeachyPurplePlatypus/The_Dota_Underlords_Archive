@@ -15,8 +15,17 @@
 class CUtlString;
 class KeyValues;
 
-// guess: names. One 0x38-byte entry of the vector at +0x08 (server.dll:0x9a2ed0 hands out its first three fields).
+// guess: names. One 0x38-byte entry of the vector at +0x08 (server.dll:0x9a2ed0 hands out its first three fields;
+// server.dll:0x9d48b0 / client.dll:0x92c360 default-construct the five pointer/64-bit fields at +0x08..+0x30).
 struct LootListAdditionalDrop_t {
+    LootListAdditionalDrop_t()
+        : m_pszName(nullptr)
+        , m_pszListName(nullptr)
+        , m_nReserved20(0)
+        , m_nReserved28(0)
+        , m_nReserved30(0) {
+    }
+
     int32_t m_nValue;          // +0x00
     const char* m_pszName;     // +0x08
     const char* m_pszListName; // +0x10

@@ -1,8 +1,8 @@
 // src: str "setting.%s", "Unable to read video config convar %s\n", "Unable to write video config convar %s\n"; called with the KeyValues of the video config at
 //      client.dll:0x207c78 and 0x208443. The first argument is not read, and the callers do not set it.
+#include "../../include/source2/client_video_config.h"
 #include "../../include/source2/tier1/convar.h"
 #include "../../include/source2/tier1/keyvalues.h"
-
 
 extern "C" __declspec(dllimport) bool LoggingSystem_IsChannelEnabled(int channelID, LoggingSeverity_t severity); // src: imp:tier0.dll!LoggingSystem_IsChannelEnabled
 extern "C" __declspec(dllimport) int LoggingSystem_Log(int channelID, LoggingSeverity_t severity, const char* pMessageFormat, ...); // src: imp:tier0.dll!LoggingSystem_Log
@@ -17,12 +17,6 @@ struct VideoConfigConVars_t {
     int m_nCount;                 // +0x08
 };
 extern VideoConfigConVars_t g_VideoConfigConVars; // src: client.dll:0x10a94b8
-
-class CVideoConfigConVars { // guess: name
-public:
-    void Read(KeyValues* pConfig);
-    void Write(KeyValues* pConfig);
-};
 
 // client.dll:0x820470 (322 B)
 void CVideoConfigConVars::Read(KeyValues* pConfig) {

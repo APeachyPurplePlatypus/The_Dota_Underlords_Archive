@@ -168,9 +168,9 @@ public:
     virtual void SteamLogOff() = 0;                                                                      // slot 162 (+0x510) // guess: name (the handler of "DACSteamLogout", client.dll:0x17c960, only calls it)
     virtual void EcSlot163() = 0;
     virtual void SetClientWindowFocused(bool bFocused) = 0;                                              // slot 164 (+0x520) // src: guess - client.dll:0x17d921
-    virtual void* GetClientSubSystem(int nId) = 0;                                                       // slot 165 (+0x528) // src: guess - client.dll:0x206dec returns ptr
-    virtual void SetClientSubSystemData(int nId, void* pData) = 0;                                       // slot 166 (+0x530) // src: guess - client.dll:0x208787
-    virtual bool IsClientSubSystemReady(int nId) const = 0;                                              // slot 167 (+0x538) // src: guess - client.dll:0x206cfa returns bool
+    virtual const char* GetLanguageSetting(int eType) = 0;                                               // slot 165 (+0x528) // guess: name - client.dll:0x206dec, the short name chosen in the settings or null; type 1 for text
+    virtual void SetLanguageSetting(int eType, const char* pszLanguage) = 0;                             // slot 166 (+0x530) // guess: name - client.dll:0x208787 stores the choice of the language drop-down
+    virtual bool IsLanguageForced(int eType) const = 0;                                                  // slot 167 (+0x538) // guess: name - client.dll:0x206cfa, true leaves only the present language to choose
     virtual void EcSlot168() = 0;
     virtual void EcSlot169() = 0;
     virtual void EcSlot170() = 0;
