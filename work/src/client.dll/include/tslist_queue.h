@@ -36,6 +36,8 @@ public:
         _mm_storeu_si128(static_cast<__m128i*>(static_cast<void*>(&m_Head)), _mm_setzero_si128());
     }
 
+    TSLNodeBase_t* Push(TSLNodeBase_t* pNode); // src: public/tier0/tslist.h (client.dll:0x2f65f0)
+
     TSLHead_t m_Head;
 };
 static_assert(sizeof(CTSListBase) == 16, "CTSListBase size");
@@ -63,6 +65,15 @@ public:
     };
 
     CTSQueue();
+    Node_t* Pop(); // src: public/tier0/tslist.h (client.dll:0x2d0370)
+    bool PopItem(T* pResult) {
+        Node_t* pNode = Pop();
+        if (!pNode)
+            return false;
+        *pResult = pNode->elem;
+        m_FreeNodes.Push(reinterpret_cast<TSLNodeBase_t*>(pNode));
+        return true;
+    }
 
     TSLHead_t m_Head;           // +0x00
     TSLHead_t m_Tail;           // +0x10

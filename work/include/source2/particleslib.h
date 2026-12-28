@@ -15,6 +15,9 @@
 
 extern template class CUtlOrderedSet<UtlOrderedMapPair_t<const char*, void*>, uint16_t>;
 
+template <class T>
+class CWeakHandle;
+struct InfoForResourceTypeIParticleSystemDefinition;
 class CParticleMgr;
 class CNewParticleEffect;
 
@@ -112,7 +115,7 @@ public:
     virtual void OnInitComplete() = 0;                           // slot 12 (+0x60)
     virtual IParticleCollection* CreateParticleCollection(const char* pName) = 0; // slot 13 (+0x68)
     virtual void DestroyParticleCollection(IParticleCollection* pColl) = 0;       // slot 14 (+0x70)
-    virtual void* FindParticleSystem(const char* pName) = 0;     // slot 15 (+0x78)
+    virtual CWeakHandle<InfoForResourceTypeIParticleSystemDefinition> FindParticleSystem(const char* pName, bool bCreate = true) = 0; // slot 15 (+0x78) // src: client.dll:0xbc38d0
     virtual void PrecacheParticleSystem(const char* pName) = 0;  // slot 16 (+0x80)
     virtual int GetParticleSystemCount() const = 0;              // slot 17 (+0x88)
     virtual const char* GetParticleSystemName(int nIndex) const = 0; // slot 18 (+0x90)
@@ -124,6 +127,7 @@ public:
     virtual void SetFallbackParameters(int nType, float flVal) = 0; // slot 24 (+0xc0)
     virtual void UpdateFallbackParameters() = 0;                 // slot 25 (+0xc8)
     virtual void SetSimulationTime(float flTime) = 0;            // slot 26 (+0xd0)
+    virtual float GetCurrentSimulationTime() = 0;                // slot 27 (+0xd8) // src: client.dll:0xbc48e0
 };
 
 extern IParticleSystemMgr* g_pParticleSystemMgr; // src: client.dll:0x111be08
@@ -148,6 +152,8 @@ static_assert(offsetof(IParticleEffect, m_pPrev) == 0x18, "IParticleEffect::m_pP
 
 class CNewParticleEffect : public IParticleEffect {
 public:
+    void StopEmission(bool bInfiniteOnly, bool bRemoveAllParticles, bool bWakeOnStop, bool bPlayEndCap); // src: client.dll:0xbc6750 (used by 0xbc48e0, 0xbc4a90)
+    void MarkDestroyImmediately();                                                                       // src: client.dll:0xbc6700 (used by 0xbc4a90)
     void DecrementRefCount(); // src: client.dll:0xbc61b0 (51 B, exact-refs)
 
     IParticleCollection* m_pCollection;                          // +0x20

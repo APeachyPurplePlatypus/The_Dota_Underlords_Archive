@@ -29,7 +29,7 @@ extern ParticleBoundsVec3 g_vParticleVec3Origin; // src: client.dll:0x111d0b0 (v
 // src: public/particles/particles.h (CParticleCollection bounds slots 35..48 extending IParticleCollection)
 class IParticleCollectionBounds : public IParticleCollection {
 public:
-    virtual void SetControlPointSnapshot(int nPoint, void* pSnapshot) = 0;         // slot 35 (+0x118)
+    virtual float GetNextSleepTime() = 0;                                          // slot 35 (+0x118) // src: client.dll:0xbc49ee (guess: name)
     virtual void SetControlPointModel(int nPoint, void* pModel) = 0;               // slot 36 (+0x120)
     virtual void SetControlPointHitbox(int nPoint, int nHitbox) = 0;               // slot 37 (+0x128)
     virtual void SetControlPointObject(int nPoint, void* pObject) = 0;             // slot 38 (+0x130)
