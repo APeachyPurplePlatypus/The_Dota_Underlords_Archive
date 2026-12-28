@@ -97,8 +97,8 @@ public:
     // volatile: the locking methods of CThreadFastMutex are volatile (tier0_fastmutex.h)
     mutable volatile CThreadFastMutex m_Mutex; // +0x70
     CUtlVector<CPeerToPeerAddress> m_VoiceReceivers; // +0x80 guess: name; client.dll:0x7fcacc sends the voice to them
-    // RULE-EXCEPTION: filler-member, members no recorded function reads
-    uint8_t m_Unknown98[0x28];
+    CUtlVector<CPeerToPeerAddress> m_vecUnk98; // +0x98 client.dll:0x7fc33f adds the address behind it
+    CPeerToPeerAddress m_UnkB0; // +0xb0 src: the constructor of its CSteamID expanded at client.dll:0x43e3a, copied at 0x7fc33f
     bool m_bVoiceRecorded; // +0xc0 guess: name; client.dll:0x7fc888, 0x7fcb46
     int m_nVoxGroup; // +0xc4 guess: name; compared with voice_vox (client.dll:0x7fc829, 0x807564)
 };
