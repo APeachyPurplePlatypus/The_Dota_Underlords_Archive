@@ -83,7 +83,10 @@ public:
     float m_flLastUpdateTime;      // +0x2cc
     const char* m_pszZoomedInCamera;  // +0x2d0 names of two cameras in the scene
     const char* m_pszZoomedOutCamera; // +0x2d8
-    uint8_t m_Opaque2E0[0x18];     // +0x2e0..+0x2f8 // RULE-EXCEPTION: filler-member, opaque camera state
+    // The names of the cameras of an area: prefix, number of the area, suffix ("%s%d%s" in client.dll:0xa5290).
+    const char* m_pszAreaCameraPrefix;      // +0x2e0 "cam_area_"; guess: name
+    const char* m_pszAreaCameraStartSuffix; // +0x2e8 "_start"; guess: name
+    const char* m_pszAreaCameraEndSuffix;   // +0x2f0 "_end"; guess: name
     MapBox_t m_Bounds;             // +0x2f8
     panorama::IUIEvent* m_pArrivalEvent; // +0x310 sent when a movement ends
     panorama::IUIEvent* m_pUnkEvent;     // +0x318
@@ -95,4 +98,6 @@ static_assert(offsetof(CChallengeMapCamera, m_MoveTimer) == 0x160, "m_MoveTimer"
 static_assert(offsetof(CChallengeMapCamera, m_pArrivalEvent) == 0x310, "m_pArrivalEvent");
 static_assert(offsetof(CChallengeMapCamera, m_bDragging) == 0x2a8, "m_bDragging");
 static_assert(offsetof(CChallengeMapCamera, m_flLastUpdateTime) == 0x2cc, "m_flLastUpdateTime");
+static_assert(offsetof(CChallengeMapCamera, m_pszAreaCameraPrefix) == 0x2e0, "m_pszAreaCameraPrefix");
+static_assert(offsetof(CChallengeMapCamera, m_Bounds) == 0x2f8, "m_Bounds");
 static_assert(sizeof(CChallengeMapCamera) == 0x328, "CChallengeMapCamera size");
