@@ -22,5 +22,3 @@ public:
 
 static_assert(sizeof(CImpactEffectElement) == 0x40, "impact effect stride");
 static_assert(offsetof(CSurfacePropReloadableDataTable<CImpactEffectElement>, m_Data) == 0x20, "surface data");
-
-extern template int CUtlVector<CImpactEffectElement>::InsertMultipleBefore(int, int); // client.dll:0x853a10
