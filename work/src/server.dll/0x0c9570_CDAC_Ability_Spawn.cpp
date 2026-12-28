@@ -26,18 +26,6 @@ static inline CDAC_NPC* ToDACNPC(CBaseEntity* pEntity) {
     return nullptr;
 }
 
-static inline int CallGetAbilityManaCostWithLevel(CDAC_Ability* pAbility, int nLevel) {
-    using Fn = int (*)(CDAC_Ability*, int);
-    void* const* pVtbl = *reinterpret_cast<void* const* const*>(pAbility);
-    return reinterpret_cast<Fn>(pVtbl[250])(pAbility, nLevel);
-}
-
-static inline int CallGetAbilityCastRangeWithArgs(CDAC_Ability* pAbility, const Vector& vecLocation, CBaseEntity* pTarget) {
-    using Fn = int (*)(CDAC_Ability*, const Vector&, CBaseEntity*);
-    void* const* pVtbl = *reinterpret_cast<void* const* const*>(pAbility);
-    return reinterpret_cast<Fn>(pVtbl[215])(pAbility, vecLocation, pTarget);
-}
-
 void CDAC_Ability::Spawn(const CEntityKeyValues* pKeyValues) {
     CDAC_Ability_LoadAbilityData(this, false);
     CBaseEntity::Spawn(pKeyValues);
@@ -60,8 +48,8 @@ void CDAC_Ability::Spawn(const CEntityKeyValues* pKeyValues) {
         }
         SetLevel(nLevel);
         OnOwnerSpawned();
-        m_iManaCost = CallGetAbilityManaCostWithLevel(this, -1);
-        m_iCastRange = CallGetAbilityCastRangeWithArgs(this, vec3_origin, nullptr);
+        m_iManaCost = GetAbilityManaCost(-1);
+        m_iCastRange = GetAbilityCastRange(vec3_origin, nullptr);
         CDAC_Ability_InitCharges(this);
     }
 

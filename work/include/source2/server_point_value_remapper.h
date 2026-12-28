@@ -13,11 +13,6 @@
 #include "variant.h"
 
 class CEntityInstance;
-// A hand pose: position, then angles. guess: name
-struct RemapperHandPose_t {
-    Vector m_vecOrigin; // +0x00
-    QAngle m_angAngles; // +0x0c
-};
 struct datamap_t;
 
 extern "C" {
@@ -37,8 +32,8 @@ public:
     static void Schema_RegisterFieldTypes(ISchemaSystemTypeScope* pScope);  // inlined into the class ops 0x910d60 (op 0)
 
     void Spawn(CEntityKeyValues* pKV);                                      // server.dll:0x90d030 (130 B)
-    // slot 133: a hand of the player moved. guess: name and parameter names
-    void OnHandPoseUpdate(CBaseEntity* pPlayer, int nHand, const RemapperHandPose_t* const* ppPose); // server.dll:0x90f730 (219 B)
+    // The entity it listens to was teleported: the previous test point moves along.
+    void NotifySystemEvent(CBaseEntity* pNotify, notify_system_event_t eventType, const notify_system_event_params_t& params) override; // slot 133, server.dll:0x90f730 (219 B)
     void UpdateFromTestPoint(const Vector& vecTestPoint, const float& flPreviousValue);              // server.dll:0x90db70 guess: name
     int32_t DrawDebugTextOverlays(uint64_t nOverlayBits, uint32_t nFlags);  // server.dll:0x90d340 (181 B)
     void UpdateThink();                                                     // server.dll:0x90d690; name: data description (0x90b540)

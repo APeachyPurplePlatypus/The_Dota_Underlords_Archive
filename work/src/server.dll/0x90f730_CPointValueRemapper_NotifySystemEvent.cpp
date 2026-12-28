@@ -1,6 +1,7 @@
 // src: RTTI .?AVCPointValueRemapper@@ slot 133.
 #include "source2/server_point_value_remapper.h"
 #include "source2/mathlib_vecmat.h"
+#include "source2/notify_teleport_params.h"
 
 void AngleMatrix(const QAngle& angles, const Vector& position, matrix3x4_t& matrix);     // server.dll:0xb889b0
 void ConcatTransforms(const matrix3x4_t& in1, const matrix3x4_t& in2, matrix3x4_t& out); // server.dll:0xb8ad30
@@ -14,16 +15,16 @@ inline const matrix3x4_t& EntityToWorldTransform(CBaseEntity* pEntity) {
 }
 
 // server.dll:0x90f730 (219 B)
-void CPointValueRemapper::OnHandPoseUpdate(CBaseEntity* pPlayer, int nHand, const RemapperHandPose_t* const* ppPose) {
-    if (nHand != 0)
+void CPointValueRemapper::NotifySystemEvent(CBaseEntity* pNotify, notify_system_event_t eventType, const notify_system_event_params_t& params) {
+    if (eventType != NOTIFY_EVENT_TELEPORT)
         return;
-    const matrix3x4_t& matPlayer = EntityToWorldTransform(pPlayer);
-    matrix3x4_t matHand;
-    AngleMatrix((*ppPose)->m_angAngles, (*ppPose)->m_vecOrigin, matHand);
-    matrix3x4_t matHandInverse;
-    MatrixInverseGeneral(matHand, matHandInverse);
+    const matrix3x4_t& matNotify = EntityToWorldTransform(pNotify);
+    matrix3x4_t matPrevious;
+    AngleMatrix(params.pTeleport->prevAngles, params.pTeleport->prevOrigin, matPrevious);
+    matrix3x4_t matPreviousInverse;
+    MatrixInverseGeneral(matPrevious, matPreviousInverse);
     matrix3x4_t matDelta;
-    ConcatTransforms(matPlayer, matHandInverse, matDelta);
+    ConcatTransforms(matNotify, matPreviousInverse, matDelta);
     Vector vecTestPoint;
     VectorTransform(&m_vecPreviousTestPoint, matDelta, &vecTestPoint);
     m_vecPreviousTestPoint = vecTestPoint;
