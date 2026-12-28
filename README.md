@@ -1,6 +1,6 @@
 # The Dota Underlords Archive
 
-**109,824 of 147,704 functions matched** across the Windows x64 client, server and host in build 552. The matches cover **62.08% of inventoried code bytes**. There are 37,880 functions left to match.
+**109,825 of 147,704 functions matched** across the Windows x64 client, server and host in build 552. The matches cover **62.08% of inventoried code bytes**. There are 37,879 functions left to match.
 
 ![Function coverage by address for the client, server and host](docs/progress.svg)
 
@@ -18,16 +18,16 @@ A DLL is a library of code that Windows loads for a program. This archive tracks
 
 | Match records | Functions matched | Coverage | Code bytes matched | Byte coverage |
 |---|---:|---:|---:|---:|
-| [Client](data/matches/client.jsonl) | 49,032 / 68,732 | 71.34% | 7,134,054 / 12,511,522 | 57.02% |
+| [Client](data/matches/client.jsonl) | 49,033 / 68,732 | 71.34% | 7,134,476 / 12,511,522 | 57.02% |
 | [Server](data/matches/server.jsonl) | 44,426 / 61,900 | 71.77% | 7,467,927 / 12,283,439 | 60.80% |
 | [Host](data/matches/host.jsonl) | 16,366 / 17,072 | 95.86% | 2,509,392 / 2,768,883 | 90.63% |
-| **Total** | **109,824 / 147,704** | **74.35%** | **17,111,373 / 27,563,844** | **62.08%** |
+| **Total** | **109,825 / 147,704** | **74.35%** | **17,111,795 / 27,563,844** | **62.08%** |
 
 The dashboard counts each inventoried function once per module and relative virtual address. Byte coverage weights larger functions more heavily. These figures measure matching progress and do not indicate how much of the game is playable.
 
 ## How to read a match
 
-The records distinguish **28,044** matches with fully resolved references, **75,050** with masked references and **6,730** unbound records. The totals above include all three tiers. Each JSONL line describes one function. Look up its source using the `src` field when available.
+The records distinguish **28,044** matches with fully resolved references, **75,051** with masked references and **6,730** unbound records. The totals above include all three tiers. Each JSONL line describes one function. Look up its source using the `src` field when available.
 
 - Browse [reconstructed C++](work/src), [shared headers](work/include/source2) and [generated C++](work/protos/gen).
 - Check [source dependencies](data/matches/closures.json) using the record’s `closure_id`.
