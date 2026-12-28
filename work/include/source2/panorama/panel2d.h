@@ -267,6 +267,10 @@ public:
         IUIPanel* pChild = m_pPanel->GetChild(iIndex);
         return pChild ? static_cast<CPanel2D*>(pChild->ClientPtr()) : nullptr;
     }
+    // src: evidenced by client.dll:0xb62641 (CDelayLoadList) and 0x0f4860 (CMagnifingScrollList): passes std::function by value through this forwarder to IUIPanel::SortChildren
+    inline void SortChildren(std::function<int(IUIPanelClient*, IUIPanelClient*)> fnCompare) {
+        m_pPanel->SortChildren(fnCompare);
+    }
     // public SDK panel2d.h forwarders; expanded in client.dll:0xb87510.
     inline int GetHiddenChildCount() { return m_pPanel->GetHiddenChildCount(); }
     inline CPanel2D* GetHiddenChild(int iIndex) {

@@ -663,4 +663,29 @@ inline size_t CUtlStringBuilder::Length() const
     return m_data.Length();
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: append a string in-place
+// src: public Source SDK 2013 tier1/utlstring.h CUtlStringBuilder::Append; client.dll:0xb87c31, 0xb88064
+//-----------------------------------------------------------------------------
+inline void CUtlStringBuilder::Append( const char *pchAddition )
+{
+    if ( pchAddition && *pchAddition )
+    {
+        size_t cbLen = static_cast<int>( strlen( pchAddition ) );
+        if ( !cbLen )
+            return;
+
+        if ( IsEmpty() )
+        {
+            SetDirect( pchAddition, cbLen );
+            return;
+        }
+
+        size_t nOldLen = Length();
+        char *pszString = PrepareBuffer( nOldLen + cbLen, true );
+        if ( pszString )
+            memcpy( pszString + nOldLen, pchAddition, cbLen );
+    }
+}
+
 static_assert(sizeof(CUtlStringBuilder) == 0x18, "CUtlStringBuilder size");

@@ -35,6 +35,7 @@ public:
     static bool OnEventA(IUIPanel* pPanel, void* pEvent); // src: guess - client.dll:0x0f4920
     bool OnReload(const CPanelPtr<IUIPanel>& pPanel);    // src: client.dll:0xb626f0 guess: name
     static bool OnEventB(IUIPanel* pPanel, void* pEvent); // src: guess - client.dll:0xb626f0
+    bool OnLoadVisiblePanels(uint32_t nRequestID, int nFirst, int nCount); // src: client.dll:0xb62230; guess: name
     static bool OnEventC(IUIPanel* pPanel, void* pEvent); // src: guess - client.dll:0xb62230
     static bool OnEventD(IUIPanel* pPanel, void* pEvent); // src: guess - client.dll:0xb626c0
 
@@ -45,7 +46,7 @@ public:
     int32_t m_nField3C;                  // +0x3c
     DelayLoadMetric m_Metric40;          // +0x40
     bool m_bField48;                     // +0x48
-    std::function<void()> m_fnUpdate;    // +0x50 (0x40 B, matches dtor at 0xb615f0)
+    std::function<CPanel2D*(CDelayLoadList*, int, CPanel2D*)> m_fnUpdate; // +0x50 (0x40 B; matches dtor 0xb615f0 and call site 0xb6255b)
     DelayLoadRange_t m_LastRange;        // +0x90 guess: name
     void* m_pOwned;                      // +0x98
     int32_t m_nRequestID;                // +0xa0 guess: name (0xb62230 drops a request with an old number)

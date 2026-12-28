@@ -198,7 +198,7 @@ public:
     virtual void ClearFileCache() = 0;                                                               // slot 160 (+0x500) [L]
     virtual void ReloadLocalization() = 0;                                                           // slot 161 (+0x508) [-] guess: CUIEngineSource2 override; name used by the client concommand source (was IClientUIEngineCmds::ReloadLocalization)
     virtual void PrintCacheStatus() = 0;                                                             // slot 162 (+0x510) [L]
-    virtual void GetWindowsForDebugger() = 0;                                                        // slot 163 (+0x518) [L]
+    virtual void GetWindowsForDebugger(CUtlVector<IUIWindow*>* pvecWindows) = 0;                     // slot 163 (+0x518) [L] src: client.dll:0xb88783
     virtual void SetPaintCountTrackingEnabled(bool) = 0;                                             // slot 164 (+0x520) [L]
     virtual bool GetPaintCountTrackingEnabled() = 0;                                                 // slot 165 (+0x528) [L]
     virtual void IncrementPaintCountForPanel(uint64_t nPanel, bool bCached, double flTime) = 0;      // slot 166 (+0x530) [L]
