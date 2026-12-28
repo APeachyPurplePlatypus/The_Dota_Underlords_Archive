@@ -1,0 +1,529 @@
+{
+ "src": "work/src/tus/host_dac_balance_definitions.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2",
+ "note": "The loader of the balance data for eleven definition types. bFindByNameOnly is the same constant in every call of one ParseEntry, so the link moves it into the function. IsEntryDisabledByContentGroup stands in the same source: the thirteen ParseEntry are its only callers. Control with that function only declared: all eleven ParseEntry keep their size and differ in registers. The shipped linker folded the lookup by name of all definition types into 0x1c7a20 and the two insertions into 0x1c7780 and 0x1c7ba0, so these neighbours share three addresses.",
+ "members": [
+  {
+   "module": "host.dll",
+   "rva": "0x1c5760",
+   "size": 68,
+   "cat": "game",
+   "sym": "?LoadBaseSets@?$CDACBalanceCollection@UDAC_AbilityData_t@@VDACAbilityID_t@@@@QEAA_NVDACAbilityID_t@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7ea0",
+   "size": 747,
+   "cat": "game",
+   "sym": "?LoadSet@?$CDACBalanceCollection@UDAC_AbilityData_t@@VDACAbilityID_t@@@@QEAA_NHPEBDVDACAbilityID_t@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1dc7b0",
+   "size": 379,
+   "cat": "game",
+   "sym": "?ParseSet@?$CDACBalanceCollection@UDAC_AbilityData_t@@VDACAbilityID_t@@@@QEAA_NPEAUKeyValues3@@PEAU?$CDACDataSet@UDAC_AbilityData_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c57b0",
+   "size": 68,
+   "cat": "game",
+   "sym": "?LoadBaseSets@?$CDACBalanceCollection@UDACItemDef@@VDACAbilityID_t@@@@QEAA_NVDACAbilityID_t@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c8190",
+   "size": 747,
+   "cat": "game",
+   "sym": "?LoadSet@?$CDACBalanceCollection@UDACItemDef@@VDACAbilityID_t@@@@QEAA_NHPEBDVDACAbilityID_t@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1dc930",
+   "size": 459,
+   "cat": "game",
+   "sym": "?ParseSet@?$CDACBalanceCollection@UDACItemDef@@VDACAbilityID_t@@@@QEAA_NPEAUKeyValues3@@PEAU?$CDACDataSet@UDACItemDef@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1dcb00",
+   "size": 496,
+   "cat": "game",
+   "sym": "?ParseSet@?$CDACBalanceCollection@UDAC_ModifierData_t@@VDACNoID_t@@@@QEAA_NPEAUKeyValues3@@PEAU?$CDACDataSet@UDAC_ModifierData_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1dd0a0",
+   "size": 431,
+   "cat": "game",
+   "sym": "?ParseSet@?$CDACBalanceCollection@UDAC_BotPersonality_t@@VDACBotPersonalityID_t@@@@QEAA_NPEAUKeyValues3@@PEAU?$CDACDataSet@UDAC_BotPersonality_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c53a0",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UUnderlordBuild_t@@VDACUnderlordBuildID_t@@@@QEAA_NPEBDPEAUKeyValues3@@PEAUUnderlordBuild_t@@PEAU?$CDACDataSet@UUnderlordBuild_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e06d0",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDAC_AbilityData_t@@VDACAbilityID_t@@@@QEAA_NPEBDPEAUKeyValues3@@PEAUDAC_AbilityData_t@@PEAU?$CDACDataSet@UDAC_AbilityData_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e0a90",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDACItemDef@@VDACAbilityID_t@@@@QEAA_NPEBDPEAUKeyValues3@@PEAUDACItemDef@@PEAU?$CDACDataSet@UDACItemDef@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e0e50",
+   "size": 868,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDAC_ModifierData_t@@VDACNoID_t@@@@QEAA_NPEBDPEAUKeyValues3@@PEAUDAC_ModifierData_t@@PEAU?$CDACDataSet@UDAC_ModifierData_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e1590",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDAC_SynergyData_t@@VDACSynergyID_t@@@@QEAA_NPEBDPEAUKeyValues3@@PEAUDAC_SynergyData_t@@PEAU?$CDACDataSet@UDAC_SynergyData_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e1c90",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDAC_WaveData_t@@VDACWaveID_t@@@@QEAA_NPEBDPEAUKeyValues3@@PEAUDAC_WaveData_t@@PEAU?$CDACDataSet@UDAC_WaveData_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e2050",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDACUnitDef@@VDACUnitID_t@@@@QEAA_NPEBDPEAUKeyValues3@@PEAUDACUnitDef@@PEAU?$CDACDataSet@UDACUnitDef@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e2410",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UCDACStreetfightDef@@VDACStreetfightID_t@@@@QEAA_NPEBDPEAUKeyValues3@@PEAUCDACStreetfightDef@@PEAU?$CDACDataSet@UCDACStreetfightDef@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e27d0",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDAC_BotData_t@@VDACBotID_t@@@@QEAA_NPEBDPEAUKeyValues3@@PEAUDAC_BotData_t@@PEAU?$CDACDataSet@UDAC_BotData_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e2b90",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDAC_BotDifficulty_t@@VDACBotDifficultyID_t@@@@QEAA_NPEBDPEAUKeyValues3@@PEAUDAC_BotDifficulty_t@@PEAU?$CDACDataSet@UDAC_BotDifficulty_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e2f50",
+   "size": 955,
+   "cat": "game",
+   "sym": "?ParseEntry@?$CDACBalanceCollection@UDAC_BotPersonality_t@@VDACBotPersonalityID_t@@@@QEAA_NPEBDPEAUKeyValues3@@PEAUDAC_BotPersonality_t@@PEAU?$CDACDataSet@UDAC_BotPersonality_t@@@@_N_K@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c8480",
+   "size": 751,
+   "cat": "game",
+   "sym": "?LoadSet@?$CDACBalanceCollection@UDAC_ModifierData_t@@VDACNoID_t@@@@QEAA_NHPEBDVDACNoID_t@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c5960",
+   "size": 69,
+   "cat": "game",
+   "sym": "?LoadBaseSets@?$CDACBalanceCollection@UUnderlordBuild_t@@VDACUnderlordBuildID_t@@@@QEAA_NVDACUnderlordBuildID_t@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c5910",
+   "size": 68,
+   "cat": "game",
+   "sym": "?LoadBaseSets@?$CDACBalanceCollection@UCDACStreetfightDef@@VDACStreetfightID_t@@@@QEAA_NVDACStreetfightID_t@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c1c30",
+   "size": 289,
+   "cat": "game",
+   "sym": "?IsEntryDisabledByContentGroup@@YA_NPEBXPEBDPEAUKeyValues3@@@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "host.dll",
+   "rva": "0x1be6c0",
+   "size": 439,
+   "sym": "?FindAbilityDefinitionByName@CDACGameManager@@UEAAPEBUDAC_AbilityData_t@@PEBD@Z",
+   "cause": "ours 93 B: calls the name lookup of the data set, the shipped function has it expanded. Control without these eleven functions: every ParseEntry has the lookup expanded, 1,322 instead of 955 B (modifiers 1,208 instead of 868 B)"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1bea30",
+   "size": 439,
+   "sym": "?FindItemDefinitionByName@CDACGameManager@@UEAAPEBUDACItemDef@@PEBD@Z",
+   "cause": "ours 93 B: calls the name lookup of the data set, the shipped function has it expanded. Control without these eleven functions: every ParseEntry has the lookup expanded, 1,322 instead of 955 B (modifiers 1,208 instead of 868 B)"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1bedb0",
+   "size": 455,
+   "sym": "?FindModifierDefinitionByName@CDACGameManager@@UEAAPEBUDAC_ModifierData_t@@PEBD@Z",
+   "cause": "ours 96 B: calls the name lookup of the data set, the shipped function has it expanded. Control without these eleven functions: every ParseEntry has the lookup expanded, 1,322 instead of 955 B (modifiers 1,208 instead of 868 B)"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1bf4d0",
+   "size": 455,
+   "sym": "?FindSynergyDefinitionByName@CDACGameManager@@UEAAPEBUDAC_SynergyData_t@@PEBD@Z",
+   "cause": "ours 96 B: calls the name lookup of the data set, the shipped function has it expanded. Control without these eleven functions: every ParseEntry has the lookup expanded, 1,322 instead of 955 B (modifiers 1,208 instead of 868 B)"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1bfbf0",
+   "size": 455,
+   "sym": "?FindWaveDefinitionByName@CDACGameManager@@UEAAPEBUDAC_WaveData_t@@PEBD@Z",
+   "cause": "ours 96 B: calls the name lookup of the data set, the shipped function has it expanded. Control without these eleven functions: every ParseEntry has the lookup expanded, 1,322 instead of 955 B (modifiers 1,208 instead of 868 B)"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1bff80",
+   "size": 455,
+   "sym": "?FindUnitDefinitionByName@CDACGameManager@@UEAAPEBUDACUnitDef@@PEBD@Z",
+   "cause": "ours 96 B: calls the name lookup of the data set, the shipped function has it expanded. Control without these eleven functions: every ParseEntry has the lookup expanded, 1,322 instead of 955 B (modifiers 1,208 instead of 868 B)"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c0310",
+   "size": 455,
+   "sym": "?FindStreetfightDefinitionByName@CDACGameManager@@UEAAPEBUCDACStreetfightDef@@PEBD@Z",
+   "cause": "ours 96 B: calls the name lookup of the data set, the shipped function has it expanded. Control without these eleven functions: every ParseEntry has the lookup expanded, 1,322 instead of 955 B (modifiers 1,208 instead of 868 B)"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c06a0",
+   "size": 455,
+   "sym": "?FindUnderlordBuildByName@CDACGameManager@@UEAAPEBUUnderlordBuild_t@@PEBD@Z",
+   "cause": "ours 96 B: calls the name lookup of the data set, the shipped function has it expanded. Control without these eleven functions: every ParseEntry has the lookup expanded, 1,322 instead of 955 B (modifiers 1,208 instead of 868 B)"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c0a30",
+   "size": 455,
+   "sym": "?FindBotDefinitionByName@CDACGameManager@@UEAAPEBUDAC_BotData_t@@PEBD@Z",
+   "cause": "ours 96 B: calls the name lookup of the data set, the shipped function has it expanded. Control without these eleven functions: every ParseEntry has the lookup expanded, 1,322 instead of 955 B (modifiers 1,208 instead of 868 B)"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c0dc0",
+   "size": 455,
+   "sym": "?FindBotDifficultyByName@CDACGameManager@@UEAAPEBUDAC_BotDifficulty_t@@PEBD@Z",
+   "cause": "ours 96 B: calls the name lookup of the data set, the shipped function has it expanded. Control without these eleven functions: every ParseEntry has the lookup expanded, 1,322 instead of 955 B (modifiers 1,208 instead of 868 B)"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c1150",
+   "size": 455,
+   "sym": "?FindBotPersonalityByName@CDACGameManager@@UEAAPEBUDAC_BotPersonality_t@@PEBD@Z",
+   "cause": "ours 96 B: calls the name lookup of the data set, the shipped function has it expanded. Control without these eleven functions: every ParseEntry has the lookup expanded, 1,322 instead of 955 B (modifiers 1,208 instead of 868 B)"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1ca9a0",
+   "size": 761,
+   "sym": "?LoadSet@?$CDACBalanceCollection@UDAC_BotPersonality_t@@VDACBotPersonalityID_t@@@@QEAA_NHPEBDVDACBotPersonalityID_t@@@Z",
+   "cause": "ours 747 B: calls ParseSet, the shipped function is the form with the default key and has this one and ParseSet expanded. Control with ParseEntry of these types emitted alone instead: exactly these types differ, 965 instead of 955 B"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c9d70",
+   "size": 1132,
+   "sym": "?LoadSet@?$CDACBalanceCollection@UUnderlordBuild_t@@VDACUnderlordBuildID_t@@@@QEAA_NHPEBDVDACUnderlordBuildID_t@@@Z",
+   "cause": "ours 910 B: calls ParseSet, the shipped function has it expanded. Control with ParseEntry of these types emitted alone instead: exactly these types differ, 965 instead of 955 B"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c99d0",
+   "size": 920,
+   "sym": "?LoadSet@?$CDACBalanceCollection@UCDACStreetfightDef@@VDACStreetfightID_t@@@@QEAA_NHPEBDVDACStreetfightID_t@@@Z",
+   "cause": "ours 925 B: calls ParseSet, the shipped function has it expanded. Control with ParseEntry of these types emitted alone instead: exactly these types differ, 965 instead of 955 B"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c8b70",
+   "size": 890,
+   "sym": "?LoadSet@?$CDACBalanceCollection@UDAC_SynergyData_t@@VDACSynergyID_t@@@@QEAA_NHPEBDVDACSynergyID_t@@@Z",
+   "cause": "ours 747 B: calls ParseSet, the shipped function is the form with the default key and has this one and ParseSet expanded. Control with ParseEntry of these types emitted alone instead: exactly these types differ, 965 instead of 955 B"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c9270",
+   "size": 989,
+   "sym": "?LoadSet@?$CDACBalanceCollection@UDAC_WaveData_t@@VDACWaveID_t@@@@QEAA_NHPEBDVDACWaveID_t@@@Z",
+   "cause": "ours 986 B: calls ParseSet, the shipped function is the form with the default key and has this one and ParseSet expanded. Control with ParseEntry of these types emitted alone instead: exactly these types differ, 965 instead of 955 B"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c9650",
+   "size": 890,
+   "sym": "?LoadSet@?$CDACBalanceCollection@UDACUnitDef@@VDACUnitID_t@@@@QEAA_NHPEBDVDACUnitID_t@@@Z",
+   "cause": "ours 747 B: calls ParseSet, the shipped function is the form with the default key and has this one and ParseSet expanded. Control with ParseEntry of these types emitted alone instead: exactly these types differ, 965 instead of 955 B"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1ca1e0",
+   "size": 1013,
+   "sym": "?LoadSet@?$CDACBalanceCollection@UDAC_BotData_t@@VDACBotID_t@@@@QEAA_NHPEBDVDACBotID_t@@@Z",
+   "cause": "ours 932 B: calls ParseSet, the shipped function is the form with the default key and has this one and ParseSet expanded. Control with ParseEntry of these types emitted alone instead: exactly these types differ, 965 instead of 955 B"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1ca5e0",
+   "size": 953,
+   "sym": "?LoadSet@?$CDACBalanceCollection@UDAC_BotDifficulty_t@@VDACBotDifficultyID_t@@@@QEAA_NHPEBDVDACBotDifficultyID_t@@@Z",
+   "cause": "ours 921 B: calls ParseSet, the shipped function is the form with the default key and has this one and ParseSet expanded. Control with ParseEntry of these types emitted alone instead: exactly these types differ, 965 instead of 955 B"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7ba0",
+   "size": 744,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@PEBDPEAUCDACStreetfightDef@@UDACNameEqual_t@@UDACNameHash_t@@@@QEAAHAEBQEBDAEBQEAUCDACStreetfightDef@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 1014 B: calls RehashNodesInBucket (0x1dc1a0, 312 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7ba0",
+   "size": 744,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@PEBDPEAUDACItemDef@@UDACNameEqual_t@@UDACNameHash_t@@@@QEAAHAEBQEBDAEBQEAUDACItemDef@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 1014 B: calls RehashNodesInBucket (0x1dc1a0, 312 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7ba0",
+   "size": 744,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@PEBDPEAUDACUnitDef@@UDACNameEqual_t@@UDACNameHash_t@@@@QEAAHAEBQEBDAEBQEAUDACUnitDef@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 1014 B: calls RehashNodesInBucket (0x1dc1a0, 312 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7ba0",
+   "size": 744,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@PEBDPEAUDAC_AbilityData_t@@UDACNameEqual_t@@UDACNameHash_t@@@@QEAAHAEBQEBDAEBQEAUDAC_AbilityData_t@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 1014 B: calls RehashNodesInBucket (0x1dc1a0, 312 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7ba0",
+   "size": 744,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@PEBDPEAUDAC_BotData_t@@UDACNameEqual_t@@UDACNameHash_t@@@@QEAAHAEBQEBDAEBQEAUDAC_BotData_t@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 1014 B: calls RehashNodesInBucket (0x1dc1a0, 312 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7ba0",
+   "size": 744,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@PEBDPEAUDAC_BotDifficulty_t@@UDACNameEqual_t@@UDACNameHash_t@@@@QEAAHAEBQEBDAEBQEAUDAC_BotDifficulty_t@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 1014 B: calls RehashNodesInBucket (0x1dc1a0, 312 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7ba0",
+   "size": 744,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@PEBDPEAUDAC_BotPersonality_t@@UDACNameEqual_t@@UDACNameHash_t@@@@QEAAHAEBQEBDAEBQEAUDAC_BotPersonality_t@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 1014 B: calls RehashNodesInBucket (0x1dc1a0, 312 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7ba0",
+   "size": 744,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@PEBDPEAUDAC_ModifierData_t@@UDACNameEqual_t@@UDACNameHash_t@@@@QEAAHAEBQEBDAEBQEAUDAC_ModifierData_t@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 1014 B: calls RehashNodesInBucket (0x1dc1a0, 312 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7ba0",
+   "size": 744,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@PEBDPEAUDAC_SynergyData_t@@UDACNameEqual_t@@UDACNameHash_t@@@@QEAAHAEBQEBDAEBQEAUDAC_SynergyData_t@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 1014 B: calls RehashNodesInBucket (0x1dc1a0, 312 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7ba0",
+   "size": 744,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@PEBDPEAUDAC_WaveData_t@@UDACNameEqual_t@@UDACNameHash_t@@@@QEAAHAEBQEBDAEBQEAUDAC_WaveData_t@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 1014 B: calls RehashNodesInBucket (0x1dc1a0, 312 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7ba0",
+   "size": 744,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@PEBDPEAUUnderlordBuild_t@@UDACNameEqual_t@@UDACNameHash_t@@@@QEAAHAEBQEBDAEBQEAUUnderlordBuild_t@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 1014 B: calls RehashNodesInBucket (0x1dc1a0, 312 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7780",
+   "size": 665,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@_KPEAUCDACStreetfightDef@@U?$CDefEquals@_K@@U?$HashFunctor@_K@@@@QEAAHAEB_KAEBQEAUCDACStreetfightDef@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 962 B: calls RehashNodesInBucket (0x1dbe70, 296 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7780",
+   "size": 665,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@_KPEAUDACItemDef@@U?$CDefEquals@_K@@U?$HashFunctor@_K@@@@QEAAHAEB_KAEBQEAUDACItemDef@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 962 B: calls RehashNodesInBucket (0x1dbe70, 296 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7780",
+   "size": 665,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@_KPEAUDACUnitDef@@U?$CDefEquals@_K@@U?$HashFunctor@_K@@@@QEAAHAEB_KAEBQEAUDACUnitDef@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 962 B: calls RehashNodesInBucket (0x1dbe70, 296 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7780",
+   "size": 665,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@_KPEAUDAC_AbilityData_t@@U?$CDefEquals@_K@@U?$HashFunctor@_K@@@@QEAAHAEB_KAEBQEAUDAC_AbilityData_t@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 962 B: calls RehashNodesInBucket (0x1dbe70, 296 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7780",
+   "size": 665,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@_KPEAUDAC_BotData_t@@U?$CDefEquals@_K@@U?$HashFunctor@_K@@@@QEAAHAEB_KAEBQEAUDAC_BotData_t@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 962 B: calls RehashNodesInBucket (0x1dbe70, 296 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7780",
+   "size": 665,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@_KPEAUDAC_BotDifficulty_t@@U?$CDefEquals@_K@@U?$HashFunctor@_K@@@@QEAAHAEB_KAEBQEAUDAC_BotDifficulty_t@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 962 B: calls RehashNodesInBucket (0x1dbe70, 296 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7780",
+   "size": 665,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@_KPEAUDAC_BotPersonality_t@@U?$CDefEquals@_K@@U?$HashFunctor@_K@@@@QEAAHAEB_KAEBQEAUDAC_BotPersonality_t@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 962 B: calls RehashNodesInBucket (0x1dbe70, 296 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7780",
+   "size": 665,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@_KPEAUDAC_SynergyData_t@@U?$CDefEquals@_K@@U?$HashFunctor@_K@@@@QEAAHAEB_KAEBQEAUDAC_SynergyData_t@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 962 B: calls RehashNodesInBucket (0x1dbe70, 296 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7780",
+   "size": 665,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@_KPEAUDAC_WaveData_t@@U?$CDefEquals@_K@@U?$HashFunctor@_K@@@@QEAAHAEB_KAEBQEAUDAC_WaveData_t@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 962 B: calls RehashNodesInBucket (0x1dbe70, 296 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7780",
+   "size": 665,
+   "sym": "?InsertInternal@?$CUtlHashMapLarge@_KPEAUUnderlordBuild_t@@U?$CDefEquals@_K@@U?$HashFunctor@_K@@@@QEAAHAEB_KAEBQEAUUnderlordBuild_t@@W4EUtlHashMapInsertMode@@@Z",
+   "cause": "ours 962 B: calls RehashNodesInBucket (0x1dbe70, 296 B) once and expands the second call, the shipped function calls it twice. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7a20",
+   "size": 382,
+   "sym": "?Find@?$CUtlHashMapLarge@PEBDPEAUCDACStreetfightDef@@UDACNameEqual_t@@UDACNameHash_t@@@@QEBAHAEBQEBD@Z",
+   "cause": "ours 382 B, the same instructions with r14 and r15 swapped. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7a20",
+   "size": 382,
+   "sym": "?Find@?$CUtlHashMapLarge@PEBDPEAUDACItemDef@@UDACNameEqual_t@@UDACNameHash_t@@@@QEBAHAEBQEBD@Z",
+   "cause": "ours 382 B, the same instructions with r14 and r15 swapped. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7a20",
+   "size": 382,
+   "sym": "?Find@?$CUtlHashMapLarge@PEBDPEAUDACUnitDef@@UDACNameEqual_t@@UDACNameHash_t@@@@QEBAHAEBQEBD@Z",
+   "cause": "ours 382 B, the same instructions with r14 and r15 swapped. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7a20",
+   "size": 382,
+   "sym": "?Find@?$CUtlHashMapLarge@PEBDPEAUDAC_AbilityData_t@@UDACNameEqual_t@@UDACNameHash_t@@@@QEBAHAEBQEBD@Z",
+   "cause": "ours 382 B, the same instructions with r14 and r15 swapped. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7a20",
+   "size": 382,
+   "sym": "?Find@?$CUtlHashMapLarge@PEBDPEAUDAC_BotData_t@@UDACNameEqual_t@@UDACNameHash_t@@@@QEBAHAEBQEBD@Z",
+   "cause": "ours 382 B, the same instructions with r14 and r15 swapped. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7a20",
+   "size": 382,
+   "sym": "?Find@?$CUtlHashMapLarge@PEBDPEAUDAC_BotDifficulty_t@@UDACNameEqual_t@@UDACNameHash_t@@@@QEBAHAEBQEBD@Z",
+   "cause": "ours 382 B, the same instructions with r14 and r15 swapped. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7a20",
+   "size": 382,
+   "sym": "?Find@?$CUtlHashMapLarge@PEBDPEAUDAC_BotPersonality_t@@UDACNameEqual_t@@UDACNameHash_t@@@@QEBAHAEBQEBD@Z",
+   "cause": "ours 382 B, the same instructions with r14 and r15 swapped. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7a20",
+   "size": 382,
+   "sym": "?Find@?$CUtlHashMapLarge@PEBDPEAUDAC_ModifierData_t@@UDACNameEqual_t@@UDACNameHash_t@@@@QEBAHAEBQEBD@Z",
+   "cause": "ours 382 B, the same instructions with r14 and r15 swapped. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7a20",
+   "size": 382,
+   "sym": "?Find@?$CUtlHashMapLarge@PEBDPEAUDAC_SynergyData_t@@UDACNameEqual_t@@UDACNameHash_t@@@@QEBAHAEBQEBD@Z",
+   "cause": "ours 382 B, the same instructions with r14 and r15 swapped. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7a20",
+   "size": 382,
+   "sym": "?Find@?$CUtlHashMapLarge@PEBDPEAUDAC_WaveData_t@@UDACNameEqual_t@@UDACNameHash_t@@@@QEBAHAEBQEBD@Z",
+   "cause": "ours 382 B, the same instructions with r14 and r15 swapped. No control without it: ParseEntry calls it"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c7a20",
+   "size": 382,
+   "sym": "?Find@?$CUtlHashMapLarge@PEBDPEAUUnderlordBuild_t@@UDACNameEqual_t@@UDACNameHash_t@@@@QEBAHAEBQEBD@Z",
+   "cause": "ours 382 B, the same instructions with r14 and r15 swapped. No control without it: ParseEntry calls it"
+  }
+ ]
+}
