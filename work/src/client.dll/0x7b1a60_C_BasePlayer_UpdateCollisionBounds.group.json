@@ -1,0 +1,9 @@
+{
+ "src": "work/src/client.dll/0x7b1a60_C_BasePlayer_UpdateCollisionBounds.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {"module": "client.dll", "rva": "0x7b1a60", "size": 479, "sym": "?UpdateCollisionBounds@C_BasePlayer@@UEAAXXZ"}
+ ]
+}

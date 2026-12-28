@@ -1,0 +1,36 @@
+{
+  "src": "work/src/tus/server_model_shadow_fade.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x706050",
+      "size": 143,
+      "cat": "game",
+      "sym": "?SUB_StopShadowFade@CBaseModelEntity@@QEAAXXZ"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x705b50",
+      "size": 459,
+      "cat": "game",
+      "sym": "?SUB_PerformShadowFadeOut@CBaseModelEntity@@QEAAXXZ"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x705d20",
+      "size": 270,
+      "cat": "game",
+      "sym": "?SUB_StartShadowFadeIn@CBaseModelEntity@@QEAAXM@Z"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x705e30",
+      "size": 529,
+      "cat": "game",
+      "sym": "?SUB_PerformShadowFadeIn@CBaseModelEntity@@QEAAXXZ"
+    }
+  ]
+}
