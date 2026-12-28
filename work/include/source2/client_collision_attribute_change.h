@@ -15,7 +15,7 @@ enum {
 
 void CollisionProp_SetSolid(CCollisionProperty* pCollision, int8_t nSolidType); // src: client.dll:0x833970; public SDK CCollisionProperty::SetSolid
 // src: client.dll:0x833180; server twin server.dll:0x8044c0
-void CollisionProp_SetSolidParams(CCollisionProperty* pCollision, int8_t nSolidType, uint8_t nCollisionGroup, bool bUpdate);
+void CollisionProp_SetSolidParams(CCollisionProperty* pCollision, int nSolidType, int nCollisionGroup, bool bUpdate);
 
 // The change scope of the server, without the report to the network.
 class CCollisionAttributeChange {

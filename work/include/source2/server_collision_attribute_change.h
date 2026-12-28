@@ -79,6 +79,14 @@ inline void CollisionProp_AddInteractsExclude(CCollisionProperty* pCollision, in
     CollisionRulesChanged(static_cast<CBaseEntity*>(pCollision->m_pOuter));
 }
 
+// src: server.dll:0x91f730 (bit 30)
+inline void CollisionProp_RemoveInteractsExclude(CCollisionProperty* pCollision, int64_t nLayers) {
+    CCollisionAttributeChange change(pCollision);
+    change.Attribute().m_nInteractsExclude.m_Value &= ~nLayers;
+    change.Finish();
+    CollisionRulesChanged(static_cast<CBaseEntity*>(pCollision->m_pOuter));
+}
+
 // One function per bit; the shipped code expands two of them in one caller (server.dll:0x7d81d0) and keeps the third, for the trace
 // query, out of line (0x804ce0). True when the bit was set: server.dll:0x78be19 stores that result.
 inline bool CollisionProp_DisableSolidContact(CCollisionProperty* pCollision) {

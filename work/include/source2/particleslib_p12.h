@@ -120,8 +120,10 @@ static_assert(sizeof(CParticleJobSubTree) == 0x40, "CParticleJobSubTree size");
 // src: client.dll:0xbca630 (126 B, CParticleJobUpdater destructor)
 class CParticleJobUpdater {
 public:
+    CParticleJobUpdater() = default;
+    explicit CParticleJobUpdater(void* pArg); // src: client.dll:0xbca4b0
     ~CParticleJobUpdater(); // src: client.dll:0xbca630 (126 B)
-    void Shutdown();
+    void Shutdown();        // src: client.dll:0xbca6c0
 
     // RULE-EXCEPTION: filler-member, opaque 0x10-byte prefix unread by destructor client.dll:0xbca630
     uint8_t m_aPrefixOpaque[0x10];

@@ -271,7 +271,9 @@ class CEntity2SaveRestore {
 public:
     virtual ~CEntity2SaveRestore() {}
     virtual void Unk_1(); virtual void Unk_2(); virtual void Unk_3(); virtual void Unk_4(); virtual void Unk_5(); virtual void Unk_6();
-    virtual void Unk_7(); virtual void Unk_8(); virtual void Unk_9(); virtual void Unk_10(); virtual void Unk_11(); virtual void Unk_12();
+    virtual void Unk_7(); virtual void Unk_8(); virtual void Unk_9(); virtual void Unk_10();
+    virtual void ClearSaveDirectory(); // src: guess - slot 11, client.dll:0x6f2800
+    virtual void Unk_12();
     virtual void Unk_13(); virtual void Unk_14(); virtual void Unk_15(); virtual void Unk_16(); virtual void Unk_17(); virtual void Unk_18();
     virtual void Unk_19(); virtual void Unk_20(); virtual void Unk_21(); virtual void Unk_22(); virtual void Unk_23(); virtual void Unk_24();
     virtual void Unk_25(); virtual void Unk_26(); virtual void Unk_27(); virtual void Unk_28(); virtual void Unk_29(); virtual void Unk_30();
