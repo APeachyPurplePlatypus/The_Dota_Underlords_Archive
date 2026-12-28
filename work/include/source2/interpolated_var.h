@@ -349,7 +349,7 @@ void CInterpolatedVarArrayBase<T, ALLOW_STATIC, PROCEDURAL, LERP_FUNCS>::SetHist
     }
 
     pOldHistory->MoveTo(*m_pHistory);
-    m_pHistory->m_nUnknown10 = pOldHistory->m_nUnknown10;
+    m_pHistory->m_nLastChangedTick = pOldHistory->m_nLastChangedTick;
     m_pHistory->m_nGapTicks = pOldHistory->m_nGapTicks;
     m_pHistory->m_flInterpolationAmount = pOldHistory->m_flInterpolationAmount;
     delete[] pOldHistory;

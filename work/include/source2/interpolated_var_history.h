@@ -168,7 +168,7 @@ struct CHistoryRingBuffer {
         m_nFreeSlots = 0xffffffff;
         m_nGapTicks = 0;
         m_flInterpolationAmount = 0;
-        m_nUnknown10 = 0;
+        m_nLastChangedTick = 0;
     }
     // The shipped destructor ends the values too, as Purge does. That needs their complete type, and twelve sources only declare it.
     ~CHistoryRingBuffer() {

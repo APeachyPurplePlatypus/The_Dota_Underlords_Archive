@@ -3,7 +3,7 @@
  "toolset": "14.29.30148",
  "profile": "valve",
  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
- "note": "InternalReset, 6 forms (the last with an invented example that shows the shipped frame). Control: as a plain object the last argument of AddToHead is stored and the functions do not match. AddToHead and FillGap have their rows from 0x258870_CInterpolatedVar_AddToHead.cpp and match in this link too. The instance of Vector (0x309dd0) is left out: the shipped caller does not use what the link knows about the registers of 0x8f040. That of TransformHistory_t (0x725b30) is left out too: parked.",
+ "note": "InternalReset, 4 forms. Control: as a plain object the last argument of AddToHead is stored and the functions do not match. AddToHead and FillGap have their rows from 0x258870_CInterpolatedVar_AddToHead.cpp and match in this link too. The instance of Vector (0x309dd0) is left out: the shipped caller does not use what the link knows about the registers of 0x8f040. That of TransformHistory_t (0x725b30) is left out too: parked.",
  "members": [
   {
    "module": "client.dll",
