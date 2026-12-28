@@ -1,0 +1,30 @@
+{
+  "src": "work/src/server.dll/0x3d5300_fogparams_t_Assign.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
+  "note": "fogparams_t::fogparams_t (server.dll:0x3d5670, 910 B) calls Vector::operator!= (0x0b4970) across cross-FP LTCG so MSVC proves 0x0b4970 read-only and devirtualizes vtable slot 0.",
+  "units": [
+    {
+      "src": "work/src/tus/mathlib_vec_compare_precise.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /Iwork/include",
+      "area": "game"
+    }
+  ],
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x3d5670",
+      "size": 910,
+      "cat": "game",
+      "sym": "??0fogparams_t@@QEAA@XZ"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x0b4970",
+      "size": 43,
+      "sym": "??9Vector@@QEBA_NAEBV0@@Z",
+      "bytes_only": true
+    }
+  ]
+}

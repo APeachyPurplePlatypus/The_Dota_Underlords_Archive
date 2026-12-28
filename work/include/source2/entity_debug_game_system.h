@@ -4,9 +4,11 @@
 // The per-entity debug overlay bits, m_debugOverlays of the public Source SDK CBaseEntity, live here in a hash table keyed by
 // entity handle (destructor server.dll:0x3ebbf0; "Debug bits toggled on '%s' (class='%s', index='%d')").
 #include <stddef.h>
+#include "source2/debug_visualizer.h"   // ColorRGBA_t
 #include "source2/entity_common.h"
-#include "source2/entity_spawner.h" // GetEntityRefEHandle
+#include "source2/entity_spawner.h"     // GetEntityRefEHandle
 #include "source2/tier1/utlhashtable.h" // Mix32HashFunctor
+#include "source2/tier1/utlmap.h"       // CUtlMap
 
 // public Source SDK debugoverlay_shared.h names
 enum : uint64_t {
@@ -50,11 +52,23 @@ struct EntityDebugBitsMap_t {
 };
 static_assert(sizeof(EntityDebugBitsMap_t) == 0x20, "EntityDebugBitsMap_t size");
 
+// guess: name and field names. Per-entity timed debug text entry stored in CEntityDebugGameSystem::m_EntityDebugText
+// (server.dll:0x3ed5f0, 0x3ed880).
+struct EntityDebugTextEntry_t {
+    float m_flStartTime;  // +0x00 (server.dll:0x3ed6cc, 0x3eda50)
+    float m_flDuration;   // +0x04 (server.dll:0x3ed6c1, 0x3eda56; -9999.0f = persistent)
+    CUtlString m_sText;   // +0x08 (server.dll:0x3ed6d6, 0x3edaf2)
+    ColorRGBA_t m_Color;  // +0x10 (server.dll:0x3eda72)
+};
+static_assert(sizeof(EntityDebugTextEntry_t) == 0x18, "EntityDebugTextEntry_t size");
+
 class CEntityDebugGameSystem : public CAutoGameSystem {
 public:
     // guess: names. Flips the bits of one entity in the given table.
     void ToggleBits(EntityDebugBitsMap_t& bits, CEntityInstance* pEntity, uint64_t nBits); // src: server.dll:0x3ebf40
     void AddBits(EntityDebugBitsMap_t& bits, CEntityInstance* pEntity, uint64_t nBits); // src: server.dll:0x3ebe60
+    void PruneExpiredDebugText(float flFrameTime, float flCurTime); // src: server.dll:0x3ed5f0; guess: name
+    void DrawEntityDebugText(float flFrameTime, float flCurTime);   // src: server.dll:0x3ed880; guess: name
     uint64_t GetDebugOverlayBits(const CEntityInstance* pEntity) const {
         CEntityHandle hEntity = GetEntityRefEHandle(pEntity);
         int32_t i = m_DebugOverlays.Find(hEntity);
@@ -65,11 +79,17 @@ public:
     uint8_t m_OpaqueState[0x210];         // +0x10 // RULE-EXCEPTION: filler-member, debug text state no reconstructed code reads yet
     EntityDebugBitsMap_t m_DebugOverlays; // +0x220 guess: name
     EntityDebugBitsMap_t m_Table240;      // +0x240 guess: same table type (destructor clears both alike)
-    uint8_t m_OpaqueTree[0x28];           // +0x260 // RULE-EXCEPTION: filler-member, tree
+    CUtlMap<CEntityHandle, CUtlVector<EntityDebugTextEntry_t>*, uint16_t> m_EntityDebugText; // +0x260 guess: name (server.dll:0x3ed5f0, 0x3ed880)
     CUtlVector<CUtlString> m_StickyTextNames; // +0x288 guess: name; "ENT TEXT STICKY NAMES" (server.dll:0x3efbb0)
     uint8_t m_OpaqueTail[0x8];            // +0x2a0 // RULE-EXCEPTION: filler-member, two fields
 };
 static_assert(offsetof(CEntityDebugGameSystem, m_DebugOverlays) == 0x220, "CEntityDebugGameSystem::m_DebugOverlays");
+static_assert(offsetof(CEntityDebugGameSystem, m_EntityDebugText) == 0x260, "CEntityDebugGameSystem::m_EntityDebugText");
 static_assert(sizeof(CEntityDebugGameSystem) == 0x2a8, "CEntityDebugGameSystem size");
 
 extern CEntityDebugGameSystem* g_pEntityDebugGameSystem; // src: server.dll:0x125e678, client.dll:0x1131f90
+
+class IDebugOverlay;
+extern const char* EntityIdentityGetDebugName(CEntityIdentity* pIdentity); // src: server.dll:0xb155d0; guess: name
+extern void DebugOverlay_EntityText(IDebugOverlay* pOverlay, CBaseEntity* pEntity, int nLineOffset,
+                                    const char* pszText, double flDuration, int r, int g, int b, int a); // src: server.dll:0x711620; guess: name
