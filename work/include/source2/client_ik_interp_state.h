@@ -95,6 +95,7 @@ struct CIKInterpolationState {
     float m_flCycle;                                  // +0x48 (guess: name)
     CUtlVector<CIKTargetInterpData>* m_pTargets;      // +0x50 (guess: name)
 
+    CIKInterpolationState& operator=(const CIKInterpolationState& src); // src: client.dll:0xc24220
     void CopyFrom(const CIKInterpolationState& other);
     bool operator==(const CIKInterpolationState& other) const;
 };
