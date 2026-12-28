@@ -76,15 +76,7 @@ public:
     void* m_pWorld;                                // +0x28
     uint64_t m_nSortKey;                           // +0x30
     uint64_t m_nLayerFlags;                        // +0x38
-    uint32_t m_nObjectTypeMask;                    // +0x40
-    uint32_t m_nReserved44;                        // +0x44
-    uint32_t m_nClearFlags;                        // +0x48
-    uint32_t m_nReserved4C;                        // +0x4c
-    uint64_t m_nRenderPassFlags;                   // +0x50
-    uint64_t m_nViewportData[7];                   // +0x58..+0x90
-    bool m_bHasOverrideMaterial;                   // +0x90
-    void* m_pOverrideMaterial;                     // +0x98
-    void* m_pReservedHandles[6];                   // +0xa0..+0xd0
+    uint8_t m_Opaque40[0x90]; // RULE-EXCEPTION: filler-member, scenesystem owns +0x40..+0xcf. The client accesses flags at +0x38 and render attributes at +0xd0.
 };
 static_assert(sizeof(CSceneLayerBase) == 0xd0, "CSceneLayerBase size");
 
