@@ -30,6 +30,14 @@
 #include "tier1/utlhashdict.h"
 #include "tier1/utlhashmap.h" // CDAC_NPC::m_mapPseudoRandom
 
+// src: public Source SDK eiface.h
+enum MapLoadType_t {
+    MapLoad_NewGame = 0,
+    MapLoad_LoadGame,
+    MapLoad_Transition,
+    MapLoad_Background,
+};
+
 // ---- Source 2 CGlobalVarsBase (server.dll gpGlobals @ 0x125e630) ----
 struct CGlobalVarsBase {
     float m_flRealTime;       // +0x00
@@ -47,7 +55,7 @@ struct CGlobalVarsBase {
     const char* m_pszMapName; // +0x38
     void* m_pReserved40;      // +0x40
     void* m_pReserved48;      // +0x48
-    int32_t m_nPaused;        // +0x50
+    MapLoadType_t m_eLoadType; // +0x50 CLogicAuto::Think 0x87dac0 has one output per value, CCommentarySystem 0x80abd0 leaves for 1 and 3; public Source SDK globalvars_base.h
     int32_t m_nReserved54;    // +0x54
     int32_t m_nMaxEdicts;     // +0x58
 
@@ -117,6 +125,8 @@ inline int UtlVector_AddToTail(CUtlVector<T>& vec, const T& src) {
 // Older spelling of the output class in this header. src: RTTI .?AVCEntityIOOutput@@
 typedef CEntityIOOutput CEntityOutput;
 
+enum notify_system_event_t : int; // notify_manager.h
+struct notify_system_event_params_t;
 class CGameTrace;
 class ISchemaSystemTypeScope; // schemasystem/schemasystem.h (argument of the per-class Schema_RegisterFieldTypes)
 
@@ -471,10 +481,11 @@ public:
     virtual void Event_KilledOther(CBaseEntity* pVictim, const CTakeDamageInfo& info);   // slot 99 (+0x318): called on the attacker by Event_Killed
     virtual bool IsTriggered(CBaseEntity* pActivator); // slot 100 (+0x320): public Source SDK baseentity.h; the base body 0x951f0 returns true, CMultiSource (0x882a00) and CBaseDMStart (0x969050) override it
     virtual float GetDelay(); /* slot 101 (+0x328): 0xa2310 returns 0, CBaseToggle 0x3c6790 its m_flWait; public Source SDK baseentity.h */ virtual void DecalTrace(class CGameTrace* pTrace, const char* decalName); /* slot 102 (+0x330): 0x3a5370; public Source SDK baseentity.h */ virtual void EntSlot103(); virtual void EntSlot104(); virtual void EntSlot105();
-    virtual void OnTargetTriggered(void* pArg); // slot 106 (+0x350)
+    virtual bool IsNetClient() const; /* slot 106 (+0x350): the base body 0x95290 returns false, the one of the player vtables 0x951f0 returns true; asked at 0x962bb9; public Source SDK baseentity.h */
     virtual IServerVehicle* GetServerVehicle(); // slot 107 (+0x358): 0x7c0e90 (VPhysicsShadowCollision), 0x7c4700; public Source SDK baseentity.h
     virtual bool HasVisibleModel() const; // slot 108, server.dll:0x7d8400 (inferred)
-    virtual void EntSlot109(); virtual void EntSlot110(); virtual void EntSlot111();
+    virtual void EntSlot109(); virtual void EntSlot110();
+    virtual CBaseEntity* GetEnemy(); // slot 111 (+0x378): public Source SDK baseentity.h; server.dll:0x839af0 compares its result with the entity asked about
     virtual const char* GetPlayerName(); // slot 112 (+0x380): the CBaseGameStats::Event_Player* log lines print its result with %s (server.dll:0x8606a0, 0x860700 ...); guess: SDK CBasePlayer::GetPlayerName, a virtual of the base entity here
     virtual void EntSlot113();
     virtual void Use(CBaseEntity* pActivator, CBaseEntity* pCaller, int useType, float value); // slot 114 (+0x390)
@@ -483,12 +494,13 @@ public:
     virtual void Touch(CBaseEntity* pOther); // slot 118 (+0x3b0)
     virtual void EndTouch(CBaseEntity* pOther); /* slot 119 (+0x3b8) */ virtual void EntSlot120();
     virtual void Blocked(CBaseEntity* pOther); // slot 121 (+0x3c8)
-    virtual void EntSlot122(); virtual void UpdateUnit(); virtual void EntSlot124();
+    virtual void EntSlot122(); virtual void Think(); /* slot 123 (+0x3d8): CLogicAuto 0x87dac0, CLogicRelay 0x75c740, CCommentaryAuto 0x810720; public Source SDK baseentity.h */ virtual void EntSlot124();
     virtual void PhysicsSimulate(); // slot 125 (+0x3e8)
     virtual void EntSlot126();
     virtual void PrePhysicsSimulate(); // slot 127 (+0x3f8)
     virtual void EntSlot128(); virtual uint64_t PhysicsSolidMaskForEntity(); /* slot 129 (+0x408): base 0x8b8e00; PhysicsPushEntity 0x8b8350; public Source SDK baseentity.h */
-    virtual void EntSlot130(); virtual void EntSlot131(); virtual void EntSlot132(); virtual void EntSlot133();
+    virtual void EntSlot130(); virtual void EntSlot131(); virtual void EntSlot132();
+    virtual void NotifySystemEvent(CBaseEntity* pNotify, notify_system_event_t eventType, const notify_system_event_params_t& params); // slot 133 (+0x428): public Source SDK baseentity.h; server.dll:0x8cf450, 0x90f730
     virtual void Teleport(const Vector* pNewPosition, const QAngle* pNewAngles, const Vector* pNewVelocity); // slot 134 (+0x430): public Source SDK baseentity.h; CC_Ent_Teleport & "create_flashlight" server.dll:0x8262e3 call it
     virtual bool ShouldTeleportPhysics(); /* slot 135 (+0x438): TeleportEntity 0x7da6fd; guess: name */ virtual void FireBullets(const struct FireBulletsInfo_t& info); /* slot 136 (+0x440): 0x3a9700; 0x96c820; public Source SDK baseentity.h */
     // slots 137..140: public Source SDK baseentity.h order. The MakeTracer base 0x3ab9b0 passes the results of slots 140 and 139 to the tracer
@@ -518,7 +530,8 @@ public:
     virtual const Vector& GetViewOffset(); // slot 179 (+0x598)
     virtual Vector GetSmoothedVelocity(); // slot 180 (+0x5a0)
     virtual void GetVelocity(Vector* vVelocity, Vector* vAngVelocity = nullptr); // slot 181 (+0x5a8): 0x3aca60, CBaseAnimating 0x6f8cf0; public Source SDK baseentity.h (AngularImpulse is a Vector)
-    virtual void EntSlot182(); virtual void EntSlot183(); virtual void EntSlot184();
+    virtual bool IsMoving(); // slot 182 (+0x5b0): public Source SDK baseentity.h
+    virtual void EntSlot183(); virtual void EntSlot184();
     virtual float GetAttackDamageScale(CBaseEntity* pVictim);     // slot 185 (+0x5c8): 0x7d1630 multiplies the m_DamageModifiers that are not "done to me"; public Source SDK baseentity.h
     virtual float GetReceivedDamageScale(CBaseEntity* pAttacker); // slot 186 (+0x5d0): 0x7d1670, the others
     virtual void EntSlot187();
@@ -601,6 +614,7 @@ public:
     void InputRemoveContext(inputdata_t& inputdata);                     // server.dll:0x7de150 (str "InputRemoveContext" / "RemoveContext")
     void InputSetParentAttachment(inputdata_t& inputdata);               // server.dll:0x7da210 (str "SetParentAttachment")
     void InputSetParentAttachmentMaintainOffset(inputdata_t& inputdata); // server.dll:0x7da280 (str "SetParentAttachmentMaintainOffset")
+    void InputSetDamageFilter(inputdata_t& inputdata);                   // server.dll:0x7d9950 (data description name)
     void SetParentAttachment(const char* szInputName, const char* szAttachment, bool bMaintainOffset); // server.dll:0x7d9fb0 (Source SDK name and signature)
     void SetAbsVelocity(const Vector& vecVel);                                          // server.dll:0x3acbb0
     void SetLocalVelocity(const Vector& vecVelocity);                                   // server.dll:0x3aceb0
@@ -789,6 +803,7 @@ extern CUtlVector<CInfoDynamicShadowHint*> g_vecDynamicShadowHints;
 class CInfoSpawnGroupLoadUnload : public CLogicalEntity {
 public:
     CInfoSpawnGroupLoadUnload();                        // server.dll:0xa6b950 (220 B)
+    void SpawnGroupLoadingThink();                      // server.dll:0xa6c070 (346 B); name: data description 0xa6b110
     void PostSpawn(CEntityKeyValues* pKV);              // server.dll:0xa6bb90 (298 B)
     void Spawn();                                       // server.dll:0xa6bcc0 (132 B)
     void InputSetSpawnGroupName(inputdata_t& inputdata); // server.dll:0xa6bd50 (112 B)
@@ -804,11 +819,15 @@ public:
     CUtlString m_sFixedSpawnGroupName;            // +0x4f8
     float m_flTimeoutInterval;                    // +0x500
     bool m_bStreamingStarted;                     // +0x504
-    uint8_t m_bUnloadingStarted[59];              // +0x505..+0x540
+    bool m_bUnloadingStarted;                     // +0x505
+    uint8_t m_nUnknown506[14];                    // +0x506..+0x514 // RULE-EXCEPTION: filler-member, meaning unknown
+    uint32_t m_hSpawnGroup;                       // +0x514 guess: name; written at server.dll:0xa6b9f7, read at 0xa6c0d0 and 0xa6c0e9
+    uint8_t m_nUnknown518[40];                    // +0x518..+0x540 // RULE-EXCEPTION: filler-member, meaning unknown
 };
 static_assert(offsetof(CInfoSpawnGroupLoadUnload, m_iszSpawnGroupName) == 0x4e0, "CInfoSpawnGroupLoadUnload::m_iszSpawnGroupName");
 static_assert(offsetof(CInfoSpawnGroupLoadUnload, m_sFixedSpawnGroupName) == 0x4f8, "CInfoSpawnGroupLoadUnload::m_sFixedSpawnGroupName");
 static_assert(offsetof(CInfoSpawnGroupLoadUnload, m_flTimeoutInterval) == 0x500, "CInfoSpawnGroupLoadUnload::m_flTimeoutInterval");
+static_assert(offsetof(CInfoSpawnGroupLoadUnload, m_hSpawnGroup) == 0x514, "CInfoSpawnGroupLoadUnload::m_hSpawnGroup");
 static_assert(sizeof(CInfoSpawnGroupLoadUnload) == 0x540, "CInfoSpawnGroupLoadUnload size");
 
 // ---- CTriggerCamera (schema server.dll.json: sizeof 0x4d0, 22 fields) ----
@@ -842,6 +861,7 @@ static_assert(sizeof(CTriggerCamera) == 0x4d0, "CTriggerCamera size");
 class KeyValues;
 struct KeyValues3;           // tier1/kv3.h
 class CDAC_NPC;
+class CDAC_Item;
 class DACAbilityID_t;          // dac_shareddefs.h (RTTI .?AVDACAbilityID_t@@): 4-byte id class returned by value (slot 211, server.dll:0xb4e20)
 struct DACProjectileHitInfo_t;  // guess: 0x20-byte record CDAC_ProjectileManager passes to slot 255 (map 2.3)
 class CDAC_Modifier;
@@ -902,7 +922,7 @@ public:
     virtual bool IsAbilityReady();                     // slot 212 (+0x6a0)
     virtual bool IsCastOnEnemy();                      // slot 213 (+0x6a8): guess: base true, only CDAC_Ability_Wisp_Tether (ally-target) returns false
     virtual bool IsItem();                             // slot 214 (+0x6b0): guess: name; false in all 209 ability classes (server.dll:0x95290), true in all 115 item classes (0x951f0)
-    virtual int GetAbilityCastRange();                 // slot 215 (+0x6b8): 0xc9ed0 (recorded name)
+    virtual int GetAbilityCastRange(const Vector& vecLocation, CBaseEntity* pTarget); // slot 215 (+0x6b8): 0xc9ed0 (recorded name); arguments: 0x3146d7, 0xc9570 pass vec3_origin and null; guess: their names
     virtual float GetAbilityDuration();                // slot 216 (+0x6c0): 0xcd840 (recorded name)
     virtual int GetAbilityTargetType();                // slot 217 (+0x6c8): guess: constant -1 (base) / 0 / 1 / 2 per ability class, 135 overrides
     virtual void* FindBestTarget();                    // slot 218 (+0x6d0): base returns null, 69 overrides
@@ -939,7 +959,7 @@ public:
     virtual void OnOwnerSpawned();                     // slot 247 (+0x7b8): guess: 0xccc00 tail-calls RefreshIntrinsicModifier
     virtual void OnCombatStart();                      // slot 248 (+0x7c0): guess: base empty, no override; called for every ability of a unit by the combat-start path
     virtual void OnCombatEnd();                        // slot 249 (+0x7c8): guess: base empty, no override; called for every ability of a unit by the round-end path
-    virtual int GetAbilityManaCost();                  // slot 250 (+0x7d0): 0xcca30 (recorded name)
+    virtual int GetAbilityManaCost(int nLevel);        // slot 250 (+0x7d0): 0xcca30 (recorded name); argument: 0x3146bb, 0xc9570 pass -1; guess: its name
     virtual int GetAbilityDamage();                    // slot 251 (+0x7d8): 0xccab0 (recorded name)
     virtual int GetManaCost(int nLevel);               // slot 252 (+0x7e0): guess: name; 0xccb30 scales slot 250 by a factor of the owning NPC, 0xce2e0 stores the result as an integer; CDAC_Item override 0xb6840
     virtual void SetOverrideManaCost(int nManaCost);   // slot 253 (+0x7e8): 0xb4e90 `m_nOverrideManaCost = nManaCost`
@@ -1016,6 +1036,7 @@ class CUtlSymbolTable;   // tier1/utlsymbol.h
 
 class CSceneEntity : public CPointEntity, public IChoreoEventCallback {
 public:
+    void InputTriggerEvent(inputdata_t& inputdata); // server.dll:0x93e470 (data description name)
     typedef CSceneEntity ThisClass;
     class CChoreoScene* GenerateSceneForSound(CBaseEntity* pFlexActor, const char* soundname); // server.dll:0x93b730
     CSceneEntity(); // server.dll:0x93abc0 (schema class ops 0x9478f0, 0x947de0)
@@ -1203,10 +1224,11 @@ DECLARE_ENTITY_CLASS_ALIAS(logic_choreographed_scene, CSceneEntity); // RTTI; sc
 enum EUnitKeyword : int; // protobuf enum of dac_gamemessages.proto (values in work/src/server.dll/include/dac_modifier_events.h)
 class CDAC_NPC : public CBaseEntity {
 public:
+    void EquipItem(CDAC_Item* pItem); // server.dll:0x2bd170 (str "CDAC_NPC::EquipItem")
     void SetHealth(int nHealth) override; // slot 165: server.dll:0x2b7710
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x2af7f0
     CUtlVector<EUnitKeyword> GetKeywords(); // server.dll:0x2be1a0 guess: name; unit keyword list by value (rcx = this, rdx = hidden result) (h1)
-    void UpdateUnit() override; // src: guess - slot 123, 0x2b1910 updates unit state and checks regen
+    void Think() override; // slot 123, 0x2b1910 updates unit state and checks regen
     void RecalculateMaxHealth(); // server.dll:0x2b7320; guess: name
     // own vtable slots 210..232 (RTTI vtable server.dll:0xdb9ef8, 233 slots; work/notes/dac-vtable-and-type-map.md 1.2)
     virtual void Resurrect();                         // src: guess - slot 210 (+0x690), server.dll:0x2b6400 logs resurrection and resets life state
@@ -1351,9 +1373,18 @@ class CBaseModelEntity : public CBaseEntity {
 public:
     void InputSkin(inputdata_t& inputdata); // server.dll:0x704de0 (data description 0x7062c0)
     void SetSkin(int nSkinIndex);           // server.dll:0x704ee0; public Source SDK name
+    uint64_t GetMeshGroupMask() const;      // guess: name, from its script binding below; expanded everywhere
+    void SetMeshGroupMask(uint64_t nMask);  // guess: name, the same way
+    void EnableMeshGroup_LegacyDoNotUse(const char* pszMeshGroup, bool bEnable); // src: server.dll:0x704a10 (string with this name)
+    void SetBodygroupByName(const char* pszName, int nValue); // src: server.dll:0x704d40 (script binding name)
+    void SetBodygroup(int nGroup, int nValue); // src: server.dll:0x704bb0 (script binding at 0x430438; warning string)
+    void CopyMeshGroupMask(const CBaseModelEntity* pSource); // src: server.dll:0x704910 guess: name
+    // Script functions, bound with these names at server.dll:0x430015, 0x430183 and 0x4302d5
+    void ScriptSetSingleMeshGroup(const char* pMeshGroupName); // src: server.dll:0x434f70
+    void ScriptSetMeshGroupMask(uint64_t nMeshGroupMask);      // src: server.dll:0x434ee0
+    uint64_t ScriptGetMeshGroupMask();                         // src: server.dll:0x434e80
     bool TraceAttack(const CTakeDamageInfo& info, const Vector& vecDir, class CGameTrace* ptr) override; // slot 142, server.dll:0x7040e0
     static datamap_t m_DataMap; // src: server.dll:0x117cac0 (the map the recorded data description of CBaseModelEntity fills; named by its entity class info)
-    void SetBodygroup(int nGroup, int nValue); // src: server.dll:0x704bb0 (str "CBaseModelEntity::SetBodygroup")
     // src: server.dll:0x704fb0 (1,220 B), bound as the "SetRenderAttribute" input by the class getter server.dll:0x4354c0
     // (handler form of server.dll:0x3c67e0: caller, context, activator, value). guess: name (Input + the input name).
     void InputSetRenderAttribute(CEntityInstance* pCaller, void* pContext, CEntityInstance* pActivator, const CVariant& value);
@@ -1411,6 +1442,7 @@ public:
     void Teleport(const Vector* pNewPosition, const QAngle* pNewAngles, const Vector* pNewVelocity) override; // slot 134, server.dll:0x6f8ae0; public Source SDK baseanimating.h
     void Activate(int nActivateType) override; // slot 9, server.dll:0x6f2ea0; public Source SDK baseanimating.h
     void ScriptSetGraphLookTarget(Vector vValue); // server.dll:0x6f64b0
+    float SetPoseParameter(const char* szName, float flValue); // server.dll:0x6f4de0 (297 B); public Source SDK baseanimating.h
     // script functions, strings "ScriptGetAttachmentOrigin", "ScriptGetAttachmentAngles", "ScriptGetAttachmentForward"
     const Vector& ScriptGetAttachmentOrigin(int iAttachment);  // server.dll:0x6f4500
     const Vector& ScriptGetAttachmentAngles(int iAttachment);  // server.dll:0x6f4600
@@ -1431,7 +1463,7 @@ public:
     virtual bool IsRagdoll(); /* slot 246 (+0x7b0): 0x7c0f92 ignores a collision with a ragdoll; public Source SDK baseanimating.h */ virtual void AnimSlot247();
     virtual bool BecomeRagdollOnClient(const Vector& force, bool bForce = false); /* slot 248 (+0x7c0): 0x6f8700; public Source SDK baseanimating.h; guess: name of the second parameter (goes on although CanBecomeRagdoll, slot 249, says no) */ virtual bool CanBecomeRagdoll(); /* slot 249 (+0x7c8): 0x6f8718; public Source SDK baseanimating.h */ virtual bool IsRemovedAfterRagdoll(); /* slot 250 (+0x7d0): 0x6f8750, 0x6f892c: the entity gives up its physics object and removes itself two seconds later; guess: name */ virtual void ClampRagdollForce(const Vector& vecForceIn, Vector* vecForceOut); /* slot 251 (+0x7d8): 0x6f884e; public Source SDK baseanimating.h */ virtual void AnimSlot252();
     virtual const char* GetParticleEffectName(); // slot 253 (+0x7e8) guess: name from the CEconEntity override user (server.dll:0x6f2df0 precaches the returned particle system name)
-    virtual void AnimSlot254(); virtual void AnimSlot255(); virtual void AnimSlot256(); virtual void AnimSlot257(); virtual bool Dissolve(const char* pMaterialName, float flStartTime, bool bNPCOnly, int nDissolveType, Vector vDissolverOrigin, int nMagnitude); /* slot 258 (+0x810): 0x6f9700; public Source SDK baseanimating.h */ virtual void AnimSlot259();
+    virtual void Ignite(float flFlameLifetime, bool bNPCOnly = true, float flSize = 0.0f, bool bCalledByLevelDesigner = false); /* slot 254 (+0x7f0): 0x6f9690; public Source SDK baseanimating.h */ virtual void AnimSlot255(); virtual void AnimSlot256(); virtual void AnimSlot257(); virtual bool Dissolve(const char* pMaterialName, float flStartTime, bool bNPCOnly, int nDissolveType, Vector vDissolverOrigin, int nMagnitude); /* slot 258 (+0x810): 0x6f9700; public Source SDK baseanimating.h */ virtual void AnimSlot259();
 
     void BaseAnimatingSpawn(); // server.dll:0x6f2ea0
     void StudioFrameAdvanceManual(float flInterval); // server.dll:0x6f3ad0; public Source SDK baseanimating.cpp
@@ -1465,7 +1497,8 @@ public:
     bool m_bAnimGraphUpdateEnabled; // +0x67a
     CNetworkVar(uint8_t, m_nMuzzleFlashParity); // +0x67b
     float m_flDissolveStartTime; // +0x67c
-    uint8_t m_OnIgnite[232]; // +0x680
+    CEntityOutput m_OnIgnite; // +0x680
+    uint8_t m_nUnnamed6A8[192]; // +0x6a8 // RULE-EXCEPTION: filler-member, neither in the schema nor in the data description
     uint8_t m_Easings[56]; // +0x768
 };
 static_assert(offsetof(CBaseAnimating, m_nMuzzleFlashParity) == 0x67b, "CBaseAnimating::m_nMuzzleFlashParity");
@@ -1473,6 +1506,7 @@ static_assert(sizeof(CBaseAnimating) == 0x7a0, "CBaseAnimating size");
 
 class CBaseAnimatingOverlay : public CBaseAnimating {
 public:
+    void RemoveLayer(int iLayer, float flKillRate = 0.2f, float flKillDelay = 0.0f); // server.dll:0x6ffbc0; public Source SDK BaseAnimatingOverlay.h
     static datamap_t m_DataMap; // src: server.dll:0x117cba0 (the map the recorded data description of CBaseAnimatingOverlay fills; named by its entity class info)
     virtual void OverlaySlot260(); // slot 260: RTTI vtable of CBaseAnimatingOverlay has 261 slots
 };
@@ -1516,7 +1550,8 @@ public:
     // The CBaseFlex class description builder server.dll:0x42e380 binds &CBaseFlex::ScriptPlayScene /
     // ScriptGetOldestScene / ScriptGetSceneByIndex as vcall thunks server.dll:0x43486c (+0x860), 0x434878 (+0x870),
     // 0x434848 (+0x878)
-    virtual void SetViewtarget(const Vector& viewtarget); /* slot 261 (+0x828): server.dll:0x3aed40; public Source SDK baseflex.h */ virtual void FlexSlot262(); virtual void FlexSlot263(); virtual void FlexSlot264();
+    virtual void SetViewtarget(const Vector& viewtarget); /* slot 261 (+0x828): server.dll:0x3aed40; public Source SDK baseflex.h */ virtual void FlexSlot262(); virtual void FlexSlot263();
+    virtual bool ProcessSceneEvent(CSceneEventInfo* info, CChoreoScene* scene, CChoreoEvent* event); // slot 264 (+0x840): server.dll:0x7e8840; public Source SDK baseflex.h
     virtual bool ClearSceneEvent(CSceneEventInfo* info, bool fastKill, bool canceled); // slot 265 (+0x848): server.dll:0x3af370; public Source SDK baseflex.h
     virtual void FlexSlot266(); virtual void FlexSlot267();
     virtual float ScriptPlayScene(const char* pszScene, float flDelay); // slot 268 (+0x860)
@@ -1527,6 +1562,26 @@ public:
 
     // public Source SDK baseflex.h
     void StartChoreoScene(CChoreoScene* scene);                                    // server.dll:0x3af070
+    bool HandleStartSequenceSceneEvent(CSceneEventInfo* info, CChoreoScene* scene, CChoreoEvent* event, CChoreoActor* actor); // server.dll:0x7e7770
+    bool HandleStartGestureSceneEvent(CSceneEventInfo* info, CChoreoScene* scene, CChoreoEvent* event, CChoreoActor* actor);  // server.dll:0x7e7bc0
+    bool ProcessGestureSceneEvent(CSceneEventInfo* info, CChoreoScene* scene, CChoreoEvent* event);  // server.dll:0x7e9050
+    bool ProcessSequenceSceneEvent(CSceneEventInfo* info, CChoreoScene* scene, CChoreoEvent* event); // server.dll:0x7e9370
+    int GetScenePriority(CChoreoScene* scene);
+    bool ProcessFlexSettingSceneEvent(CSceneEventInfo* info, CChoreoScene* scene, CChoreoEvent* event); // server.dll:0x3af920
+    bool ProcessFlexAnimationSceneEvent(CSceneEventInfo* info, CChoreoScene* scene, CChoreoEvent* event);
+    bool ProcessFacingSceneEvent(CSceneEventInfo* info, CChoreoScene* scene, CChoreoEvent* event);
+    bool ProcessMoveToSceneEvent(CSceneEventInfo* info, CChoreoScene* scene, CChoreoEvent* event);
+    bool ProcessLookAtSceneEvent(CSceneEventInfo* info, CChoreoScene* scene, CChoreoEvent* event);
+    bool EnterSceneSequence(CChoreoScene* scene, CChoreoEvent* event, bool bRestart = false);
+    void FastRemoveLayer(int iLayer);
+    void RemoveLayer(int iLayer, float flKillRate = 0.2f, float flKillDelay = 0.0f);
+    void AddFlexAnimation(CSceneEventInfo* info); // server.dll:0x7e8a40
+    void SetLayerNoRestore(int iLayer, bool bNoRestore);
+    void SetLayerPlaybackRate(int iLayer, float flPlaybackRate); // server.dll:0x7e9880
+    void SetLayerCycle(int iLayer, float flCycle);
+    void SetLayerCycle(int iLayer, float flCycle, float flPrevCycle);
+    void SetLayerWeight(int iLayer, float flWeight);
+    void SetLayerPriority(int iLayer, int iPriority);
     void ClearSceneEvents(CChoreoScene* scene, bool canceled);                     // inlined into CSceneEntity::ClearSceneEvents
     void RemoveChoreoScene(CChoreoScene* scene, bool canceled = false);            // inlined into CSceneEntity::OnSceneFinished
     int FlexControllerLocalToGlobal(const flexsettinghdr_t* pSettinghdr, int key); // server.dll:0x3aee90
@@ -1541,7 +1596,7 @@ public:
     float m_flAllowResponsesEndTime; // +0x820
     float m_flLastFlexAnimationTime; // +0x824
     bool m_bUpdateLayerPriorities; // +0x828 one byte: server.dll:0x943ed0
-    uint8_t m_nTail829[15]; // +0x829 // RULE-EXCEPTION: filler-member, the size 0x838 is from the schema, no access to this range is known
+    class IChoreoAnimNodeInstance* m_pChoreoAnimNode; // +0x830 guess: name; server.dll:0x7e7396
 };
 static_assert(offsetof(CBaseFlex, m_SceneEvents) == 0x7c8, "CBaseFlex::m_SceneEvents");
 static_assert(offsetof(CBaseFlex, m_ActiveChoreoScenes) == 0x808, "CBaseFlex::m_ActiveChoreoScenes");
@@ -1893,7 +1948,7 @@ public:
     virtual void PSlot492(); virtual void PSlot493(); virtual void PSlot494(); virtual void PSlot495(); virtual void PSlot496();
     virtual void PSlot497(); virtual void PSlot498(); virtual void PSlot499(); virtual void PSlot500(); virtual void PSlot501(); virtual void ClearUseEntity(CBaseEntity* pUseEntity); /* slot 502 (+0xfb0): 0x8f0a20, Event_Killed 0x8e1ca1; public Source SDK player.h */
     virtual bool IsObserver(); // slot 503 (+0xfb8)
-    virtual void PickupObject(CBaseEntity* pObject, bool bLimitMassAndSize, void* pExtra); // slot 504 (+0xfc0): 0x95180 is empty; public Source SDK player.h; guess: third parameter
+    virtual void PickupObject(CBaseEntity* pObject, bool bLimitMassAndSize, int nValue); // slot 504 (+0xfc0): 0x95180 is empty; public Source SDK player.h; guess: third parameter, an int in r9d at server.dll:0x8d0aa5 and 0x926c2a
     virtual void PSlot505(); virtual void PSlot506(); virtual void PSlot507(); virtual void PSlot508(); virtual void PSlot509();
     virtual void UpdateGeigerCounter(); // slot 510 (+0xff0) server.dll:0x8e68f0: Source SDK player.cpp CBasePlayer::UpdateGeigerCounter (m_flgeigerDelay / m_flgeigerRange, GEIGERDELAY 0.25, random->RandomInt(0, 3))
     virtual void UpdateAutoaimTarget(); // slot 511 (+0xff8) server.dll:0x8f00e0; guess: name (the block of SDK CHL2_Player::UpdateWeaponPosture)
@@ -2360,7 +2415,7 @@ public:
     virtual int GetAutoAimMode(); /* slot 71 (+0x238): 0x70c390 compares it with 2; public Source SDK gamerules.h */ virtual void RuleSlot72(); virtual void RuleSlot73(); virtual bool FlPlayerFallDeathDoesScreenFade(CBasePlayer* pPlayer); /* slot 74 (+0x250): 0x8978cf; public Source SDK gamerules.h */ virtual bool AllowDamage(CBaseEntity* pVictim, const CTakeDamageInfo& info); /* slot 75 (+0x258): 0x7d1022; public Source SDK gamerules.h */
     virtual void PlayerSpawn(CBasePlayer* pPlayer); // slot 76 (+0x260), inferred from game_player_equip
     virtual void RuleSlot77(); virtual void RuleSlot78();
-    virtual void RuleSlot79(); virtual void RuleSlot80(); virtual void RuleSlot81(); virtual void RuleSlot82(); virtual bool ClientCommand(CBaseEntity* pEdict, const class CCommand& args); /* slot 83 (+0x298): 0x80222d; public Source SDK gamerules.h */ virtual void ClientSettingsChanged(CBasePlayer* pPlayer); /* slot 84 (+0x2a0): 0x84fcce; public Source SDK gamerules.h */ virtual int IPointsForKill(CBasePlayer* pAttacker, CBasePlayer* pKilled); /* slot 85 (+0x2a8): 0x89a510; public Source SDK gamerules.h */
+    virtual void RuleSlot79(); virtual CBaseEntity* GetPlayerSpawnSpot(CBasePlayer* pPlayer); /* slot 80 (+0x280): 0x85ce70; public Source SDK gamerules.h */ virtual bool IsSpawnPointValid(CBaseEntity* pSpot, CBasePlayer* pPlayer); /* slot 81 (+0x288): 0x85d090; public Source SDK gamerules.h */ virtual void RuleSlot82(); virtual bool ClientCommand(CBaseEntity* pEdict, const class CCommand& args); /* slot 83 (+0x298): 0x80222d; public Source SDK gamerules.h */ virtual void ClientSettingsChanged(CBasePlayer* pPlayer); /* slot 84 (+0x2a0): 0x84fcce; public Source SDK gamerules.h */ virtual int IPointsForKill(CBasePlayer* pAttacker, CBasePlayer* pKilled); /* slot 85 (+0x2a8): 0x89a510; public Source SDK gamerules.h */
     virtual void PlayerKilled(CBasePlayer* pVictim, const CTakeDamageInfo& info); /* slot 86 (+0x2b0): 0x89a510; public Source SDK gamerules.h */
     virtual void DeathNotice(CBasePlayer* pVictim, const CTakeDamageInfo& info); /* slot 87 (+0x2b8): 0x89a6f0; public Source SDK gamerules.h */
     virtual const char* GetDamageCustomString(const CTakeDamageInfo& info); /* slot 88 (+0x2c0): 0x89a6f0; public Source SDK gamerules.h */ virtual void RuleSlot89(); virtual void RuleSlot90();
@@ -2433,6 +2488,9 @@ public:
     virtual bool UseSuicidePenalty(); // slot 162 (+0x510): 0x89a510
     virtual void GetNextLevelName(char* pszNextMap, int nBufSize, bool bForce); // slot 163 (+0x518)
     virtual void ChangeLevel();                                       // slot 164, server.dll:0x89b690; public Source SDK multiplay_gamerules.cpp
+    bool FShouldSwitchWeapon(CBaseCombatCharacter* pPlayer, CBaseCombatWeapon* pWeapon) override; // slot 58, server.dll:0x899cf0 (470 B); public Source SDK multiplay_gamerules.cpp
+    CBaseEntity* GetPlayerSpawnSpot(CBasePlayer* pPlayer) override; // slot 80, server.dll:0x89acd0 (533 B); public Source SDK multiplay_gamerules.cpp
+    void RefreshSkillData(bool forceUpdate) override;                 // slot 49, server.dll:0x8999c0 (348 B); public Source SDK multiplay_gamerules.cpp
     void Think() override;                                            // slot 50, server.dll:0x899b20 (457 B)
     void ClientDisconnected(CEntityIndex nClient, int nReason) override;           // slot 65, server.dll:0x89a130 (467 B)
     void PlayerKilled(CBasePlayer* pVictim, const CTakeDamageInfo& info) override; // slot 86, server.dll:0x89a510 (478 B)
@@ -2532,6 +2590,8 @@ public:
     virtual void PropSlot264(); virtual void PropSlot265(); virtual void PropSlot266(); virtual void PropSlot267();
     void OnPhysGunPickup(CBasePlayer* pPhysGunUser, int reason) override; // server.dll:0x70f0d0
     void OnPhysGunDrop(CBasePlayer* pPhysGunUser, int reason) override;   // server.dll:0x70f2a0
+    void Ignite(float flFlameLifetime, bool bNPCOnly, float flSize, bool bCalledByLevelDesigner) override; // slot 254, server.dll:0x709790; public Source SDK props.cpp
+    void Event_Killed(const CTakeDamageInfo& info) override; // slot 98, server.dll:0x70df70; public Source SDK props.cpp
     void RampToDefaultFadeScale();              // server.dll:0x70ef70 (data description name)
     void InputBreak(inputdata_t& inputdata);                     // server.dll:0x70e100; public Source SDK props.cpp
     void BreakThink();                                           // server.dll:0x70f540; public Source SDK props.cpp
@@ -2594,10 +2654,10 @@ public:
     virtual int64_t GetNavObstacleEntIndex();                                                      // slot 0: CPhysicsProp 0x922080 (29 B)
     virtual void NavObstacleSlot1();                                                               // slot 1: 0xa2830 in both vtables
     virtual void NavObstacleSlot2();                                                               // slot 2: 0xb2c80 in both vtables
-    virtual void NavObstacleSlot3();                                                               // slot 3: CPhysicsProp 0x927710, CFuncNavObstruction 0xa02500
+    virtual void GetObstacleExtent(Vector* pMins, Vector* pMaxs);                                  // slot 3 (+0x18): CPhysicsProp 0x927710, CFuncNavObstruction 0xa02500 go on to the collision property's WorldSpaceAABB (0x721740); guess: name
     virtual void GetObstacleBounds(Vector* pOrigin, Vector* pMins, Vector* pMaxs, QAngle* pAng);   // slot 4: CPhysicsProp 0x927720, CFuncNavObstruction 0xa02520 (236 B)
     virtual void NavObstacleSlot5();                                                               // slot 5: 0x95180 (empty)
-    virtual void NavObstacleSlot6();                                                               // slot 6: CPhysicsProp 0x9220a0
+    virtual int GetObstacleType();                                                                // slot 6 (+0x30): CPhysicsProp 0x9220a0 returns the int at +0x1fc of the interface, CFuncNavObstruction 0xa1640 returns 1; 0xa1b850 branches on 1 to 4. guess: name
     virtual void NavObstacleSlot7();                                                               // slot 7: 0x95290
     virtual bool IsNavObstructionEnabled();                                                        // slot 8 (+0x40): called by CFuncNavObstruction::GetObstacleBounds; CPhysicsProp 0x927640, CFuncNavObstruction 0xa024e0
     virtual float GetObstacleHeight();                                                             // slot 9: CPhysicsProp 0x9275f0, CFuncNavObstruction 0xa024f0
@@ -2607,7 +2667,10 @@ static_assert(sizeof(INavObstacle) == 0x08, "INavObstacle size");
 // ---- CPhysicsProp (schema server.dll.json: sizeof 0xbe0, 35 fields) ----
 class CPhysicsProp : public CBreakableProp, public INavObstacle {
 public:
+    void UseInput(void* pInputData) override; // slot 115, server.dll:0x926ae0 (366 B); public Source SDK props.cpp CPhysicsProp::Use
+    int CalculateObstacleType(); // server.dll:0x927490; guess: name
     static datamap_t m_DataMap; // src: server.dll:0x11d6130 (the map the recorded data description of CPhysicsProp fills; named by its entity class info)
+    void ClearFlagsThink(); // server.dll:0x927810 (data description 0x9231c0); public Source SDK props.cpp
     bool OnPlayerPickup(CBasePlayer* pPlayer) override; // server.dll:0x926c50, secondary vtable 0xf6d1f0 slot 10
     void SetSpawnFlag8() override; // server.dll:0x925b10
     void InputSetAutoConvertBackFromDebris(inputdata_t& inputdata); // server.dll:0x925930 (data description name)
@@ -2686,6 +2749,7 @@ public:
     void UpdateOnRemove() override;               // server.dll:0x8bfd40
     void InputEnableMotion(inputdata_t& inputdata);  // server.dll:0x8c7570 (data description 0x8bd640)
     void InputDisableMotion(inputdata_t& inputdata); // server.dll:0x8c7600 (data description 0x8bd640)
+    void ClearFlagsThink();                          // server.dll:0x8c1b10 (data description 0x8bd640); public Source SDK physics_prop_ragdoll.cpp
     void ClearPrimaryActivationState();           // src: guess - server.dll:0x8c7640 clears flag at +0x8b0
     void ClearSecondaryActivationState();         // src: guess - server.dll:0x8c7ff0 clears flag at +0x8c8
     void PreSave();                                // server.dll:0x8bf910 (72 B)
@@ -2761,6 +2825,9 @@ public:
         m_iSoundIndex = -1;
     }
     CSchemaClassBinding* Schema_DynamicBinding() override; // slot 0
+    void InputInsertSound(inputdata_t& inputdata); // server.dll:0x9562f0 (data description 0x955e70)
+    void InputEmitAISound(inputdata_t& inputdata); // server.dll:0x956460
+    void InputStopAISound(inputdata_t& inputdata); // server.dll:0x9566f0
 
     int32_t m_iSoundType;                    // +0x440 (not initialised by the constructor)
     int32_t m_iSoundContext;                 // +0x444

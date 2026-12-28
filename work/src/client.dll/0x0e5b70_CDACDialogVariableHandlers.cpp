@@ -2,6 +2,7 @@
 //      (client.dll:0xe5b70 registers each function under its argument name)
 #include "source2/client_dac_dialog_variable_handlers.h"
 #include "source2/client_dac_gcsystem.h"
+#include "source2/client_text_filter.h"
 #include "source2/panorama/iuiengine.h"
 #include "source2/panorama/iuilocalization.h"
 
@@ -34,14 +35,6 @@ const char* FormatDacUserCredits(const CUtlString& strValue, int nValue, panoram
     char* pszText = s_Text.Next();
     V_snprintf(pszText, CRotatingTextBuffer::BUFFER_SIZE, "%u", g_DACClientGCSystem.GetAccountCredits());
     return pszText;
-}
-
-// guess: names and roles. The text filter is off in this build; what is left of it is the static with its result.
-inline bool IsTextFilterEnabled() { return false; }
-
-inline CUtlString FilterText(const char* pszText) {
-    static bool s_bFilterText = IsTextFilterEnabled(); // src: client.dll:0x1190f64
-    return CUtlString(pszText);
 }
 
 // client.dll:0xe6620

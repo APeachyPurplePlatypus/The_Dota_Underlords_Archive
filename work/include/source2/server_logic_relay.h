@@ -11,7 +11,9 @@
 class CLogicRelay : public CLogicalEntity {
 public:
     // src: str "InputCancelPending" (class data description); Source SDK 2013 game/server/logicrelay.cpp
+    void Think() override;                           // slot 123, server.dll:0x75c740
     void InputCancelPending(inputdata_t& inputdata); // server.dll:0x75ca30
+    void InputTrigger(inputdata_t& inputdata);       // server.dll:0x75ca90
 
     CEntityIOOutput m_OnTrigger; // +0x440
     CEntityIOOutput m_OnSpawn;   // +0x468

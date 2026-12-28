@@ -12,6 +12,7 @@
 #include "entity_common.h"
 #include "networkvar.h"
 #include "scene_node_handle.h"
+#include "tier0_fastmutex.h" // CThreadFastMutex
 #include "pose_data.h"
 #include "anim_tag_listener_helper.h"
 
@@ -974,6 +975,17 @@ static_assert(sizeof(CAttributeContainer) == 0x140, "CAttributeContainer size");
 class IPredictionCopyable {
 public:
     virtual void OnPredictionCopy();
+    // Moved here from predictioncopy.h, where the interface had the project name IPredictionCopyBuffer. client.dll:0x2ea23d..0x2ea26c, 0x2e8efb..0x2e8f02
+    virtual int32_t GetStorageType();                                            // slot 1 (+0x08) guess: name; 1 is packed data
+    virtual void PredictionCopyableSlot2();                                     // slot 2 (+0x10)
+    virtual void* GetBasePtr();                                                  // slot 3 (+0x18)
+    virtual void* Alloc(int32_t nBytes, int32_t nAlign, int32_t nFlags);         // slot 4 (+0x20)
+    virtual int32_t GetWriteOffset();                                            // slot 5 (+0x28)
+    virtual void* GetFieldPtr(const struct CFieldPath* pPath, int32_t nPackedOffset); // slot 6 (+0x30)
+    virtual void SetTick(int nTick);                                             // slot 7 (+0x38) guess: name; client.dll:0x7cc2d5
+    virtual int GetTick();                                                       // slot 8 (+0x40) guess: name; client.dll:0x7cc36d (str "orig: %d")
+    virtual void SetComment(const char* pszComment);                             // slot 9 (+0x48) guess: name; client.dll:0x7cc317
+    virtual const char* GetComment();                                            // slot 10 (+0x50) guess: name; client.dll:0x7cc39c
 };
 static_assert(sizeof(IPredictionCopyable) == 0x08, "IPredictionCopyable size");
 
@@ -1096,7 +1108,8 @@ public:
     virtual datamap_t* GetDataDescMap(); // slot 25 (+0xc8)
     virtual datamap_t* GetPredDescMap(); // slot 26 (+0xd0): public SDK name; the prediction copy commands pass its result on as the data map (client.dll:0x3264f7, 0x326658)
     virtual CCollisionProperty* GetCollisionProp(); // slot 27 (+0xd8)
-    virtual void v028(); virtual void v029();
+    virtual IPredictionCopyable* GetPredictionCopyable(); // slot 28 (+0xe0) guess: name; client.dll:0x326a5b
+    virtual void v029();
     virtual class ClientClass* GetClientClass(); // slot 30 (+0xf0): public SDK name; "cl_showents" prints its first member as the class (client.dll:0x8203ab)
     virtual void v031();
     virtual void Spawn(CEntityKeyValues* pKV); // slot 32 (+0x100)
@@ -1141,10 +1154,12 @@ public:
     virtual bool ShouldAnimate(); // slot 104 (+0x340)
     virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108();
     virtual C_BasePlayer* GetOwnerPlayer(); // slot 109 (+0x368), inferred from C_BaseViewModel
-    virtual void v110(); virtual void v111(); virtual void v112();
+    virtual bool GetPredictionElementName(const struct PredictionFieldDesc_t* pField, CUtlString* pName); // slot 110 (+0x370) guess: name; bound at client.dll:0x7cb41a
+    virtual void v111();
+    virtual void SetPredictable(bool bPredictable); // slot 112 (+0x380): client.dll:0x7cb230, called through the table at 0x87fc32
     virtual void DecalTrace(class CGameTrace* pTrace, const char* decalName); // slot 113 (+0x388): client.dll:0x25b650; public Source SDK c_baseentity.h
     virtual void v114();
-    virtual void v115(); virtual bool v116(int slot); virtual void v117(); virtual void v118(); virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124();
+    virtual bool v115(); /* +0x398, client.dll:0x7cc8b9 tests the result */ virtual bool v116(int slot); virtual void v117(); virtual void v118(); virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124();
     virtual void v125();
     virtual void ClientThink(); // slot 126 (+0x3f0)
     virtual void PhysicsSimulate(); // slot 127 (+0x3f8)
@@ -1209,7 +1224,12 @@ public:
     EntIndex_t GetEntityIndex() const;          // src: client.dll:0xa67e20
     bool IsEntityInterpolating();               // src: client.dll:0xa68690
     void ResetInterpolation(int nMode);         // src: client.dll:0x7cc9c0
-    void ComputeAbsVelocity();                  // src: client.dll:0x7cace0
+    // Prediction. public Source SDK c_baseentity.h; the tick is new here
+    void SaveData(const char* context, int slot, int type, int destination_tick); // src: client.dll:0x7cbfd0
+    void RestoreData(const char* context, int slot, int type);                    // src: client.dll:0x7cc560
+    bool PostNetworkDataReceived(int commands_acknowledged, int nTick);           // src: client.dll:0x7cb2b0
+    void RestorePredictedScriptFloats();                                          // src: client.dll:0x7cb500 guess: name
+    void CalcAbsoluteVelocity();                // src: client.dll:0x7cace0 (server twin 0x7dcf30); public Source SDK c_baseentity.cpp
 
     Vector GetRenderOriginCopy();
     Vector GetSmoothedVelocity();
@@ -1253,7 +1273,7 @@ public:
     void RemoveFlag(uint32_t nFlags) { SetFlags(m_fFlags & ~nFlags); }
     void ClearFlags() { SetFlags(0); }
     const Vector& GetAbsVelocity() {
-        ComputeAbsVelocity();
+        CalcAbsoluteVelocity();
         return m_vecAbsVelocity;
     }
     bool CheckNoInterpolationTick();
@@ -1273,7 +1293,6 @@ public:
     C_BaseEntity* GetPlayerOrOwnerPlayer();
     const void* RenderableToWorldTransform();
     bool GetRenderTransform(void* pUnused, void* pOut);
-    void SetPredictable(bool bPredictable);
     // guess: names. The tick an interpolated variable is latched with; src: client.dll:0x7cd0a0
     enum LatchTickType_t { LATCH_TICK_ANIMATION = 0, LATCH_TICK_SIMULATION = 1, LATCH_TICK_SERVER = 2 };
     int GetLatchTick(int nUseLatchType, int nLatchType);
@@ -1361,16 +1380,25 @@ public:
     int32_t m_nSplitUserPlayerPredictionSlot; // +0x03ec
     uint64_t m_hOldMoveParent; // +0x03f0
     uint8_t m_Particles[40]; // +0x03f8
-    CUtlVectorRaw m_vecPredictedScriptFloats; // +0x0420
-    uint8_t m_vecPredictedScriptFloatIDs[48]; // +0x0438
-    uint8_t m_nNextScriptVarRecordID[16]; // +0x0468
+    CUtlVector<float> m_vecPredictedScriptFloats; // +0x0420
+    CUtlVector<int32_t> m_vecPredictedScriptFloatIDs; // +0x0438 the record each value belongs to (client.dll:0x7cb56b)
+    struct PredictedScriptVar_t { // guess: names; stride 0x20 (client.dll:0x7cc0bc)
+        CUtlString m_strName;     // +0x00
+        HSCRIPT m_hScope;         // +0x08
+        void* m_pUnk10;           // +0x10
+        int32_t m_nRecordID;      // +0x18
+    };
+    CUtlVector<PredictedScriptVar_t> m_vecPredictedScriptVars; // +0x0450 guess: name
+    uint16_t m_nNextScriptVarRecordID; // +0x0468
+    class CPredictionEntityData* m_pIntermediateData; // +0x0470 public Source SDK c_baseentity.h; guess: class name (0xd0 bytes, made at client.dll:0x7caf87, deleted at 0x87fbfe)
     int32_t m_nAnimGraphNetVarCreationCommandNumber; // +0x0478
     Vector m_vecAngVelocity; // +0x047c
     float m_flGroundChangeTime; // +0x0488
     float m_flGravity; // +0x048c
     uint64_t m_DataChangeEventRef; // +0x0490
     CUtlVectorRaw m_dependencies; // +0x0498
-    uint8_t m_nCreationTick[24]; // +0x04b0
+    int32_t m_nCreationTick; // +0x04b0
+    CThreadFastMutex m_CalcAbsoluteVelocityMutex; // +0x04b8 locked by CalcAbsoluteVelocity (client.dll:0x7cad02); public Source SDK c_baseentity.h
     bool m_bIsDACNPC; // +0x04c8
     bool m_bIsNPC; // +0x04c9
     bool m_bAnimTimeChanged; // +0x04ca

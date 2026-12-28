@@ -29,18 +29,11 @@ static inline void* GetComponent(CEntityIdentity* pIdentity, int nComponentIndex
     return nOffset != 0xFFFFu ? *static_cast<void**>(static_cast<void*>(pView->m_pComponentBase + nOffset)) : nullptr;
 }
 
-static inline CStudioHdr* GetEntityStudioHdr(C_BaseEntity* pEntity) { // guess: name
-    C_BaseEntity::CBodyComponentPtr* pBody = static_cast<C_BaseEntity::CBodyComponentPtr*>(GetComponent(pEntity->m_pEntity, g_nRagdollBodyComponentIdx));
-    CSkeletonInstance* pSkeleton = static_cast<CSkeletonInstance*>(pBody->m_pSceneNode->GetSkeletonForAnim());
-    return pSkeleton && pSkeleton->m_modelState.m_hModel ? *static_cast<CStudioHdr**>(pSkeleton->m_modelState.m_hModel) : nullptr;
-}
-
-static inline ISkeletonAnimationController* GetAnimationController(C_BaseEntity* pEntity) { // guess: name
+static inline void ResetSequence(C_BaseEntity* pEntity, HSequence hSequence) { // public SDK name
     CSkeletonInstance* pSkeleton = static_cast<CSkeletonInstance*>(pEntity->m_pGameSceneNode->GetSkeletonForAnim());
-    return pSkeleton ? pSkeleton->m_pAnimationController : nullptr;
+    ISkeletonAnimationController* pController = pSkeleton ? pSkeleton->m_pAnimationController : nullptr;
+    pController->SetSequence(hSequence, 0);
 }
-
-static inline void ResetSequence(C_BaseEntity* pEntity, HSequence hSequence) { GetAnimationController(pEntity)->SetSequence(hSequence, 0); } // public SDK name
 
 // client.dll:0x7b73a0 (523 B)
 void C_BaseViewModel::SetWeaponModel(const char* pszModelname, C_BaseCombatWeapon* pWeapon) {
@@ -52,7 +45,10 @@ void C_BaseViewModel::SetWeaponModel(const char* pszModelname, C_BaseCombatWeapo
     if (str.m_pString != strVMName.m_pString) {
         strVMName = str;
         SetModel(strVMName.m_pString ? strVMName.m_pString : "");
-        if (CStudioHdr* pStudioHdr = GetEntityStudioHdr(this))
+        CBodyComponentPtr* pBody = static_cast<CBodyComponentPtr*>(GetComponent(m_pEntity, g_nRagdollBodyComponentIdx));
+        CSkeletonInstance* pSkeleton = static_cast<CSkeletonInstance*>(pBody->m_pSceneNode->GetSkeletonForAnim());
+        CStudioHdr* pStudioHdr = pSkeleton && pSkeleton->m_modelState.m_hModel ? *static_cast<CStudioHdr**>(pSkeleton->m_modelState.m_hModel) : nullptr;
+        if (pStudioHdr)
             ResetSequence(this, SelectHeaviestSequence(pStudioHdr, ACT_VM_IDLE));
     }
 

@@ -7,7 +7,7 @@ void C_PointClientUIWorldTextPanel::OnDataChanged(int32_t updateType) {
     (void)updateType;
     BaseModelOnPostData();
     v225();
-    v226();
+    RegisterRenderCallback();
     DisableClientThink();
     v228();
     ApplyMessageText(m_messageText);

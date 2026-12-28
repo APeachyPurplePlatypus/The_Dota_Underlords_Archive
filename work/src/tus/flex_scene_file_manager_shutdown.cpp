@@ -7,5 +7,5 @@
 void CFlexSceneFileManager::Shutdown() {
     for (int i = m_FileList.m_Elements.FirstInorder(); i != m_FileList.InvalidIndex(); i = m_FileList.m_Elements.NextInorder(i))
         filesystem->FreeOptimalReadBuffer(m_FileList.m_Elements[i]);
-    m_FileList.RemoveAll();
+    m_FileList.Purge();
 }

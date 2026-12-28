@@ -93,6 +93,23 @@ public:
     int32_t m_nMaxCount;       // +0x18
     int32_t m_nType;           // +0x1c
     uint8_t m_nInterpFlags;    // +0x20 (bit 0x20 = simulation latch flag)
+    uint8_t m_nMaxCountBits;   // +0x21 (low six bits count values), client.dll:0x6193a1
+
+    int GetLatchValueCount() const {
+        constexpr uint8_t countMask = 0x3f;
+        return m_nMaxCountBits & countMask;
+    }
+
+    bool UsesBulkLatchCopy() const {
+        constexpr uint8_t bulkCopyFlag = 0x40;
+        return (m_nInterpFlags & bulkCopyFlag) != 0;
+    }
+
+    template <typename T>
+    void CopyLatchValues(T* pOut); // src: guess - typed slot 36 implementation, client.dll:0x619390
+
+    template <typename T>
+    void SetLatchValues(const T* pValues); // src: guess - typed slot 37 implementation, client.dll:0x618540
 
     void SaveHistory(int32_t nSlot); // src: client.dll:0x30d5d0
 
