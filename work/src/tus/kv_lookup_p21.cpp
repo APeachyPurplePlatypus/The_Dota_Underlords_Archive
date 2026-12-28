@@ -90,8 +90,9 @@ void CKeyValuesLookupOps::SetUint64Safe(CKeyValuesLookupOps* pSelf, const char* 
     }
 }
 
-bool CKeyValuesLookupOps::ForwardLoadFromBuffer(const char* pszPathID, int nBufLen, bool bFlagB, bool bFlagA) {
-    return LoadFromBufferEx(nullptr, nullptr, pszPathID, nBufLen, bFlagA, bFlagB);
+// server.dll:0xbe7990 / client.dll:0xc04a40 (41 B x2)
+void KeyValues::RecursiveSaveToFile(CUtlBuffer& buf, int indentLevel, bool bWriteKey, bool bAllowEmptyString) {
+    RecursiveSaveToFile(nullptr, nullptr, &buf, indentLevel, bAllowEmptyString, bWriteKey);
 }
 
 bool CKeyValuesDumpContextAsDevMsg::KvEndKey(CKeyValuesTier1* pVal, int nIndentLevel) {

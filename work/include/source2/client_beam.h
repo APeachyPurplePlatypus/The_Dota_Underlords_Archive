@@ -8,18 +8,13 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "client_beam_particle_property.h"
 #include "client_entities.h"
 #include "client_point_hint_ui.h"
 
 class ISchemaSystemTypeScope;
 
 extern void BaseEntity_SetNextClientThink(C_BaseEntity* pEnt, int32_t nMode, int32_t nContext); // src: client.dll:0x7cdb40
-
-class CNewParticleEffect;
-
-struct CBeamParticleProperty { // C_BaseEntity::m_Particles
-    void StopEmissionAndDestroyImmediately(CNewParticleEffect* pEffect); // src: client.dll:0xbc4a90 (Source SDK CParticleProperty name, guess)
-};
 
 class IBeamGlowManager {
 public:

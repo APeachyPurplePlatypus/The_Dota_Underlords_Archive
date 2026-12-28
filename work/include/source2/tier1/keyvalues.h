@@ -183,6 +183,7 @@ static_assert(sizeof(CKeyValuesTier1) == 0x14, "CKeyValuesTier1 size mismatch");
 class Color;
 class CUtlBuffer;
 class IBaseFileSystem;
+typedef void* FileHandle_t; // public filesystem.h
 class IKeyValuesErrorSpew;
 class KeyValues;
 // src: public/tier1/keyvalues.h (SDK 2013); slot order from KeyValues::Dump (server.dll:0xbe0250: +0x00 before the
@@ -269,13 +270,18 @@ public:
     bool LoadFromBuffer(char const* resourceName, CUtlBuffer& buf, IBaseFileSystem* pFileSystem = nullptr,
                         const char* pPathID = nullptr, GetSymbolProc_t pfnEvaluateSymbolProc = nullptr,
                         IKeyValuesErrorSpew* pErrorSpew = nullptr, KeyValues* pParent = nullptr);      // src: server.dll:0xbe2540
-    bool SaveToFile(IBaseFileSystem* filesystem, const char* resourceName, const char* pathID = nullptr);
+    bool SaveToFile(IBaseFileSystem* filesystem, const char* resourceName, const char* pathID = nullptr,
+                    bool bAllowEmptyString = false);                                    // src: client.dll:0xc04f30
     bool ReadAsBinary(CUtlBuffer& buffer);                                              // src: server.dll:0xbe4b90 (callers pass the buffer only: server.dll:0x3d6f59, 0x1a5e5d)
     // guess: overload name and parameter names; the recursive reader takes a string scratch area and its size
     //        (64-bit: `mov rbx,r9`) from the entry above (server.dll:0xbe4d10, 2,980 B)
     bool ReadAsBinary(CUtlBuffer& buffer, char* pchStringBuffer, size_t nStringBufferSize);
     bool WriteAsBinary(CUtlBuffer& buffer) const;
-    void RecursiveSaveToFile(CUtlBuffer& buf, int indentLevel);
+    // Writes to the file, to the buffer or to both. guess: name bWriteKey (false: only the subkeys are written, no own name
+    // and braces, client.dll:0xc03c07); bAllowEmptyString as in the public SDK (0xc03ffa, 0xc04033 skip empty values without it).
+    void RecursiveSaveToFile(IBaseFileSystem* filesystem, FileHandle_t f, CUtlBuffer* pBuf, int indentLevel,
+                             bool bAllowEmptyString, bool bWriteKey);                   // src: client.dll:0xc03bf0, server.dll:0xbe6b40
+    void RecursiveSaveToFile(CUtlBuffer& buf, int indentLevel, bool bWriteKey = true, bool bAllowEmptyString = false); // src: client.dll:0xc04a40, server.dll:0xbe7990
     bool Dump(IKeyValuesDumpContext* pDump, int nIndentLevel = 0);                      // src: server.dll:0xbe0250 (two arguments in this build)
 
     KeyValues* FindKey(const char* keyName, bool bCreate = false);

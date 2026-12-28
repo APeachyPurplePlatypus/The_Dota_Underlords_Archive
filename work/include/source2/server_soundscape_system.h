@@ -1,8 +1,7 @@
 #pragma once
 #include "entity_common.h"
 #include "spawngroup_events.h"
-#include "tier1/tier1_string_less.h"
-#include "tier1/utldict.h"
+#include "stringregistry.h"
 #include "tier1/utlmap.h"
 #include "tier1/utlstring.h"
 #include "tier1/utlvector.h"
@@ -11,30 +10,6 @@ class CEnvSoundscape;
 
 // src: guess - server.dll:0x1f0270 compares unsigned keys.
 bool SoundscapeIdLess(const unsigned int& a, const unsigned int& b);
-
-// src: public Source SDK game/shared/stringregistry.h (names of class and members); its table is a dictionary:
-//      server.dll:0xa583b0 (Purge), 0xa58060 (RemoveAll), 0x962720 (Find)
-class CStringRegistry {
-public:
-    struct StringTable_t : CUtlDict<int, unsigned short> {
-        StringTable_t() { m_Elements.SetLessFunc(CaseInsensitiveStringLessFunc); }
-    };
-
-    CStringRegistry() : m_pStringList(new StringTable_t) {}
-    ~CStringRegistry() { delete m_pStringList; }
-
-    int GetStringID(const char* stringText) const {
-        unsigned short index = m_pStringList->Find(stringText);
-        if (m_pStringList->IsValidIndex(index))
-            return (*m_pStringList)[index];
-        return -1;
-    }
-    void ClearStrings() { m_pStringList->RemoveAll(); }
-    int Count() const { return m_pStringList ? m_pStringList->Count() : 0; } // guess: name; server.dll:0x961843
-
-private:
-    StringTable_t* m_pStringList;
-};
 
 // src: RTTI CSoundscapeSystem. Member names after the public Source SDK game/server/soundscape_system.h where the use is the
 //      same; the others are inferred from server.dll:0x9610b0, 0x962720, 0x961900 and 0x961720.
@@ -48,9 +23,10 @@ public:
     static_assert(sizeof(SoundscapeInfo_t) == 0x20, "SoundscapeInfo_t size");
 
     CSoundscapeSystem();
-    ~CSoundscapeSystem() override; // server.dll:0x9614f0; it stores no vtable, so the shipped one is implicit
+    // The destructor (server.dll:0x9614f0) is the implicit one: it stores no vtable of this class.
     void GameInit(const EventGameInit_t& msg) override;                               // server.dll:0x9618d0
     void GameShutdown(const EventGameShutdown_t& msg) override;                       // server.dll:0x961900
+    void PostSpawnGroupUnload(const EventPostSpawnGroupUnload_t& msg) override;       // server.dll:0x961be0
     void ActiveSpawnGroupChanged(const EventActiveSpawnGroupChanged_t& msg) override; // server.dll:0x961e10
 
     int GetSoundscapeIndex(const char* pName);                 // SDK name; server.dll:0x962720

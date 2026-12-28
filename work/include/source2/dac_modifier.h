@@ -135,9 +135,9 @@ public:
     virtual bool GetAuraEntityReject(CDAC_NPC* pEntity);  // 52: 0x95290 false (Dota name)
     virtual void GetAuraModifierKeyValues(KeyValues* pKV); // 53: 0x95180 empty; guess: 32 aura classes SetInt their values ("range", "armor_reduction") for the child
     virtual bool GetAuraIsHeal();                         // 54: 0xc8690 return m_bAuraIsHeal
-    virtual void Unk_55();                                // 55: 0x95180 empty; never overridden or called
+    virtual void OnAuraApplied(CDAC_NPC* pUnit);          // 55: 0x95180 empty; never overridden, called by server.dll:0x2a3c40; guess: name
     virtual void OnAuraThink();                           // 56: 0x95180 empty; guess: 11 aura owners override (Drow_Trueshot_Aura, Dazzle_3star, Barricade_Aura)
-    virtual bool Unk_57();                                // 57: 0x951f0 return true; never overridden or called
+    virtual bool ShouldDestroyOnAuraRefresh();            // 57: 0x951f0 return true; never overridden; guess: a refreshed aura (server.dll:0x2a42d0) ends the modifier on its units if true, else refreshes it
     virtual bool Unk_58();                                // 58: 0x95290 return false; never overridden or called
     virtual int IsAuraActive();                           // 59: 0xa1640 return 1; guess: Radiance returns !FUN_2b1cd0(parent)
     virtual void SetSynergyLevel(int nLevel);             // 60: 0x2a4840
@@ -146,13 +146,13 @@ public:
     virtual int GetSynergyKeyword();                      // 63: 0xc86b0
     virtual bool RemoveOnDeath();                         // 64: 0xc86c0 !(GetAttributes() & MODIFIER_ATTRIBUTE_KEEP_ON_DEATH)
     virtual bool RemoveOnCombatEnd();                     // 65: 0xc86e0 !(GetAttributes() & MODIFIER_ATTRIBUTE_PERSISTS_COMBAT_END)
-    virtual void Unk_66();                                // 66: 0x95180 empty; never overridden or called
+    virtual void OnExpired();                             // 66: 0x95180 empty; guess: the manager 0x2a7590 calls it once the die time is reached, before it ends the modifier
     virtual void OnIntervalThink();                       // 67: 0x95180 empty; 127 overrides (Dota name)
     virtual void OnCreated(KeyValues* pKV);               // 68: 0x95180 empty; 613 overrides (Dota name)
     virtual void OnRefresh(KeyValues* pKV);               // 69: 0x95180 empty; 227 overrides (Dota name)
     virtual void OnRemoved();                             // 70: 0x95180 empty; guess: Dota lifecycle name; EnthrallVictim 0x34f760 overrides
     virtual void OnDestroy();                             // 71: 0x95180 empty; 81 overrides (Dota name)
-    virtual bool Unk_72();                                // 72: 0x951f0 return true; never overridden or called
+    virtual bool CanExpire();                             // 72: 0x951f0 return true; guess: false keeps the manager 0x2a7590 from testing the die time
     virtual void OnThink();                               // 73: 0x95180 empty; guess: CDAC_Modifier_Charges 0x29d390 restores expired charges here
     virtual void SetDuration(float flDuration, bool bInformClient); // 74: 0x2a3870
     virtual void DeclareFunctions();                      // 75: 0x95180 empty; 401 overrides fill m_ModifierFunctions (Dota name)
@@ -187,10 +187,14 @@ public:
     // src: server.dll:0x2a34a0 (968 B, 3 chunks; one call site, 0x2a65b8). Creates the particles named by
     //      GetEffectName / GetStatusEffectName / GetHeroEffectName (slots 77..83) and registers them with AddParticle.
     void CreateModifierParticles();         // guess: name
+    // src: server.dll:0x2989e0 (291 B): the cached factory of GetModifierAura(). guess: name
+    IModifierFactory* GetAuraFactory();
+    // src: server.dll:0x2a3c40 (1670 B): gives the aura modifier to the units in the radius. guess: name
+    void UpdateAura();
     // src: server.dll:0x2a42d0; call sites 0x249acf / 0x249ae7 (CDAC_Modifier_BlightStone ON_ATTACK_LANDED:
     //      `mov rcx,<FindModifierByName result>; lea rdx,[kv]; mov r8,<caster or null>; mov r9,<ability>`).
-    // guess: re-applies an existing modifier with new KeyValues (h4 REQUEST 2026-11-29); name not known yet.
-    void FUN_2a42d0(KeyValues* pKV, CDAC_NPC* pCaster, CDAC_Ability* pAbility);
+    // guess: re-applies an existing modifier with new KeyValues; name after the str "modifier_refresh" in its body.
+    void Refresh(KeyValues* pKV, CDAC_NPC* pCaster, CDAC_Ability* pAbility);
 
     CModifierLinkState m_nLinkState;        // +0x008 guess: name/type; 8 bytes zeroed by the constructor, no reader found
     IModifierFactory* m_pFactory;           // +0x010 guess: name; the creating factory, stored last by the constructor, compared by CModifierFactory<T>::IsModifier
@@ -198,7 +202,7 @@ public:
     CUtlSymbolLarge m_class;                // +0x020 schema (type id 0x1a)
     CUtlStringToken m_classToken;           // +0x028 schema (type id 0x1e)
     CUtlSymbolLarge m_szModifierAura;       // +0x030 schema (type id 0x1a); slot 46 returns it with a "" fallback
-    uint64_t m_nAuraRefreshMask;            // +0x038 guess: name/type; non-schema, constructor stores 0x33333
+    IModifierFactory* m_pAuraFactory;       // +0x038 guess: name; factory of the aura modifier, looked up once (server.dll:0x2989e0); 0x33333 until then
     int32_t m_iIndex;                       // +0x040
     float m_flCreationTime;                 // +0x044
     int32_t m_iCreationFrame;               // +0x048
@@ -231,7 +235,7 @@ public:
     float m_flThinkInterval;                // +0x090
     float m_flThinkTimeAccumulator;         // +0x094
     CUtlVector<CDACModifierParticle> m_iParticles; // +0x098 schema; element layout from FUN_2a3a20 / the destructor
-    CUtlVector<int32_t> m_vecPendingParticles; // +0x0b0 guess: name and element type; non-schema, only zeroed and freed (destructor)
+    CUtlVector<CDAC_NPC*> m_vecAuraUnits;   // +0x0b0 guess: name; units in the aura radius (server.dll:0x2a3dec)
     // modifierfunction handler table, one entry per schema enum modifierfunction value (MODIFIER_FUNCTION_LAST =
     // 239): filled by DeclareFunctions (slot 75), dispatched by FUN_2a5700 as [mod + 0xc8 + 8 * function]
     // (work/notes/server.dll-modifier-event-handlers-w196.md); the constructor memsets 0x778 bytes.
@@ -250,6 +254,6 @@ static_assert(offsetof(CDAC_Modifier, m_iPaddingToMakeSchemaHappy2) == 0x088, "C
 static_assert(offsetof(CDAC_Modifier, m_bPurgedDestroy) == 0x08b, "CDAC_Modifier::m_bPurgedDestroy offset");
 static_assert(offsetof(CDAC_Modifier, m_flThinkTimeAccumulator) == 0x094, "CDAC_Modifier::m_flThinkTimeAccumulator offset");
 static_assert(offsetof(CDAC_Modifier, m_iParticles) == 0x098, "CDAC_Modifier::m_iParticles offset");
-static_assert(offsetof(CDAC_Modifier, m_vecPendingParticles) == 0x0b0, "CDAC_Modifier::m_vecPendingParticles offset");
+static_assert(offsetof(CDAC_Modifier, m_vecAuraUnits) == 0x0b0, "CDAC_Modifier::m_vecAuraUnits offset");
 static_assert(offsetof(CDAC_Modifier, m_ModifierFunctions) == 0x0c8, "CDAC_Modifier::m_ModifierFunctions offset");
 static_assert(sizeof(CDAC_Modifier) == 0x840, "CDAC_Modifier size mismatch");

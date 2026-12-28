@@ -14,17 +14,6 @@ extern const char* FUN_00bae410(const CStyleSymbol& sym); // src: client.dll:0xb
 
 static const double k_flUnsetSeconds = FLT_MIN; // guess: name (client.dll:0xcce7b8)
 
-struct TransitionProperties_t { // guess: element name unknown (no RTTI); fields from the transition-* style keys
-    CStyleSymbol m_symProperty;    // +0x00 transition-property
-    double m_flDuration;           // +0x08 transition-duration
-    double m_flDelay;              // +0x10 transition-delay
-    uint8_t m_eTimingFunction;     // +0x18 transition-timing-function (6 = cubic-bezier)
-    CubicBezierCurve_t m_curve;    // +0x1c cubic-bezier control points (P1, P2 printed)
-};
-static_assert(offsetof(TransitionProperties_t, m_flDelay) == 0x10, "TransitionProperties_t::m_flDelay");
-static_assert(offsetof(TransitionProperties_t, m_curve) == 0x1c, "TransitionProperties_t::m_curve");
-static_assert(sizeof(TransitionProperties_t) == 0x40, "TransitionProperties_t size");
-
 class CStylePropertyTransitionProperties : public CStyleProperty {
 public:
     CUtlVector<TransitionProperties_t> m_vecTransitions; // +0x10..+0x28

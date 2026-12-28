@@ -10,8 +10,18 @@
 
 #define MAX_WORLD_SOUNDS_MP 128 // src: SDK soundent.h; element count passed to FindType_FixedArray (0x447080)
 
+// src: public Source SDK soundent.h
+#define SOUNDLIST_EMPTY -1
+#define SOUND_NEVER_EXPIRE 0
+enum { SOUND_DANGER = 0x0008 };
+enum { SOUNDENT_CHANNEL_UNSPECIFIED = 0 };
+
 class CSound {
 public:
+    void SetSoundOrigin(const Vector& vecOrigin) { m_vecOrigin = vecOrigin; } // public Source SDK soundent.h
+    int SoundType() const { return m_iType; }                                 // public Source SDK soundent.h
+    void SetDuration(float flDuration); // guess: name; expanded in server.dll:0x955770 and 0x956460
+
     CHandle<CBaseEntity> m_hOwner;  // +0x00
     CHandle<CBaseEntity> m_hTarget; // +0x04
     int32_t m_iVolume;              // +0x08
@@ -32,6 +42,15 @@ class CSoundEnt : public CPointEntity {
 public:
     CSoundEnt(); // server.dll:0x953760 (schema class ops 0x447080)
     CSchemaClassBinding* Schema_DynamicBinding() override; // slot 0
+    void OnRestore() override; // server.dll:0x9540f0; public Source SDK soundent.cpp
+
+    // src: server.dll:0x955770; public Source SDK soundent.h (there without a result; CAISound keeps the index)
+    static int InsertSound(int iType, const Vector& vecOrigin, int iVolume, float flDuration, CBaseEntity* pOwner = nullptr,
+                           int soundChannelIndex = SOUNDENT_CHANNEL_UNSPECIFIED, CBaseEntity* pSoundTarget = nullptr);
+    int IAllocSound();                                                // public Source SDK soundent.h, expanded in 0x955770
+    int FindOrAllocateSound(CBaseEntity* pOwner, int soundChannelIndex); // public Source SDK soundent.h, expanded in 0x955770
+    void FreeSound(int iSound, int iPrevious);                        // public Source SDK soundent.h, expanded in 0x9566f0
+    int FindSoundOfOwner(CBaseEntity* pOwner); // guess: name; the walk expanded in 0x956460 and 0x9566f0
     static void Schema_RegisterFieldTypes(ISchemaSystemTypeScope* pScope); // guess: name (inlined into op 0 of the class ops)
 
     int32_t m_iFreeSound;                    // +0x440

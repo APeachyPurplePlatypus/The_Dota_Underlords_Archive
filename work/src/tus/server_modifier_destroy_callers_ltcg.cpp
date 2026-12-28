@@ -6,6 +6,7 @@
 #define SOURCE2_ENTITY_MATH_TYPES_DEFINED
 #include "source2/dac_kv3_special_loaders.h"
 #include "source2/server_dac_synergy_lookup.h"
+#include "source2/dac_ability_lists.h"
 
 void Server_UnitRemoveModifierByName(CDAC_NPC* pUnit, const char* pszName, CDAC_NPC* pCaster); // src: server.dll:0x2b3260
 
@@ -80,22 +81,6 @@ void CDAC_Modifier_Rubick_SpellSteal::RemoveQueuedSpell(DACAbilityID_t id)
         return;
     }
 }
-
-class CDAC_Ability_SpiritBreaker_ChargeOfDarkness : public CDAC_Ability {
-public:
-    void FinishCharge(); // guess: name, slot 272 (vtable 0xdf4b68)
-
-    Vector m_vProjectileLocation;
-    CUtlVectorRaw m_vecSpecialValues[7]; // not read here
-    CDAC_NPC* m_pTarget;                 // +0x5f0
-    CUtlVector<CHandle<CBaseEntity>> m_vecTrackingProjectileHits;
-    int m_iCurProjectileIndex;
-    Vector m_vTargetLocation;
-    Vector m_vChargeStartPos;
-    bool m_bFinished;                    // +0x62c
-};
-static_assert(offsetof(CDAC_Ability_SpiritBreaker_ChargeOfDarkness, m_pTarget) == 0x5f0, "m_pTarget");
-static_assert(offsetof(CDAC_Ability_SpiritBreaker_ChargeOfDarkness, m_bFinished) == 0x62c, "m_bFinished");
 
 // server.dll:0x2fa860 (477 B)
 void CDAC_Ability_SpiritBreaker_ChargeOfDarkness::FinishCharge()

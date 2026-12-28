@@ -21,8 +21,9 @@ extern void HMDAvatarTransformPoint(Vector* pOut, const Vector& vIn, const VRMat
 
 class C_PropHMDAvatar : public C_PropVRTrackedObject {
 public:
-    uint64_t m_hLiteralControllerSlots; // +0x990 (2448)
-    uint64_t m_hLogicalControllerSlots; // +0x998 (2456)
+    // two integers each: data description client.dll:0x8869a0 (FIELD_INTEGER, 2)
+    int32_t m_hLiteralControllerSlots[2]; // +0x990 (2448)
+    int32_t m_hLogicalControllerSlots[2]; // +0x998 (2456)
     CBaseHandle m_hVRControllers[4];    // +0x9a0 (2464, span 16 B)
     CBaseHandle m_hCloseCaption;        // +0x9b0 (2480)
     bool m_bLocalHMDPoseValid;          // +0x9b4 (2484)
@@ -32,6 +33,12 @@ public:
 
     CVRSceneNodeView* AvatarSceneNode() const {
         return static_cast<CVRSceneNodeView*>(static_cast<void*>(m_pGameSceneNode));
+    }
+
+    // The controller slot of a literal hand (0 left, 1 right); slot 0 for any other value.
+    // guess: name; expanded in client.dll:0x8794e0 and 0x87a300
+    int GetLiteralControllerSlot(int nLiteralHand) const {
+        return nLiteralHand >= 0 && nLiteralHand < 2 ? m_hLiteralControllerSlots[nLiteralHand] : 0;
     }
 
     void OnPostData(int32_t nUpdateType); // src: client.dll:0x886d00
