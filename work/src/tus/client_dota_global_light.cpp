@@ -52,19 +52,6 @@ inline bool operator==(const CHandle<T>& hLeft, const CHandle<T>& hRight) {
     return ClientEntityFromHandle(hLeft) == ClientEntityFromHandle(hRight);
 }
 
-static inline uint32_t SpawnGroupOf(const CEntityInstance* pEntity) { // guess: name; +0x34 of the identity
-    return pEntity->m_pEntity ? pEntity->m_pEntity->m_nFlagsHigh : 0;
-}
-
-static inline C_GlobalLight* FindGlobalLight(uint32_t hSpawnGroup) { // guess: name
-    for (int i = 0; i < g_GlobalLights.Count(); ++i) {
-        C_GlobalLight* pGlobalLight = g_GlobalLights[i];
-        if (SpawnGroupOf(pGlobalLight) == hSpawnGroup)
-            return pGlobalLight;
-    }
-    return nullptr;
-}
-
 // The slot of a 3d skybox; its name takes a free slot the first time. 0 for no name, -1 when all are taken. guess: name
 static inline int FindOrAddSkyboxSlot(CUtlStringToken name) {
     if (!name.m_nHashCode)
@@ -82,23 +69,6 @@ static inline int FindOrAddSkyboxSlot(CUtlStringToken name) {
     return nFreeSlot;
 }
 
-static inline int SkyboxSlotFromName(const char* pszSkybox) { // guess: name
-    int nSlot = FindOrAddSkyboxSlot(MakeStringToken(pszSkybox));
-    if (nSlot == -1) {
-        Warning("Too many 3d skyboxes! Cannot find a slot for skybox %s!\n", pszSkybox);
-        nSlot = 0;
-    }
-    return nSlot;
-}
-
-static inline const char* GetEntityKeyValueString(CEntityKeyValues* pKV, uint32_t nKeyHash, const char* pszDefault) { // guess: name
-    const CEntityKeyValues::KeyValueInfo_t& value = GetEntityKeyValue(pKV, nKeyHash);
-    const char* pszValue = pszDefault;
-    if (value.m_nType == FIELD_CSTRING)
-        pszValue = static_cast<const char*>(value.m_pValue);
-    return pszValue;
-}
-
 static const uint32_t KEY_HASH_SKYBOX = 0xb2f4b599; // guess: name; the key's text is not known
 
 // client.dll:0x988f20 (417 B), does not match yet
@@ -106,9 +76,19 @@ void C_DOTA_LightInfo::SpawnFromKeyValues(CEntityKeyValues* pKV) {
     ReadKeyValues(pKV, true);
     C_BaseEntity::SpawnFromKeyValues(pKV);
     Spawn(pKV);
-    WorldGroupId_t worldGroupId = g_pSpawnGroupMgr->GetWorldGroupId(SpawnGroupOf(this));
+    uint32_t hSpawnGroup = m_pEntity ? m_pEntity->m_nFlagsHigh : 0; // +0x34 of the identity, read as the spawn group here
+    WorldGroupId_t worldGroupId = g_pSpawnGroupMgr->GetWorldGroupId(hSpawnGroup);
     if (worldGroupId.m_nHashCode == 0) {
-        m_nSkyboxSlot = SkyboxSlotFromName(GetEntityKeyValueString(pKV, KEY_HASH_SKYBOX, ""));
+        const CEntityKeyValues::KeyValueInfo_t& skybox = GetEntityKeyValue(pKV, KEY_HASH_SKYBOX);
+        const char* pszSkybox = "";
+        if (skybox.m_nType == FIELD_CSTRING)
+            pszSkybox = static_cast<const char*>(skybox.m_pValue);
+        int nSlot = FindOrAddSkyboxSlot(MakeStringToken(pszSkybox));
+        if (nSlot == -1) {
+            Warning("Too many 3d skyboxes! Cannot find a slot for skybox %s!\n", pszSkybox);
+            nSlot = 0;
+        }
+        m_nSkyboxSlot = nSlot;
     }
     g_pDOTAGlobalLight->AddLight(this);
 }
@@ -127,11 +107,18 @@ void CDOTA_GlobalLight::AddLight(C_DOTA_LightInfo* pLight) {
 // client.dll:0x98a250 (580 B), does not match yet
 void CDOTA_GlobalLight::RemoveLight(C_DOTA_LightInfo* pLight) {
     m_vecLights.FindAndFastRemove(CHandle<C_DOTA_LightInfo>(HandleFromEntity(pLight)));
-    C_GlobalLight* pGlobalLight;
-    WorldGroupId_t worldGroupId = g_pSpawnGroupMgr->GetWorldGroupId(SpawnGroupOf(pLight));
-    if (worldGroupId.m_nHashCode != 0)
-        pGlobalLight = FindGlobalLight(SpawnGroupOf(pLight));
-    else
+    C_GlobalLight* pGlobalLight = nullptr;
+    uint32_t hSpawnGroup = pLight->m_pEntity ? pLight->m_pEntity->m_nFlagsHigh : 0; // +0x34 of the identity, read as the spawn group here
+    WorldGroupId_t worldGroupId = g_pSpawnGroupMgr->GetWorldGroupId(hSpawnGroup);
+    if (worldGroupId.m_nHashCode != 0) {
+        for (int i = 0; i < g_GlobalLights.Count(); ++i) {
+            C_GlobalLight* pCandidate = g_GlobalLights[i];
+            if ((pCandidate->m_pEntity ? pCandidate->m_pEntity->m_nFlagsHigh : 0) == hSpawnGroup) {
+                pGlobalLight = pCandidate;
+                break;
+            }
+        }
+    } else
         pGlobalLight = g_pSkyboxGlobalLights[pLight->m_nSkyboxSlot];
     if (pGlobalLight)
         pGlobalLight->m_vecLightInfos.FindAndFastRemove(pLight);

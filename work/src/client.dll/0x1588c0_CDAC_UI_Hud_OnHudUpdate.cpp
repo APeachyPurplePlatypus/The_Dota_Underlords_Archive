@@ -19,7 +19,7 @@ bool CDACClientSimulation::IsLocalPlayerSpectating() const {
 
 // src: guess - CDAC_UI_Hud::OnHudUpdate (client.dll:0x1588c0, 437 B)
 bool CDAC_UI_Hud_OnHudUpdate(CDAC_UI_Hud* pHud) {
-    pHud->RefreshSelectedPlayer();
+    pHud->UpdateSelectedPlayerData();
 
     bool bShopVisible = g_pDACShopPanel->m_pPanel->HasClass("Visible")
         || (g_pPuzzleShopPanel && g_pPuzzleShopPanel->m_pPanel->HasClass("Visible"));

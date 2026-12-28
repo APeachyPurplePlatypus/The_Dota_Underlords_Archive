@@ -4,21 +4,13 @@
 
 #include <float.h>
 #include "source2/client_dac_ui_unit_scene_panel.h"
-
-namespace panorama {
-class CUILength {
-public:
-    CUILength() : m_flValue(FLT_MIN), m_eType(0) {}
-    float m_flValue;
-    int32_t m_eType;
-};
-} // namespace panorama
+#include "source2/panorama_fillcolor_p17.h" // CUILength
 
 void CDAC_UI_UnitScenePanelInteract::UpdateDragPosition() {
-    panorama::CUILength x;
-    panorama::CUILength y;
-    panorama::CUILength z;
-    m_hDragPanel.Get()->ForwardStyleApply(x, y, z, true);
+    panorama::CUILength x = {FLT_MIN, 0};
+    panorama::CUILength y = {FLT_MIN, 0};
+    panorama::CUILength z = {FLT_MIN, 0};
+    m_hDragPanel.Get()->GetPosition(&x, &y, &z, true);
     float flX = x.m_flValue;
     m_nLastDragX = static_cast<int32_t>(flX + m_hDragPanel.Get()->m_pPanel->GetActualRenderWidth() * 0.5f);
 }

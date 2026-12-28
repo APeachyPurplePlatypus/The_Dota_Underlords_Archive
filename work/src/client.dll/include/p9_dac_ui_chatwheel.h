@@ -20,6 +20,10 @@ public:
 
     void OnLayoutTraverse(float flWidth, float flHeight) override; // src: client.dll:0x117190 slot 7
     bool OnHudUpdate();  // src: client.dll:0x1164e0 event "DACHudUpdate"
+    void Show();                 // src: client.dll:0x116f50; guess: name, after the command "dac_chat_wheel_show"
+    void UpdatePhrases();        // src: client.dll:0x1176b0; guess: name (fills m_vecPhrases for the unit or the default wheel)
+    void Hide();                 // src: client.dll:0x117090; guess: name, after the command "dac_chat_wheel_hide"
+    int GetPhraseUnderPointer(); // src: client.dll:0x117bf0; guess: name (index into m_vecPhrases, or below 0)
     // guess: name. Last call of the constructor: reads the "chat_wheel_type" attribute (default "DefaultChatWheel")
     // and rebuilds the phrase entries.
     void BuildPhrases(); // src: client.dll:0x117970
@@ -40,9 +44,10 @@ public:
     bool m_bPhrasesDirty;    // +0x21 guess: name (true by default; cleared by 0x116f50, tested by the rebuild 0x1176b0)
     int32_t m_nCursorX;      // +0x24 guess: name (cursor position taken when the wheel opens, 0x117004)
     int32_t m_nCursorY;      // +0x28
-    float m_flInnerRadius;   // +0x2c guess: names of the three convar fractions of the screen size stored when the
-    float m_flOuterRadius;   // +0x30        wheel opens (0x116fbd / 0x116fdf / 0x116fce)
-    float m_flSelectRadius;  // +0x34
+    // Three fractions of the screen height, stored when the wheel opens; named after the convars.
+    float m_flOuterRadius;    // +0x2c src: "dac_unitchatwheel_outer_radius" (0x116fbd)
+    float m_flUICenterRadius; // +0x30 src: "dac_unitchatwheel_ui_center_radius" (0x116fdf)
+    float m_flDeadZoneRadius; // +0x34 src: "dac_unitchatwheel_dead_zone_radius" (0x116fce)
     float m_flPointerX;      // +0x38 guess: name (pointer offset written by OnHudUpdate, 0x1166c5 / 0x1166c0)
     float m_flPointerY;      // +0x3c
     int32_t m_nSelectedPhrase; // +0x40 guess: name (0 when the wheel opens; compared with -1 in OnHudUpdate)

@@ -34,7 +34,7 @@ void CallEntityInput(const CUtlAbstractDelegate* pDelegate, CEntityInstance* pAc
     inputdata_t inputdata;
     inputdata.pActivator = pActivator;
     inputdata.pCaller = pCaller;
-    pValue->FUN_000a3130(&inputdata.value);
+    pValue->AssignTo(&inputdata.value);
     inputdata.nOutputID = nOutputID;
 
     fieldtype_t nFrom = FieldType(*pValue);

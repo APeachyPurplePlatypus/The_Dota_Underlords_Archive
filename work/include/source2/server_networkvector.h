@@ -8,6 +8,8 @@
 #include "mathlib/vector.h"
 #include "networkvar.h"
 
+bool operator!=(const QAngle& a, const QAngle& b); // src: server.dll:0xb4970, the same body as Vector::operator!=
+
 // guess: a networked vector with an initial value is zeroed and then assigned (server.dll:0xa6f590); public Source SDK networkvar.h
 template <class Changer>
 class CNetworkVectorBase {
@@ -22,7 +24,8 @@ public:
         }
     }
 
-    const Vector& Set(const Vector& val) {
+    // By value, as public Source SDK CNetworkVarBase::Set: server.dll:0x91fe80 copies the new value before the comparison.
+    const Vector& Set(const Vector val) {
         if (m_Value != val) {
             Changer::NetworkStateChanged(this);
             m_Value = val;
@@ -54,7 +57,7 @@ public:
         }
     }
 
-    const QAngle& Set(const QAngle& val) {
+    const QAngle& Set(const QAngle val) {
         if (m_Value != val) {
             Changer::NetworkStateChanged(this);
             m_Value = val;

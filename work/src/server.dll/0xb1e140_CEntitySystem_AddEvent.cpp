@@ -63,7 +63,7 @@ void CEntitySystemEventQueueStr::AddEvent(int32_t nTargetType, const char* pszTa
     pEvent->m_iTargetInput = AllocPooledStringLocal(pszTargetInput);
     SetHandlePartsFromEntity(pEvent->m_pActivator, pActivator);
     SetHandlePartsFromEntity(pEvent->m_pCaller, pCaller);
-    value.FUN_000a3130(&pEvent->m_VariantValue);
+    value.AssignTo(&pEvent->m_VariantValue);
     pEvent->m_iOutputID = nOutputID;
     CEntitySystemEventQueue::AddEvent(pEvent);
 }

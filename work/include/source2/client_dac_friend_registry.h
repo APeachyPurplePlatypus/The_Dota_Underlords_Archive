@@ -12,7 +12,7 @@ struct SteamFriendRecord_t {
     uint64_t m_nFlags08;        // +0x08
     uint64_t m_nFlags10;        // +0x10
     int32_t m_nState;           // +0x18
-    uint64_t m_nUnk20;          // +0x20
+    CUtlString m_strStatus;     // +0x20 guess: name ("#DAC_RP_IDLE", "#DAC_RP_FINDING_MATCH", client.dll:0x142329)
     CUtlString m_strRichPresence; // +0x28 shown as "user_rich_presence" (client.dll:0x23a380)
 };
 static_assert(offsetof(SteamFriendRecord_t, m_nState) == 0x18, "SteamFriendRecord_t::m_nState");
