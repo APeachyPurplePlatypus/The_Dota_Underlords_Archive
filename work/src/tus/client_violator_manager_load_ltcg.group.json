@@ -1,0 +1,15 @@
+{
+ "src": "work/src/tus/client_violator_manager_load_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x244290",
+   "size": 844,
+   "cat": "game",
+   "sym": "?LoadAcknowledged@CDACViolatorManager@@QEAAXXZ"
+  }
+ ]
+}
