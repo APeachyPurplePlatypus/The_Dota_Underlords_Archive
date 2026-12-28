@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "source2/client_entities.h"
+#include "source2/entity_class_inputs.h"
 #include "source2/entity_common.h"
 #include "source2/entity_io_output.h"
 #include "source2/entity_script_scope.h"
@@ -56,3 +57,6 @@ public:
 };
 static_assert(offsetof(CScriptComponent, m_pNativeOutputs) == 0x28, "CScriptComponent::m_pNativeOutputs");
 static_assert(sizeof(CScriptComponent) == 0x38, "CScriptComponent size");
+
+extern int g_nOutputComponentSlot; // src: server.dll:0x1117ef0
+extern void CEntityClass_GetAllOutputs(const CEntityClass*, CUtlVector<EntityClassInit::EntOutput_t*>&); // src: server.dll:0xb330b0
