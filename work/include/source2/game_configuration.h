@@ -19,15 +19,17 @@ void Tier2_DisconnectExtra(void* pMemory, int32_t nCount); // src: server.dll:0x
 void Tier2_DisconnectLibraries();                          // src: server.dll:0xbff080
 void Tier1_DisconnectLibraries();                          // src: server.dll:0xbeaae0
 
+#include "appframework/iappsystem.h"
 #include "tier1/utlstring.h"
 
-class IAppSystem {
-public:
-    virtual ~IAppSystem();
-};
-
 class ISource2ClientConfig : public IAppSystem {};
-class ISource2ServerConfig : public IAppSystem {};
+class ISource2ServerConfig : public IAppSystem {
+public:
+    virtual const char* GetGameDescription() = 0;  // slot 11 (+0x58), src: server.dll:0x3d63b0 ("Default Game Description"), 0x1a2e70 ("Dota Underlords")
+    virtual bool AllowDedicatedServers() = 0;      // slot 12 (+0x60), guess: name (src: server.dll:0xa1640 returns 1)
+    virtual float GetTickInterval() const = 0;     // slot 13 (+0x68), src: server.dll:0x3d6400 / 0x1a32a0 (reads m_flTickInterval)
+    virtual void GetPlayerLimits(int& nMinPlayers, int& nMaxPlayers, int& nDefaultMaxPlayers, bool& bMultiplayer) const = 0; // slot 14 (+0x70), src: server.dll:0x3d6420 / 0x3d64a8
+};
 
 class IGameConfiguration : public ISource2ClientConfig, public ISource2ServerConfig {};
 
@@ -145,7 +147,10 @@ extern void GameConfigInitHelperB(int32_t a, int32_t b); // src: client.dll:0xbf
 extern IGameConfigNetSystem* g_pGameConfigNetSys;        // src: client.dll:0x111bd68
 extern IGameConfigWorldSystem* g_pGameConfigWorldSys;    // src: client.dll:0x111bd10
 
+#include <stdint.h>
 class KeyValues;
+struct GameSessionConfiguration_t;
+class CSVCMsg_GameSessionConfiguration;
 // guess: names. One key / value option of the configuration (0x10 bytes, client.dll:0x293b90).
 struct GameConfigOption_t {
     CUtlString m_strName;  // +0x00
@@ -163,6 +168,8 @@ public:
     void BaseInit(); // src: client.dll:0xad96c0
 
     int32_t Init();
+    void ComputeMaxClients(CSVCMsg_GameSessionConfiguration* pConfig); // src: str "CGameConfiguration::ComputeMaxClients", server.dll:0x3d6460, client.dll:0x292580
+    bool SetGameInfo(GameSessionConfiguration_t* pConfig); // vtable slot 21, src: server.dll:0x3d6e70, client.dll:0x292f90; guess: name
     void ReleaseBaseKeyValues(); // vtable slot 22, src: client.dll:0x293160 / server.dll:0x3d7080; guess: name
     void SetupSimulationRules(uint64_t nLoopId, int32_t nUnused3, int32_t nMode);
     // vtable slot 32, client.dll:0x293b90. guess: name

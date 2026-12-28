@@ -1,0 +1,23 @@
+{
+  "src": "work/src/server.dll/0x3ed5f0_CEntityDebugGameSystem_DebugText.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "note": "CEntityDebugGameSystem::PruneExpiredDebugText (server.dll:0x3ed5f0, 643 B) and DrawEntityDebugText (server.dll:0x3ed880, 845 B) linked together under /GL so LTCG preserves the homed float parameter in DrawEntityDebugText.",
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x3ed5f0",
+      "size": 643,
+      "cat": "game",
+      "sym": "?PruneExpiredDebugText@CEntityDebugGameSystem@@QEAAXMM@Z"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x3ed880",
+      "size": 845,
+      "cat": "game",
+      "sym": "?DrawEntityDebugText@CEntityDebugGameSystem@@QEAAXMM@Z"
+    }
+  ]
+}
