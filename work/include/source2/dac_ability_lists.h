@@ -40,6 +40,7 @@ class CDAC_Ability_Gyrocopter_Call_Down : public CDAC_Ability {
 public:
     CDAC_Ability_Gyrocopter_Call_Down(); // server.dll:0x17f8a0
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0xd6500
+    void OnSpellStart() override; // slot 245: server.dll:0xd6960
 
     CUtlVector<int32_t> m_vecSlowDurationFirst; // +0x538
     CUtlVector<int32_t> m_vecSlowDurationSecond; // +0x550
@@ -110,6 +111,7 @@ static_assert(sizeof(CDAC_Ability_ChaosKnight_Chaos_Bolt) == 0x5b0, "CDAC_Abilit
 class CDAC_Ability_Alchemist_AcidSpray : public CDAC_Ability {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0xef060
+    void OnSpellStart() override; // slot 245: server.dll:0x0ef2e0
 
     CUtlVector<int32_t> m_vecRadius; // +0x538
     CUtlVector<float> m_vecDuration; // +0x550
@@ -122,6 +124,7 @@ static_assert(sizeof(CDAC_Ability_Alchemist_AcidSpray) == 0x5b0, "CDAC_Ability_A
 class CDAC_Axe_BerserkersCall : public CDAC_Ability {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0xf1be0
+    void OnSpellStart() override; // slot 245: server.dll:0x0f1d90
 
     CUtlVector<int32_t> m_vecBonusArmor; // +0x538
     CUtlVector<float> m_vecDuration; // +0x550
@@ -173,6 +176,7 @@ static_assert(sizeof(CDAC_Juggernaut_BladeFury) == 0x598, "CDAC_Juggernaut_Blade
 class CDAC_QueenOfPain_ScreamOfPain : public CDAC_Ability {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x107380
+    void OnSpellStart() override; // slot 245: server.dll:0x107530
 
     CUtlVector<int32_t> m_vecDamage; // +0x538
     CUtlVector<int32_t> m_vecRadius; // +0x550
@@ -192,6 +196,7 @@ static_assert(sizeof(CDAC_Pudge_MeatHook) == 0x568, "CDAC_Pudge_MeatHook size");
 class CDAC_Timbersaw_WhirlingDeath : public CDAC_Ability {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x10c350
+    void OnSpellStart() override; // slot 245: server.dll:0x10c480
 
     CUtlVector<int32_t> m_vecDamage; // +0x538
     CUtlVector<int32_t> m_vecRadius; // +0x550
@@ -201,6 +206,7 @@ static_assert(sizeof(CDAC_Timbersaw_WhirlingDeath) == 0x568, "CDAC_Timbersaw_Whi
 class CDAC_Necrophos_DeathPulse : public CDAC_Ability {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x10cd90
+    void OnSpellStart() override; // slot 245: server.dll:0x10d190
 
     CUtlVector<int32_t> m_vecDamage; // +0x538
     CUtlVector<int32_t> m_vecHeal; // +0x550
@@ -235,6 +241,8 @@ static_assert(sizeof(CDAC_Enigma_MidnightPulse) == 0x598, "CDAC_Enigma_MidnightP
 class CDAC_Ability_Omniknight_Purification : public CDAC_Ability {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x1188a0
+    void* FindBestTarget() override; // slot 218: server.dll:0x118a80
+    void OnSpellStart() override; // slot 245: server.dll:0x118e30
 
     CUtlVector<int32_t> m_vecRadius; // +0x538
     CUtlVector<int32_t> m_vecHeal; // +0x550
@@ -498,6 +506,7 @@ static_assert(sizeof(CDAC_Ability_Barricade_Aura_Old) == 0x550, "CDAC_Ability_Ba
 class CDAC_TargetDummyTauntOld : public CDAC_Ability {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x2512f0
+    void OnSpellStart() override; // slot 245: server.dll:0x251420
 
     CUtlVector<float> m_vecDuration; // +0x538
     CUtlVector<int32_t> m_vecRadius; // +0x550
@@ -604,6 +613,7 @@ static_assert(sizeof(CDAC_Ability_Hobgen_AirStrike) == 0x5b0, "CDAC_Ability_Hobg
 class CDAC_Ability_Jull_Beeftron : public CDAC_Ability {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x396410
+    bool CheckCastCondition() override; // slot 236: server.dll:0x3966e0
 
     CUtlVector<int32_t> m_vecDamageReductionPct; // +0x538
     CUtlVector<int32_t> m_vecHealPct; // +0x550
@@ -638,6 +648,7 @@ static_assert(sizeof(CDAC_Ability_Jull_HappyHour) == 0x5b0, "CDAC_Ability_Jull_H
 class CDAC_Ability_Tiny_Toss : public CDAC_Ability {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0xe42e0
+    Vector GetCastTargetPosition() override; // slot 220: server.dll:0x0e39b0
 
     CUtlVector<int32_t> m_vecDamage; // +0x538
     CUtlVector<int32_t> m_vecDamageRadius; // +0x550
@@ -690,6 +701,7 @@ static_assert(sizeof(CDAC_Ability_Broodmother_Spawn_Spiderlings) == 0x5c8, "CDAC
 class CDAC_Ability_EmberSpirit_SleightOfFist : public CDAC_Ability {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x15f800
+    void StrikeNextTarget(); // server.dll:0x161810 guess: name
 
     ParticleIndex_t m_nFXMarkerIndex; // +0x538 (schema)
     CEntityHandle m_hHitHero; // +0x53c (schema)
@@ -704,6 +716,7 @@ static_assert(sizeof(CDAC_Ability_EmberSpirit_SleightOfFist) == 0x5b0, "CDAC_Abi
 class CDAC_Ability_Magnus_3star : public CDAC_Ability {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x17bef0
+    void OnSpellStart() override; // slot 245: server.dll:0x17c3b0
 
     CUtlVector<int32_t> m_vecDamage; // +0x538
     CUtlVector<float> m_vecDuration; // +0x550
@@ -715,6 +728,7 @@ static_assert(sizeof(CDAC_Ability_Magnus_3star) == 0x588, "CDAC_Ability_Magnus_3
 class CDAC_Ability_VengefulSpirit_WaveOfTerror : public CDAC_Ability {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x2f4b20
+    void* FindBestTarget() override; // slot 218: server.dll:0x2f4880
 
     CUtlVector<int32_t> m_vecProjectileDamage; // +0x538
     CUtlVector<float> m_vecDuration; // +0x550
@@ -728,6 +742,10 @@ static_assert(sizeof(CDAC_Ability_VengefulSpirit_WaveOfTerror) == 0x5c8, "CDAC_A
 class CDAC_Ability_SpiritBreaker_ChargeOfDarkness : public CDAC_Ability {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x2f92b0
+    void* FindBestTarget() override; // slot 218: server.dll:0x2f9620
+    bool OnProjectileHit(const DACProjectileHitInfo_t& info) override; // slot 255: server.dll:0x2faa40
+    virtual void BashTarget(CDAC_NPC* pTarget, int32_t nDamage, float flStunDuration); // slot 271: server.dll:0x2fa330 guess: name
+    virtual void FinishCharge(); // slot 272: server.dll:0x2fa860 guess: name (removes the charge modifier)
 
     Vector m_vProjectileLocation; // +0x538 (schema)
     CUtlVector<int32_t> m_vecDamage; // +0x548
@@ -749,6 +767,8 @@ static_assert(sizeof(CDAC_Ability_SpiritBreaker_ChargeOfDarkness) == 0x630, "CDA
 class CDAC_Ability_Meepo_Poof : public CDAC_Ability {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x2fe740
+    void OnSpellStart() override; // slot 245: server.dll:0x2fedb0
+    void OnChannelFinish(float flChannelTime) override; // server.dll:0x2fe870
 
     CUtlVector<int32_t> m_vecDamage; // +0x538
     CUtlVector<int32_t> m_vecDamageRadius; // +0x550

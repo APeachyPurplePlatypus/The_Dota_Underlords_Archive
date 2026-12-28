@@ -475,6 +475,10 @@ struct CDACPlayerState {
     // guess: name. The unit state with this entity index, or null (out of line in mac552 server 0x5dc520; expanded in
     // every Windows caller, e.g. server.dll:0x1c3690).
     CDACUnitState* FindUnitByEntIndex(int nEntIndex) const;
+    // server.dll:0x32f540 (1,079 B): the keywords of a unit of this player by value; starts with a copy of the given list.
+    // src: mac552 typeinfo "CDACPlayerState::GetUnitKeywords(int, CUtlVectorFixed<EUnitKeyword, 4ul> const&)". The list has
+    // the element type of DACUnitDef::m_vecKeywords here, which every caller passes. guess: parameter names
+    CUtlVector<EUnitKeyword> GetUnitKeywords(int nEntIndex, const CUtlVectorFixed<int32_t, 4>& vecUnitKeywords);
     // server.dll:0x32fc80 (686 B): collects the units of m_vecUnits (benched units, board row -1, only when the flag is
     // set) and lists their synergies (server.dll:0x3319b0). guess: name
     void CollectSynergies(CUtlVector<DACTeamKeywordState_t>& vecSynergiesOut, bool bIncludeBench);

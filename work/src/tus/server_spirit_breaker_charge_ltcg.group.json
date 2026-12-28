@@ -1,0 +1,74 @@
+{
+ "src": "work/src/tus/server_spirit_breaker_charge_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "Impact of the charge. The shipped calls do not pass the unread parameters of the unit filter 0x0ca640 and of SetParticleControlEnt 0x725f60; both bodies are in the link. AddParticle (0x2a3a20) and its caller 0x2a34a0 stand in the same source as 0x725f60; the ability does not call them. Counted before the link: link 1 = form 1 of 5 for 0x2faa40, never tried before. If the body of 0x725f60 is corrected, check this group again. Link 1: the filter lost its other arguments because the ability was its only caller in the link. Link 2 = form 2: the recorded shipped callers of 0x0ca640 stand in address order 0x0cae00 (FindUnits), 0x0cb4f0, 0x0d7a40, ...; the first one, 0x0cae00, is added with the group of its own source server_unit_search_ltcg; the loop over the ranges tests the range first. Link 3 = form 3: the cell of the target is clamped once only (WorldToBoardCell does it), the ranges are counted from 0, the comparison names the target first. Link 4 = form 4: the ranges run from 1 to below 9, the constant of the shipped comparison. Link 5 = form 5, the last one: one return at the end instead of three early ones; the shipped exits skip the registers that are not saved yet. Form 5 agrees in every instruction except one branch target: a hit on a unit that is not the stored target also ends the charge. Link 6 = retry 1 of 2 with that named cause. Control link with the same source, the non-matching neighbours only declared: 4 of 6 members match; these stop matching: 0x2a3a20, 0x2faa40. So the neighbours stay. The member 0x0c3650 (vector growth, called by other members, matches here) was named later and is not in the count of the control link.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x0ca640",
+   "size": 1161,
+   "cat": "game",
+   "sym": "?FUN_0ca640@@YAHPEAVCDAC_NPC@@HHHH@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0cae00",
+   "size": 478,
+   "cat": "game",
+   "sym": "?FindUnits@@YA?AV?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@HHHHVVector@@W4EUnitFindOrder@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0cb4f0",
+   "size": 533,
+   "cat": "game",
+   "sym": "?FindUnitsInRadius@@YA?AV?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@HAEBVVector@@H@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x1f5360",
+   "size": 503,
+   "cat": "game",
+   "sym": "?FUN_1f5360@@YAXAEAV?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@AEBUDACCellRangeFilter_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2a3a20",
+   "size": 371,
+   "cat": "game",
+   "sym": "?AddParticle@CDAC_Modifier@@QEAAXH_N0H00@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2faa40",
+   "size": 2274,
+   "cat": "game",
+   "sym": "?OnProjectileHit@CDAC_Ability_SpiritBreaker_ChargeOfDarkness@@UEAA_NAEBUDACProjectileHitInfo_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0c3650",
+   "size": 290,
+   "cat": "game",
+   "sym": "?InsertMultipleBefore@?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@QEAAHHH@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a34a0",
+   "size": 968,
+   "sym": "?CreateModifierParticles@CDAC_Modifier@@QEAAXXZ",
+   "cause": "CreateModifierParticles (968 B, ours 968 B): complete body, one register pair (r9/r10: effect name and entity list) swapped in the first block; it is a real caller of AddParticle and the one that passes a varying priority, status, hero and overhead flag"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x725f60",
+   "size": 2057,
+   "sym": "?SetParticleControlEnt@CGameParticleManager@@QEAA_NVParticleIndex_t@@HPEAVCBaseEntity@@HPEBDVVector@@_NPEAVIRecipientFilter@@@Z",
+   "cause": "SetParticleControlEnt (2057 B, ours 1231 B): complete body. The constructors of CMsgVector, of the particle message and of the recipient filter and the destructor of the message are calls in this link and expanded in the shipped code (inline limit)"
+  }
+ ]
+}
