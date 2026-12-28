@@ -101,6 +101,7 @@ public:
     bool ApplyVideoPreset(const panorama::CPanelPtr<panorama::IUIPanel>& hSlider, int nPreset); // src: client.dll:0x2082a0
     void Paint() override; // src: RTTI primary slot 3, client.dll:0x20a590
     bool OnOpenMicSettingChanged(const panorama::CPanelPtr<panorama::IUIPanel>& hPanel); // src: client.dll:0x20b220 event "DACOpenMicSettingChanged"
+    bool OnSetLowViolence(); // src: client.dll:0x2090b0, job "EventDACSetLowViolence"
     bool OnSetGrass();                                                               // src: client.dll:0x209190 event "DACSetGrass"
     bool OnSetNormalMaps();                                                          // src: client.dll:0x209240 event "DACSetNormalMaps"
     bool OnDumpMemoryStats();                                                        // src: client.dll:0x20c2f0 event "DACDumpMemoryStats"
