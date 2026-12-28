@@ -30,13 +30,17 @@ class IPhysSaveRestoreReader {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual int ReadAll(void* pStruct, const datamap_t* pMap); // slot 4 (+0x20)
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
+    virtual void v05(); virtual void v06();
+    virtual void StartBlock(); // slot 7 (+0x38): server.dll:0x8c9611
+    virtual void v08(); virtual void v09();
+    virtual void EndBlock(); // slot 10 (+0x50): server.dll:0x8c9671
     virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
     virtual int16_t ReadShort(); // slot 15 (+0x78)
 };
 
 extern int16_t g_nPhysSaveVersion;
 extern datamap_t g_PhysSaveHeaderDataMap; // server.dll:0x11b47b0; guess: name
+extern datamap_t g_PhysObjectHeaderDataMap; // server.dll:0x11b4a08; guess: name
 
 #ifdef CLIENT_DLL
 class C_BaseEntity;
@@ -68,7 +72,7 @@ struct PhysObjectHeader_t {
     PhysObjectHeader_t() { memset(this, 0, sizeof(*this)); }
 
     int type;                    // +0x00 PhysInterfaceId_t
-    CEntityHandle hEntity;       // +0x04
+    CHandle<CSharedBaseEntity> hEntity; // +0x04
     CUtlSymbolLarge fieldName;   // +0x08
     int nObjects;                // +0x10
     CUtlSymbolLarge modelName;   // +0x18
@@ -79,9 +83,10 @@ struct PhysObjectHeader_t {
 static_assert(sizeof(PhysObjectHeader_t) == 0x40, "PhysObjectHeader_t size");
 
 // public SDK physics_saverestore.cpp
+class IPhysicsObjectBody;
 struct PhysBlockHeader_t {
     int nSaved;
-    class IPhysicsObject* pWorldObject;
+    IPhysicsObjectBody* pWorldObject;
 };
 
 // public SDK isaverestore.h; slot order as in client.dll:0xe921c8 and server.dll:0xf45ea0
@@ -116,6 +121,8 @@ public:
     public:
         int Add(CSharedBaseEntity* pOwner, const typedescription_t* pTypedesc, void** ppPhysObj, int type); // public SDK, expanded in QueueRestore
     };
+
+    void RestoreBlock(IPhysSaveRestoreReader* pRestore, const PhysObjectHeader_t& header); // public SDK; server.dll:0x8c96a0
 
     void QueueRestore(CSharedBaseEntity* pOwner, const typedescription_t* pTypedesc, void** ppPhysObj, int type); // server.dll:0x8ca030, client.dll:0x874a10
 
