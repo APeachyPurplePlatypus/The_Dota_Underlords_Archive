@@ -7,11 +7,17 @@
 
 class CRecipientFilter : public IRecipientFilter {
 public:
+    CRecipientFilter();
     ~CRecipientFilter() override {}
     int GetNetworkBufType() const override;
     bool IsInitMessage() const override;
     int GetRecipientCount() const override;
     int* GetRecipientIndex(int* pResult, int slot) const override;
+
+    void CopyFrom(const CRecipientFilter& src); // src: server.dll:0x766bd0
+    void Reset();
+    void AddPlayersOfTeam(int nTeam);    // src: server.dll:0x766f00
+    void RemovePlayersOfTeam(int nTeam); // src: server.dll:0x766fe0
 
     int m_nNetworkBufType; // +0x08 guess: name, as in server_recipient_filter.h
     bool m_bInitMessage;   // +0x0c

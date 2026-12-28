@@ -99,7 +99,7 @@ void CChallengeManager::RecordEvent(
             pTracker->m_Event.m_pSourcePlayer = nullptr;
             pTracker->m_Event.m_pUnitState = pUnitState;
             pTracker->m_Event.m_pSourceUnitState = nullptr;
-            pTracker->m_Event.m_pUnk20 = nullptr;
+            pTracker->m_Event.m_pUnitDef = nullptr;
             pTracker->m_Event.m_pUnit = pUnit;
             pTracker->m_Event.m_pSourceUnit = pSourceUnit;
             pTracker->m_Event.m_pItemDef = pItemDef;

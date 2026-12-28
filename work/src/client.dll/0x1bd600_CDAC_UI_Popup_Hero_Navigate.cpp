@@ -45,7 +45,7 @@ bool CDAC_UI_Popup_Hero::OnNextHero() {
 bool CDAC_UI_Popup_Hero::OnKeyDown(const panorama::KeyData_t& code) {
     switch (code.m_nKeyCode) {
     case KEY_ESCAPE:
-        ClosePopup(false);
+        ClosePopup(nullptr);
         break;
     case KEY_UP:
         if (m_pBodyRightContainer)

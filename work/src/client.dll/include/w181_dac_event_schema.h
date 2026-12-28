@@ -18,6 +18,8 @@ class UnderlordID_t; // src: RTTI .?AVUnderlordID_t@@ (defined in client_panoram
 class CMsgGCToClientEventInfo_Currency;
 class CDACEventDefinition;
 
+extern uint32_t g_unLocalAccountID; // src: client.dll:0x10c9e2b
+
 struct EventIDLess {
     bool operator()(const EventID_t& a, const EventID_t& b) const { return a.m_nValue < b.m_nValue; }
 };

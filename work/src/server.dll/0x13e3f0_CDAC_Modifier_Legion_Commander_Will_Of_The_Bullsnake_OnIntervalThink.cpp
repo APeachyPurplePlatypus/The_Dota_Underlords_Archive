@@ -16,7 +16,7 @@ static_assert(offsetof(CDAC_Modifier_Legion_Commander_Will_Of_The_Bullsnake, m_n
 void CDAC_Modifier_Legion_Commander_Will_Of_The_Bullsnake::OnIntervalThink()
 {
     int nPercentage = static_cast<float>(m_nHealPercentage);
-    FUN_2b6880(GetParentUnit(this), GetParentUnit(this)->GetMaxHealth() * nPercentage / 100, GetParentUnit(this), false, true, GetParentUnit(this));
+    DAC_HealUnit(GetParentUnit(this), GetParentUnit(this)->GetMaxHealth() * nPercentage / 100, GetParentUnit(this), false, true, GetParentUnit(this));
     CDAC_ParticleManager* pParticles = g_pDACParticleManager;
     pParticles->ReleaseParticleIndex(pParticles->CreateParticle(
         "particles/generic_gameplay/generic_lifesteal.vpcf", 1, GetParentUnit(this)));

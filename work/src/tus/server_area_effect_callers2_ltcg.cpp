@@ -2,14 +2,7 @@
 // Second group of functions that act on every unit found by FindUnitsInCellRange and call the small getters whose bodies the shipped link knew.
 #include "server_area_effect_callers_ltcg.cpp"
 #include "source2/dac_item_dtors.h"
-
-class CDAC_TargetDummyTauntOld : public CDAC_Ability {
-public:
-    void OnSpellStart() override;
-
-    CUtlVector<float> m_vecDuration; // +0x538
-    CUtlVector<int32_t> m_vecRadius; // +0x550
-};
+#include "source2/dac_ability_lists.h"
 
 // server.dll:0x251420 (1346 B, slot 245). Taunts the enemies in range.
 void CDAC_TargetDummyTauntOld::OnSpellStart()
@@ -26,15 +19,6 @@ void CDAC_TargetDummyTauntOld::OnSpellStart()
         pUnit->AddNewModifier(CasterOfAbility(this), this, "modifier_target_dummy_taunt", &kv, false);
     }
 }
-
-class CDAC_Axe_BerserkersCall : public CDAC_Ability {
-public:
-    void OnSpellStart() override;
-
-    CUtlVector<int32_t> m_vecBonusArmor; // +0x538
-    CUtlVector<float> m_vecDuration;     // +0x550
-    CUtlVector<int32_t> m_vecRadius;     // +0x568
-};
 
 // server.dll:0xf1d90 (1968 B, slot 245). Taunts the enemies in range and gives the caster armor.
 void CDAC_Axe_BerserkersCall::OnSpellStart()
