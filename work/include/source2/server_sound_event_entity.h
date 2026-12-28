@@ -68,6 +68,7 @@ public:
     void OnSave();                        // server.dll:0x95b0c0 (177 B)
     bool HasOpvar(CUtlStringToken token);                         // src: server.dll:0x435d70
     float GetOpvarFloat(CUtlStringToken token, float flDefault);  // src: server.dll:0x436310
+    void InputPauseSound(struct inputdata_t& inputdata); // server.dll:0x95b350 (246 B, data description 0x95a5b0)
     void RefreshOpvarMap();                                       // src: server.dll:0x95c0d0 (419 B, 9 chunks)
 
     bool m_bStartOnSpawn;                       // +0x440

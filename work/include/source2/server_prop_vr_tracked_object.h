@@ -11,6 +11,7 @@
 
 #include "server_entities.h"
 #include "mathlib_types.h"
+#include "server_networkvector.h"
 
 // src: RTTI .?AVIVRFlyListener@@; vtable inside CPropVRTrackedObject server.dll:0xf6d450 (2 slots:
 //      server.dll:0x91fb20, 0x91fbf0)
@@ -45,7 +46,10 @@ struct datamap_t;
 // ---- CPropVRTrackedObject (schema server.dll.json: sizeof 0x868, 17 fields, base CBaseAnimating 0x7a0) ----
 class CPropVRTrackedObject : public CBaseAnimating, public IVRFlyListener, public IFakeVRMoveListener {
 public:
+    typedef CPropVRTrackedObject ThisClass;
+
     void UpdatePhysicalConstraint(); // server.dll:0x91ffc0 (299 B); guess: name
+    void StorePhysicallyConstrainedTransform(); // vtable slot 272 (+0x880): server.dll:0x91fe80 (307 B); guess: name
     void Unk_212() override; // src: server.dll primary vtable 0xf6d468, slot 212 -> 0x920940
     // src: primary vtable following CBaseAnimating slots 0..259.
     virtual void Unk_260();
@@ -70,8 +74,8 @@ public:
     bool m_bIsTracking;                        // +0x7e0
     Vector m_vTrackedPosition;                 // +0x7e4
     QAngle m_qTrackedAngles;                   // +0x7f0
-    Vector m_vPhysicallyConstrainedPosition;   // +0x7fc
-    QAngle m_qPhysicallyConstrainedAngles;     // +0x808
+    CNetworkVector(m_vPhysicallyConstrainedPosition); // +0x7fc
+    CNetworkQAngle(m_qPhysicallyConstrainedAngles);   // +0x808
     Vector m_vWeldTransformPosition;           // +0x814
     QAngle m_qWeldTransformAngles;             // +0x820
     bool m_bClientIsAuthoritativeForTransform; // +0x82c
@@ -87,6 +91,7 @@ static_assert(offsetof(CPropVRTrackedObject, m_bShouldBePhysicallyConstrained) =
 static_assert(offsetof(CPropVRTrackedObject, m_hNoCollisionReasons) == 0x7c8, "m_hNoCollisionReasons");
 static_assert(offsetof(CPropVRTrackedObject, m_bIsTracking) == 0x7e0, "m_bIsTracking");
 static_assert(offsetof(CPropVRTrackedObject, m_vTrackedPosition) == 0x7e4, "m_vTrackedPosition");
+static_assert(offsetof(CPropVRTrackedObject, m_vPhysicallyConstrainedPosition) == 0x7fc, "m_vPhysicallyConstrainedPosition");
 static_assert(offsetof(CPropVRTrackedObject, m_vTeleportClipPos) == 0x830, "m_vTeleportClipPos");
 static_assert(offsetof(CPropVRTrackedObject, m_qLocalAngles) == 0x858, "m_qLocalAngles");
 static_assert(sizeof(CPropVRTrackedObject) == 0x868, "CPropVRTrackedObject size");

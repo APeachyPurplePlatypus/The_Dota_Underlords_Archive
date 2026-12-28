@@ -4,12 +4,7 @@
 #include "server_dac_find_units_in_cell_range_callers_ltcg.cpp"
 #include "../server.dll/0x0ca640_UnitFilter.cpp"
 #include "../server.dll/include/dac_modifier_handles.h"
-
-// server.dll:0x2a4660 (86 B leaf)
-CDAC_NPC* CDAC_Modifier::GetParent() const
-{
-    return GetModifierParent(this);
-}
+#include "server_modifier_get_parent_ltcg.cpp"
 
 // server.dll:0x0f2940 (86 B leaf): the caster as a unit or null. guess: name
 CDAC_NPC* Server_ModifierGetCasterHelper(CDAC_Modifier* pSelf)
@@ -45,7 +40,7 @@ CModifierFunctionResult CDAC_Modifier_HeartOfTarrasque::OnDeath(const CModifierP
         CDAC_NPC** ppEnd = vecFriends.end();
         while (ppFriend != ppEnd) {
             CDAC_NPC* pFriend = *ppFriend;
-            FUN_2b6880(pFriend, (float)m_nDeathHealthBonus, GetParent(), false, true, Server_ModifierGetCasterHelper(this));
+            DAC_HealUnit(pFriend, (float)m_nDeathHealthBonus, GetParent(), false, true, Server_ModifierGetCasterHelper(this));
             ++ppFriend;
         }
     }

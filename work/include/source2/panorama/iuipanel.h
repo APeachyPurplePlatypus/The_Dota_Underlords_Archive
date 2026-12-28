@@ -20,6 +20,8 @@
 
 namespace panorama {
 
+struct DebugPropertyOutput_t; // defined in debug_property_output.h
+
 // src: RTTI .?AVIUIPanel@panorama@@
 class IUIPanel {
 public:
@@ -150,7 +152,7 @@ public:
     virtual void Unk_124(void* pOut) = 0;                                                            // slot 124 (+0x3e0) [L] copies the vertical scroll state +0x210 (placeholder)
     virtual float GetScrollOffsetX() = 0;                                                            // slot 125 (+0x3e8) [L]
     virtual float GetScrollOffsetY() = 0;                                                            // slot 126 (+0x3f0) [L]
-    virtual void Unk_127() = 0;                                                                      // slot 127 (+0x3f8) [-] calls client vfunc (placeholder)
+    virtual bool Unk_127() = 0;                                                                      // slot 127 (+0x3f8) [-] a flick of the scroll bar goes on while it is true (client 0xbab2b0); calls client vfunc (placeholder)
     virtual float GetScrollPosX() = 0;                                                               // slot 128 (+0x400) [L]
     virtual float GetScrollPosY() = 0;                                                               // slot 129 (+0x408) [L]
     virtual bool Unk_130() = 0;                                                                      // slot 130 (+0x410) [L] forwards to IUIPanelClient slot 52 (placeholder)
@@ -331,22 +333,22 @@ public:
     virtual void Unk_305() = 0;                                                                      // slot 305 (+0x988) [-] 460 B symbols (placeholder)
     virtual void Unk_306(bool) = 0;                                                                  // slot 306 (+0x990) [-] 458 B (placeholder)
     virtual bool BSetProperty(CPanoramaSymbol symName, const char* pchValue) = 0;                    // slot 307 (+0x998) [H]
-    virtual void Unk_308() = 0;                                                                      // slot 308 (+0x9a0) [-] big frame (placeholder)
+    virtual void GetDebugPropertyInfo(CUtlVector<DebugPropertyOutput_t*>* pvecProperties) = 0;       // slot 308 (+0x9a0) [L] guess: name; CPanel2D::GetDebugPropertyInfo (client.dll:0xaf8fc0) hands its argument on
     virtual void FindChildrenWithClass(const char* pchClass, CUtlVector<IUIPanel*>& vecOut) = 0;     // slot 310 (+0x9b0) [L]
     virtual void FindChildrenWithClass(CPanoramaSymbol symClass, CUtlVector<IUIPanel*>& vecOut) = 0; // slot 309 (+0x9a8) [L]
     virtual void FindChildrenWithClassTraverse(const char* pchClass, CUtlVector<IUIPanel*>& vecOut) = 0; // slot 312 (+0x9c0) [L]
     virtual void FindChildrenWithClassTraverse(CPanoramaSymbol symClass, CUtlVector<IUIPanel*>& vecOut) = 0; // slot 311 (+0x9b8) [L]
     virtual void PlayFocusChangeSound(int nDirection, float flRepeat) = 0;                           // slot 313 (+0x9c8) [H]
-    virtual void Unk_314() = 0;                                                                      // slot 314 (+0x9d0) [L] panel-event map +0x238 (placeholder)
+    virtual void ClearPanelEvent(CPanoramaSymbol symEvent) = 0;                                      // slot 314 (+0x9d0) [L] guess: name; panel-event map +0x238, called with "onactivate" (client 0xaf6310)
     virtual void ClearPanelEvents(CPanoramaSymbol symEvent) = 0;                                     // slot 315 (+0x9d8) [M]
     virtual void Unk_316() = 0;                                                                      // slot 316 (+0x9e0) [L] 269 B, takes a CPanoramaSymbol first (SetPanelEvent?); arguments not mapped (placeholder)
-    virtual void Unk_317() = 0;                                                                      // slot 317 (+0x9e8) [-] (placeholder)
+    virtual void SetPanelEvent(CPanoramaSymbol symEvent, IUIEvent* pEvent) = 0;                      // slot 317 (+0x9e8) [L] guess: name; called with "onactivate" and an event (client 0xafe980)
     virtual bool GetAnalogStickScrollingEnabled() = 0;                                               // slot 318 (+0x9f0) [H]
     virtual void EnableAnalogStickScrolling(bool b) = 0;                                             // slot 319 (+0x9f8) [H]
     virtual void SetMouseTracking(bool b) = 0;                                                       // slot 320 (+0xa00) [M]
     virtual void SetInScrollbarConstruction(bool bInConstruction) = 0;                               // slot 321 (+0xa08) [H] sets a global bool (static state); frozen header modelled it as IUIPanelEngine::SetSuppressPanelCreateEvents
-    virtual IUIScrollBar* GetHorizontalScrollBar() = 0;                                              // slot 322 (+0xa10) [M] +0x218
-    virtual IUIScrollBar* GetVerticalScrollBar() = 0;                                                // slot 323 (+0xa18) [M] +0x220
+    virtual IUIScrollBar* GetVerticalScrollBar() = 0;                                              // slot 322 (+0xa10) [M] +0x218; client.dll:0xaf85c0 is the handler of "ScrollDown"
+    virtual IUIScrollBar* GetHorizontalScrollBar() = 0;                                                // slot 323 (+0xa18) [M] +0x220; client.dll:0xaf8620 is the handler of "ScrollPanelLeft"
     virtual const CUtlVector<IUIEvent*>* GetPanelEvents(CPanoramaSymbol symEvent) = 0;               // slot 324 (+0xa20) [L]
     virtual bool HasBeenLayedOut() = 0;                                                              // slot 325 (+0xa28) [H]
     virtual void OnStyleTransitionsCleanup() = 0;                                                    // slot 326 (+0xa30) [L]

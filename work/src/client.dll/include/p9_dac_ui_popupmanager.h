@@ -26,11 +26,11 @@ public:
     virtual ~CDAC_UI_PopupManager();
 
     bool OnShowHeroPopup(int nHeroID); // src: client.dll:0x1c3690
-    bool OnShowHeropediaSynergyPopup(); // src: client.dll:0x1c3710 (event DACShowHeropediaSynergyPopup carries 1 argument(s), not declared here)
-    bool OnShowPrestigeItemPopup(); // src: client.dll:0x1c3a20 (event DACShowPrestigeItemPopup carries 2 argument(s), not declared here)
+    bool OnShowHeropediaSynergyPopup(int nSynergyID); // src: client.dll:0x1c3710
+    bool OnShowPrestigeItemPopup(int nItemID, int nRankOrSlot); // src: client.dll:0x1c3a20
     bool OnShowItemPopup(); // src: client.dll:0x1c3ca0 (event DACShowItemPopup carries 1 argument(s), not declared here)
     bool OnShowSynergyPopup(); // src: client.dll:0x1c3cb0 (event DACShowSynergyPopup carries 2 argument(s), not declared here)
-    bool OnShowUnderlordAbilityPopup(); // src: client.dll:0x1c3f90 (event DACShowUnderlordAbilityPopup carries 2 argument(s), not declared here)
+    bool OnShowUnderlordAbilityPopup(const char* pszAbility, PlayerSlot_t nPlayerSlot); // src: client.dll:0x1c3f90
     bool OnShowSeason0IntroPopup(); // src: client.dll:0x1c4220
     bool OnShowJullIntroPopup(); // src: client.dll:0x1c4380
     bool OnShowTutorialIntroPopup(); // src: client.dll:0x1c4520

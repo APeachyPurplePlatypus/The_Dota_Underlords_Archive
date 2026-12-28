@@ -261,6 +261,8 @@ public:
     // slot 79 (the class's own virtual), client.dll:0x21bea0: reads "keyword1".."keyword4" from a parsed
     // property list and fills the icons. guess: name and return type.
     virtual bool SetKeywordsFromProperties(const CUtlVector<panorama::ParsedPanelProperty_t>& vecProperties);
+    // src: client.dll:0x21bca0, called with DACUnitDef::m_vecKeywords (0x1bbb26, 0x9ee32). guess: name
+    void SetKeywords(const CUtlVectorFixed<int32_t, 4>& vecKeywords, PlayerSlot_t playerSlot);
 
     CDAC_UI_Synergy_Icon_NoBars* m_pIcons[4]; // +0x20 children "Icon%d" (walked as an array of four in 0x21bea0)
 };

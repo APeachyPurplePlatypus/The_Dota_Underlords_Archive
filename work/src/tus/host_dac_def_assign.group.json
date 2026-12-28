@@ -31,6 +31,69 @@
    "size": 2442,
    "cat": "game",
    "sym": "??4DACUnitDef@@QEAAAEAU0@AEBU0@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1b3920",
+   "size": 1762,
+   "cat": "game",
+   "sym": "?LoadDACDef@@YA_NPEAUDAC_AbilityData_t@@PEAUKeyValues3@@PEAVCInitializeUtils@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1b6fa0",
+   "size": 2379,
+   "cat": "game",
+   "sym": "?LoadDACDef@@YA_NPEAUDAC_ModifierData_t@@PEAUKeyValues3@@PEAVCInitializeUtils@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1b9a10",
+   "size": 1748,
+   "cat": "game",
+   "sym": "?LoadDACDef@@YA_NPEAUDAC_BotData_t@@PEAUKeyValues3@@PEAVCInitializeUtils@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1ba0f0",
+   "size": 894,
+   "cat": "game",
+   "sym": "?LoadDACDef@@YA_NPEAUDAC_BotDifficulty_t@@PEAUKeyValues3@@PEAVCInitializeUtils@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1bafe0",
+   "size": 223,
+   "cat": "game",
+   "sym": "?SetCountNonDestructively@?$CUtlVector@HV?$CUtlMemory@HH@@@@QEAAXH@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1bc5c0",
+   "size": 295,
+   "cat": "game",
+   "sym": "??4?$CUtlVector@PEBDV?$CUtlMemory@PEBDH@@@@QEAAAEAV0@AEBV0@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e3600",
+   "size": 320,
+   "cat": "game",
+   "sym": "?InsertMultipleBefore@?$CUtlVector@UHypeBarColor_t@DACUnitDef@@V?$CUtlMemory@UHypeBarColor_t@DACUnitDef@@H@@@@QEAAHHH@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1d9710",
+   "size": 961,
+   "cat": "game",
+   "sym": "??4DAC_AbilityData_t@@QEAAAEAU0@AEBU0@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1d9ae0",
+   "size": 899,
+   "cat": "game",
+   "sym": "??4DACItemDef@@QEAAAEAU0@AEBU0@@Z"
   }
  ]
 }

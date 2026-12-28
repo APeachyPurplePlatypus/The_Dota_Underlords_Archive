@@ -1,0 +1,23 @@
+{
+ "src": "work/src/server.dll/0x823bb0_CEnvPlayerSurfaceTrigger.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x823a90",
+   "size": 280,
+   "cat": "game",
+   "sym": "?Spawn@CEnvPlayerSurfaceTrigger@@UEAAXPEBVCEntityKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x823bb0",
+   "size": 117,
+   "cat": "game",
+   "sym": "?OnRestore@CEnvPlayerSurfaceTrigger@@UEAAXXZ"
+  }
+ ],
+ "note": "CEnvPlayerSurfaceTrigger::Spawn and OnRestore, the two callers of AddToTail (0x8269f0) of the static trigger list. Both leave out the this pointer of the list, which only a link-time build does."
+}

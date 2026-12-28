@@ -10,6 +10,7 @@
 #include <stdint.h>
 
 #include "server_trigger.h"
+#include "entity_output_vector.h"
 
 extern "C" {
 __declspec(dllimport) int V_snprintf(char* pDest, int destLen, const char* pFormat, ...);
@@ -22,13 +23,14 @@ class CTriggerImpact : public CBaseTrigger {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override;               // slot 7: server.dll:0x9812a0 (205 B)
     int32_t DrawDebugTextOverlays(uint64_t nOverlayBits, uint32_t nFlags); // server.dll:0x981800 (181 B)
+    void InputImpact(inputdata_t& inputdata);                              // server.dll:0x981370 (data description 0x980ed0)
 
-    CTriggerIOOutput m_OnTrigger;    // +0x7e0..+0x808 (CTriggerMultiple field)
+    CEntityIOOutput m_OnTrigger;     // +0x7e0..+0x808 (CTriggerMultiple field)
     float m_flMagnitude;             // +0x808
     float m_flNoise;                 // +0x80c
     float m_flViewkick;              // +0x810
     uint32_t m_nAlign814;            // +0x814
-    CTriggerIOOutput m_pOutputForce; // +0x818..+0x840
+    CEntityOutputTemplate<Vector> m_pOutputForce; // +0x818..+0x840
 };
 static_assert(offsetof(CTriggerImpact, m_flMagnitude) == 0x808, "CTriggerImpact::m_flMagnitude");
 static_assert(offsetof(CTriggerImpact, m_flNoise) == 0x80c, "CTriggerImpact::m_flNoise");

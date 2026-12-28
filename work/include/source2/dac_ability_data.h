@@ -35,10 +35,12 @@ struct DAC_AbilityData_t : public IDACGameDefinition {
     // src: server.dll:0x0c9440 and host.dll:0x1dc7b0 initialize the id, names and eight vectors.
     DAC_AbilityData_t() : m_nAbilityID(0) {}
 
+    DAC_AbilityData_t& operator=(const DAC_AbilityData_t& other); // src: host.dll:0x1d9710 (961 B)
+
     virtual ~DAC_AbilityData_t() = default; // vtable @ +0x00 (server.dll:0xd1ff80, host.dll:0x33cc58)
 
     int32_t m_nAbilityID;                       // +0x08
-    int32_t m_nFlags;                           // +0x0c
+    // +0x0c is padding: operator= (host.dll:0x1d9710) does not copy it and the loader (host.dll:0x1b3920) never writes it.
     KeyValues3* m_pKVData;                      // +0x10 guess: name, as in DACItemDef (dac_definitions.h); client.dll:0x2240b2 reads "cooldown" and "underlord_id" from it
     CUtlString m_pszAbilityName;                // +0x18 (host.dll:0x1d9710 / 0x1deb20 confirm CUtlString)
     CUtlString m_pszClassName;                  // +0x20 (host.dll:0x1d9710 / 0x1deb20 confirm CUtlString)
