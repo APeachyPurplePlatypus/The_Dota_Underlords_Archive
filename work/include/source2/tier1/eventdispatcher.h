@@ -35,10 +35,11 @@ struct CEventDispatcher_Base {
         bool bIsInListenerTelemetryScope;              // +0x41
     };
 
-    // src: server.dll:0xbf8280 (AddListener), 0xbf8590 (RemoveListener)
+    // src: server.dll:0xbf8280 (AddListener), 0xbf8590 (RemoveListener), client.dll:0xc12340 (NextListener; guess: name)
     void AddListener(const CUtlAbstractDelegate& delegate, int nDelegateParamCount, bool bDelegateReturnsVoid, ListenerList_t& listeners,
                      int nPriority, const char* pszName);
     bool RemoveListener(const CUtlAbstractDelegate& delegate, ListenerList_t& listeners);
+    EventListenerInfo_t* NextListener(DelegateIterator_Base_t* pIterator);
 
     CThreadFastMutex m_Lock;                     // +0x00
     DelegateIterator_Base_t* m_pActiveIterators; // +0x10

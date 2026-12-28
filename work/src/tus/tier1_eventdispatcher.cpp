@@ -78,3 +78,28 @@ bool CEventDispatcher_Base::RemoveListener(const CUtlAbstractDelegate& delegate,
     }
     return false;
 }
+
+// Advances a dispatch iterator past any skipped listener indices and updates its telemetry-scope flag.
+// guess: name. src: client.dll:0xc12340 (190 B, exact-refs).
+CEventDispatcher_Base::EventListenerInfo_t* CEventDispatcher_Base::NextListener(DelegateIterator_Base_t* pIterator) {
+    if (!pIterator->pListeners->IsValidIndex(pIterator->nCurrent)) {
+        pIterator->bIsInListenerTelemetryScope = false;
+        return nullptr;
+    }
+
+    EventListenerInfo_t& info = (*pIterator->pListeners)[pIterator->nCurrent];
+    do {
+        if (pIterator->bIteratingForward) {
+            ++pIterator->nCurrent;
+        } else {
+            --pIterator->nCurrent;
+        }
+    } while (pIterator->skipListeners.IsValidIndex(pIterator->skipListeners.Find(pIterator->nCurrent)));
+
+    if (info.m_pszName) {
+        pIterator->bIsInListenerTelemetryScope = true;
+    } else {
+        pIterator->bIsInListenerTelemetryScope = false;
+    }
+    return &info;
+}

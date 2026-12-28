@@ -13,6 +13,7 @@ __declspec(dllimport) double V_atof(const char* pStr);                          
 __declspec(dllimport) int64_t V_wcstoi64(const wchar_t* pStr, wchar_t** ppEnd, int nBase); // src: imp:tier0.dll!V_wcstoi64
 __declspec(dllimport) double V_wcstod(const wchar_t* pStr, wchar_t** ppEnd);               // src: imp:tier0.dll!V_wcstod
 __declspec(dllimport) int V_sscanf(const char* pBuffer, const char* pFormat, ...);         // src: imp:tier0.dll!V_sscanf
+__declspec(dllimport) int V_swscanf(const wchar_t* pBuffer, const wchar_t* pFormat, ...);  // src: imp:tier0.dll!V_swscanf
 }
 
 void* KeyValues::operator new(size_t iAllocSize) { // src: server.dll:0xbdfb60
@@ -426,6 +427,36 @@ int KeyValues::GetInt(const char* keyName, int defaultValue) { // src: server.dl
         case TYPE_NONE:
         case TYPE_INT:
         case TYPE_PTR:
+        default:
+            return dat->m_iValue;
+        };
+    }
+    return defaultValue;
+}
+
+// Get the 64-bit unsigned integer value of a keyName. Default value is returned if the keyName can't be found.
+uint64_t KeyValues::GetUint64(const char* keyName, uint64_t defaultValue) { // src: client.dll:0xbfdd10, server.dll:0xbe0e10
+    KeyValues* dat = FindKey(keyName, false);
+    if (dat) {
+        switch (dat->m_iDataType) {
+        case TYPE_STRING:
+            uint64_t iRet;
+            iRet = 0;
+            V_sscanf(dat->GetStringValue(), "%lld", &iRet);
+            return iRet;
+        case TYPE_WSTRING:
+            uint64_t iRet2;
+            iRet2 = 0;
+            V_swscanf(dat->GetWStringValue(), L"%lld", &iRet2);
+            return iRet2;
+        case TYPE_FLOAT:
+            return (int)dat->m_flValue;
+        case TYPE_PTR:
+            return (uint64_t)dat->m_pValue;
+        case TYPE_UINT64:
+            return dat->GetUint64Value();
+        case TYPE_NONE:
+        case TYPE_INT:
         default:
             return dat->m_iValue;
         };

@@ -47,6 +47,7 @@ static_assert(offsetof(CNavMeshAreaDestroy, m_pMeshListener) == 0x30, "CNavMeshA
 class CNavVolumeVector : public CNavVolume {
 public:
     void Rebuild() override; // src: server.dll:0xbb0410 (vtable slot 2 +0x10, 256 B, 5ch)
+    void PreFilter();        // src: server.dll:0xbb0510 (678 B, 4ch; caller 0xbb03c9); guess: name
 
     CUtlVector<CNavArea*>* m_pAreas;      // +0x78 (schema offset 120)
     bool m_bHasBeenPreFiltered;           // +0x80 (schema offset 128)

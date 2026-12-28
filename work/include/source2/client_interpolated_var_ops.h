@@ -31,24 +31,8 @@ class CModelState;
 // Vector bulk copy helper (client.dll:0x30ac30)
 extern void CopyInterpolatedVectors(void* pVar, const Vector* pSrc, int32_t nCount); // src: client.dll:0x30ac30
 
-// IK interpolation state (0x58 B; client.dll:0x77a550)
-struct CIKInterpolationState {
-    CIKInterpolationState();   // src: client.dll:0xc23fa0
-    ~CIKInterpolationState();  // src: client.dll:0xc241c0
-
-    float m_vPos[3];           // +0x00
-    float m_flWeight;          // +0x0c
-    float m_qRot[4];           // +0x10
-    float m_flBlendTime;       // +0x20
-    uint32_t m_nFlags;         // +0x24
-    void* m_pTarget;           // +0x28
-    float m_vPole[3];          // +0x30
-    float m_flScale;           // +0x3c
-    void* m_pChain;            // +0x40
-    void* m_pAux;              // +0x48
-    uint64_t m_nBoneMask;      // +0x50
-};
-static_assert(sizeof(CIKInterpolationState) == 0x58, "CIKInterpolationState size");
+// Canonical CIKInterpolationState definition lives in source2/client_ik_interp_state.h.
+#include "source2/client_ik_interp_state.h"
 
 // Cloth instance debug info accessed by CClothSnapshotState::GetDebugString (client.dll:0x766b00); guess: struct name
 struct CClothInstance {

@@ -58,6 +58,7 @@ static_assert(offsetof(CNavMesh, m_pNavSpace) == 0x50, "CNavMesh::m_pNavSpace");
 static_assert(offsetof(CNavMesh, m_strFilename) == 0x58, "CNavMesh::m_strFilename");
 
 typedef CNavMesh* (*NavMeshCreateFn_t)();
+extern void SetCurrentNavMesh(CNavMesh* pMesh); // src: server.dll:0xba78b0
 
 static inline void* UtlMemory_DetachMemory(CUtlMemory<uint8_t>& mem) {
     if (mem.IsExternallyAllocated())
@@ -73,6 +74,39 @@ static inline void* UtlBuffer_DetachMemory(CUtlBuffer& buf) {
     void* pMem = UtlMemory_DetachMemory(buf.m_Memory);
     buf.Clear();
     return pMem;
+}
+
+// server.dll:0xbbf350 (466 B, 3 chunks); guess: name
+CNavMesh* NavLoadNavMesh(const char* pszMapName, NavMeshCreateFn_t pfnCreate) {
+    char szNavFile[256];
+    szNavFile[0] = '\0';
+    V_snprintf(szNavFile, sizeof(szNavFile), "maps\\%s.nav", pszMapName);
+    V_FixSlashes(szNavFile, '\\');
+
+    void* pData = nullptr;
+    int nSize = 0;
+    {
+        CUtlBuffer buf(0x1000, 0x100000, CUtlBuffer::READ_ONLY);
+        if (!g_pFullFileSystem->ReadFile(szNavFile, "GAME", buf))
+            return nullptr;
+
+        nSize = buf.TellPut();
+        pData = UtlBuffer_DetachMemory(buf);
+    }
+
+    CNavMesh* pNavMesh = pfnCreate();
+    if (pNavMesh && pData) {
+        pNavMesh->m_strFilename = szNavFile;
+        SetCurrentNavMesh(pNavMesh);
+        int nError = pNavMesh->LoadFromBuffer(pszMapName, pData, nSize, false);
+        g_pMemAlloc->Free(pData);
+        if (nError != 0) {
+            delete pNavMesh;
+            return nullptr;
+        }
+    }
+
+    return pNavMesh;
 }
 
 // server.dll:0xbbf530
