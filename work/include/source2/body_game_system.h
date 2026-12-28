@@ -7,6 +7,7 @@
 
 #include "source2/entity_common.h" // CAutoGameSystem
 #include "source2/reloaded_scene_node.h"
+#include "source2/tools_resource_listener.h"
 #include "source2/tier1/utlvector.h"
 
 struct IBodyResourceManager {
@@ -17,21 +18,6 @@ struct IBodyResourceManager {
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void v20(); virtual void v21();
     virtual bool IsActive(); // slot 22 (+0xb0)
-};
-
-// src: guess - resource change records consumed by the secondary listener
-// at client.dll:0x2a9f80 and server.dll:0x3e72a0. Offset zero is unconfirmed.
-struct BodyResourceChange_t {
-    const void* m_pContext;
-    uint64_t m_nResourceId;
-    uint64_t m_nResourceType;
-    int m_nChange;
-};
-static_assert(sizeof(BodyResourceChange_t) == 0x20, "resource change stride");
-
-class IToolsResourceListener { // RTTI name
-public:
-    virtual void OnResourceChanges(const BodyResourceChange_t* changes, int count) = 0;
 };
 
 struct IBodyServiceManager {

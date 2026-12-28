@@ -12,16 +12,34 @@ class C_EnvCubemapFog;
 
 struct CCubemapFogManager {
     uint8_t m_Opaque00[0x28];    // +0x00..+0x28 // RULE-EXCEPTION: filler-member, opaque cubemap fog manager prefix before fog vector (+0x28)
-    int32_t m_nCount;            // +0x28
-    uint32_t m_nAlign2C;         // +0x2c
-    C_EnvCubemapFog** m_pFogs;   // +0x30
+    CUtlVector<C_EnvCubemapFog*> m_Fogs; // +0x28..+0x40
+
+    // src: inlined into C_EnvCubemapFog::PostDataUpdate (client.dll:0x2728c0) and UpdateOnRemove (0x2729f0); guess: names
+    void AddFogEntity(C_EnvCubemapFog* pFog) {
+        for (int i = 0; i < m_Fogs.Count(); ++i) {
+            if (m_Fogs[i] == pFog) {
+                return;
+            }
+        }
+        m_Fogs.AddToTail(pFog);
+    }
+
+    void RemoveFogEntity(C_EnvCubemapFog* pFog) {
+        for (int i = 0; i < m_Fogs.Count(); ++i) {
+            if (m_Fogs[i] == pFog) {
+                m_Fogs.FastRemove(i);
+                return;
+            }
+        }
+    }
 };
-static_assert(offsetof(CCubemapFogManager, m_nCount) == 0x28, "CCubemapFogManager::m_nCount");
-static_assert(offsetof(CCubemapFogManager, m_pFogs) == 0x30, "CCubemapFogManager::m_pFogs");
+static_assert(offsetof(CCubemapFogManager, m_Fogs) == 0x28, "CCubemapFogManager::m_Fogs");
+static_assert(sizeof(CCubemapFogManager) == 0x40, "CCubemapFogManager size");
 
 extern CCubemapFogManager* g_pCubemapFogManager; // src: client.dll:0x1161e58
 
 extern void CubemapFog_EntityInstanceSpawn(CEntityInstance* pEnt, CEntityKeyValues* pKV); // src: client.dll:0xa69540
+extern void CubemapFog_BaseEntityPostDataUpdate(C_BaseEntity* pEnt, DataUpdateType_t updateType); // src: client.dll:0x7c6d60
 extern void CubemapFog_BaseEntityUpdateOnRemove(C_BaseEntity* pEnt);                      // src: client.dll:0x7c56c0
 
 class C_EnvCubemapFog : public C_BaseEntity {
@@ -43,7 +61,8 @@ public:
     uint8_t m_nAlign501[7];        // +0x0501..+0x0508
 
     void OnSpawn(CEntityKeyValues* pKV); // src: client.dll:0x2727d0
-    void UpdateOnRemove();               // src: client.dll:0x2729f0
+    void PostDataUpdate(DataUpdateType_t updateType); // slot 8, src: client.dll:0x2728c0
+    void UpdateOnRemove() override;      // slot 10, src: client.dll:0x2729f0
 };
 static_assert(offsetof(C_EnvCubemapFog, m_flEndDistance) == 0x4d8, "C_EnvCubemapFog::m_flEndDistance");
 static_assert(offsetof(C_EnvCubemapFog, m_bActive) == 0x4f4, "C_EnvCubemapFog::m_bActive");

@@ -10,11 +10,13 @@
 #include "interfaces/ithreadpool.h"
 #include "server_entities.h"
 #include "server_nav_obstacle_block_mgr.h"
+#include "server_nav_obstacle_region.h"
 #include "tier1/utlhashtable.h"
 #include "tier1/utlrbtree.h"
 #include "tier1/utlvector.h"
 
 class CJob;
+class CNavArea; // navlib_volumes.h
 class ConVar;
 
 extern ConVar nav_obstacle_genrt;      // src: str; server.dll:0x1294c40
@@ -28,22 +30,25 @@ public:
 
     void AddObstacle(INavObstacle* pObstacle); // server.dll:0xa1c390 (336 B)
     void RemoveObstacle(INavObstacle* pObstacle) {
-        RemoveKey(m_htEdges, pObstacle->GetNavObstacleEntIndex());
-        RemoveKey(m_htPortals, pObstacle->GetNavObstacleEntIndex());
+        RemoveKey(m_htObstacles, pObstacle->GetNavObstacleEntIndex());
+        RemoveKey(m_htWaitingObstacles, pObstacle->GetNavObstacleEntIndex());
     }
     void Refresh(); // server.dll:0xa1afd0 (269 B)
     void Clear();   // server.dll:0xa1b180 (510 B)
     void ClearCells() {
-        m_vecCells.RemoveAll();
-        m_htEdges.RemoveAll();
+        m_vecCostAreas.RemoveAll();
+        m_htObstacles.RemoveAll();
     }
 
-    typedef CUtlHashtable<uint64_t, uint64_t> ObstacleTable_t;
+    void RaiseAreaCost(CNavArea* pArea, float flCost); // server.dll:0xa1c050 (431 B)
+    void RecomputeAreaCost(CNavArea* pArea);           // server.dll:0xa1c4e0; guess: name
 
-    CUtlVector<uint64_t> m_vecCells; // +0x00
-    ObstacleTable_t m_htEdges;       // +0x18
-    ObstacleTable_t m_htPortals;     // +0x38
-    int m_nUnknown58;                // +0x58
+    typedef CUtlHashtable<uint64_t, INavObstacle*> ObstacleTable_t;
+
+    CUtlVector<CNavArea*> m_vecCostAreas; // +0x00: the areas whose avoidance height is not zero
+    ObstacleTable_t m_htObstacles;        // +0x18
+    ObstacleTable_t m_htWaitingObstacles; // +0x38: taken out by Clear until the next Refresh
+    int m_nUnknown58;                     // +0x58
 
 private:
     static void RemoveKey(ObstacleTable_t& table, uint64_t nKey) { table.DoRemove(nKey, table.m_hash(nKey)); }
@@ -103,12 +108,14 @@ static_assert(sizeof(CNavObstacleGenRt) == 0x70, "CNavObstacleGenRt size");
 // Obstacles of type 4, and of type 3 without the two console variables.
 class CNavMeshRegionIndex {
 public:
+    enum { OBSTACLE_REGION = 4 }; // CNavObstructionManager::ObstacleType_t
+
     CNavMeshRegionIndex() {}
     ~CNavMeshRegionIndex(); // server.dll:0xa1ceb0 (519 B)
 
-    void AddObstacle(INavObstacle* pObstacle);                       // server.dll:0xa1da80 (380 B)
-    void RemoveObstacle(INavObstacle* pObstacle, bool bUnknown);     // server.dll:0xa1d510 (520 B)
-    void Clear();                                                    // server.dll:0xa1d0c0 (649 B)
+    void AddObstacle(INavObstacle* pObstacle);                     // server.dll:0xa1da80 (380 B)
+    void RemoveObstacle(INavObstacle* pObstacle, bool bForget);    // server.dll:0xa1d510 (520 B)
+    void Clear();                                                  // server.dll:0xa1d0c0 (649 B)
     void AddAllObstacles() {
         for (INavObstacle* pObstacle : m_vecObstacles) {
             if (pObstacle)
@@ -116,13 +123,19 @@ public:
         }
     }
 
-    CUtlVector<INavObstacle*> m_vecObstacles;        // +0x00
-    CUtlHashtable<uint64_t, uint64_t> m_htUnknown18; // +0x18
-    CUtlHashtable<uint64_t, uint64_t> m_htUnknown38; // +0x38
-    CUtlVector<uint64_t> m_vecUnknown58;             // +0x58
-    CUtlVector<uint64_t> m_vecUnknown70;             // +0x70
-    CUtlVector<uint64_t> m_vecUnknown88;             // +0x88
-    CUtlVector<uint64_t> m_vecUnknownA0;             // +0xa0
+    // One region per hull of the mesh, except for obstacles that are a region of their own.
+    static uint64_t HullRegionId(uint64_t nObstacleId, int nHull) { return nObstacleId | static_cast<int64_t>(nHull + 1) << 52; }
+    CNavObstacleRegion** FindRegion(uint64_t nRegionId);
+    void SetRegion(INavObstacle* pObstacle, uint64_t nRegionId, const NavObstacleBounds_t& bounds, int nHull, bool bEnabled); // server.dll:0xa1dc00 (610 B)
+    void DetachRegion(CNavObstacleRegion* pRegion);                // server.dll:0xa1e870 (807 B)
+
+    CUtlOrderedVector<INavObstacle*> m_vecObstacles;     // +0x00
+    CUtlHashtable<uint64_t, CNavObstacleRegion*> m_regions; // +0x18
+    CUtlHashtable<uint64_t, uint64_t> m_htUnknown38;     // +0x38
+    CUtlVector<uint64_t> m_vecUnknown58;                 // +0x58
+    CUtlVector<uint64_t> m_vecUnknown70;                 // +0x70
+    CUtlVector<uint64_t> m_vecUnknown88;                 // +0x88
+    CUtlVector<uint64_t> m_vecUnknownA0;                 // +0xa0
 };
 static_assert(sizeof(CNavMeshRegionIndex) == 0xb8, "CNavMeshRegionIndex size");
 
@@ -197,12 +210,13 @@ public:
     void AddObstacle(INavObstacle* pObstacle);    // server.dll:0xa21330 (339 B)
     void RemoveObstacle(INavObstacle* pObstacle); // server.dll:0xa21490 (379 B)
     void RebuildActiveObstacles();                // server.dll:0xa22490 (365 B)
+    void OnObstacleRemoved(uint64_t nObstacleId); // server.dll:0xa21800; guess: name
     void Reset() {
         m_links.RemoveAll();
         RebuildActiveObstacles();
     }
 
-    CUtlHashtable<uint64_t, uint64_t> m_ObstacleMap; // +0x00
+    CUtlHashtable<uint64_t, INavObstacle*> m_ObstacleMap; // +0x00
     CUtlVector<uint64_t> m_ActiveObstacles;          // +0x20
     NavObstacleLinks_t m_links;                      // +0x38
     uint64_t m_nUnknown128;                          // +0x128
@@ -234,7 +248,7 @@ struct NavObstructionLists_t {
 
 class CNavObstructionManager {
 public:
-    enum ObstacleType_t { OBSTACLE_CELLS = 1, OBSTACLE_REGISTRY = 2, OBSTACLE_SPLIT = 3, OBSTACLE_REGION = 4 };
+    enum ObstacleType_t { OBSTACLE_CELLS = 1, OBSTACLE_REGISTRY = 2, OBSTACLE_SPLIT = 3, OBSTACLE_REGION = CNavMeshRegionIndex::OBSTACLE_REGION };
 
     CNavObstructionManager();  // server.dll:0xa19f90 (1,358 B)
     ~CNavObstructionManager(); // server.dll:0xa1a4e0 (574 B)

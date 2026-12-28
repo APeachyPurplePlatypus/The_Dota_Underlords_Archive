@@ -69,6 +69,8 @@ struct RadialGradient_t;
 // src: str "panorama::CFillBrush::Purge" (client.dll:0xb3d620); type at +0x00 (0 solid, 1 linear gradient,
 //      2 radial gradient, 3 particle system), colour or gradient payload pointer at +0x08.
 struct CFillBrush {
+    void Purge(); // src: client.dll:0xb3d620
+
     uint32_t m_eType; // +0x00
     union {
         Color m_Color;                       // solid
@@ -88,6 +90,7 @@ public:
 
     class CBrushVector : public CUtlLeanVectorFixedGrowable<FillBrush_t, 1, short> {
     public:
+        void RemoveAllElements(); // src: client.dll:0xb4f2f0
         CBrushVector& operator=(const CBrushVector& other); // src: client.dll:0xb4e2b0
     };
     static_assert(sizeof(CBrushVector) == 0x20, "panorama::CFillBrushCollection::CBrushVector size");
