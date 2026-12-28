@@ -3,11 +3,14 @@ import argparse
 import json
 from pathlib import Path
 
+from proof_class import CONFIRMED, OWN_HELPER, UNBOUND, own_helper_functions, proof_class
+
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('inventory', type=Path)
 args = parser.parse_args()
 modules = {}
+own_helper = own_helper_functions(root)
 for name in ('client', 'server', 'host'):
     inventory = args.inventory / f'functions-{name}.dll.json'
     functions = sorted(json.loads(inventory.read_bytes())['functions'])
@@ -17,13 +20,16 @@ for name in ('client', 'server', 'host'):
             row = json.loads(line)
             assert row['module'] == name + '.dll' and row['rva'] not in rows
             rows[row['rva']] = row
-    hits = [addr in rows for addr, *_ in functions]
-    assert len(rows) == sum(hits)
+    assert len(rows) == sum(addr in rows for addr, *_ in functions)
+    classes = {addr: proof_class(row, own_helper) for addr, row in rows.items()}
+    hits = [classes.get(addr) == CONFIRMED for addr, *_ in functions]
     modules[name] = dict(
         functions=len(hits), matched=sum(hits),
         bytes=sum(size for _, size, *_ in functions),
-        matched_bytes=sum(size for addr, size, *_ in functions if addr in rows),
-        exact=sum(r.get('ref_tier') == 'exact-refs' for r in rows.values()),
+        matched_bytes=sum(size for addr, size, *_ in functions if classes.get(addr) == CONFIRMED),
+        exact=sum(r.get('ref_tier') == 'exact-refs' and classes[a] == CONFIRMED for a, r in rows.items()),
+        **{f'{part}{unit}': sum(size if unit else 1 for addr, size, *_ in functions if classes.get(addr) == part)
+           for part in (UNBOUND, OWN_HELPER) for unit in ('', ' bytes')},
         blocks=[]
     )
     for i in range(64):
@@ -33,7 +39,8 @@ for name in ('client', 'server', 'host'):
 total = {k: sum(m[k] for m in modules.values()) for k in modules['client'] if k != 'blocks'}
 for name, m in [*modules.items(), ('Total', total)]:
     print(name, m['matched'], m['functions'], f"{m['matched']/m['functions']:.2%}",
-          m['matched_bytes'], m['bytes'], f"{m['matched_bytes']/m['bytes']:.2%}", m['exact'])
+          m['matched_bytes'], m['bytes'], f"{m['matched_bytes']/m['bytes']:.2%}", m['exact'],
+          '| not counted:', *(f"{part} {m[part]} {m[part + ' bytes']}" for part in (UNBOUND, OWN_HELPER)))
 
 svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" width="1080" height="540" role="img" aria-labelledby="title">',
        '<title id="title">Dota Underlords function coverage by module and address</title>',
@@ -54,11 +61,13 @@ def tile(x, y, v):
 
 muted = '#b4c5d6'
 mint = '#4defba'
-for x, title, key, denom in [(30, 'FUNCTIONS MATCHED', 'matched', 'functions'),
-                              (555, 'CODE BYTES MATCHED', 'matched_bytes', 'bytes')]:
+for x, title, key, denom in [(30, 'FUNCTIONS CONFIRMED', 'matched', 'functions'),
+                              (555, 'CODE BYTES CONFIRMED', 'matched_bytes', 'bytes')]:
     label(x, 42, title, 17, muted, 700)
     label(x, 103, f'{total[key]/total[denom]:.2%}', 54, mint, 700)
     label(x, 138, f'{total[key]:,} / {total[denom]:,}', 22)
+label(30, 168, f'Not counted: {total[UNBOUND]:,} without a build recipe, {total[OWN_HELPER]:,} only with a helper file of the project',
+      16, muted)
 for index, (name, m) in enumerate(modules.items()):
     y = 200 + index * 95
     label(30, y, name + '.dll', 24, weight=700)

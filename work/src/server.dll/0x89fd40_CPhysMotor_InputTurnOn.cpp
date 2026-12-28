@@ -17,5 +17,5 @@ void CPhysMotor::InputTurnOn(const CEntityInputData&) {
     }
 
     m_lastTime = ReadCurrentTime(gpGlobals);
-    UpdateUnit(); // CBaseEntity slot 123
+    Think(); // CBaseEntity slot 123
 }

@@ -24,14 +24,14 @@ public:
     virtual void BodySlot92(); virtual void BodySlot93(); virtual void BodySlot94(); virtual void BodySlot95(); virtual void BodySlot96(); virtual void BodySlot97(); virtual void BodySlot98(); virtual void BodySlot99();
     virtual void BodySlot100(); virtual void SetAwake(bool bAwake); /* slot 101 (+0x328), 0x88db75 of client.dll; guess: name */ virtual void BodySlot102(); virtual void BodySlot103(); virtual void BodySlot104(); virtual void BodySlot105(); virtual void BodySlot106(); virtual void BodySlot107();
     virtual void BodySlot108(); virtual void BodySlot109(); virtual void BodySlot110(); virtual void BodySlot111(); virtual void BodySlot112(); virtual void BodySlot113(); virtual void BodySlot114(); virtual void BodySlot115();
-    virtual void BodySlot116(); virtual void BodySlot117(); virtual void BodySlot118(); virtual void BodySlot119(); virtual void BodySlot120(); virtual void BodySlot121(); virtual void BodySlot122(); virtual void BodySlot123();
+    virtual void BodySlot116(); virtual void BodySlot117(); virtual void BodySlot118(); virtual void BodySlot119(); virtual void BodySlot120(); virtual void BodySlot121(); virtual void BodySlot122(); virtual void* GetFrictionSnapshot(int nUnk1, int nUnk2); /* slot 123 (+0x3d8), 0x921974 passes 0 and 0 and only tests for null; guess: name, parameters */
     virtual void BodySlot124(); virtual void BodySlot125(); virtual void BodySlot126(); virtual void BodySlot127(); virtual void BodySlot128(); virtual void BodySlot129(); virtual void BodySlot130(); virtual void BodySlot131();
     virtual void BodySlot132(); virtual void BodySlot133(); virtual void BodySlot134(); virtual void BodySlot135();
     virtual uint32_t GetGameFlags();     // slot 136 (+0x440), 0x927fd0 tests the held and thrown bits; public Source SDK vphysics_interface.h
     virtual void SetGameFlags(uint32_t userFlags); /* slot 137 (+0x448), 32-bit argument: 0x8d0821 */ virtual void BodySlot138(); virtual void BodySlot139(); virtual uint32_t GetEntityHandle(); /* slot 140 (+0x460): same name as in game_physics_query.h */ virtual void BodySlot141(); virtual void BodySlot142(); virtual void BodySlot143(); virtual void BodySlot144();
     virtual void BodySlot145(); virtual void BodySlot146(); virtual void BodySlot147(); virtual void BodySlot148(); virtual void BodySlot149(); virtual void BodySlot150(); virtual void BodySlot151(); virtual void BodySlot152();
-    virtual void BodySlot153(); virtual void BodySlot154(); virtual void BodySlot155(); virtual void BodySlot156(); virtual void BodySlot157(); virtual void BodySlot158(); virtual bool IsAsleep(); /* slot 159 (+0x4f8), 0x8d0f50; public Source SDK vphysics_interface.h */ virtual void BodySlot160();
-    virtual void BodySlot161(); virtual void BodySlot162(); virtual void BodySlot163(); virtual void BodySlot164();
+    virtual void BodySlot153(); virtual void BodySlot154(); virtual void BodySlot155(); virtual void BodySlot156(); virtual void BodySlot157(); virtual bool IsStatic(); /* slot 158 (+0x4f0), 0x7d740e; public Source SDK vphysics_interface.h */ virtual bool IsAsleep(); /* slot 159 (+0x4f8), 0x8d0f50; public Source SDK vphysics_interface.h */ virtual void BodySlot160();
+    virtual void BodySlot161(); virtual void BodySlot162(); virtual bool IsMotionEnabled() const; /* slot 163 (+0x518), client.dll:0x7eeaf0; public Source SDK vphysics_interface.h */ virtual void BodySlot164();
     virtual bool IsMoveable();           // slot 165 (+0x528), 0x8d1030 enables the motion of a physics box when it is false
     virtual void BodySlot166(); virtual void BodySlot167(); virtual void BodySlot168(); virtual void BodySlot169(); virtual void BodySlot170(); virtual void BodySlot171(); virtual void BodySlot172(); virtual void BodySlot173(); virtual void BodySlot174();
     virtual void Wake();                 // slot 175 (+0x578), 0x8d083d
@@ -41,6 +41,8 @@ public:
     virtual void BodySlot191();
     virtual void LocalToWorldVector(Vector* worldVector, const Vector& localVector);   // slot 192 (+0x600)
     virtual void WorldToLocalVector(Vector* localVector, const Vector& worldVector);   // slot 193 (+0x608)
-    virtual void BodySlot194(); virtual void BodySlot195(); virtual void BodySlot196(); virtual void BodySlot197();
+    virtual void ApplyForceCenter(const Vector& vecForce);                                // slot 194 (+0x610), client.dll:0x7eeaf0
+    virtual void ApplyForceOffset(const Vector& vecForce, const Vector& vecPosition);     // slot 195 (+0x618), client.dll:0x7eeaf0, server.dll:0x8d3ad0 (CPhysImpact)
+    virtual void BodySlot196(); virtual void BodySlot197();
     virtual void CalculateVelocityOffset(const Vector& forceVector, const Vector& worldPosition, Vector* centerVelocity, Vector* centerAngularVelocity); // slot 198 (+0x630); guess: name (CalculateForceOffset has the same parameters)
 };

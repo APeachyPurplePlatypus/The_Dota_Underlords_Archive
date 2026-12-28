@@ -2,11 +2,11 @@
 //      str "SteamID" @ 0xd55d28
 // Reconstructed CDAC_UI_UserName::FireGameEvent and SetPropertyForward.
 
-#include "../../include/source2/client_ui_user_name.h"
+#include "source2/client_ui_user_name.h"
 
 void CDAC_UI_UserName::FireGameEvent(IGameEvent* pEvent) {
     if (pEvent->GetID() == m_nWatchedEventID) {
-        if (pEvent->GetUint64("SteamID", 0) == m_ulSteamID) {
+        if (pEvent->GetUint64("SteamID", 0) == m_steamID.ConvertToUint64()) {
             RefreshNameDisplay();
         }
     }

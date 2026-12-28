@@ -46,7 +46,7 @@ struct ChallengeEvent_t {
     CDACPlayerState* m_pSourcePlayer;     // +0x08 not read by these functions
     CDACUnitState* m_pUnitState;          // +0x10
     CDACUnitState* m_pSourceUnitState;    // +0x18
-    void* m_pUnk20;                       // +0x20 not read by these functions
+    const DACUnitDef* m_pUnitDef;         // +0x20 0x319f90 and 0x31a400 read its keywords when the event has no unit
     CDAC_NPC* m_pUnit;                    // +0x28
     CDAC_NPC* m_pSourceUnit;              // +0x30
     const DACItemDef* m_pItemDef;         // +0x38

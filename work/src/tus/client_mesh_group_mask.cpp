@@ -30,31 +30,9 @@ static inline void SetEntryMeshGroupMask(void* hRenderCallback, uint64_t nMeshGr
     }
 }
 
-static inline void MarkRenderCallbackChanged(void* hRenderCallback) { // guess: name
-    RenderCallbackEntry_t* pEntry = static_cast<RenderCallbackEntry_t*>(hRenderCallback);
-    if (pEntry->m_bEnabled && pEntry->m_bRegistered)
-        g_RenderCallbackManager.MarkChanged(pEntry);
-}
-
-static inline void OnMeshGroupMaskChanged(CModelState* pModelState, C_BaseEntity* pEntity) { // guess: name
-    if (g_InterpContextStack.Count() == 0 || g_InterpContextStack.Tail().m_nMode != -1)
-        EntityStateChanged(pEntity, 1);
-    if (pModelState->m_hRenderCallback) {
-        SetEntryMeshGroupMask(pModelState->m_hRenderCallback, pModelState->m_MeshGroupMask);
-        MarkRenderCallbackChanged(pModelState->m_hRenderCallback);
-    }
-}
-
-static inline void SetModelStateMeshGroupMask(CModelState* pModelState, C_BaseEntity* pEntity, uint64_t nMask) { // guess: name
-    if (pModelState->m_MeshGroupMask == nMask)
-        return;
-    OnModelStateModelChanged(pModelState);
-    if (pModelState->m_MeshGroupMask != nMask)
-        pModelState->m_MeshGroupMask = nMask;
-    OnMeshGroupMaskChanged(pModelState, pEntity);
-}
-
 // client.dll:0x600660 (310 B)
+// The change callback of CModelState (client.dll:0x7708d0) has the same steps from the test of the mask on; it also leaves the mask
+// alone when the flag at +0x232 of the model state is set, which this function does not test.
 void C_BaseModelEntity::SetMeshGroupMask(uint64_t nMask) {
     CBodyComponentPtr* pBody = GetBodyComponent(this);
     if (!pBody)
@@ -63,6 +41,21 @@ void C_BaseModelEntity::SetMeshGroupMask(uint64_t nMask) {
     if ((pSkeleton ? pSkeleton->m_modelState.m_MeshGroupMask : 0) == nMask)
         return;
     pSkeleton = static_cast<CSkeletonInstance*>(pBody->m_pSceneNode->GetSkeletonForAnim());
-    if (pSkeleton)
-        SetModelStateMeshGroupMask(&pSkeleton->m_modelState, static_cast<C_BaseEntity*>(pSkeleton->m_pOwner), nMask);
+    if (!pSkeleton)
+        return;
+    CModelState* pModelState = &pSkeleton->m_modelState;
+    C_BaseEntity* pOwner = static_cast<C_BaseEntity*>(pSkeleton->m_pOwner);
+    if (pModelState->m_MeshGroupMask == nMask)
+        return;
+    OnModelStateModelChanged(pModelState);
+    if (pModelState->m_MeshGroupMask != nMask)
+        pModelState->m_MeshGroupMask = nMask;
+    if (g_InterpContextStack.Count() == 0 || g_InterpContextStack.Tail().m_nMode != -1)
+        EntityStateChanged(pOwner, 1);
+    if (pModelState->m_hRenderCallback) {
+        SetEntryMeshGroupMask(pModelState->m_hRenderCallback, pModelState->m_MeshGroupMask);
+        RenderCallbackEntry_t* pEntry = static_cast<RenderCallbackEntry_t*>(pModelState->m_hRenderCallback);
+        if (pEntry->m_bEnabled && pEntry->m_bRegistered)
+            g_RenderCallbackManager.MarkChanged(pEntry);
+    }
 }

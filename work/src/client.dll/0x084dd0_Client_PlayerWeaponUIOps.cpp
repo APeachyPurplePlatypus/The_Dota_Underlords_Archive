@@ -15,7 +15,7 @@ void C_PointHintUiOps::OnPostDataUpdateCaption() {
 void C_PointClientUIWorldPanelOps::OnPostDataRefreshPanel() {
     BaseModelOnPostData();
     v225();
-    v226();
+    RegisterRenderCallback();
     DisableClientThink();
     v228();
 }

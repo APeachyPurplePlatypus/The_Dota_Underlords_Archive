@@ -16,6 +16,13 @@ __declspec(dllimport) double Plat_FloatTime();
 class CNavMesh;
 class CNavArea;
 
+// src: public Source SDK nav_mesh.h WalkableSeedSpot; server.dll:0x9ddb40 (sizeof 0x18)
+struct WalkableSeedSpot {
+    Vector pos;    // +0x00
+    Vector normal; // +0x0c
+};
+static_assert(sizeof(WalkableSeedSpot) == 0x18, "WalkableSeedSpot size");
+
 class CNavGenerator {
 public:
     virtual void NavGenSlot0(); virtual void NavGenSlot1(); virtual void NavGenSlot2();
@@ -33,7 +40,7 @@ public:
     bool m_bActive;             // +0x20
     uint8_t m_aAlign21[3];      // +0x21..+0x24
     int32_t m_nState;           // +0x24
-    uint64_t m_aReserved28[3];  // +0x28..+0x40
+    CUtlVector<WalkableSeedSpot> m_walkableSeeds; // +0x28 public Source SDK nav_mesh.h; server.dll:0x9ddb40
     uint64_t m_nGenMode40;      // +0x40
     uint64_t m_aReserved48[5];  // +0x48..+0x70
     void* m_pGridData;          // +0x70
@@ -44,9 +51,17 @@ public:
 };
 static_assert(offsetof(CNavGenerator, m_bActive) == 0x20, "CNavGenerator::m_bActive");
 static_assert(offsetof(CNavGenerator, m_nState) == 0x24, "CNavGenerator::m_nState");
+static_assert(offsetof(CNavGenerator, m_walkableSeeds) == 0x28, "CNavGenerator::m_walkableSeeds");
 static_assert(offsetof(CNavGenerator, m_nGenMode40) == 0x40, "CNavGenerator::m_nGenMode40");
 static_assert(offsetof(CNavGenerator, m_pGridData) == 0x70, "CNavGenerator::m_pGridData");
 static_assert(offsetof(CNavGenerator, m_flStartTime) == 0x78, "CNavGenerator::m_flStartTime");
 static_assert(offsetof(CNavGenerator, m_pWorkBuffer) == 0x98, "CNavGenerator::m_pWorkBuffer");
 
+// src: RTTI (.?AVCNavGeneratorAAQuad@@ in server.dll:0x9ddb40, 0x9ddd10)
+class CNavGeneratorAAQuad : public CNavGenerator {
+public:
+    void AddWalkableSeed(const Vector& vPos, const Vector& vNormal); // server.dll:0x9ddb40 (434 B, 5 chunks)
+};
+
+extern float GenerationStepSize; // src: server.dll:0x1136160 (25.0f; public Source SDK nav.h)
 extern float g_flNavGenProgress; // src: server.dll:0x12bde80

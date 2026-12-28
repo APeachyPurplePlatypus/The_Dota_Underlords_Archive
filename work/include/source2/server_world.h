@@ -97,5 +97,6 @@ class CWorld : public CBaseModelEntity {
 public:
     void DecalTrace(CWorldDecalTrace* pTrace, const char* pszDecalName); // server.dll:0x7963c0 (252 B)
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7, server.dll:0x796610 (279 B); public Source SDK world.cpp
+    void VPhysicsCollision(int index, struct gamevcollisionevent_t* pEvent) override; // slot 61, server.dll:0x7964c0
 };
 static_assert(sizeof(CWorld) == 0x638, "CWorld size");

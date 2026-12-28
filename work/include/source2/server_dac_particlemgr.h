@@ -122,10 +122,12 @@ public:
     // guess: meaning and defaults of the last two parameters. The callers reserve their stack slots (0x2526b0) but pass nothing, the body has constants.
     bool SetParticleControlEnt(ParticleIndex_t nIndex, int32_t nControlPoint, CBaseEntity* pEntity, int32_t nAttachType, const char* pszAttachment, Vector vecOffset,
                                bool bIncludeWearables = false, IRecipientFilter* pFilter = nullptr);
-    void SetParticleControl(int32_t nIndex, int32_t nControlPoint, const Vector& vecValue); // server.dll:0x723500 guess: name (Dota ParticleManager API; fills CUserMsg_ParticleManager.UpdateParticle control_point / position)
+    bool SetParticleControl(int32_t nIndex, int32_t nControlPoint, const Vector& vecValue); // server.dll:0x723500 guess: name (Dota ParticleManager API; fills CUserMsg_ParticleManager.UpdateParticle control_point / position)
     // server.dll:0x723fc0 fills CUserMsg_ParticleManager.UpdateParticleOrient; 0x2ca5b0 passes the three results of AngleVectors.
     // guess: name (Dota ParticleManager:SetParticleControlOrientation)
     void SetParticleControlOrientation(int32_t nIndex, int32_t nControlPoint, const Vector& vecForward, const Vector& vecRight, const Vector& vecUp);
+    // server.dll:0x725a10 fills CUserMsg_ParticleManager.UpdateParticleFowProperties; returns true. guess: name (Dota ParticleManager:SetParticleFoWProperties)
+    bool SetParticleFoWProperties(int32_t nIndex, int32_t nControlPoint, int32_t nControlPoint2, float flRadius);
     void DestroyParticle(ParticleIndex_t nIndex, bool bDestroyImmediately);  // server.dll:0x722f50 guess: name from CUserMsg_ParticleManager.DestroyParticle(destroy_immediately)
     void SetParticleShouldDraw(int32_t nIndex, bool bShouldDraw);            // server.dll:0x726770 guess: name from CUserMsg_ParticleManager.UpdateParticleShouldDraw(should_draw)
 

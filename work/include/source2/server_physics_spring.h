@@ -111,7 +111,7 @@ public:
     void InputSetRestLength(inputdata_t& inputdata);   // server.dll:0x8ced90
 
     // src: RTTI slot 133, server.dll:0x8cf450; public Source SDK NotifySystemEvent
-    void NotifySystemEvent(CBaseEntity* pEntity, notify_system_event_t eventType, const notify_system_event_params_t& params);
+    void NotifySystemEvent(CBaseEntity* pEntity, notify_system_event_t eventType, const notify_system_event_params_t& params) override;
 
     IPhysConstraintHandle* m_pSpring; // +0x440
     float m_flFrequency;           // +0x448

@@ -13,6 +13,7 @@
 
 #include "panorama_event.h"
 #include "panorama/panel2d.h"
+#include "panorama/scroll_bar.h"
 #include "panorama/iuiinputengine.h"
 #include "panorama/iuiimagemanager.h"
 #include "tier1/utlstring.h"
@@ -71,109 +72,6 @@ static_assert(offsetof(GamePadData_t, m_flAnalogX) == 0x10, "GamePadData_t::m_fl
 class ILocalizedVar {
 public:
     virtual const char* GetString() const; // slot 0 (+0x00)
-};
-
-// src: RTTI (.?AVIUIScrollBar@panorama@@)
-class IUIScrollBar {
-public:
-    virtual void v00(); virtual void v01();
-    virtual void OnScrollBarStateChanged(bool bA, bool bB); // slot 2 (+0x10)
-    virtual void v03(); virtual void v04();
-    virtual float GetRangeMin();                            // slot 5 (+0x28) client.dll:0xafb9d3
-    virtual float GetRangeMax();                            // slot 6 (+0x30)
-    virtual void v07();
-    virtual float GetWindowSize();                          // slot 8 (+0x40)
-    virtual void SetScrollPosition(float flPos, bool bImmediate); // slot 9 (+0x48)
-    virtual bool BIsInitialized();                          // slot 10 (+0x50)
-    virtual float GetScrollPos();                           // slot 11 (+0x58)
-    virtual void SetEdgeRangeSize(float flMin, float flMax); // slot 12
-};
-
-// src: RTTI (.?AVCBaseScrollBar@panorama@@: CPanel2D + IUIScrollBar at +0x20)
-class CBaseScrollBar : public CPanel2D, public IUIScrollBar {
-public:
-    CBaseScrollBar(CPanel2D* pParent, const char* pszID); // src: client.dll:0xbaad00
-    ~CBaseScrollBar();                                    // src: client.dll:0xbaaef0
-
-    void BaseSetRangeAndWindow(float flMin, float flMax, bool bFlag); // src: client.dll:0xbabbf0
-};
-static_assert(sizeof(CBaseScrollBar) == 0x28, "CBaseScrollBar size");
-
-// src: RTTI (.?AVCScrollBar@panorama@@, sizeof 0xa8)
-class CScrollBar : public CBaseScrollBar {
-public:
-    uint8_t m_OpaqueScrollHead[0x10];  // +0x28..+0x38 // RULE-EXCEPTION: filler-member, opaque CScrollBar state before m_flRangeMin (+0x38)
-    float m_flRangeMin;                // +0x38 (+0x18 from IUIScrollBar)
-    float m_flRangeMax;                // +0x3c (+0x1c from IUIScrollBar)
-    float m_flWindowSize;              // +0x40 (+0x20 from IUIScrollBar)
-    uint8_t m_OpaqueScrollPreInit[0x14]; // +0x44..+0x58 // RULE-EXCEPTION: filler-member, opaque CScrollBar state before m_bInitialized (+0x58)
-    bool m_bInitialized;               // +0x58 (+0x38 from IUIScrollBar)
-    uint8_t m_OpaqueScrollMid[0x37];   // +0x59..+0x90 // RULE-EXCEPTION: filler-member, opaque CScrollBar state before m_pThumb (+0x90)
-    CPanel2D* m_pThumb;                // +0x90
-    bool m_bDragging;                  // +0x98
-    // guess: names (client.dll:0xafbb60, 0xafc080, 0xafdf90)
-    bool m_bRelativeDrag;              // +0x99 the drag began on the thumb: the thumb keeps its distance to the mouse
-    bool m_bDragStartPending;          // +0x9a the drag begins at the next mouse move
-    float m_flMousePosition;           // +0x9c along the bar, stored by SetMousePosition
-    float m_flDragStartMouse;          // +0xa0
-    float m_flDragStartScroll;         // +0xa4
-
-    static void* operator new(size_t nSize); // src: client.dll:0x8d90d0
-
-    CScrollBar(CPanel2D* pParent, const char* pszID); // src: client.dll:0xbaad00
-
-    void UpdateScrollBar(); // src: client.dll:0xbab590
-    void UpdateDrag();      // src: client.dll:0xafdf90; guess: name
-
-    virtual bool BIsInitialized() override;
-    bool OnMouseUp(const MouseData_t& code);
-    virtual bool OnMouseButtonDown(const MouseData_t& code) override; // slot 14: client.dll:0xafbb60
-    virtual void OnMouseMove(float x, float y) override;              // slot 19: client.dll:0xafc080
-
-    // Own virtual slots 79..83 (client.dll CVerticalScrollBar vtable 0xcbdb90). guess: names
-    virtual void SyncScrollPosition();                         // slot 79 (+0x278) client.dll:0xbabda0 / 0xbabe00
-    virtual void UpdateThumb(bool bImmediate);                 // slot 80 (+0x280) client.dll:0xb863d0 / 0xb86520
-    virtual float GetBarLength();                              // slot 81 (+0x288) client.dll:0xaf8d50 / 0xaf8d60
-    virtual float GetContentLength();                          // slot 82 (+0x290) client.dll:0xaf8f20 / 0xaf8f70
-    virtual void SetMousePosition(const PanelVec3_t& vecPos);  // slot 83 (+0x298) client.dll:0xafe960 / 0xafe970
-};
-static_assert(offsetof(CScrollBar, m_flDragStartScroll) == 0xa4, "CScrollBar::m_flDragStartScroll offset");
-static_assert(offsetof(CScrollBar, m_flRangeMin) == 0x38, "CScrollBar::m_flRangeMin offset");
-static_assert(offsetof(CScrollBar, m_flWindowSize) == 0x40, "CScrollBar::m_flWindowSize offset");
-static_assert(offsetof(CScrollBar, m_bInitialized) == 0x58, "CScrollBar::m_bInitialized offset");
-static_assert(offsetof(CScrollBar, m_pThumb) == 0x90, "CScrollBar::m_pThumb offset");
-static_assert(offsetof(CScrollBar, m_bDragging) == 0x98, "CScrollBar::m_bDragging offset");
-static_assert(sizeof(CScrollBar) == 0xa8, "CScrollBar size");
-
-// src: RTTI (.?AVCEdgeScrollBar@panorama@@, sizeof 0xa8)
-class CEdgeScrollBar : public CBaseScrollBar {
-public:
-    uint8_t m_OpaqueEdgeHead[0x68];  // +0x28..+0x90 // RULE-EXCEPTION: filler-member, opaque CEdgeScrollBar state before m_bHorizontal (+0x90)
-    bool m_bHorizontal;              // +0x90 (+0x70 from IUIScrollBar)
-    uint8_t m_OpaqueEdgeTail[0x17];  // +0x91..+0xa8 // RULE-EXCEPTION: filler-member, opaque CEdgeScrollBar tail (sizeof 0xa8)
-
-    virtual ~CEdgeScrollBar();
-    float GetScrollPos() override;
-    void SetEdgeRangeSize(float flMin, float flMax) override;
-    void UpdateFromParentScroll();
-};
-static_assert(offsetof(CEdgeScrollBar, m_bHorizontal) == 0x90, "CEdgeScrollBar::m_bHorizontal offset");
-static_assert(sizeof(CEdgeScrollBar) == 0xa8, "CEdgeScrollBar size");
-
-// src: RTTI (.?AVCHorizontalScrollBar@panorama@@)
-class CHorizontalScrollBar : public CScrollBar {
-public:
-    CHorizontalScrollBar(CPanel2D* pParent, const char* pszID) : CScrollBar(pParent, pszID) {
-        m_pThumb->m_pPanel->AddClass("HorizontalScrollThumb");
-    }
-};
-
-// src: RTTI (.?AVCVerticalScrollBar@panorama@@)
-class CVerticalScrollBar : public CScrollBar {
-public:
-    CVerticalScrollBar(CPanel2D* pParent, const char* pszID) : CScrollBar(pParent, pszID) {
-        m_pThumb->m_pPanel->AddClass("VerticalScrollThumb");
-    }
 };
 
 // src: RTTI (.?AVILocalizationStringSizeResolver@panorama@@)
@@ -286,12 +184,16 @@ public:
     uint32_t m_nUnk100;              // +0x100
     float m_flShrinkLimit;           // +0x104 used with the text overflow mode 2 (client.dll:0xb0a974)
 
+#ifndef PANORAMA_GAME_INLINE_NEW // as in CPanel2D; expanded in game code: client.dll:0x206d74
     static void* operator new(size_t nSize); // src: client.dll:0x8d90d0
+#endif
 
     CLabel(CPanel2D* pParent, const char* pszID); // src: client.dll:0xb09470
 
     CLabel* Clone();
 
+    // Takes the class "ProbablyUnlocalizedText" away again. src: client.dll:0xb10b30; guess: name
+    void ClearProbablyUnlocalizedClass();
     // src: client.dll:0xb13320 (non-virtual; tail-calls client.dll:0xb13030 with a fourth argument true). guess: name; p7
     void SetTextWithType(const char* pchText, int32_t eTextType);
     void SetTextLimit(int32_t eLimitMode, int32_t nMaxLength); // src: client.dll:0xb12c50 (stores +0x9c, +0x98). guess: names
@@ -620,7 +522,9 @@ public:
     float m_flDrawnWidth;               // +0xd0 guess: name (compared and stored with the next one: client.dll:0xb08e04)
     float m_flDrawnHeight;              // +0xd4 guess: name
 
+#ifndef PANORAMA_GAME_INLINE_NEW // as in CPanel2D; expanded in game code: client.dll:0x2392e2
     static void* operator new(size_t nSize); // src: client.dll:0x8d90d0
+#endif
 
     CImagePanel(CPanel2D* pParent, const char* pszID); // src: client.dll:0xb05fc0
     virtual ~CImagePanel();                            // slot 57: client.dll:0xb06210 (complete destructor 0xb061b0)

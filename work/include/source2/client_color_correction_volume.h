@@ -13,7 +13,8 @@ public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void v15(); virtual void v16(); virtual void v17();
+    virtual uint64_t AddColorCorrection(const char* pszName, const char* pszLookup); // slot 18 (+0x90)
     virtual void RemoveColorCorrection(uint64_t hCC); // slot 19 (+0x98)
 };
 
@@ -27,16 +28,27 @@ public:
 class C_ColorCorrectionVolume;
 
 struct CColorCorrVolumeList {
-    int32_t m_Size;                           // +0x00
-    uint32_t m_nAlign04;                      // +0x04
-    C_ColorCorrectionVolume** m_pElements;    // +0x08
+    union {
+        struct {
+            int32_t m_Size;                           // +0x00
+            uint32_t m_nAlign04;                      // +0x04
+            C_ColorCorrectionVolume** m_pElements;    // +0x08
+        };
+        CUtlVector<C_ColorCorrectionVolume*> m_Volumes;
+    };
+
+    CColorCorrVolumeList() = delete;
+    ~CColorCorrVolumeList() = delete;
 };
 static_assert(offsetof(CColorCorrVolumeList, m_pElements) == 0x08, "CColorCorrVolumeList::m_pElements");
+static_assert(sizeof(CColorCorrVolumeList) == sizeof(CUtlVector<C_ColorCorrectionVolume*>), "CColorCorrVolumeList size");
 
 extern IColorCorrectionMgr* g_pColorCorrectionMgr;  // src: client.dll:0x111bc80
 extern CColorCorrVolumeList g_ColorCorrVolumes;     // src: client.dll:0x115c2b8
 extern IColorCorrGlowSystem* g_pColorCorrGlowSys;   // src: client.dll:0x10ab850
 extern void ColorCorr_BaseUpdateOnRemove(C_BaseEntity* pEnt); // src: client.dll:0x7c56c0
+extern void ColorCorr_BaseOnDataChanged(C_BaseEntity* pEnt, int32_t updateType); // src: client.dll:0x7ca2b0
+extern int V_sprintf_safe(char (&pDest)[260], const char* pFormat, ...); // src: client.dll:0x2d26a0
 
 class C_ColorCorrectionVolume : public C_BaseTrigger {
 public:
@@ -55,6 +67,7 @@ public:
     uint64_t m_CCHandle = 0;          // +0x0818
 
     void UpdateOnRemove(); // src: client.dll:0x7ef920
+    void OnDataChanged(int32_t updateType); // src: client.dll:0x7efa10
     void EnterVolume();    // src: client.dll:0x7efc80
     void ExitVolume();     // src: client.dll:0x7efce0
 };

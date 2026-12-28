@@ -10,6 +10,7 @@
 #include "client_entities.h"
 #include "gameeventmanager.h"
 #include "gamemessage_hooks.h"
+#include "tier1/splitscreenslot.h"
 #include "tier1/utlvector.h"
 
 // ---- public/shake.h (Source SDK 2013; the tilt of later branches) ----
@@ -125,7 +126,7 @@ class IRestoreEmptyFields; // crestore_empty_fields.h: public IRestore
 // src: game/client/view_effects.cpp (Source SDK 2013) and IViewEffects; slot order from the vtable client.dll:0xe9c868.
 class CViewEffects {
 public:
-    virtual void Init(int32_t nSlot);                                       // slot 0: client.dll:0x8a6fd0
+    virtual void Init(CSplitScreenSlot nSlot);                              // slot 0: client.dll:0x8a6fd0; called at 0x81af10
     virtual void Shutdown();                                                // slot 1: client.dll:0x8a72c0
     virtual void LevelInit();                                               // slot 2: client.dll:0x8a7380
     virtual void GetFadeParams(uint8_t* pR, uint8_t* pG, uint8_t* pB, uint8_t* pA, bool* pBlend); // slot 3: client.dll:0x8a8f10

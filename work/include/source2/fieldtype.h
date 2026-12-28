@@ -17,6 +17,7 @@ enum fieldtype_t : uint8_t {
     FIELD_CHARACTER = 8,
     FIELD_EHANDLE = 13,      // src: client 0x6dc680 EntityText / EntityBounds first parameter
     FIELD_VECTOR2D = 25,     // src: client 0x6dc680 Line2D / FilledRect2D parameters
+    FIELD_VECTOR4D = 27,     // src: server.dll:0xa35d0, four floats; public Source 2 SDK datamap.h
     FIELD_TYPEUNKNOWN = 29,
     FIELD_CSTRING = 30,
     FIELD_HSCRIPT = 31,

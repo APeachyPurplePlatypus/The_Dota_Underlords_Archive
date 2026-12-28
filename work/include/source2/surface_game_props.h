@@ -5,11 +5,14 @@
 
 #include <stddef.h>
 
+#include "tier1_containers.h"
+
 struct surfacegameprops_t {
     float maxSpeedFactor; // +0x00 (CheckParameters server.dll:0x8521cf, client.dll:0x8580dc)
     float jumpFactor;     // +0x04 (CheckJumpButton server.dll:0x8557fa, client.dll:0x85b4ea)
-    // RULE-EXCEPTION: filler-member, 12 bytes no recorded function reads
-    unsigned char m_Unknown08[12];
+    // RULE-EXCEPTION: filler-member, 8 bytes no recorded function reads
+    unsigned char m_Unknown08[8];
+    CUtlStringToken m_MaterialToken; // +0x10 guess: name; CBaseEntity::VPhysicsCollision compares it with one token (server.dll:0x7d733b)
     char material; // +0x14 (CategorizeGroundSurface server.dll:0x851dc0, client.dll:0x857cd0)
 };
 static_assert(sizeof(surfacegameprops_t) == 0x18, "surfacegameprops_t size");
@@ -22,7 +25,11 @@ struct surfacedata_t {
     // RULE-EXCEPTION: filler-member, 20 bytes no recorded function reads
     unsigned char m_Unknown14[0x14];
     float m_flFriction;    // +0x28 (CategorizeGroundSurface copies it to m_surfaceFriction; public SDK physics.friction)
+    // RULE-EXCEPTION: filler-member, 108 bytes no recorded function reads
+    unsigned char m_Unknown2c[0x6c];
+    float m_flWorldImpactVolume; // +0x98 guess: name; CWorld::VPhysicsCollision scales the impact sound with it (server.dll:0x796525)
 };
+static_assert(offsetof(surfacedata_t, m_flWorldImpactVolume) == 0x98, "surfacedata_t::m_flWorldImpactVolume");
 static_assert(offsetof(surfacedata_t, m_nGamePropsIndex) == 0x10, "surfacedata_t::m_nGamePropsIndex");
 
 // guess: class name. The object that owns the table of game properties.

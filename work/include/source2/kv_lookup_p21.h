@@ -31,11 +31,8 @@ public:
     CKeyValuesLookupOps* FindKeyBySymbolCreate(int nKeySymbol);                               // src: server.dll:0xbdfd10
     CKeyValuesLookupOps* FindKeyInternal(const char* pszKeyName, int* pOutSym, bool bCreate); // src: server.dll:0xbe0480
     void SetStringValue(const char* pszValue);                                                // src: server.dll:0xbe19e0
-    bool LoadFromBufferEx(const char* pszResource, const char* pszBuf, const char* pszPathID,
-                          int nBufLen, bool bFlagA, bool bFlagB);                             // src: server.dll:0xbe6b40
 
     void SetIntBySymbol(int nKeySymbol, int nValue);                                          // src: server.dll:0xbdfc60 / client.dll:0xbfc930 (173 B x2)
-    bool ForwardLoadFromBuffer(const char* pszPathID, int nBufLen, bool bFlagB, bool bFlagA); // src: server.dll:0xbe7990 / client.dll:0xc04a40 (41 B x2)
 
     static CKeyValuesLookupOps* FindKeySafe(CKeyValuesLookupOps* pSelf, const char* pszKeyName, bool bCreate); // src: server.dll:0xbe03b0 / client.dll:0xbfd230 (53 B x2)
     static int GetDataTypeSafe(CKeyValuesLookupOps* pSelf, const char* pszKeyName);                            // src: server.dll:0xbe0830 / client.dll:0xbfd6b0 (59 B x2)

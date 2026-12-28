@@ -36,21 +36,45 @@ static_assert(offsetof(CEconStyleInfo, m_pszPlayerDisplayModel) == 0x20, "CEconS
 
 class CDACItemDefinition : public CEconItemDefinition {
 public:
+    virtual ~CDACItemDefinition() override; // src: client.dll:0x6a77a0
     const CEconItemVisuals* GetVisuals() const { return m_pVisuals; }
     int GetNumStyles() const { return GetVisuals()->GetNumStyles(); }
     const CEconStyleInfo* GetStyleInfo(style_index_t unStyle) const { return GetVisuals()->GetStyleInfo(unStyle); }
     int GetSkin() const { return m_pVisuals->m_iSkin; }
     int GetDefaultLoadoutSlot() const { return m_iDefaultLoadoutSlot; }
 
-    uint8_t m_Opaque1a0[0x34];     // +0x1a0..+0x1d4 // RULE-EXCEPTION: filler-member, opaque item definition fields before m_bIsTalent
-    bool m_bIsTalent;              // +0x1d4 guess: name (client.dll:0x1d69c8, an underlord talent)
-    CUtlString m_strTalentAbility; // +0x1d8 guess: name; the ability of the talent (client.dll:0x1d69d5)
-    uint8_t m_Opaque1e0[0x20];     // +0x1e0..+0x200 // RULE-EXCEPTION: filler-member, opaque item definition fields before m_strTalentName
-    CUtlString m_strTalentName;    // +0x200 guess: name; compared with the name an ability tooltip shows (client.dll:0x22422d)
+    // Members from the keys that the loader reads (client.dll:0x6a79a0). guess: names, after the keys
+    int32_t m_nGlobalLoadoutSlot;           // +0x1a0 "global_loadout_slot"
+    CUtlVector<CUtlString> m_vecUsedByHeroes; // +0x1a8 "used_by_heroes", the names of its subkeys
+    const char* m_pszItemSlot;              // +0x1c0 "item_slot"
+    int32_t m_nMobilePriceUSCents;          // +0x1c8 "mobile_price_us_cents"
+    uint32_t m_unCreditGrantAmount;         // +0x1cc "credit_grant_amount", at most 10000
+    bool m_bParticlesIgnoreSimplifyView;    // +0x1d0 "particles_ignore_simplify_view"
+    uint16_t m_unEventID;                   // +0x1d2 "event_id"
+    bool m_bIsTalent;                       // +0x1d4 "talent_enabled"; an underlord talent (client.dll:0x1d69c8)
+    CUtlString m_strTalentAbility;          // +0x1d8 "talent_ability_enable"; the ability of the talent (client.dll:0x1d69d5)
+    CUtlString m_strTalentPrereq;           // +0x1e0 "talent_prereq"
+    const char* m_pszPanoramaClass;         // +0x1e8 "panorama_class"
+    const char* m_pszDialogVariableName;    // +0x1f0 "dialog_variable_name"
+    CUtlString m_strTalentClass;            // +0x1f8 "talent_class"
+    CUtlString m_strTalentName;             // +0x200 "talent_ability"; compared with the name an ability tooltip shows (client.dll:0x22422d)
+    CUtlString m_strSoundEvent;             // +0x208 "sound_event"
+    KeyValues* m_pTalentData;               // +0x210 "talent_data", a copy owned by the definition
+    float m_flModelScale;                   // +0x218 "model_scale"
+    int32_t m_nClicksToDestroy;             // +0x21c "clicks_to_destroy"
+    int32_t m_nMapLimit;                    // +0x220 "map_limit"
+    float m_flClickCooldown;                // +0x224 "click_cooldown"
+    CUtlVector<CUtlString> m_vecPropKeywords; // +0x228 "prop_keywords", separated by semicolons
+    uint8_t m_nUsedByUnderlord;             // +0x240 "used_by_underlord": 1 anessix, 2 jull, 3 enno, 4 hobgen
+    int32_t m_nUnderlordEquipSlot;          // +0x244 "underlord_equip_slot": 1 skin, 2 victory_dance
+    int32_t m_nRank;                        // +0x248 "rank"
+    int32_t m_nIngameItemID;                // +0x24c "ingame_item_id"
 };
 
 static_assert(offsetof(CDACItemDefinition, m_strTalentAbility) == 0x1d8, "CDACItemDefinition::m_strTalentAbility");
 static_assert(offsetof(CDACItemDefinition, m_strTalentName) == 0x200, "CDACItemDefinition::m_strTalentName");
+static_assert(offsetof(CDACItemDefinition, m_vecPropKeywords) == 0x228, "CDACItemDefinition::m_vecPropKeywords");
+static_assert(offsetof(CDACItemDefinition, m_nIngameItemID) == 0x24c, "CDACItemDefinition::m_nIngameItemID");
 
 // src: public TF2 econ_item_system.h GetItemSchema()
 inline CEconItemSchema* GetItemSchema() { return ItemSystem()->GetItemSchema(); }

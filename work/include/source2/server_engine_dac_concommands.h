@@ -18,6 +18,8 @@
 #include "source2/server_entities.h"
 #include "source2/gameeventmanager.h"
 #include "source2/tier1/utlmemory.h"
+#include "source2/tier1/utlmap.h"
+#include "source2/steamnetworkingtypes.h"
 
 extern "C" __declspec(dllimport) int V_atoi(const char* pStr);
 extern "C" int atoi(const char* pStr);
@@ -28,10 +30,21 @@ class CSaveRestoreBlockSet;
 
 namespace ServerEngineCmdDetail {
 
+// src: guess - account and connection indexes inferred from server.dll:0x2a88d0 and 0x39e820.
+struct ServerConnection;
 struct CDACServerNetStats {
+    CUtlMap<uint32_t, ServerConnection*, int, CDefLess<uint32_t>> m_byAccount;
+    CUtlVector<ServerConnection*> m_connections;
+    CUtlMap<HSteamNetConnection, ServerConnection*, int, CDefLess<HSteamNetConnection>> m_byHandle;
+    HSteamNetPollGroup m_hPollGroup;
+
+    void ProcessClientMessage(uint32_t accountID, const void* data, int size); // src: guess - server.dll:0x2ac160
+
     void PrintMessageReport();                // src: server.dll:0x2ac8c0
     void PrintNetBufferReport(int32_t nMode); // src: server.dll:0x2acc70
 };
+
+static_assert(offsetof(CDACServerNetStats, m_hPollGroup) == 0x78, "Server poll group");
 
 struct CEntityClassIterator {
     CEntityClassIterator(void* pStart, const char* pszClassname, void* pFilter, int32_t nFlags); // src: server.dll:0xb1c8f0
