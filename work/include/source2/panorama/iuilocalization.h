@@ -38,7 +38,8 @@ public:
     virtual void Unk_14() = 0;                               // slot 14 (+0x70) (placeholder; same body as slot 8)
     virtual void Unk_15() = 0;                               // slot 15 (+0x78) (placeholder; dialog-variable setter, float)
     virtual void Unk_16() = 0;                               // slot 16 (+0x80) (placeholder)
-    virtual void Unk_17() = 0;                               // slot 17 (+0x88) (placeholder)
+    // slot 17 (+0x88) client.dll:0x239e11: the panel and the name of the dialog variable whose text is to be made again. guess: name
+    virtual void OnDialogVariableChanged(const IUIPanel* pPanel, const char* pchName) = 0;
     virtual void Unk_18() = 0;                               // slot 18 (+0x90) (placeholder)
     virtual void Unk_19() = 0;                               // slot 19 (+0x98) (placeholder)
     virtual void Unk_20() = 0;                               // slot 20 (+0xa0) (placeholder)

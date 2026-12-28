@@ -1,0 +1,32 @@
+{
+ "src": "work/src/client.dll/0x1fa910_CDAC_UI_Scoreboard_PlayerPanels.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/protos/gen",
+ "protobuf_obj": "dac_gamemessages",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x1fa910",
+   "size": 323,
+   "cat": "game",
+   "sym": "?FindOrCreatePlayerPanel@CDAC_UI_Scoreboard@@QEAAPEAVCPanel2D@panorama@@PEAV23@PEBDAEBVCMsgPublicPostMatchStats_PlayerInfo@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x1f76e0",
+   "size": 757,
+   "cat": "game",
+   "sym": "?UpdateAlliances@CDAC_UI_Scoreboard@@QEAAXAEBVCMsgPublicPostMatchStats_PlayerInfo@@@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "client.dll",
+   "rva": "0x1f70d0",
+   "size": 457,
+   "sym": "?UpdatePoster@CDAC_UI_Scoreboard@@QEAAXAEBVCMsgPublicPostMatchStats_PlayerInfo@@@Z",
+   "cause": "Ours is 457 B with the same instructions; the null value and the unit of the underlord loop use each other's register (rsi, rbp). Control: without this function the link expands 0x1fa910 in its only caller and neither member matches."
+  }
+ ]
+}

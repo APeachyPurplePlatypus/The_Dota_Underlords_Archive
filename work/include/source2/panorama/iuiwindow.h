@@ -33,7 +33,8 @@ public:
     virtual void Unk_20() = 0; // slot 20
     virtual void Unk_21() = 0; // slot 21
     virtual void Unk_22() = 0; // slot 22
-    virtual void Unk_23() = 0; // slot 23
+    // guess: name and parameter names; client.dll:0x160fba takes the focus from the chat entry with (null, false, true)
+    virtual void SetKeyFocusPanel(IUIPanel* pPanel, bool bUnk1, bool bUnk2) = 0; // slot 23 (+0xb8)
     virtual void Unk_24() = 0; // slot 24
     virtual void Unk_25() = 0; // slot 25
     virtual void Unk_26() = 0; // slot 26
@@ -114,7 +115,7 @@ public:
     virtual void Unk_54() = 0; // slot 54
     virtual void Unk_55() = 0; // slot 55
     virtual void Unk_56() = 0; // slot 56
-    virtual void Unk_57() = 0; // slot 57
+    virtual bool IsVisible() = 0; // slot 57 (+0x1c8) guess: name; a new popup goes to a root panel whose window answers true (client.dll:0x1c34e0)
     virtual void Unk_58(bool bUnk) = 0; // slot 58 (+0x1d0) guess: shows or hides the window (client.dll:0x17c0ff, 0x17c29c); the parameter from its callers
     virtual uint8_t Unk_59() = 0; // slot 59 (+0x1d8): 0, 2 or another value; says how a loaded panel takes the focus (client.dll:0xaf8190)
     virtual void Unk_60() = 0; // slot 60
