@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include "gameeventmanager.h"
+#define SOURCE2_NO_GLOBAL_DELETE
 #include "client_dac_postgame.h"
 #include "client_dac_ui_underlord_scene_panel.h"
 #include "econ_item_definition_index.h"
@@ -31,6 +31,7 @@ public:
     int32_t Open();                                          // src: client.dll:0x0cbf30
     void SelectUnderlord(UnderlordID_t unUnderlordID);       // src: client.dll:0x0cd130; guess: name
     void ShowItem(item_definition_index_t unItemDefIndex);   // src: client.dll:0x0cc130; guess: name
+    bool OnEquipItem(item_definition_index_t unItemDefIndex); // src: client.dll:0x0cccf0, job "CDAC_UI_EquipControl::EquipLoadoutItem"; guess: name
     bool OnEquipLoadoutSuccess(const panorama::CPanelPtr<panorama::IUIPanel>& hPanel,
                                item_definition_index_t unItemDefIndex); // src: client.dll:0x0cd3d0 event "DACEquipLoadoutSuccess"
 

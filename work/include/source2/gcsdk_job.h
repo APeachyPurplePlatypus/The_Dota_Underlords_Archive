@@ -154,17 +154,25 @@ class CJob {
 public:
     CJob(CJobMgr* pJobMgr);
     // src: RTTI - CGCUpdateItemSchema and other client jobs share slots 0..5.
-    // src: guess - server.dll:0x1a1f30 accepts values 2 and 3.
-    virtual bool AcceptsType(int type);
-    virtual const char* GetYieldDesc();
-    virtual const char* GetWaitMsgDesc(int* pOutType, char* pBuf, int nLen);
-    virtual void v03();
-    virtual uint64_t GetYieldData();
-    virtual bool OnNetPacket(GCSDK::CJobNetPacketCheck* pPacket);
-    virtual ~CJob(); // slot 6
+    // The class of the client is client.dll:0xcb3748; the bodies here are the ones of its slots 0, 3 and 7..9.
+    virtual bool AcceptsType(int type) { // server.dll:0x1a1f30 / client.dll:0x092d70
+        if (type == 3)
+            return true;
+        return type == 2;
+    }
+    virtual const char* GetYieldDesc();                                      // server.dll:0xb41f40 / client.dll:0xa8a0b0
+    virtual const char* GetWaitMsgDesc(int* pOutType, char* pBuf, int nLen); // server.dll:0xb41eb0 / client.dll:0xa8a020
+    virtual bool v03() { return false; }                                     // client.dll:0x074440
+    virtual uint64_t GetYieldData();                                         // server.dll:0xb41fc0 / client.dll:0xa8a130
+    virtual bool OnNetPacket(GCSDK::CJobNetPacketCheck* pPacket);            // server.dll:0xb41e60 / client.dll:0xa89fd0
+    virtual ~CJob();                                                         // slot 6: client.dll:0xa89f90
+    virtual bool BYieldingRunJob(void* context) { return true; }             // slot 7: client.dll:0x074430
+    virtual bool BYieldingRunJobFromPacket(IMsgNetPacket* packet) { return true; } // slot 8
+    virtual uint32_t CHeartbeatsBeforeTimeout() { return 4; }                // slot 9: client.dll:0x293c90; gcsdk name
 
     // src: guess - server.dll:0xbe9c20 schedules this job with a delay of one.
     void ScheduleNextTick();
+    void StartDelayed(void* context); // server.dll:0xbea500 / client.dll:0xbfc110, guess: name as in tier1/cojob.h
 
     void SetJobType(const JobType_t* pJobType) {
         m_pJobType = pJobType;
@@ -222,12 +230,24 @@ public:
         , m_pGCClient(pGCClient)
         , m_nPriority(4)
     {}
-    ~CGCClientJob() override;
-    virtual bool BYieldingRunJob(void* context);
-    virtual bool BYieldingRunJobFromPacket(IMsgNetPacket* packet); // slot 8
-    virtual int GetPriority(); // server.dll:0x1a1f70
-    virtual bool BRun(void* context);
-    virtual bool BRunFromPacket(IMsgNetPacket* packet); // slot 11
+    // server.dll:0x1a1fb0 / client.dll:0x092dc0. Without a client the job only gives up its time slice.
+    bool BYieldingRunJob(void* context) override {
+        if (!m_pGCClient) {
+            ScheduleNextTick();
+            return false;
+        }
+        return BRun(context);
+    }
+    bool BYieldingRunJobFromPacket(IMsgNetPacket* packet) override { // server.dll:0x1a1f80 / client.dll:0x092d90
+        if (!m_pGCClient) {
+            ScheduleNextTick();
+            return false;
+        }
+        return BRunFromPacket(packet);
+    }
+    uint32_t CHeartbeatsBeforeTimeout() override { return m_nPriority; }  // server.dll:0x1a1f70 / client.dll:0x092d80
+    virtual bool BRun(void* context) { return false; }                    // slot 10: client.dll:0x074440
+    virtual bool BRunFromPacket(IMsgNetPacket* packet) { return false; }  // slot 11: client.dll:0x074440
 
     CGCClient* m_pGCClient; // +0x130
     int32_t m_nPriority;    // +0x138

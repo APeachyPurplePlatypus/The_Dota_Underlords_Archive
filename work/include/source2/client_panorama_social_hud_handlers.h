@@ -55,6 +55,7 @@ public:
     bool OnShowMenuButtons();        // src: client.dll:0x15d040 event "DACShowMenuButtons"
     bool OnToggleMenuButtons(); // src: client.dll:0x15d0b0 (registered by the constructor 0x14e700) // guess: name, str "MenuButtonsVisible"
     // Event handlers registered by the constructor 0x14e700 (guess: names, from the event names)
+    bool OnReturnToMainMenu(); // src: client.dll:0x1557d0, str "OnReturnToMainMenu"
     bool OnShowHudZoo(); // src: client.dll:0x15cfc0 event "DACShowHudZoo"
     bool OnHideHudZoo(); // src: client.dll:0x15cfe0 event "DACHideHudZoo"
     bool OnIntroStarted(); // src: client.dll:0x15d000 event "DACIntroStarted"
