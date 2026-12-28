@@ -74,6 +74,22 @@ public:
     bool OnSendGold(int nGold);                      // src: client.dll:0x15b110 event "DACSendGold"
 #ifdef PROTOBUF_dac_5fgamemessages_2eproto__INCLUDED
     void SendDuosMessage(EDuosMessageType eType, EDuosMessageTargetType eTargetType, int nTarget); // src: client.dll:0x161620; guess: name
+    // guess: names. src: linux552 client 0x853b40 and 0x87b2c0, both out of line there and called by the two synergy icon
+    // handlers; expanded in client.dll:0x21b7f0 and 0x21bb40.
+    bool IsDuosMessageWaitingForTarget() const {
+        switch (m_nUnk18c) {
+        case k_eDuosMessageType_IWant:
+        case k_eDuosMessageType_DoYouWant:
+        case k_eDuosMessageType_INoLongerWant:
+            return true;
+        default:
+            return false;
+        }
+    }
+    void SendDuosSynergyMessage(EUnitKeyword eKeyword) {
+        SendDuosMessage(static_cast<EDuosMessageType>(m_nUnk18c), k_eDuosMessageTargetType_Synergy, eKeyword);
+        m_nUnk18c = k_eDuosMessageType_None;
+    }
 #endif
     bool OnChatTextSubmitted(); // src: client.dll:0x160f60 event "DACChatTextSubmitted" (0x10a8d1c)
     void SendChatMessage(int nMessageID, bool bTeamOnly); // src: client.dll:0x1601c0 (makes a CMsgClientToServerChatMsg); guess: names
