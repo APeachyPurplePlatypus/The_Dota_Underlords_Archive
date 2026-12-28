@@ -57,6 +57,7 @@ class CPhysMotor : public CLogicalEntity {
 public:
     void UpdateOnRemove(); // server.dll:0x8a0490 (116 B)
     void CalculateAcceleration();
+    void InputTurnOn(const CEntityInputData& inputdata); // src: str InputTurnOn, server.dll:0x8a0151
     void InputSetTargetSpeed(const CEntityInputData& inputdata); // src: str "InputSetTargetSpeed" (datadesc, server.dll:0x8a0340)
 
     int64_t m_nameAttach;            // +0x440

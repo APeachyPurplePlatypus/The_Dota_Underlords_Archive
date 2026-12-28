@@ -22,6 +22,10 @@ public:
         m_linearSave = linear;
         m_angularSave = angular;
     }
+    void ScaleConstantForce(float scale) {
+        m_linear = m_linearSave * scale;
+        m_angular = m_angularSave * scale;
+    }
 
     int m_controlType;     // +0x08
     Vector m_linear;       // +0x0c
@@ -58,6 +62,9 @@ public:
     void ForceOn();
     void ForceOff();      // server.dll:0x89f620 (think function)
     void ActivateForce(); // server.dll:0x89f460
+    void ScaleForce(float scale);
+    void InputActivate(inputdata_t& inputdata);   // server.dll:0x89f270 (data description 0x89e910)
+    void InputForceScale(inputdata_t& inputdata); // server.dll:0x89f340 (data description 0x89e910)
 
     IPhysicsMotionController* m_pController; // +0x440
     CUtlSymbolLarge m_nameAttach = { nullptr }; // +0x448

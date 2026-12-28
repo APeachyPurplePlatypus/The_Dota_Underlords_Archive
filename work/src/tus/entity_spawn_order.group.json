@@ -1,0 +1,32 @@
+{
+ "src": "work/src/tus/entity_spawn_order.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/GL /Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /DCLIENT_DLL",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x704fd0",
+   "size": 406,
+   "sym": "?CompareSpawnOrder@@YA_NAEBUHierarchicalSpawn_t@@0@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x705170",
+   "size": 652,
+   "sym": "?ComputeSpawnHierarchyDepth_r@CGameEntitySystem@@QEAAHPEBVCEntityKeyValues@@HPEBUEntitySpawnInfo_t@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x94b880",
+   "size": 232,
+   "sym": "?GetStringID@CStringRegistry@@QEBAHPEBD@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x94b970",
+   "size": 330,
+   "sym": "?Purge@?$CUtlDict@HG@@QEAAXXZ"
+  }
+ ]
+}

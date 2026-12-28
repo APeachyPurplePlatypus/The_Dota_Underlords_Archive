@@ -20,12 +20,15 @@ class CDynamicProp : public CBreakableProp {
 public:
     static datamap_t m_DataMap; // src: server.dll:0x117ca88 (the map the recorded data description of CDynamicProp fills; named by its entity class info)
     void UpdateOnRemove() override; // server.dll:0x719650 (166 B)
+    bool CreateVPhysics() override; // slot 53, server.dll:0x71a070; public Source SDK props.cpp
     CDynamicProp(); // server.dll:0x7193b0 (schema class ops 0x438610, 0x438730, 0xa71860)
     void AnimThink(); // server.dll:0x71a6d0; public Source SDK props.cpp
     void OnPlaybackRateChanged() override; // slot 226, server.dll:0x71a5a0
     void InputSetAnimation(inputdata_t& inputdata); // server.dll:0x71b190
     void InputSetAnimationNoReset(inputdata_t& inputdata); // server.dll:0x71b300
     void InputSetAnimationTransition(inputdata_t& inputdata); // server.dll:0x71b450
+    void InputEnableCollision(inputdata_t& inputdata); // server.dll:0x7077f0
+    void InputDisableCollision(inputdata_t& inputdata); // server.dll:0x707730
     void PropSetAnim(const char* szAnim); // server.dll:0x71b050; public Source SDK props.cpp
     void PropSetSequence(HSequence hSequence); // server.dll:0x71bba0; public Source SDK props.cpp
     void FinishSetSequence(HSequence hSequence); // server.dll:0x71b8a0; public Source SDK props.cpp

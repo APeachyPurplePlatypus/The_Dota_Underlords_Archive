@@ -16,6 +16,7 @@ public:
     bool PassesTriggerFilters(CBaseEntity* pOther); // slot 224, server.dll:0x8090f0
     void RecordEnterWeight(); // server.dll:0x809180 (94 B)
     void RecordExitWeight();  // server.dll:0x8091e0 (94 B)
+    void ThinkFunc();         // server.dll:0x809240 (data description 0x808700)
     void InputEnable();       // server.dll:0x809440 (57 B)
     void InputDisable();      // server.dll:0x809480 (57 B)
 

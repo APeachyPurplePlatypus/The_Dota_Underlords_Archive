@@ -22,6 +22,16 @@ class IPhysicsJointAccess {
 public:
     virtual void AccessSlot0();
     virtual void* GetJoint(); // slot 1 (+0x08), null: the joint is gone
+    virtual void AccessSlot2(); virtual void AccessSlot3(); virtual void AccessSlot4(); virtual void AccessSlot5(); virtual void AccessSlot6();
+    // The spring of the joint, server.dll:0x9218d0. guess: linear and angular, frequency and damping ratio by the values written
+    virtual void SetLinearFrequency(float flFrequency);        // slot 7 (+0x38)
+    virtual float GetLinearFrequency();                        // slot 8 (+0x40)
+    virtual void SetLinearDampingRatio(float flDampingRatio);  // slot 9 (+0x48)
+    virtual float GetLinearDampingRatio();                     // slot 10 (+0x50)
+    virtual void AccessSlot11(); virtual void AccessSlot12();
+    virtual void SetAngularFrequency(float flFrequency);       // slot 13 (+0x68)
+    virtual void AccessSlot14();
+    virtual void SetAngularDampingRatio(float flDampingRatio); // slot 15 (+0x78)
 };
 
 // The physics module makes the object in the buffer
@@ -29,6 +39,7 @@ class CPhysicsJointAccess {
 public:
     explicit CPhysicsJointAccess(IPhysicsHierarchyJoint* pJoint); // server.dll:0xbcefd0, client.dll:0xbe52c0
     void* GetJoint() { return reinterpret_cast<IPhysicsJointAccess*>(m_Buffer)->GetJoint(); }
+    IPhysicsJointAccess* operator->() { return reinterpret_cast<IPhysicsJointAccess*>(m_Buffer); }
 
 private:
     alignas(8) uint8_t m_Buffer[16];

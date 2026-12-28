@@ -6,11 +6,26 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <string.h>
 
 #include "tier1/utlvector.h"
 #include "tier1_containers.h"
 
 const int TIME_OF_DAY_DYNAMIC_PARAMS = 16; // guess: name (extent of the four arrays)
+
+// The arrays write an element only when it changes. src: public Source SDK 2013 public/networkvar.h, the class that CNetworkArray
+// declares (operator[] and Set with memcmp); expanded in client.dll:0x27b140 and 0x27adb0. guess: name of the class, which has none there
+template <typename T, int COUNT>
+class CTimeOfDayNetworkArray {
+public:
+    const T& operator[](int i) const { return m_Value[i]; }
+    void Set(int i, const T& value) {
+        if (memcmp(&m_Value[i], &value, sizeof(T)) != 0)
+            m_Value[i] = value;
+    }
+
+    T m_Value[COUNT];
+};
 
 class CTimeOfDayDynamicKeys {
 public:
@@ -24,9 +39,20 @@ public:
         }
         return -1;
     }
+    int FindFloat(CUtlStringToken tok) const {
+        for (int i = 0; i < TIME_OF_DAY_DYNAMIC_PARAMS; i++) {
+            if (tok.m_nHashCode == m_FloatIDs[i].m_nHashCode)
+                return i;
+        }
+        return -1;
+    }
+    // Gives a parameter a name of its own; false when no parameter has the name `slot`. guess: name; expanded in client.dll:0x27adb0
+    bool RenameSlot(CUtlStringToken slot, const CUtlStringToken& name);
+    void Reset(); // src: client.dll:0x27b140; the names "float0".."float15" and "vector0".."vector15". guess: name
+    void LoadFromScript(struct HSCRIPT__* hScope, class IScriptVM* pVM); // src: client.dll:0x27adb0; str "TimeOfDaySlotNames". guess: name
 
-    CUtlStringToken m_FloatIDs[TIME_OF_DAY_DYNAMIC_PARAMS];  // +0x08
-    CUtlStringToken m_VectorIDs[TIME_OF_DAY_DYNAMIC_PARAMS]; // +0x48
+    CTimeOfDayNetworkArray<CUtlStringToken, TIME_OF_DAY_DYNAMIC_PARAMS> m_FloatIDs;  // +0x08
+    CTimeOfDayNetworkArray<CUtlStringToken, TIME_OF_DAY_DYNAMIC_PARAMS> m_VectorIDs; // +0x48
 };
 static_assert(offsetof(CTimeOfDayDynamicKeys, m_VectorIDs) == 0x48, "CTimeOfDayDynamicKeys::m_VectorIDs");
 static_assert(sizeof(CTimeOfDayDynamicKeys) == 0x88, "CTimeOfDayDynamicKeys size");
@@ -34,6 +60,8 @@ static_assert(sizeof(CTimeOfDayDynamicKeys) == 0x88, "CTimeOfDayDynamicKeys size
 class CTimeOfDayDynamicValues {
 public:
     virtual ~CTimeOfDayDynamicValues() {}
+    void Reset(); // src: client.dll:0x27b980 guess: name
+    void LoadFromScript(struct HSCRIPT__* hTable, class IScriptVM* pVM, const CTimeOfDayDynamicKeys& keys); // src: client.dll:0x27b290 guess: name
     void Interpolate(const CTimeOfDayDynamicValues& target, float fraction); // client.dll:0x27b560
 
     // Not in the schema. The element constructor (inlined at server.dll:0x3c4a40) sets them to the same default pair as

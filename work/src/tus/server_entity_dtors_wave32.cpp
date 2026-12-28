@@ -1,7 +1,6 @@
 // src: server.dll Multi-Container Destructors Wave 32 (canonical 14.29.30148):
 //      0x9edb00 CNavMeshVectorQuad::~CNavMeshVectorQuad (624 B)
 //      0xa1ceb0 CNavMeshRegionIndex::~CNavMeshRegionIndex (519 B)
-//      0x9614f0 CNavGameSystemImpl::~CNavGameSystemImpl (554 B)
 //      0x7ba4f0 CBaseCombatCharacter::~CBaseCombatCharacter (711 B)
 // Recipe: game area, 14.29.30148 valve /Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include
 
@@ -161,85 +160,7 @@ static_assert(offsetof(CNavMeshRegionIndex, m_SpatialTree) == 0x88, "m_SpatialTr
 CNavMeshRegionIndex::~CNavMeshRegionIndex() {}
 
 // ============================================================================
-// 3. server.dll:0x9614f0 (554 B) — CNavGameSystemImpl::~CNavGameSystemImpl
-// ============================================================================
-class IGameSystem {
-public:
-    virtual ~IGameSystem() {}
-};
-
-class CNavSystemHeapMap {
-public:
-    void PurgeItems(); // src: server.dll:0xa583b0
-    void RemoveAll();  // src: server.dll:0x09a860
-    ~CNavSystemHeapMap() {
-        PurgeItems();
-        RemoveAll();
-    }
-
-    uint64_t m_LessFunc;
-    CUtlMemory<uint8_t> m_Elements;
-    int32_t m_Root;
-    int32_t m_NumElements;
-    int32_t m_FirstFree;
-    int32_t m_LastAlloc;
-};
-static_assert(sizeof(CNavSystemHeapMap) == 0x28, "CNavSystemHeapMap");
-
-template <typename T>
-class CAutoDeleteHolder {
-public:
-    ~CAutoDeleteHolder() {
-        if (m_pObj) {
-            delete m_pObj;
-        }
-    }
-    T* m_pObj;
-};
-
-class CNavSystemVector20 {
-public:
-    void RemoveAll(); // src: server.dll:0x963450
-    ~CNavSystemVector20() {
-        RemoveAll();
-        m_Memory.Purge();
-    }
-
-    int32_t m_Size;
-    CUtlMemory<uint64_t> m_Memory;
-};
-static_assert(sizeof(CNavSystemVector20) == 0x18, "CNavSystemVector20");
-
-class CNavSystemSub38 {
-public:
-    ~CNavSystemSub38(); // src: server.dll:0x09a1e0
-    uint64_t m_aSubFields[7];
-};
-static_assert(sizeof(CNavSystemSub38) == 0x38, "CNavSystemSub38");
-
-class CNavGameSystemImpl {
-public:
-    IGameSystem m_BaseSystem;               // +0x00
-    uint64_t m_aSystemContext[2];           // +0x08..+0x17
-    CAutoDeleteHolder<CNavSystemHeapMap> m_pHeapMap; // +0x18
-    CNavSystemVector20 m_vecTracked;        // +0x20..+0x37
-    CNavSystemSub38 m_SubTree;              // +0x38..+0x6f
-    CUtlVector<uint64_t> m_vecQueued;       // +0x70..+0x87
-    CUtlVector<uint64_t> m_vecPending;      // +0x88..+0x9f
-    CUtlVector<uint64_t> m_vecActive;       // +0xa0..+0xb7
-
-    ~CNavGameSystemImpl();
-};
-static_assert(offsetof(CNavGameSystemImpl, m_pHeapMap) == 0x18, "m_pHeapMap");
-static_assert(offsetof(CNavGameSystemImpl, m_vecTracked) == 0x20, "m_vecTracked");
-static_assert(offsetof(CNavGameSystemImpl, m_SubTree) == 0x38, "m_SubTree");
-static_assert(offsetof(CNavGameSystemImpl, m_vecQueued) == 0x70, "m_vecQueued");
-static_assert(offsetof(CNavGameSystemImpl, m_vecActive) == 0xa0, "m_vecActive");
-
-CNavGameSystemImpl::~CNavGameSystemImpl() {}
-
-// ============================================================================
-// 4. server.dll:0x7ba4f0 (711 B) — CBaseCombatCharacter::~CBaseCombatCharacter
+// 3. server.dll:0x7ba4f0 (711 B) — CBaseCombatCharacter::~CBaseCombatCharacter
 // ============================================================================
 struct CombatEntityIdentity_t {
     uint64_t m_aIdentityHead[2];
@@ -417,6 +338,11 @@ public:
     uint64_t m_aSubFields[8];
 };
 static_assert(sizeof(CSoundOpSub10) == 0x40, "CSoundOpSub10");
+
+class IGameSystem {
+public:
+    virtual ~IGameSystem() {}
+};
 
 class CSoundOpGameSystem : public IGameSystem {
 public:

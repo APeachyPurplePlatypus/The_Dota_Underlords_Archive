@@ -92,18 +92,18 @@ void EntityKeyValues_RemoveKey(CEntityKeyValues* pKV, uint32_t nKeyHash); // src
 static const uint32_t KEY_HASH_MINS = 0xb20e433d; // "mins"
 static const uint32_t KEY_HASH_MAXS = 0x158de25f; // "maxs"
 
-static inline void RefusePointEntityKey(C_BaseEntity* pEntity, CEntityKeyValues* pKV, uint32_t nKeyHash) { // guess: name
-    if (EntityKeyValues_HasKey(pKV, nKeyHash)) {
-        const char* pszName = pEntity->m_pEntity->m_designerName;
-        Warning("Warning! Can't specify mins/maxs for point entities! (%s)\n", pszName ? pszName : "");
-        EntityKeyValues_RemoveKey(pKV, nKeyHash);
-    }
-}
-
 // client.dll:0x5c7ff0 (286 B), slot 7: the point entity spawn (0x262e50 in C_PointEntity), then the callbacks
 void C_EnvDeferredLight::SpawnFromKeyValues(CEntityKeyValues* pKV) {
-    RefusePointEntityKey(this, pKV, KEY_HASH_MINS);
-    RefusePointEntityKey(this, pKV, KEY_HASH_MAXS);
+    if (EntityKeyValues_HasKey(pKV, KEY_HASH_MINS)) {
+        const char* pszName = m_pEntity->m_designerName;
+        Warning("Warning! Can't specify mins/maxs for point entities! (%s)\n", pszName ? pszName : "");
+        EntityKeyValues_RemoveKey(pKV, KEY_HASH_MINS);
+    }
+    if (EntityKeyValues_HasKey(pKV, KEY_HASH_MAXS)) {
+        const char* pszName = m_pEntity->m_designerName;
+        Warning("Warning! Can't specify mins/maxs for point entities! (%s)\n", pszName ? pszName : "");
+        EntityKeyValues_RemoveKey(pKV, KEY_HASH_MAXS);
+    }
     C_BaseEntity::SpawnFromKeyValues(pKV);
     Spawn(pKV);
     if (IsEntityInterpolating() && m_pRenderComponent)

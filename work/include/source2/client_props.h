@@ -11,6 +11,7 @@
 #include "client_entities.h"
 #include "gameeventlistener.h"
 #include "scene_object.h"
+#include "studio_sequence.h"
 
 class IBreakableWithPropData {
 public:
@@ -115,7 +116,7 @@ public:
     CEntityIOOutputData m_OnAnimReachedEnd;         // +0x0a88
     CUtlSymbolLarge m_iszDefaultAnim;           // +0x0ab0
     CUtlSymbolLarge m_iszInitialAnim;           // +0x0ab8
-    int32_t m_hGoalSequence;                    // +0x0ac0
+    HSequence m_hGoalSequence;                  // +0x0ac0
     int32_t m_iTransitionDirection;             // +0x0ac4
     bool m_bAnimateOnServer;                    // +0x0ac8
     bool m_bRandomizeCycle;                     // +0x0ac9
@@ -125,7 +126,7 @@ public:
     float m_flNextRandAnim;                     // +0x0ad0
     float m_flMinRandAnimDuration;              // +0x0ad4
     float m_flMaxRandAnimDuration;              // +0x0ad8
-    int32_t m_hPendingSequence;                 // +0x0adc
+    HSequence m_hPendingSequence;               // +0x0adc
     bool m_bStartDisabled;                      // +0x0ae0
     bool m_bUpdateAttachedChildren;             // +0x0ae1
     bool m_bScriptedMovement;                   // +0x0ae2
@@ -148,6 +149,14 @@ public:
     void InputTurnOn(inputdata_t& inputdata);              // src: client.dll:0x6e22d0
     void InputTurnOff(inputdata_t& inputdata);             // src: client.dll:0x6e2300
     void InputSetDefaultAnimation(inputdata_t& inputdata); // src: client.dll:0x6e2130
+    void InputSetAnimation(inputdata_t& inputdata);        // src: client.dll:0x6e5510 (class data description)
+    void InputSetAnimationTransition(inputdata_t& inputdata); // src: client.dll:0x6e5660; name of the server class data description
+    // Source SDK 2013 game/server/props.cpp CDynamicProp has the same four.
+    void AnimThink();                                      // src: client.dll:0x6e4ac0
+    void PropSetAnim(const char* szAnim);                  // src: client.dll:0x6e5360
+    void PropSetSequence(HSequence hSequence);             // src: client.dll:0x6e5cc0
+    void FinishSetSequence(HSequence hSequence);           // src: client.dll:0x6e5b10
+    void ResumeHeldAnimation();                            // src: client.dll:0x6e4980 guess: name
     void InputSetGlowOverride(inputdata_t& inputdata);     // client.dll:0x6e59a0 (class data description, 0x6e3471)
     void InputSetGlowRange(inputdata_t& inputdata);        // client.dll:0x6e5a60 (0x6e349b)
     void Spawn();                                            // src: client.dll:0x603450
