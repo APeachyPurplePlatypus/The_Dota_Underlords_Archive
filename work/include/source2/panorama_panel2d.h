@@ -184,12 +184,16 @@ public:
     uint32_t m_nUnk100;              // +0x100
     float m_flShrinkLimit;           // +0x104 used with the text overflow mode 2 (client.dll:0xb0a974)
 
+#ifndef PANORAMA_GAME_INLINE_NEW // as in CPanel2D; expanded in game code: client.dll:0x206d74
     static void* operator new(size_t nSize); // src: client.dll:0x8d90d0
+#endif
 
     CLabel(CPanel2D* pParent, const char* pszID); // src: client.dll:0xb09470
 
     CLabel* Clone();
 
+    // Takes the class "ProbablyUnlocalizedText" away again. src: client.dll:0xb10b30; guess: name
+    void ClearProbablyUnlocalizedClass();
     // src: client.dll:0xb13320 (non-virtual; tail-calls client.dll:0xb13030 with a fourth argument true). guess: name; p7
     void SetTextWithType(const char* pchText, int32_t eTextType);
     void SetTextLimit(int32_t eLimitMode, int32_t nMaxLength); // src: client.dll:0xb12c50 (stores +0x9c, +0x98). guess: names
@@ -518,7 +522,9 @@ public:
     float m_flDrawnWidth;               // +0xd0 guess: name (compared and stored with the next one: client.dll:0xb08e04)
     float m_flDrawnHeight;              // +0xd4 guess: name
 
+#ifndef PANORAMA_GAME_INLINE_NEW // as in CPanel2D; expanded in game code: client.dll:0x2392e2
     static void* operator new(size_t nSize); // src: client.dll:0x8d90d0
+#endif
 
     CImagePanel(CPanel2D* pParent, const char* pszID); // src: client.dll:0xb05fc0
     virtual ~CImagePanel();                            // slot 57: client.dll:0xb06210 (complete destructor 0xb061b0)

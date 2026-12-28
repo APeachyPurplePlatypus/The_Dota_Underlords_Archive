@@ -1,7 +1,7 @@
 // src: event "DACTutorialBackToDashboard" registered by the expanded constructor (client.dll:0x1c4805); str "ingame"
 #define PANORAMA_GAME_INLINE_NEW
 #include "dac_gcmessages_client.pb.h"
-#include "source2/client_ui_popup.h"
+#include "include/client_dac_ui_popups_simple.h"
 #include "source2/panorama_event.h"
 #include "source2/client_device_info.h"
 #include "source2/client_reward_popup_queue.h"
@@ -19,14 +19,6 @@ class CDAC_UI_AchievementPanel : public panorama::CPanel2D {
 public:
     static void ClaimTutorialBanner(); // src: client.dll:0x1ba810
 };
-
-// src: RTTI .?AVCDAC_UI_Popup_GameModePicker@@ (vtable client.dll:0xd3cd10), 0x58 bytes
-class CDAC_UI_Popup_GameModePicker : public CUI_Popup {
-public:
-    virtual ~CDAC_UI_Popup_GameModePicker();
-    bool OnTutorialBackToDashboard(); // src: client.dll:0x1ba640
-};
-static_assert(sizeof(CDAC_UI_Popup_GameModePicker) == 0x58, "CDAC_UI_Popup_GameModePicker size");
 
 // client.dll:0x1ba640
 bool CDAC_UI_Popup_GameModePicker::OnTutorialBackToDashboard() {

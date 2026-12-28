@@ -90,6 +90,8 @@ inline void CDAC_DB_Page_Heropedia_Heroes::SetViewMode(int nMode, bool bOwnedOnl
 
 class CDAC_DB_Page_Heropedia_HowToPlay : public CDAC_DB_Page {
 public:
+    ~CDAC_DB_Page_Heropedia_HowToPlay() override; // src: client.dll:0xb80b0 (scalar deleting destructor)
+
     bool m_bShown; // +0x28 guess: name (false in the constructor, set by the popup's switch handler client.dll:0x1bf3f0)
 };
 static_assert(sizeof(CDAC_DB_Page_Heropedia_HowToPlay) == 0x30, "CDAC_DB_Page_Heropedia_HowToPlay size");
@@ -122,8 +124,10 @@ public:
 class CDAC_DB_Page_Heropedia_Items : public CDAC_DB_Page {
 public:
     CDAC_DB_Page_Heropedia_Items(panorama::CPanel2D* pParent, const char* pchPanelID); // src: client.dll:0xb8240
+    ~CDAC_DB_Page_Heropedia_Items() override; // src: client.dll:0xb84d0 (scalar deleting destructor)
     void Populate();                 // src: client.dll:0x0b85d0; guess: name
     bool SetOwnedOnly(bool bOwned);  // src: client.dll:0x0b8770; guess: name
+    bool OnShowItemsByTierPage();    // src: client.dll:0x0b8620; guess: name (class "TierPageSwitch")
     bool OnShowItemsByTypePage();    // src: client.dll:0x0b8670; guess: name (class "TypePageSwitch")
     bool OnShowItemsByNamePage();    // src: client.dll:0x0b86f0; guess: name (class "NamePageSwitch")
 

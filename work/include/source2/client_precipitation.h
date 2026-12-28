@@ -13,9 +13,20 @@ class ISchemaSystemTypeScope;
 class CClientAlphaPropertyConcrete : public IClientAlphaProperty {
 public:
     C_BaseEntity* m_pParent;   // +0x08
-    uint8_t m_Opaque10[3];     // +0x10..+0x13 // RULE-EXCEPTION: filler-member, opaque alpha property flags before render alpha (+0x13)
-    uint8_t m_nRenderAlpha;    // +0x13
+    uint8_t m_nRenderFX;
+    uint8_t m_nRenderMode;
+    uint8_t m_nFlags;
+    uint8_t m_nRenderAlpha;
+    uint16_t m_nEntityIndex; // src: guess - 16-bit setter at client.dll:0x8249e0
+    alignas(4) uint16_t m_nFadeMinDist; // src: SetDistanceFade at client.dll:0x824a00
+    uint16_t m_nFadeMaxDist;
+    float m_flFadeScale;
+    float m_flRenderFXStartTime;
+    float m_flRenderFXDuration;
+
+    void SetRenderFX(uint8_t nRenderFX, uint8_t nRenderMode, float flStartTime, float flDuration) override;
 };
+static_assert(offsetof(CClientAlphaPropertyConcrete, m_flRenderFXStartTime) == 0x20, "RenderFX start time");
 static_assert(offsetof(CClientAlphaPropertyConcrete, m_nRenderAlpha) == 0x13, "CClientAlphaPropertyConcrete::m_nRenderAlpha");
 
 struct CPrecipitationThinkList {

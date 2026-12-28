@@ -24,7 +24,10 @@ public:
     // guess: name. The private state of the local player, or null. The function does not use its object; other panels
     // call the same address (0x16ee39 passes its own this).
     const CMsgPrivatePlayerState* GetLocalPrivatePlayerState(); // src: client.dll:0x16ed60
+    const class CMsgPublicPlayerState* GetLocalPlayerState();   // src: client.dll:0x212a90; guess: name (does not use its object either)
 
+    bool OnBuyEXP(); // src: client.dll:0x219640 event "DACBuyEXP" (0x10a8b88)
+    bool OnTimerChanged(); // src: client.dll:0x218010 event "DACTimerChanged"
     bool OnPlayerLevelUp(); // src: client.dll:0x219810 (registered by the constructor); guess: name, str "DAC_UI.LevelUp"
     void UpdatePlayerXP();     // src: client.dll:0x2193f0; guess: name (sets the "PlayerEXPGraph" values)
     void UpdateLevelUpState(); // src: client.dll:0x2190b0; guess: name

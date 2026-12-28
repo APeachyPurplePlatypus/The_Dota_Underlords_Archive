@@ -122,6 +122,8 @@ class EntityInstanceByClassIter_t : public EntityInstanceIter_t {
 public:
     EntityInstanceByClassIter_t(const char* szClassName, IEntityFindFilter* pFilter = nullptr,
                                 EntityIterType_t eIterType = ENTITY_ITER_OVER_ACTIVE); // src: server.dll:0xb1c920
+    EntityInstanceByClassIter_t(CEntityInstance* pStart, const char* szClassName, IEntityFindFilter* pFilter = nullptr,
+                                EntityIterType_t eIterType = ENTITY_ITER_OVER_ACTIVE); // src: client.dll:0xa4aef0
     CEntityInstance* Next(); // src: server.dll:0xb2a3f0, client.dll:0xa58020
 
 private:

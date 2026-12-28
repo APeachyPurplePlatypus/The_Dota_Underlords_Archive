@@ -42,6 +42,8 @@ public:
     int OnTakeDamage(const CTakeDamageInfo& info) override;            // server.dll:0x8d1750 (495 B)
     void EnableMotion();                                                       // server.dll:0x8d0d40 (216 B)
     int32_t DrawDebugTextOverlays(uint64_t nBits, int32_t nFlags); // server.dll:0x8d0ad0 (246 B)
+    void InputWake(inputdata_t& inputdata);          // server.dll:0x8d0bd0 (170 B)
+    void InputSleep(inputdata_t& inputdata);         // server.dll:0x8d0c80 (176 B)
     void InputDisableMotion(inputdata_t& inputdata); // server.dll:0x8d0e20
     void OnPhysGunPickup(CBasePlayer* pPhysGunUser, int reason) override; // server.dll:0x8d1030 (489 B)
     void OnPhysGunDrop(CBasePlayer* pPhysGunUser, int reason) override;   // server.dll:0x8d1220 (263 B)

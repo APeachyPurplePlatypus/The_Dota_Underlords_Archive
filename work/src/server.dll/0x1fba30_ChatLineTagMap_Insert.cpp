@@ -17,9 +17,6 @@ using ChatLineNameLess_t = bool (*)(const char* const&, const char* const&);
 using ChatLineTagMap_t = CUtlMap<const char*, CUtlVector<ChatLineID_t>, int, ChatLineNameLess_t>;
 using ChatLineTagTree_t = ChatLineTagMap_t::CTree;
 
-extern template int CUtlVector<ChatLineID_t>::InsertMultipleBefore(int elem, int num);
-extern template void ChatLineTagTree_t::InsertRebalance(int elem);
-
 template int ChatLineTagTree_t::NewNode(const ChatLineTagMap_t::Node_t* pCopyFrom);
 
 template <>
