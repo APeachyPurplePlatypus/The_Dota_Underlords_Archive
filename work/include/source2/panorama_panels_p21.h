@@ -139,6 +139,8 @@ struct CNavSymbol : public CPanoramaSymbol {
 };
 static_assert(sizeof(CNavSymbol) == 2, "CNavSymbol size");
 
+class CHTML;
+
 class CHTMLSimpleNavigationWrapper : public CPanel2D {
 public:
     // Inline in the panel factory client.dll:0xb7eb40 (p2): the flag is cleared before the base-class vtable store is
@@ -150,11 +152,15 @@ public:
     }
 
     bool OnMouseWheel(void* pEvent); // src: client.dll:0xb841d0 (126 B)
+    virtual bool OnGamePadAnalog(const GamePadData_t& code) override; // slot 13: client.dll:0xb801e0
     virtual bool BSetProperty(CPanoramaSymbol symName, const char* pchValue) override; // src: client.dll:0xb7c8d0 (str "wrappedhtmlid")
 
-    IHTMLWheelTarget* m_pWrappedHTML; // +0x20
-    CNavSymbol m_symWrappedId;        // +0x28
-    bool m_bForwarding;               // +0x2a
+    union {
+        IHTMLWheelTarget* m_pWrappedHTML; // +0x20
+        CHTML* m_pHTMLPanel;              // +0x20
+    };
+    CNavSymbol m_symWrappedId;            // +0x28
+    bool m_bForwarding;                   // +0x2a
 };
 static_assert(offsetof(CHTMLSimpleNavigationWrapper, m_pWrappedHTML) == 0x20, "CHTMLSimpleNavigationWrapper::m_pWrappedHTML");
 static_assert(offsetof(CHTMLSimpleNavigationWrapper, m_symWrappedId) == 0x28, "CHTMLSimpleNavigationWrapper::m_symWrappedId");
