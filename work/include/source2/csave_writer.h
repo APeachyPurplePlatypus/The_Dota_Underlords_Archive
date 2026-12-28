@@ -19,7 +19,9 @@ public:
     void* m_pSymbolTable;           // +0x18
     void* m_pBlockHeader;           // +0x20
     void* m_pEntityTable;           // +0x28
-    void* m_pCurrentField;          // +0x30
+    bool m_bSpewEnabled;            // +0x30 (guess: name; read by CSaveRestoreShared spew server.dll:0x73a61b)
+    bool m_bClientSave;             // +0x31 (guess: name; written by ISave slot 90 server.dll:0x737cf0)
+    bool m_bNetworkedEntity;        // +0x32 (written by ISave slot 91 SetNetworkedEntity, read by slot 92 & CSave::ShouldSaveField)
     void* m_pGameSaveRestoreBlockSet; // +0x38
 
     inline void WriteData(const void* pSrc, int nBytes) {

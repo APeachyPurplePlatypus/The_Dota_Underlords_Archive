@@ -26,8 +26,8 @@ public:
     virtual ~CRefCountServiceBase() {}
     virtual bool OnFinalRelease() { return true; }
 
-    // volatile: changed through interlocked operations from several threads
-    volatile long m_iRefs; // +0x08
+    // src: public SDK tier1/refcount.h CRefCountServiceBase::m_iRefs (non-volatile int/long; volatile breaks client.dll:0xc14f70, 0xc15830)
+    long m_iRefs; // +0x08
 };
 
 template <class BASE1, class REFCOUNT_SERVICE>
@@ -78,11 +78,69 @@ public:
     OBJECT_TYPE_PTR m_pObject;
 };
 
+// src: public SDK tier1/functors.h CMemberFunctor6 / CMemberFunctor7 (expanded in client.dll:0xc14f70, 0xc15830, 0xc16db0)
+template <class OBJECT_TYPE_PTR, typename FUNCTION_TYPE, typename P1, typename P2, typename P3, typename P4, typename P5, typename P6,
+          class FUNCTOR_BASE = CFunctorBase_t, class MEM_POLICY = CFuncMemPolicyNone>
+class CMemberFunctor6 : public FUNCTOR_BASE {
+public:
+    CMemberFunctor6(OBJECT_TYPE_PTR pObject, FUNCTION_TYPE pfnProxied, P1 p1, P2 p2, P3 p3, P4 p4, P5 p5, P6 p6)
+        : m_pfnProxied(pfnProxied), m_pObject(pObject), m_p1(p1), m_p2(p2), m_p3(p3), m_p4(p4), m_p5(p5), m_p6(p6) {}
+
+    void operator()() override { (m_pObject->*m_pfnProxied)(m_p1, m_p2, m_p3, m_p4, m_p5, m_p6); }
+
+    FUNCTION_TYPE m_pfnProxied; // +0x20
+    OBJECT_TYPE_PTR m_pObject;
+    P1 m_p1;
+    P2 m_p2;
+    P3 m_p3;
+    P4 m_p4;
+    P5 m_p5;
+    P6 m_p6;
+};
+
+template <class OBJECT_TYPE_PTR, typename FUNCTION_TYPE, typename P1, typename P2, typename P3, typename P4, typename P5, typename P6, typename P7,
+          class FUNCTOR_BASE = CFunctorBase_t, class MEM_POLICY = CFuncMemPolicyNone>
+class CMemberFunctor7 : public FUNCTOR_BASE {
+public:
+    CMemberFunctor7(OBJECT_TYPE_PTR pObject, FUNCTION_TYPE pfnProxied, P1 p1, P2 p2, P3 p3, P4 p4, P5 p5, P6 p6, P7 p7)
+        : m_pfnProxied(pfnProxied), m_pObject(pObject), m_p1(p1), m_p2(p2), m_p3(p3), m_p4(p4), m_p5(p5), m_p6(p6), m_p7(p7) {}
+
+    void operator()() override { (m_pObject->*m_pfnProxied)(m_p1, m_p2, m_p3, m_p4, m_p5, m_p6, m_p7); }
+
+    FUNCTION_TYPE m_pfnProxied; // +0x20
+    OBJECT_TYPE_PTR m_pObject;
+    P1 m_p1;
+    P2 m_p2;
+    P3 m_p3;
+    P4 m_p4;
+    P5 m_p5;
+    P6 m_p6;
+    P7 m_p7;
+};
+
 // src: public SDK tier1/functors.h CreateFunctor
 template <typename OBJECT_TYPE, typename FUNCTION_CLASS, typename FUNCTION_RETTYPE>
 inline CFunctor* CreateFunctor(OBJECT_TYPE* pObject, FUNCTION_RETTYPE (FUNCTION_CLASS::*pfnProxied)()) {
     typedef FUNCTION_RETTYPE (FUNCTION_CLASS::*FuncType)();
     return new CMemberFunctor0<OBJECT_TYPE*, FuncType, CFunctorBase_t>(pObject, pfnProxied);
+}
+
+template <typename OBJECT_TYPE, typename FUNCTION_CLASS, typename FUNCTION_RETTYPE,
+          typename FA1, typename FA2, typename FA3, typename FA4, typename FA5, typename FA6,
+          typename A1, typename A2, typename A3, typename A4, typename A5, typename A6>
+inline CFunctor* CreateFunctor(OBJECT_TYPE* pObject, FUNCTION_RETTYPE (FUNCTION_CLASS::*pfnProxied)(FA1, FA2, FA3, FA4, FA5, FA6),
+                               A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) {
+    typedef FUNCTION_RETTYPE (FUNCTION_CLASS::*FuncType)(FA1, FA2, FA3, FA4, FA5, FA6);
+    return new CMemberFunctor6<OBJECT_TYPE*, FuncType, A1, A2, A3, A4, A5, A6>(pObject, pfnProxied, a1, a2, a3, a4, a5, a6);
+}
+
+template <typename OBJECT_TYPE, typename FUNCTION_CLASS, typename FUNCTION_RETTYPE,
+          typename FA1, typename FA2, typename FA3, typename FA4, typename FA5, typename FA6, typename FA7,
+          typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7>
+inline CFunctor* CreateFunctor(OBJECT_TYPE* pObject, FUNCTION_RETTYPE (FUNCTION_CLASS::*pfnProxied)(FA1, FA2, FA3, FA4, FA5, FA6, FA7),
+                               A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) {
+    typedef FUNCTION_RETTYPE (FUNCTION_CLASS::*FuncType)(FA1, FA2, FA3, FA4, FA5, FA6, FA7);
+    return new CMemberFunctor7<OBJECT_TYPE*, FuncType, A1, A2, A3, A4, A5, A6, A7>(pObject, pfnProxied, a1, a2, a3, a4, a5, a6, a7);
 }
 
 template <typename FUNCTION_RETTYPE, typename FUNCTION_ARG_TYPE_1, typename ARG_TYPE_1>
