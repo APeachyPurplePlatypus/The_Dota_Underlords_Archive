@@ -5,13 +5,7 @@
 #include <math.h>
 #include "mathlib_types.h"
 #include "mathlib/vector_inlines.h" // VectorAdd / VectorSubtract / VectorMultiply / VectorScale / VectorLerp and the rest of the Vector helpers
-
-template <class T>
-inline void V_swap(T& x, T& y) {
-    T temp = x;
-    x = y;
-    y = temp;
-}
+#include "tier1/utlmemory.h" // V_swap
 
 inline float FloatMakePositive(vec_t f) { return fabsf(f); }
 

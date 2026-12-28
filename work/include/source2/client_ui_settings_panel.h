@@ -97,6 +97,9 @@ public:
     void SetChildEnabled(panorama::CPanel2D* pChild, bool bEnabled);   // src: client.dll:0x20a7b0; guess: name
     void UpdateVideoPresetControls();                                  // src: client.dll:0x20a860; guess: name
     void UpdateAdvancedVideoControls();                                // src: client.dll:0x20ab80; guess: name
+    void UpdateVideoToggles();                                         // src: client.dll:0x2067e0; guess: name (vsync, grass, normal maps, focus behavior)
+    void UpdateLowViolence();                                          // src: client.dll:0x206960; guess: name
+    void UpdateVideoControls(panorama::CPanel2D* pContainer);          // src: client.dll:0x206f40; guess: name
     void SaveSettings();                                               // src: client.dll:0x207c10; guess: name (called at the end of every setter)
 
     panorama::CPanel2D* m_pHotkeysTabContent;          // +0x28 src: child id "HotkeysTabContent"

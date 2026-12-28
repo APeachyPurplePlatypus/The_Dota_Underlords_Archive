@@ -5,11 +5,12 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "econ_item_definition_index.h"
 #include "panorama/panel2d.h"
+#include "tier1/utlhashmap.h"
 #include "tier1/utlvector.h"
 
 namespace panorama { class CMagnifingScrollList; }
-class item_definition_index_t;
 
 struct BattlePassRewardItem_t {
     uint32_t m_nItemDefIndex; // +0x00 compared with the selected item
@@ -40,7 +41,7 @@ public:
     void SetDisplayedXp(int nXp);                         // expanded in client.dll:0xe1240 and 0xe17d0; guess: name
     void DisplayXp(int nXp);                              // expanded in client.dll:0xe1240 and 0xe17d0; guess: name
     void AnimateToXp(int nXp);                            // expanded in client.dll:0xe1240; guess: name
-    int FindGroupOfItem(uint32_t nItemDefIndex);          // src: client.dll:0x9a3d0
+    int FindGroupOfItem(item_definition_index_t nItemDefIndex); // src: client.dll:0x9a3d0
     void SetSelectedPanel(int nGroup, int nItem);         // src: client.dll:0x99d10
     void ShowSelectedItem(uint32_t nItemDefIndex, int nLevel); // src: client.dll:0x9b480, called by SetSelectedPanel; guess: name
 
@@ -51,7 +52,9 @@ public:
     panorama::CMagnifingScrollList* m_pScrollList;        // +0x28
     uint64_t m_ulUnk30;                                   // +0x30 constructor 0
     CUtlVector<BattlePassRewardGroup_t> m_vecGroups;      // +0x38
-    uint64_t m_aUnk50[33];                                // +0x50 not read yet (item lookup table of 0x9a3d0 at +0xa8..+0xec)
+    CUtlHashMap<item_definition_index_t, int> m_mapUnk50;       // +0x50 not read yet; same constructor stores as the next one
+    CUtlHashMap<item_definition_index_t, int> m_mapItemToGroup; // +0xa8 guess: name
+    CUtlHashMap<item_definition_index_t, int> m_mapUnk100;      // +0x100 not read yet
     int32_t m_nUnk158;                                    // +0x158 not read yet
     int32_t m_nSelectedGroup;                             // +0x15c
     int32_t m_nSelectedItem;                              // +0x160 index in the group
@@ -72,6 +75,7 @@ public:
     bool m_bShowProgressPanel;                            // +0x1e0 guess: name (0x972c0)
 };
 static_assert(offsetof(CDAC_DB_Control_BattlePass_RewardLine, m_vecGroups) == 0x38, "CDAC_DB_Control_BattlePass_RewardLine::m_vecGroups");
+static_assert(offsetof(CDAC_DB_Control_BattlePass_RewardLine, m_mapItemToGroup) == 0xa8, "CDAC_DB_Control_BattlePass_RewardLine::m_mapItemToGroup");
 static_assert(offsetof(CDAC_DB_Control_BattlePass_RewardLine, m_nSelectedGroup) == 0x15c, "CDAC_DB_Control_BattlePass_RewardLine::m_nSelectedGroup");
 static_assert(offsetof(CDAC_DB_Control_BattlePass_RewardLine, m_bHasItemInspector) == 0x1ad, "CDAC_DB_Control_BattlePass_RewardLine::m_bHasItemInspector");
 static_assert(offsetof(CDAC_DB_Control_BattlePass_RewardLine, m_hProgressPanel) == 0x1d8, "CDAC_DB_Control_BattlePass_RewardLine::m_hProgressPanel");

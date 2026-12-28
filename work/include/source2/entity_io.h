@@ -37,7 +37,7 @@ inline float InputValueFloat(const CVariantBase<>& value) {
     return (value.m_type == FIELD_FLOAT64) ? (float)value.m_dValue : value.m_flValue;
 }
 
-bool FUN_003c2130(const CVariantBase<>* pValue, float* pOut); // src: server.dll:0x3c2130 (variant value to float; name unknown)
+bool VariantToFloat(const CVariant* pValue, float* pflResult); // src: server.dll:0x3c2130, client.dll:0x280720 (work/src/tus/variant_to_float.cpp)
 
 // An output that carries a typed value (float instantiation only, as used here).
 template <class Type>
@@ -45,7 +45,7 @@ class CEntityOutputTemplate : public CEntityIOOutput {
 public:
     Type Get() const {
         Type retVal = Type();
-        FUN_003c2130(&m_Value, &retVal);
+        VariantToFloat(&m_Value, &retVal);
         return retVal;
     }
     void Init(Type value) { m_Value.SetFloat(value); } // src: public Source SDK entityoutput.h
@@ -60,7 +60,7 @@ template <>
 class CEntityOutputTemplate<CVariantBase<>> : public CEntityIOOutput {
 public:
     void Set(const CVariantBase<>& value, CEntityInstance* pActivator, CEntityInstance* pCaller) {
-        value.FUN_000a3130(&m_Value);
+        value.AssignTo(&m_Value);
         FireOutputInternal(pActivator, pCaller, &m_Value, 0.0f);
     }
 };

@@ -3,7 +3,7 @@
  "toolset": "14.29.30148",
  "profile": "valve",
  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
- "note": "More callers of 0x2a2d00; the first source brings its real body (neighbour, does not match), the getter 0x2a4660 (86 B leaf, identical) and 0x0f9c00, the first recorded caller in address order that passes true. Control with 0x2a2d00 only declared: 0/9 match. Forms: 0x0eaec0, 0x3048e0, 0x2fa860 and 0x176bf0 one, 0x339250 two (synergy lookup through the accessor used in 0x334dd0). 0x176bf0 was never built before; the other four are retries of parked functions with 0x2a2d00 as the named blocker.",
+ "note": "More callers of 0x2a2d00; the first source brings its real body (neighbour, does not match), the getter 0x2a4660 (86 B leaf, identical) and 0x0f9c00, the first recorded caller in address order that passes true. Control with 0x2a2d00 only declared: 0/9 match. Forms: 0x0eaec0, 0x3048e0, 0x2fa860 and 0x176bf0 one, 0x339250 two (synergy lookup through the accessor used in 0x334dd0). 0x176bf0 was never built before; the other four are retries of parked functions with 0x2a2d00 as the named blocker. The member 0x0c3650 (vector growth, called by other members, matches here) was named later and is not in the count of the control link.",
  "members": [
   {
    "module": "server.dll",
@@ -59,7 +59,7 @@
    "rva": "0x2fa860",
    "size": 477,
    "cat": "game",
-   "sym": "?FinishCharge@CDAC_Ability_SpiritBreaker_ChargeOfDarkness@@QEAAXXZ"
+   "sym": "?FinishCharge@CDAC_Ability_SpiritBreaker_ChargeOfDarkness@@UEAAXXZ"
   },
   {
    "module": "server.dll",
@@ -67,13 +67,29 @@
    "size": 664,
    "cat": "game",
    "sym": "?OnDeath@CDAC_Modifier_Broodmother_3star@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0c3650",
+   "size": 290,
+   "cat": "game",
+   "sym": "?InsertMultipleBefore@?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@QEAAHHH@Z"
   }
  ],
  "neighbours": [
   {
    "module": "server.dll",
    "rva": "0x2a2d00",
-   "cause": "Real body, not matching: the Add of the combat log expands in this link (978 B against 976 B with the message source in the link), the search loop for the handler differs."
+   "size": 976,
+   "sym": "?Server_DACModifierDestroy@@YAXPEAVCDAC_Modifier@@_NPEAVCDAC_NPC@@PEAVCDAC_Ability@@@Z",
+   "cause": "Real body, not matching: the Add of the combat log expands in the link (this link 1186 B, shipped 976 B), the search loop for the handler differs."
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2a4660",
+   "size": 86,
+   "sym": "?GetParent@CDAC_Modifier@@QEBAPEAVCDAC_NPC@@XZ",
+   "cause": "a leaf of 86 B without unwind data that reads the global entity list: the comparators need unwind data and the check by bytes allows no reference, so there is no proof and no row. Its instructions are those of the shipped function (compared without the address of the global)."
   }
  ]
 }

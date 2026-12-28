@@ -4,12 +4,12 @@
 #include "gamesystem_factory.h"
 
 // src: public Source SDK notify.h: what ReportEvent passes with an event
-enum notify_system_event_t {
+enum notify_system_event_t : int {
     NOTIFY_EVENT_TELEPORT = 0,
     NOTIFY_EVENT_DESTROY,
 };
 
-struct notify_teleport_params_t;
+struct notify_teleport_params_t; // notify_teleport_params.h
 
 struct notify_destroy_params_t {};
 
