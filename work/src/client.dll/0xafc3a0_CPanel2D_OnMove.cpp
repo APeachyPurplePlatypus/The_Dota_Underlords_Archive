@@ -1,4 +1,4 @@
-// src: RTTI (.?AVCPanel2D@panorama@@, vtable slots 61..64); str "onmoveup", "onmovedown", "onmoveleft", "onmoveright",
+// src: RTTI (.?AVCPanel2D@panoramaGetVerticalScrollBar, vtable slots 61..64); str "onmoveup", "onmovedown", "onmoveleft", "onmoveright",
 //      "focus_change_fail". The arrow keys: scroll a parent that has a scroll bar, else run the script of the layout, else
 //      move the focus. guess: the helper names.
 // Area panorama: --toolset 14.29.30148 --profile valve, /Ob3 /fp:fast.
@@ -40,13 +40,13 @@ inline void GetPadding(CPanel2D* pPanel, CPanel2D* pSizePanel, float* pflLeft, f
 
 // client.dll:0xafded0
 void CPanel2D::ScrollHorizontally(float flDelta, bool bImmediate) {
-    if (IUIScrollBar* pScrollBar = UIPanel()->GetVerticalScrollBar())
+    if (IUIScrollBar* pScrollBar = UIPanel()->GetHorizontalScrollBar())
         pScrollBar->SetScrollPosition(pScrollBar->GetScrollPos() + flDelta, bImmediate);
 }
 
 // client.dll:0xafe250. IUIPanel slot 322 is the bar of the vertical direction here, slot 323 that of the horizontal one.
 void CPanel2D::ScrollVertically(float flDelta, bool bImmediate) {
-    if (IUIScrollBar* pScrollBar = UIPanel()->GetHorizontalScrollBar())
+    if (IUIScrollBar* pScrollBar = UIPanel()->GetVerticalScrollBar())
         pScrollBar->SetScrollPosition(pScrollBar->GetScrollPos() + flDelta, bImmediate);
 }
 
@@ -63,7 +63,7 @@ bool CPanel2D::OnMoveDown(int nRepeats) {
 
     CPanel2D* pPanel = this;
     while (pPanel) {
-        IUIScrollBar* pScrollBar = pPanel->UIPanel()->GetHorizontalScrollBar();
+        IUIScrollBar* pScrollBar = pPanel->UIPanel()->GetVerticalScrollBar();
         if (pScrollBar) {
             if (flBottom > pScrollBar->GetScrollPos() + pScrollBar->GetWindowSize() && flTop <= pScrollBar->GetScrollPos() &&
                 pScrollBar->GetScrollPos() + pScrollBar->GetWindowSize() < pScrollBar->GetRangeMax()) {
@@ -124,7 +124,7 @@ bool CPanel2D::OnMoveLeft(int nRepeats) {
 
     CPanel2D* pPanel = this;
     while (pPanel) {
-        IUIScrollBar* pScrollBar = pPanel->UIPanel()->GetVerticalScrollBar();
+        IUIScrollBar* pScrollBar = pPanel->UIPanel()->GetHorizontalScrollBar();
         if (pScrollBar) {
             if (flLeft < pScrollBar->GetScrollPos() && flRight > pScrollBar->GetScrollPos() && pScrollBar->GetScrollPos() > 0.0f) {
                 pPanel->ScrollHorizontally(-k_flScrollStep, false);
@@ -187,7 +187,7 @@ bool CPanel2D::OnMoveRight(int nRepeats) {
 
     CPanel2D* pPanel = this;
     while (pPanel) {
-        IUIScrollBar* pScrollBar = pPanel->UIPanel()->GetVerticalScrollBar();
+        IUIScrollBar* pScrollBar = pPanel->UIPanel()->GetHorizontalScrollBar();
         if (pScrollBar) {
             if (flRight > pScrollBar->GetScrollPos() + pScrollBar->GetWindowSize() && flLeft <= pScrollBar->GetScrollPos() &&
                 pScrollBar->GetScrollPos() + pScrollBar->GetWindowSize() < pScrollBar->GetRangeMax()) {
@@ -251,7 +251,7 @@ bool CPanel2D::OnMoveUp(int nRepeats) {
 
     CPanel2D* pPanel = this;
     while (pPanel) {
-        IUIScrollBar* pScrollBar = pPanel->UIPanel()->GetHorizontalScrollBar();
+        IUIScrollBar* pScrollBar = pPanel->UIPanel()->GetVerticalScrollBar();
         if (pScrollBar) {
             if (flTop < pScrollBar->GetScrollPos() && flBottom > pScrollBar->GetScrollPos() && pScrollBar->GetScrollPos() > 0.0f) {
                 pPanel->ScrollVertically(-k_flScrollStep, false);

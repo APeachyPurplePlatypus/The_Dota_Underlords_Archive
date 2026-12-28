@@ -18,6 +18,6 @@ bool CDecalEmitterSystem::Init() {
 
 void CDecalEmitterSystem::Shutdown() {
     m_DecalFileNames.RemoveAll();
-    m_Decals.RemoveAll();
+    m_Decals.Purge();
     m_AllDecals.Purge();
 }

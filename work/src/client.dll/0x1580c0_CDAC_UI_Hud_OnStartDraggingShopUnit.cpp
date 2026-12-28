@@ -48,7 +48,7 @@ bool CDAC_UI_Hud_OnStartDraggingShopUnit(CDAC_UI_Hud* pHud) {
     if (dragState.m_pUnit) {
         CDAC_UI_DraggedShopUnitPanel* pPanel = reinterpret_cast<CDAC_UI_DraggedShopUnitPanel* const&>(pHud->m_Opaquec8[0]);
         pPanel->SetUnit(dragState.m_nUnitID, dragState.m_nUnitRank);
-        reinterpret_cast<uint32_t&>(pHud->m_Opaque1b8[4]) = StartClientSoundEvent("DAC_UI.Arena_HoldUnit_lp");
+        pHud->m_hDragSound.m_nGuid = StartClientSoundEvent("DAC_UI.Arena_HoldUnit_lp");
         pHud->m_pPanel->AddClass("DraggingShopUnit");
     }
     return true;

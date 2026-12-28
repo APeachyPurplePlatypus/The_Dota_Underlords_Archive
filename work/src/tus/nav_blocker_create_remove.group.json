@@ -1,0 +1,23 @@
+{
+ "src": "work/src/tus/nav_blocker_create_remove.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "note": "0xa019b0 UpdateOnRemove and 0xa01c60 CreateObstacle are in their own link, because the shipped code calls BlockNav and UnblockNav. Control: with both bodies in one link the linker expands them, UpdateOnRemove becomes 773 B (shipped 173) and CreateObstacle 664 B (shipped 367). Why the shipped link kept the calls is not known. This group only declares BlockNav (0xa01dd0) and UnblockNav (0xa01ef0). The constructor 0xa19f90 is also in this link, because its callers need its body; its row belongs to nav_obstruction_manager.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0xa019b0",
+   "size": 173,
+   "cat": "game",
+   "sym": "?UpdateOnRemove@CFuncNavBlocker@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xa01c60",
+   "size": 367,
+   "cat": "game",
+   "sym": "?CreateObstacle@CFuncNavBlocker@@QEAAXXZ"
+  }
+ ]
+}

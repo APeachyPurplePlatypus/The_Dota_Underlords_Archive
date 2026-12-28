@@ -1,9 +1,11 @@
 #pragma once
 // src: RTTI (.?AVCPrediction@@, .?AVIPrediction@@ in client.dll)
-// Canonical Source 2 CPrediction header (standalone, 0 overlap with frozen headers).
 
 #include <stddef.h>
 #include <stdint.h>
+
+#include "source2/appframework/tier_app_systems.h"
+#include "client_predictables.h"
 
 struct CPredSceneNode {
     void SetAngles(const void* pAngles); // src: client.dll:0x719710
@@ -148,18 +150,115 @@ static_assert(offsetof(CPredLocalPlayer, m_pSceneNode) == 0x288, "CPredLocalPlay
 extern CPredLocalPlayer* g_apPredPlayers[]; // src: client.dll:0x11622d8
 extern int32_t g_nPredCompIndex;            // src: client.dll:0x10a9940
 
-class IPrediction {
+// src: RTTI .?AV?$CTier4AppSystem@VIPrediction@@$0A@@@ (client.dll:0x65f8c0, 0x086930)
+template <class IInterface, int ConVarFlag = 0>
+class CTier4AppSystem : public CTier3AppSystem<IInterface, ConVarFlag> {
 public:
-    virtual ~IPrediction();
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06();
-    virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12();
-    virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
-    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    // slot 24 (+0xc0): public SDK name; called by C_BasePlayer::PhysicsSimulate client.dll:0x7df9ff
-    virtual void RunCommand(class C_BasePlayer* player, struct CommandContextCmd_t* ucmd, class IMoveHelper* moveHelper);
+    void Disconnect() override;
+    void Reconnect(CreateInterfaceFn factory, const char* pInterfaceName) override;
 };
 
-class CPrediction : public IPrediction {
+// The slots of the vtable client.dll:0xe8e738 behind those of IAppSystem; names of the public SDK iprediction.h where the body agrees.
+class IPrediction : public IAppSystem {
 public:
-    void SetLocalViewAngles(int32_t nSlot, const void* pAngles, const void* pVec);
+    virtual void Update(int nUnk1, int startframe);           // slot 11: client.dll:0x882110 ("CPrediction::Update")
+    virtual void PreEntityPacketReceived(int nLastExecuted);  // slot 12: client.dll:0x87f5d0
+    virtual void PostEntityPacketReceived();                  // slot 13: client.dll:0x87f630
+    virtual void v14();                                       // client.dll:0x87f9d0
+    virtual void PostNetworkDataReceived();                   // slot 15: client.dll:0x87fce0
+    virtual void OnReceivedUncompressedPacket();              // slot 16: client.dll:0x87f5b0
+    virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void RunCommand(class C_BasePlayer* player, struct CommandContextCmd_t* ucmd, class IMoveHelper* moveHelper); // slot 24, called at client.dll:0x7df9ff
 };
+
+// One split screen slot. src: public SDK CPrediction::Split_t (game/client/prediction.h of the 2023 branch) for the named members
+struct PredictionSplit_t {
+    int32_t m_nSplitSlot;                  // +0x00 its index, written by Init (client.dll:0x87eb60); -1 selects slot 0
+    C_BasePlayer* m_pLocalPlayer;          // +0x08 client.dll:0x88220f guess: name
+    int32_t m_nUnk10;                      // +0x10 no reader found
+    int32_t m_nServerCommandsAcknowledged; // +0x14 PostNetworkDataReceived adds to it (client.dll:0x87fd78)
+    bool m_bPreviousAckHadErrors;          // +0x18 PostNetworkDataReceived (client.dll:0x87fd7d, 0x87fdd9)
+    bool m_bFirstTimePredicted;            // +0x19 client.dll:0x881f35; asked for with m_bInPrediction at 0x5e09e1
+    PredictableList_t m_Predictables;      // +0x20 (public Source SDK g_Predictables)
+};
+static_assert(offsetof(PredictionSplit_t, m_nServerCommandsAcknowledged) == 0x14, "PredictionSplit_t::m_nServerCommandsAcknowledged");
+static_assert(offsetof(PredictionSplit_t, m_bFirstTimePredicted) == 0x19, "PredictionSplit_t::m_bFirstTimePredicted");
+static_assert(offsetof(PredictionSplit_t, m_Predictables) == 0x20, "PredictionSplit_t::m_Predictables");
+static_assert(sizeof(PredictionSplit_t) == 0x48, "PredictionSplit_t size");
+
+#pragma pack(push, 1)
+struct PredictionDemoPacket_t { // guess: names; read at client.dll:0x883204 and 0x88320e
+    uint32_t m_nHeader0;        // +0x00
+    uint32_t m_nHeader4;        // +0x04
+    uint32_t m_nHeader8;        // +0x08
+    uint8_t m_nDemoFlag;        // +0x0c
+    uint32_t m_nBigEndianCount; // +0x0d
+};
+#pragma pack(pop)
+static_assert(offsetof(PredictionDemoPacket_t, m_nBigEndianCount) == 0x0d, "PredictionDemoPacket_t::m_nBigEndianCount offset");
+
+class IVConCommDataReceived { // src: RTTI
+public:
+    virtual bool OnVConCommDataReceived(uint32_t nTag, uint16_t nVersion, int nSize, PredictionDemoPacket_t* pPacket) = 0;
+};
+
+struct CPredictionCopyState;
+
+// The prediction object of the client (RTTI .?AVCPrediction@@). Members without "guess" have the name of the public SDK
+// game/client/prediction.h (2023 branch), whose functions use them the same way.
+class CPrediction : public CTier4AppSystem<IPrediction>, public IVConCommDataReceived {
+public:
+    CPrediction();
+    ~CPrediction(); // not virtual: the vtable has no slot for it. src: client.dll:0x64e2c0
+
+    int Init() override;                                          // src: client.dll:0x87eb00
+    void Shutdown() override;                                     // src: client.dll:0x87ec00
+    void PreEntityPacketReceived(int nLastExecuted) override;
+    bool OnVConCommDataReceived(uint32_t nTag, uint16_t nVersion, int nSize, PredictionDemoPacket_t* pPacket) override; // src: client.dll:0x8831f0
+
+    void SetLocalViewAngles(int32_t nSlot, const void* pAngles, const void* pVec);
+    void RemovePredictable(C_BaseEntity* pEntity); // guess: name. src: client.dll:0x883270
+    void CheckPredictConvar();                     // public SDK name. src: client.dll:0x87fac0
+    void ReinitPredictables();                     // public SDK name. src: client.dll:0x87f3c0
+    void ShutdownPredictables();                   // public SDK name, expanded in CheckPredictConvar
+
+    int32_t m_nUnk30;                 // +0x30 the first argument of Update (client.dll:0x882128)
+    bool m_bInPrediction;             // +0x34 set around the prediction of a slot (client.dll:0x88222d)
+    bool m_bEnginePaused;             // +0x35 client.dll:0x882173
+    int32_t m_nCommandsAcknowledged;  // +0x38 commands that the last packet acknowledged (client.dll:0x87f5f7) guess: name
+    int32_t m_nLastExecutedCommand;   // +0x3c guess: name; str "preentitypacketrec:exec %d->%d [ack %d]" (client.dll:0x87f617)
+    int32_t m_nPreviousStartFrame;    // +0x40 client.dll:0x88218d; -1 when "cl_predict" changes
+    int32_t m_nUnk44;                 // +0x44 no reader found
+    PredictionSplit_t m_Split[1];     // +0x48
+    CGlobalVarsClient m_SavedVars;    // +0x90 copied from and to the global variables in Update (client.dll:0x88219e)
+    bool m_bInReinit;                 // +0xc8 guess: name; set while the entities enter the lists (client.dll:0x87f3e0)
+    bool m_bInShutdown;               // +0xc9 guess: name; set while the entities leave the lists (client.dll:0x87fbc0)
+    bool m_bCLPredictValue;           // +0xca guess: name; the value of "cl_predict" (client.dll:0x87fadf)
+    bool m_bOldCLPredictValue;        // +0xcb client.dll:0x87fae6
+    bool m_bPredictionForcedOff;      // +0xcc guess: name; "cl_predict" reads as 0 while it is set (client.dll:0x87e7e6)
+    uint8_t m_nDemoFlag;              // +0xcd guess: name; client.dll:0x883208
+    bool m_bUnkCE;                    // +0xce cleared by the constructor
+    void* m_pUnkD0;                   // +0xd0 cleared by the constructor
+    int32_t m_nUnkD8;                 // +0xd8 cleared by the constructor
+    CPredictionCopyState* m_pCopyState; // +0xe0 guess: name; made by Init, deleted by Shutdown (client.dll:0x87ebc7, 0x87ec18)
+    int32_t m_nDemoCount;             // +0xe8 guess: name; client.dll:0x88321c
+    int32_t m_nUnkEC;                 // +0xec -1 at the start
+    int32_t m_nDemoPackets;           // +0xf0 guess: name; counted in PostNetworkDataReceived (client.dll:0x87fe0c)
+    bool m_bDemoOverflow;             // +0xf4 guess: name; client.dll:0x883232, true at the start
+    uint8_t m_OpaqueF5[0x18];         // +0xf5..+0x10d // RULE-EXCEPTION: filler-member, no reader found
+    CUtlString m_strUnk110;           // +0x110 freed by the destructor (client.dll:0x64e2d9)
+    void* m_pUnk118;                  // +0x118 no reader found
+    CUtlVector<void*> m_vecUnk120;    // +0x120 freed by the destructor (client.dll:0x64e2cd) guess: the element type
+};
+static_assert(offsetof(CPrediction, m_nUnk30) == 0x30, "CPrediction::m_nUnk30 offset");
+static_assert(offsetof(CPrediction, m_bEnginePaused) == 0x35, "CPrediction::m_bEnginePaused offset");
+static_assert(offsetof(CPrediction, m_Split) == 0x48, "CPrediction::m_Split offset");
+static_assert(offsetof(CPrediction, m_SavedVars) == 0x90, "CPrediction::m_SavedVars offset");
+static_assert(offsetof(CPrediction, m_bInReinit) == 0xc8, "CPrediction::m_bInReinit offset");
+static_assert(offsetof(CPrediction, m_pCopyState) == 0xe0, "CPrediction::m_pCopyState offset");
+static_assert(offsetof(CPrediction, m_bDemoOverflow) == 0xf4, "CPrediction::m_bDemoOverflow offset");
+static_assert(offsetof(CPrediction, m_strUnk110) == 0x110, "CPrediction::m_strUnk110 offset");
+static_assert(offsetof(CPrediction, m_vecUnk120) == 0x120, "CPrediction::m_vecUnk120 offset");
+extern CPrediction g_Prediction; // src: client.dll:0x10aead0
+
+inline PredictableList_t& GetPredictables(int nSlot) { return g_Prediction.m_Split[nSlot].m_Predictables; }
