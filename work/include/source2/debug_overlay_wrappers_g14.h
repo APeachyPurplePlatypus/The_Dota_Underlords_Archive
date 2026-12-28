@@ -98,6 +98,14 @@ public:
     void AddBoxOverlayFull(const Vector& vOrigin, const Vector& vMins, const Vector& vMaxs, const Vector& vAngles, int r, int g, int b, int a, bool bNoDepthTest, float flDuration);
     void AddBoxOverlay(const Vector& vMins, const Vector& vMaxs, int r, int g, int b, int a, bool bNoDepthTest, float flDuration);
     void AddCircleTransformOverlay(const Vector& vOrigin, float flRadius, int r, int g, int b, int a, bool bNoDepthTest, float flDuration);
+    void AddCircleTransformOverlay(const Vector& vOrigin, float flRadius, const ColorRGBA_t& color, bool bNoDepthTest, double flDuration) { // src: inlined in server.dll:0xa3f6e0
+        DebugOverlayMatrix3x4_t mat;
+        DebugOverlaySetIdentityMatrix(mat);
+        mat.m_flMatVal[0][3] = vOrigin.x;
+        mat.m_flMatVal[1][3] = vOrigin.y;
+        mat.m_flMatVal[2][3] = vOrigin.z;
+        AddCircleTransformOverlayColor(mat, flRadius, color, bNoDepthTest, flDuration);
+    }
     void AddConeTransformOverlay(const Vector& vOrigin, const QAngle& qAngles, float flRadius, float flHeight, int r, int g, int b, int a, bool bNoDepthTest, float flDuration);
     void AddCoordFrameOverlay(const Vector& vOrigin, const QAngle& qAngles, float flScale, bool bNoDepthTest, float flDuration);
     void AddCrossOverlay(const Vector& vOrigin, float flSize, int r, int g, int b, int a, bool bNoDepthTest, float flDuration);

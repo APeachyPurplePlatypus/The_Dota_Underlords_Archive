@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "server_entities.h"
+#include "navlib_volumes.h"
 
 extern "C" {
 __declspec(dllimport) double Plat_FloatTime();
@@ -15,6 +16,7 @@ __declspec(dllimport) double Plat_FloatTime();
 
 class CNavMesh;
 class CNavArea;
+class CNavNode;
 
 // src: public Source SDK nav_mesh.h WalkableSeedSpot; server.dll:0x9ddb40 (sizeof 0x18)
 struct WalkableSeedSpot {
@@ -23,16 +25,36 @@ struct WalkableSeedSpot {
 };
 static_assert(sizeof(WalkableSeedSpot) == 0x18, "WalkableSeedSpot size");
 
+// src: server.dll:0xa0cdb0 (sizeof 0x4c, translation at +0x24/+0x34/+0x44, flags at +0x48); guess: struct and member names
+struct NavGenSeedRegion_t {
+    Vector m_vMins;             // +0x00
+    Vector m_vMaxs;             // +0x0c
+    float m_matTransform[3][4]; // +0x18..+0x48
+    uint32_t m_nFlags;          // +0x48
+};
+static_assert(sizeof(NavGenSeedRegion_t) == 0x4c, "NavGenSeedRegion_t size");
+static_assert(offsetof(NavGenSeedRegion_t, m_nFlags) == 0x48, "NavGenSeedRegion_t::m_nFlags");
+
 class CNavGenerator {
 public:
     virtual void NavGenSlot0(); virtual void NavGenSlot1(); virtual void NavGenSlot2();
     virtual void BeginGeneration(bool bFlag); // server.dll:0xa0c720 (62 B, slot 3)
     virtual void NavGenSlot4(); virtual void NavGenSlot5(); virtual void NavGenSlot6(); virtual void NavGenSlot7();
     virtual void ClearDerivedData();          // slot 8 (+0x40)
-    virtual void NavGenSlot9(); virtual void NavGenSlot10();
+    virtual void AddWalkableSeedSpot(const Vector& vPos, const Vector& vNormal); // slot 9 (+0x48); guess: name
+    virtual void NavGenSlot10();
     virtual void Reset();                     // server.dll:0xa0b050 (74 B, slot 11)
 
     void RemoveJumpAreas();     // server.dll:0xa0b0a0 (499 B); public Source SDK nav_generate.cpp CNavMesh::RemoveJumpAreas
+    // server.dll:0xa0cdb0 (499 B, 3 chunks); guess: name
+    void AddWalkableSeedsFromRegions();
+    // server.dll:0xa0cfb0 (516 B, 4 chunks); guess: name
+    void AddWalkableSeedFromPlayerStart();
+    // server.dll:0xa0fe60 (717 B); public Source SDK nav_generate.cpp CNavMesh::AddNode
+    CNavNode* AddNode(const Vector& destPos, const Vector& normal, NavDirType dir, CNavNode* source, float obstacleHeight, float flObstacleStartDist, float flObstacleEndDist);
+    // server.dll:0xa17ca0 (446 B, 5 chunks), 0xa17e60 (462 B, 3 chunks); guess: names
+    void SubdivideSplitX(CNavArea* pArea, bool bSplitX, bool bSplitY, int nDepth);
+    void SubdivideSplitY(CNavArea* pArea, bool bSplitX, bool bSplitY, int nDepth);
 
     CNavMesh* m_pNavMesh;              // +0x08 guess: name
     CUtlVector<CNavArea*>* m_pNavAreas; // +0x10 guess: name (TheNavAreas of the public SDK)
@@ -42,7 +64,9 @@ public:
     int32_t m_nState;           // +0x24
     CUtlVector<WalkableSeedSpot> m_walkableSeeds; // +0x28 public Source SDK nav_mesh.h; server.dll:0x9ddb40
     uint64_t m_nGenMode40;      // +0x40
-    uint64_t m_aReserved48[5];  // +0x48..+0x70
+    uint64_t m_nReserved48;     // +0x48
+    CUtlVector<NavGenSeedRegion_t> m_vecSeedRegions; // +0x50..+0x68; guess: name
+    uint64_t m_nReserved68;     // +0x68
     void* m_pGridData;          // +0x70
     float m_flStartTime;        // +0x78
     uint32_t m_nAlign7c;        // +0x7c
