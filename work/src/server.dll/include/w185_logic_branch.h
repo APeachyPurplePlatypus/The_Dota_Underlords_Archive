@@ -13,6 +13,7 @@ extern void FUN_b1dda0(CEntitySystem* pEntitySystem, CEntityInstance* pTarget, c
 
 class CLogicBranch : public CLogicalEntity {
 public:
+    void AddLogicBranchListener(CBaseEntity* pEntity); // server.dll:0x886230 (558 B); public Source SDK logicentities.h
     void UpdateOnRemove(); // server.dll:0x885dc0
 
     bool m_bInValue;                              // +0x440
