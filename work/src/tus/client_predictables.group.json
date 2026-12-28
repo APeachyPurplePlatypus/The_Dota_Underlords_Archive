@@ -1,0 +1,23 @@
+{
+ "src": "work/src/tus/client_predictables.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/GL /Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x883270",
+   "size": 344,
+   "sym": "?RemovePredictable@CPrediction@@QEAAXPEAVC_BaseEntity@@@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "client.dll",
+   "rva": "0x87fac0",
+   "size": 540,
+   "sym": "?CheckPredictConvar@CPrediction@@QEAAXXZ",
+   "cause": "CPrediction::CheckPredictConvar, one of the two shipped callers of 0x883270, with its real body as far as known. It does not match: 835 B here against 540 B shipped, because 0x883270 is expanded into it. In a link with the other caller 0x7c5500 it stays a call, but the bound of the loops over the split slots and the virtual call of cl_predict are still different. 5 forms, parked."
+  }
+ ]
+}
