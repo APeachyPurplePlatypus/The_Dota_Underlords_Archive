@@ -47,6 +47,7 @@ public:
     bool OnSwitchToDashboard(); // src: client.dll:0x17c250 event "DACSwitchToDashboard"
     bool OnRewardPopupClosed(); // src: client.dll:0x182820 event "DACRewardPopupClosed"
     bool OnMaybeShowSeason1Intro(); // src: client.dll:0x182dc0 event "DACMaybeShowSeason1Intro"
+    bool OnLeaveLobby();      // src: client.dll:0x17cc20 event "DACLeaveLobby"
     bool OnPartySelectTeam(); // src: client.dll:0x17e650 event "DACPartySelectTeam"
     bool ShowSeason1Intro();        // src: client.dll:0x183030; guess: name
     void PreloadImage(const char* pszURL); // src: client.dll:0x178d20 (the constructor passes 13 images of the dashboard); guess: name
