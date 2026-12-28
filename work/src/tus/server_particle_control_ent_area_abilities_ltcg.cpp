@@ -6,20 +6,13 @@
 #include "source2/dac_npc_modifiers.h"
 #include "source2/dac_item_dtors.h"
 #include "../server.dll/include/dac_ability_owner_handles.h"
+#include "source2/dac_ability_lists.h"
 
 // server.dll:0xcc320 (117 B, a leaf without .pdata, so it cannot have a row): the caster of an ability. guess: name
 CDAC_NPC* CasterOfAbility(const CDAC_Ability* pAbility)
 {
     return GetOwnerUnit(pAbility);
 }
-
-class CDAC_Timbersaw_WhirlingDeath : public CDAC_Ability {
-public:
-    void OnSpellStart() override;
-
-    CUtlVector<int32_t> m_vecDamage; // +0x538
-    CUtlVector<int32_t> m_vecRadius; // +0x550
-};
 
 // server.dll:0x10c480 (1586 B, slot 245)
 void CDAC_Timbersaw_WhirlingDeath::OnSpellStart()

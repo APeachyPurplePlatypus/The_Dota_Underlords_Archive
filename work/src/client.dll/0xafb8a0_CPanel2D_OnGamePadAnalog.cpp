@@ -1,4 +1,4 @@
-// src: RTTI (.?AVCPanel2D@panorama@@, vtable slot 13). The analog stick scrolls a panel that has analog stick scrolling
+// src: RTTI (.?AVCPanel2D@panoramaGetVerticalScrollBar, vtable slot 13). The analog stick scrolls a panel that has analog stick scrolling
 //      enabled.
 // Area panorama: --toolset 14.29.30148 --profile valve, /Ob3 /fp:fast.
 #define SOURCE2_NO_GLOBAL_NEW
@@ -22,9 +22,8 @@ inline IUIInputEngine* UIInputEngine() { return UIEngine() ? UIEngine()->UIInput
 
 // client.dll:0xafb8a0
 bool CPanel2D::OnGamePadAnalog(const GamePadData_t& code) {
-    // slot 322 is the bar of the vertical direction (see 0xafc3a0_CPanel2D_OnMove.cpp)
-    IUIScrollBar* pVerticalBar = UIPanel()->GetHorizontalScrollBar();
-    IUIScrollBar* pHorizontalBar = UIPanel()->GetVerticalScrollBar();
+    IUIScrollBar* pVerticalBar = UIPanel()->GetVerticalScrollBar();
+    IUIScrollBar* pHorizontalBar = UIPanel()->GetHorizontalScrollBar();
     if (m_pPanel->GetAnalogStickScrollingEnabled() && (pVerticalBar || pHorizontalBar)) {
         if (code.m_eCode == k_eGamePadCode_ScrollStick) {
             float flDeadZone = UIInputEngine()->GetAnalogDeadZone(code.m_eCode) * 0.5f;

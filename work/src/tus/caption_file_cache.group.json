@@ -6,6 +6,13 @@
  "members": [
   {
    "module": "server.dll",
+   "rva": "0x991e50",
+   "size": 698,
+   "sym": "?PurgeAndDeleteElements@?$CUtlMap@UCUtlSymbol@@PEAUAsyncCaption_t@@GP6A_NAEBU1@0@Z@@QEAAXXZ",
+   "cat": "tier1"
+  },
+  {
+   "module": "server.dll",
    "rva": "0x991cc0",
    "size": 391,
    "sym": "?InsertAllowDuplicates@?$CUtlRBTree@UNode_t@?$CUtlMap@UCUtlSymbol@@PEAUAsyncCaption_t@@GP6A_NAEBU1@0@Z@@GVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@UCUtlSymbol@@PEAUAsyncCaption_t@@GP6A_NAEBU1@0@Z@@G@@G@@@@QEAAGAEBUNode_t@?$CUtlMap@UCUtlSymbol@@PEAUAsyncCaption_t@@GP6A_NAEBU1@0@Z@@@Z",

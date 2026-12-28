@@ -17,11 +17,11 @@ CPsqPodVec3 CParticleSystemQuery::GetTimeOfDayValue(int32_t nKey, const CPsqPodV
     const CEnvTimeOfDay2* pTimeOfDay = g_pActiveEnvTimeOfDay2;
     if (pTimeOfDay) {
         const CTimeOfDayDynamicValues& values = pTimeOfDay->m_DynamicValues[0];
-        int nVector = FindTimeOfDayKey(pTimeOfDay->m_DynamicKeys.m_VectorIDs, nKey);
+        int nVector = FindTimeOfDayKey(pTimeOfDay->m_DynamicKeys.m_VectorIDs.m_Value, nKey);
         if (nVector != -1) {
             return *reinterpret_cast<const CPsqPodVec3*>(&values.m_Vectors[nVector]); // the query interface's own plain Vector
         }
-        int nFloat = FindTimeOfDayKey(pTimeOfDay->m_DynamicKeys.m_FloatIDs, nKey);
+        int nFloat = FindTimeOfDayKey(pTimeOfDay->m_DynamicKeys.m_FloatIDs.m_Value, nKey);
         if (nFloat != -1) {
             float flValue = values.m_Floats[nFloat];
             return {flValue, flValue, flValue};
