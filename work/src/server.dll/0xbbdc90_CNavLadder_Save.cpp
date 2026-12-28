@@ -29,3 +29,12 @@ void CNavLadder::Save(CUtlBuffer& fileBuffer) const {
     fileBuffer.PutUnsignedInt(m_pTopBehindArea ? m_pTopBehindArea->m_nID : 0);
     fileBuffer.PutUnsignedInt(m_pBottomArea ? m_pBottomArea->m_nID : 0);
 }
+
+// server.dll:0xbb55f0 (288 B, 1 chunk); caller CNavArea::Save (0xbc3bf0 @ 0xbc3d64); guess: name
+void CNavPoly::Save(CUtlBuffer& fileBuffer) const {
+    fileBuffer.PutInt(m_nVertCount);
+    for (int i = 0; i < m_nVertCount; ++i) {
+        fileBuffer.Put(&m_aVerts[i], sizeof(Vector));
+    }
+    fileBuffer.PutFloat(0.0f);
+}
