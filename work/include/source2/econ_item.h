@@ -52,8 +52,16 @@ union attribute_data_union_t {
 };
 static_assert(sizeof(attribute_data_union_t) == 0x08, "attribute_data_union_t size");
 
+class KeyValues;
+class CUtlString;
+template <class T, class I> class CUtlMemory;
+template <class T, class A> class CUtlVector;
+
 // one static attribute of an item definition (public SDK static_attrib_t)
 struct CEconItemAttrEntry {
+    // public SDK static_attrib_t::BInitFromKV (server.dll:0x9ac2c0 / client.dll:0x9049c0)
+    bool BInitFromKV(const char* pszContext, KeyValues* pKVKey, CUtlVector<CUtlString, CUtlMemory<CUtlString, int> >* pVecErrors);
+
     attrib_definition_index_t m_unDefIndex; // +0x00
     attribute_data_union_t m_Value;         // +0x08
 };

@@ -7,6 +7,8 @@
 // src: RTTI CDAC_UI_SettingsCheckbox, secondary vtable client.dll:0xd49c88
 class CDAC_UI_SettingsCheckbox : public panorama::CToggleButton, public CDAC_iConvarPanoramaSetter {
 public:
+    static panorama::CPanoramaSymbol GetStaticPanelType() { return s_symPanelType; } // guess: name
+
     bool BSetProperties(const CUtlVector<panorama::ParsedPanelProperty_t>& properties) override;
     bool OnToggleActivated() override;
     void RefreshFromConVar() override;
@@ -23,6 +25,8 @@ public:
     float m_flUnchecked;      // +0x60
     bool m_bInvert;           // +0x64
     bool m_bUseFloat;         // +0x65
+
+    static panorama::CPanoramaSymbol s_symPanelType; // src: client.dll:0x10a9434; guess: name
 
     bool IsCheckedValue(float value) const {
         return fabsf(value - m_flChecked) < fabsf(value - m_flUnchecked);

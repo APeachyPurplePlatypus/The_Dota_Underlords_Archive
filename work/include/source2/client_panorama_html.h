@@ -7,7 +7,10 @@
 #include <stdint.h>
 
 #include "panorama_panel2d.h"
+#include "tier1/functors.h"
 #include "tier1/utlstring.h"
+#include "tier1/utlvector.h"
+#include "panorama/file_open_dialog.h"
 #include "panorama/html_form_focus.h"
 
 namespace panorama {
@@ -22,13 +25,20 @@ enum EHTMLKeyModifiers {
 
 class IHTMLSurface {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
-    virtual void KeyUp(uint32_t unBrowserHandle, uint32_t nNativeKeyCode, uint32_t eHTMLKeyModifiers); // slot 19 (+0x98): client.dll:0xb82ef1 (ISteamHTMLSurface order)
-    virtual void v20(); virtual void v21(); virtual void v22();
-    virtual void SetKeyFocus(uint32_t unBrowserHandle, bool bHasFocus); // slot 23 (+0xb8)
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void RemoveBrowser(uint32_t unBrowserHandle);                                                    // slot 4 (+0x20): client.dll:0xb821c5
+    virtual void LoadURL(uint32_t unBrowserHandle, const char* pchURL, const char* pchPostData);             // slot 5 (+0x28): client.dll:0xb847b9
+    virtual void SetSize(uint32_t unBrowserHandle, uint32_t unWidth, uint32_t unHeight);                     // slot 6 (+0x30): client.dll:0xb8551c
+    virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
+    virtual void AddHeader(uint32_t unBrowserHandle, const char* pchKey, const char* pchValue);              // slot 11 (+0x58): client.dll:0xb84733
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void MouseMove(uint32_t unBrowserHandle, int x, int y);                                          // slot 16 (+0x80): client.dll:0xb80f3a (ISteamHTMLSurface order)
+    virtual void v17(); virtual void v18();
+    virtual void KeyUp(uint32_t unBrowserHandle, uint32_t nNativeKeyCode, uint32_t eHTMLKeyModifiers);       // slot 19 (+0x98): client.dll:0xb82ef1 (ISteamHTMLSurface order)
+    virtual void v20();
+    virtual void SetHorizontalScroll(uint32_t unBrowserHandle, uint32_t nAbsolutePixelScroll);               // slot 21 (+0xa8): client.dll:0xb8209e
+    virtual void SetVerticalScroll(uint32_t unBrowserHandle, uint32_t nAbsolutePixelScroll);                 // slot 22 (+0xb0): client.dll:0xb820e0
+    virtual void SetKeyFocus(uint32_t unBrowserHandle, bool bHasFocus);                                      // slot 23 (+0xb8)
     // The rest is in the order of the public Steamworks SDK, isteamhtmlsurface.h
     virtual void ViewSource(uint32_t unBrowserHandle);                  // slot 24
     virtual void CopyToClipboard(uint32_t unBrowserHandle);             // slot 25
@@ -45,7 +55,31 @@ public:
     virtual void JSDialogResponse(uint32_t unBrowserHandle, bool bResult); // slot 36 (+0x120): client.dll:0xb81578
 };
 
-// Results of the browser. src: public Steamworks SDK isteamhtmlsurface.h; the offsets are read in client.dll:0xb81110..0xb82402
+// Results of the browser. src: public Steamworks SDK isteamhtmlsurface.h; the offsets are read in client.dll:0xb7fb30..0xb82402
+struct HTML_BrowserReady_t {
+    uint32_t unBrowserHandle;
+};
+struct HTML_CanGoBackAndForward_t {
+    uint32_t unBrowserHandle;
+    bool bCanGoBack;
+    bool bCanGoForward;
+};
+struct HTML_CloseBrowser_t {
+    uint32_t unBrowserHandle;
+};
+struct HTML_StartRequest_t {
+    uint32_t unBrowserHandle;
+    const char* pchURL;
+    const char* pchTarget;
+    const char* pchPostData;
+    bool bIsRedirect;
+};
+static_assert(offsetof(HTML_StartRequest_t, bIsRedirect) == 0x20, "HTML_StartRequest_t::bIsRedirect");
+struct HTML_FileOpenDialog_t {
+    uint32_t unBrowserHandle;
+    const char* pchTitle;
+    const char* pchInitialFile;
+};
 struct HTML_FinishedRequest_t {
     uint32_t unBrowserHandle;
     const char* pchURL;
@@ -163,25 +197,89 @@ extern IHTMLUIEngine* g_pHTMLUIEngine; // src: client.dll:0x1121670
 
 class CHTML : public CPanel2D, public IHTMLResponses {
 public:
-    uint8_t m_Opaque28[0x3b0];  // +0x028..+0x3d8 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_strURL (+0x3d8)
-    CUtlString m_strURL;        // +0x3d8 src: str "url" (client.dll:0xb7efc0)
-    CUtlString m_strTitle;      // +0x3e0 guess: name (set with the HTMLTitle event, client.dll:0xb85d20)
-    uint8_t m_Opaque3E8[8];     // +0x3e8..+0x3f0 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_bHasKeyFocus (+0x3f0)
-    bool m_bHasKeyFocus;        // +0x3f0
-    uint8_t m_Opaque3F1[0x7f];  // +0x3f1..+0x470 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_LinkAtPos (+0x470)
-    struct LinkAtPos_t {        // guess: names (public panorama html.h has the same members)
+    struct ScrollAnim_t {       // +0x3f8 (vertical), +0x410 (horizontal); guess: names
+        float m_flOffset;       // +0x00
+        bool m_bActive;         // +0x04
+        double m_flStartTime;   // +0x08
+        float m_flTarget;       // +0x10
+    };
+    static_assert(sizeof(ScrollAnim_t) == 0x18, "CHTML::ScrollAnim_t size");
+
+    struct CubicBezierPt_t {    // guess: names (4-point cubic Bezier easing curve at +0x450 and +0x4e8)
+        float m_flX;
+        float m_flY;
+    };
+    static_assert(sizeof(CubicBezierPt_t) == 0x08, "CHTML::CubicBezierPt_t size");
+
+    IRefCounted* m_pTexture;         // +0x028 guess: name (Release() slot 1 in OpenURL 0xb847d8)
+    uint8_t m_Opaque30[0x10];        // +0x030..+0x040 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_nTextureID (+0x040)
+    int32_t m_nTextureID;            // +0x040 guess: name
+    uint8_t m_Opaque44[0x34d];       // +0x044..+0x391 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_bBrowserReady (+0x391)
+    bool m_bBrowserReady;            // +0x391 guess: name
+    CPanel2D* m_pTexturePanel;       // +0x398 guess: name
+    uint8_t m_Opaque3A0[8];          // +0x3a0..+0x3a8 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_nDesiredWidth (+0x3a8)
+    int32_t m_nDesiredWidth;         // +0x3a8 guess: name
+    int32_t m_nDesiredHeight;        // +0x3ac guess: name
+    uint8_t m_Opaque3B0[0x18];       // +0x3b0..+0x3c8 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_strPendingURL (+0x3c8)
+    CUtlString m_strPendingURL;      // +0x3c8 guess: name
+    CUtlString m_strPendingPostData; // +0x3d0 guess: name
+    CUtlString m_strURL;             // +0x3d8 src: str "url" (client.dll:0xb7efc0)
+    CUtlString m_strTitle;           // +0x3e0 guess: name (set with the HTMLTitle event, client.dll:0xb85d20)
+    uint8_t m_Opaque3E8[4];          // +0x3e8..+0x3ec // RULE-EXCEPTION: filler-member, opaque CHTML state before m_flZoom (+0x3ec)
+    float m_flZoom;                  // +0x3ec guess: name (client.dll:0xb7f21d)
+    bool m_bHasKeyFocus;             // +0x3f0
+    ScrollAnim_t m_ScrollVert;       // +0x3f8..+0x410
+    ScrollAnim_t m_ScrollHoriz;      // +0x410..+0x428
+    uint8_t m_Opaque428[4];          // +0x428..+0x42c // RULE-EXCEPTION: filler-member, opaque CHTML state before m_nMaxHorizScroll (+0x42c)
+    int32_t m_nMaxHorizScroll;       // +0x42c guess: name (client.dll:0xb8065c)
+    int32_t m_nContentWidth;         // +0x430
+    int32_t m_nHorizScrollPos;       // +0x434 guess: name
+    uint8_t m_Opaque438[0x08];       // +0x438..+0x440 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_nMaxVertScroll (+0x440)
+    int32_t m_nMaxVertScroll;        // +0x440 guess: name (client.dll:0xb8063c)
+    int32_t m_nContentHeight;        // +0x444
+    int32_t m_nVertScrollPos;        // +0x448 guess: name
+    uint8_t m_Opaque44C[4];          // +0x44c..+0x450 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_ZoomCurve (+0x450)
+    CubicBezierPt_t m_ZoomCurve[4];  // +0x450..+0x470 guess: name (client.dll:0xb84f69..0xb84fa4)
+    struct LinkAtPos_t {             // guess: names (public panorama html.h has the same members)
         CUtlString m_strURL;
         bool m_bLiveLink;
-        bool m_bInput;          // +0x479; HTMLFormHasFocus is sent only when it is set (client.dll:0xb812e0)
-    } m_LinkAtPos;              // +0x470 (client.dll:0xb834b0)
-    uint8_t m_Opaque480[0x98];  // +0x480..+0x518 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_bScalePageToUI (+0x518)
-    bool m_bScalePageToUI;      // +0x518 guess: name (the finished page gets the UI scale of the panel, client.dll:0xb8112b)
-    bool m_bIgnoreLiveLinks;    // +0x519 guess: name (no link counts as live, client.dll:0xb834f0)
-    uint8_t m_Opaque51A[0xe];   // +0x51a..+0x528 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_FormFocus (+0x528)
-    HtmlFormHasFocus_t m_FormFocus; // +0x528 guess: name
-    bool m_bFormFocusSent;      // +0x558 guess: name
-    uint8_t m_Opaque559[0x13];  // +0x559..+0x56c // RULE-EXCEPTION: filler-member, opaque CHTML state before m_unBrowserHandle (+0x56c)
-    uint32_t m_unBrowserHandle; // +0x56c
+        bool m_bInput;               // +0x479; HTMLFormHasFocus is sent only when it is set (client.dll:0xb812e0)
+    } m_LinkAtPos;                   // +0x470 (client.dll:0xb834b0)
+    float m_flMouseX;                // +0x480 guess: name
+    float m_flMouseY;                // +0x484 guess: name
+    double m_flIgnoreInputUntil;     // +0x488
+    double m_flAnalogZoomStartTime;  // +0x490 guess: name (client.dll:0xb84ec0)
+    uint8_t m_Opaque498[1];          // +0x498 // RULE-EXCEPTION: filler-member, opaque byte before m_bCanGoBack (+0x499)
+    bool m_bCanGoBack;               // +0x499 guess: name (HTML_CanGoBackAndForward_t::bCanGoBack, client.dll:0xb80c46)
+    bool m_bCanGoForward;            // +0x49a guess: name (HTML_CanGoBackAndForward_t::bCanGoForward, client.dll:0xb80c58)
+    int32_t m_nViewportWidth;        // +0x49c
+    int32_t m_nViewportHeight;       // +0x4a0
+    uint8_t m_Opaque4A4[0x20];       // +0x4a4..+0x4c4 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_bHasPaintedTexture (+0x4c4)
+    bool m_bHasPaintedTexture;       // +0x4c4 guess: name
+    uint8_t m_Opaque4C5[0x12];       // +0x4c5..+0x4d7 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_bMousePanning (+0x4d7)
+    bool m_bMousePanning;            // +0x4d7
+    float m_flPanStartX;             // +0x4d8 guess: name (client.dll:0xb83e8d)
+    float m_flPanStartY;             // +0x4dc guess: name (client.dll:0xb83e96)
+    CPanel2D* m_pMouseCursor;        // +0x4e0 guess: name (client.dll:0xb7c723)
+    CubicBezierPt_t m_PanCurve[4];   // +0x4e8..+0x508 guess: name (client.dll:0xb83ef4..0xb83f30)
+    bool m_bSecurityIsSecure;        // +0x508 guess: name
+    bool m_bSecurityCertError;       // +0x509 guess: name
+    bool m_bSecurityIsEVCert;        // +0x50a guess: name
+    CUtlString m_strSecurityCertName;// +0x510 guess: name
+    bool m_bScalePageToUI;           // +0x518 guess: name (the finished page gets the UI scale of the panel, client.dll:0xb8112b)
+    bool m_bIgnoreLiveLinks;         // +0x519 guess: name (no link counts as live, client.dll:0xb834f0)
+    uint8_t m_Opaque51A[0xe];        // +0x51a..+0x528 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_FormFocus (+0x528)
+    HtmlFormHasFocus_t m_FormFocus;  // +0x528 guess: name
+    bool m_bFormFocusSent;           // +0x558 guess: name
+    bool m_bMouseDown;               // +0x559
+    bool m_bZoomPending;             // +0x55a guess: name (client.dll:0xb7f1f6)
+    uint8_t m_Opaque55B[0x11];       // +0x55b..+0x56c // RULE-EXCEPTION: filler-member, opaque CHTML state before m_unBrowserHandle (+0x56c)
+    uint32_t m_unBrowserHandle;      // +0x56c
+    uint8_t m_Opaque570[0x30];       // +0x570..+0x5a0 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_pFileOpenDialog (+0x5a0)
+    CPanelPtr<CFileOpenDialog> m_pFileOpenDialog;   // +0x5a0 guess: name
+    CUtlVector<uint32_t> m_vecPendingDestroyBrowsers; // +0x5a8 guess: name
+    uint8_t m_Opaque5C0[0x110];      // +0x5c0..+0x6d0 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_bUseCustomWheel (+0x6d0)
+    bool m_bUseCustomWheel;          // +0x6d0 src: str "manualscroll" (client.dll:0xb7c766)
 
     static IHTMLPanelOps* PanelOps(CPanel2D* pPanel) {
         return static_cast<IHTMLPanelOps*>(static_cast<void*>(pPanel->m_pPanel));
@@ -190,7 +288,9 @@ public:
     void OnFocusChanged();
     // Handler of the event HTMLFormFocusPending (registered at client.dll:0xb7b6cf). guess: name
     bool OnFormFocusPending(const CPanelPtr<IUIPanel>& hPanel); // client.dll:0xb812e0
+    void OnContentSizeTraverse(float* pflWidth, float* pflHeight, float flMaxWidth, float flMaxHeight, bool bFinalDimensions) override; // slot 6: client.dll:0xb7fcd0
     bool OnKeyUp(const KeyData_t& code) override; // slot 9: client.dll:0xb82e40
+    void OnMouseMove(float flX, float flY) override; // slot 19: client.dll:0xb83d90
     void GetDebugPropertyInfo(CUtlVector<DebugPropertyOutput_t*>* pvecProperties) override; // slot 69: client.dll:0xb7efc0
 
     // guess: names of the slots 79..89 (public panorama html.h has these notifications)
@@ -203,16 +303,45 @@ public:
     virtual void v88();
     virtual void OnSetStatusText(const char* pchText);                                        // slot 89 (+0x2c8) client.dll:0xb84280
 
-    // Results of the browser surface (STEAM_CALLBACK members)
-    void OnFinishedRequest(HTML_FinishedRequest_t* pParam);    // client.dll:0xb81110
-    void OnJSAlert(HTML_JSAlert_t* pParam);                    // client.dll:0xb81430
-    void OnJSConfirm(HTML_JSConfirm_t* pParam);                // client.dll:0xb81590
-    void OnOpenLinkInNewTab(HTML_OpenLinkInNewTab_t* pParam);  // client.dll:0xb81b00
-    void OnLinkAtPosition(HTML_LinkAtPosition_t* pParam);      // client.dll:0xb834b0
-    void OnBrowserURLChanged(HTML_URLChanged_t* pParam);       // client.dll:0xb821f0 guess: name
+    // Results of the browser surface (STEAM_CALLBACK / STEAM_CALLRESULT members)
+    void OnBrowserReady(HTML_BrowserReady_t* pParam, bool bIOFailure); // client.dll:0xb7fb30
+    void OnCanGoBackAndForward(HTML_CanGoBackAndForward_t* pParam);    // client.dll:0xb80c20
+    void OnCloseBrowser(HTML_CloseBrowser_t* pParam);                  // client.dll:0xb80d60
+    void OnFileOpenDialog(HTML_FileOpenDialog_t* pParam);              // client.dll:0xb80fe0
+    void OnFinishedRequest(HTML_FinishedRequest_t* pParam);            // client.dll:0xb81110
+    void OnJSAlert(HTML_JSAlert_t* pParam);                            // client.dll:0xb81430
+    void OnJSConfirm(HTML_JSConfirm_t* pParam);                        // client.dll:0xb81590
+    void OnOpenLinkInNewTab(HTML_OpenLinkInNewTab_t* pParam);          // client.dll:0xb81b00
+    void OnBrowserStartRequest(HTML_StartRequest_t* pParam);           // client.dll:0xb81f30 guess: name
+    void OnLinkAtPosition(HTML_LinkAtPosition_t* pParam);              // client.dll:0xb834b0
+    void OnBrowserURLChanged(HTML_URLChanged_t* pParam);               // client.dll:0xb821f0 guess: name
+
+    void AdjustZoom(float flDelta, bool bCenter);                      // client.dll:0xb7f1f0
+    bool HandleHTMLGamePadAnalog(const GamePadData_t& code, bool* pbResult); // client.dll:0xb80360 guess: name
+    void SendMouseMove(float flX, float flY);                          // client.dll:0xb80ed0 guess: name
+    void AnalogMoveCursor(float flX, float flY, float flDeadZone);     // client.dll:0xb84e50 guess: name
+    void ScrollBy(bool bHorizontal, float flDelta, float flScale, bool bFast, void* pUnused); // client.dll:0xb85570 guess: name
+    void OpenURL(const char* pchURL);                                  // client.dll:0xb84630
+    void OpenURLWithPostData(const char* pchURL, const char* pchPostData); // client.dll:0xb84bc0 guess: name
+    void UpdateLinkAtPosition();                                       // client.dll:0xb853e0 guess: name
+    void UpdateBrowserSize();                                          // client.dll:0xb85480 guess: name
+    void SetBrowserSize(int32_t nWidth, int32_t nHeight);              // client.dll:0xb85a90 guess: name
 };
+static_assert(offsetof(CHTML, m_bBrowserReady) == 0x391, "CHTML::m_bBrowserReady");
+static_assert(offsetof(CHTML, m_strURL) == 0x3d8, "CHTML::m_strURL");
+static_assert(offsetof(CHTML, m_flZoom) == 0x3ec, "CHTML::m_flZoom");
 static_assert(offsetof(CHTML, m_bHasKeyFocus) == 0x3f0, "CHTML::m_bHasKeyFocus");
+static_assert(offsetof(CHTML, m_ScrollVert) == 0x3f8, "CHTML::m_ScrollVert");
+static_assert(offsetof(CHTML, m_ScrollHoriz) == 0x410, "CHTML::m_ScrollHoriz");
+static_assert(offsetof(CHTML, m_LinkAtPos) == 0x470, "CHTML::m_LinkAtPos");
+static_assert(offsetof(CHTML, m_bCanGoBack) == 0x499, "CHTML::m_bCanGoBack");
+static_assert(offsetof(CHTML, m_bCanGoForward) == 0x49a, "CHTML::m_bCanGoForward");
+static_assert(offsetof(CHTML, m_nViewportWidth) == 0x49c, "CHTML::m_nViewportWidth");
 static_assert(offsetof(CHTML, m_bScalePageToUI) == 0x518, "CHTML::m_bScalePageToUI");
+static_assert(offsetof(CHTML, m_bZoomPending) == 0x55a, "CHTML::m_bZoomPending");
 static_assert(offsetof(CHTML, m_unBrowserHandle) == 0x56c, "CHTML::m_unBrowserHandle");
+static_assert(offsetof(CHTML, m_pFileOpenDialog) == 0x5a0, "CHTML::m_pFileOpenDialog");
+static_assert(offsetof(CHTML, m_vecPendingDestroyBrowsers) == 0x5a8, "CHTML::m_vecPendingDestroyBrowsers");
+static_assert(offsetof(CHTML, m_bUseCustomWheel) == 0x6d0, "CHTML::m_bUseCustomWheel");
 
 } // namespace panorama

@@ -1,4 +1,5 @@
 #include "../../include/source2/client_ui_settings_panel.h"
+#include "../../include/source2/panorama_panel2d.h"
 
 // src: guess - progress bar value changes invalidate its layout.
 static void SetVoiceLevel(panorama::CProgressBar& bar, float level) {
