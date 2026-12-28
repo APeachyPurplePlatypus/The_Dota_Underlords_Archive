@@ -86,12 +86,16 @@ struct CTalentDefInfo {
     uint64_t m_nMeta1E0;     // +0x1e0
     uint64_t m_nMeta1E8;     // +0x1e8
     uint64_t m_nMeta1F0;     // +0x1f0
-    uint64_t m_nMeta1F8;     // +0x1f8
+    // guess: name. src: server.dll:0x2bfec0 compares the string, ignoring case, with the name its caller passes ("jull_talent_02",
+    // "enno_talent_03" and 40 more call sites).
+    CUtlString m_strTalentName; // +0x1f8
     uint64_t m_nMeta200;     // +0x200
     uint64_t m_nMeta208;     // +0x208
     KeyValues* m_pTalentKV;  // +0x210
 };
 static_assert(offsetof(CTalentDefInfo, m_nTalentID) == 0x18, "CTalentDefInfo::m_nTalentID");
+static_assert(offsetof(CTalentDefInfo, m_strTalentName) == 0x1f8, "CTalentDefInfo::m_strTalentName");
+static_assert(sizeof(CUtlString) == 0x08, "CUtlString size");
 static_assert(offsetof(CTalentDefInfo, m_pTalentKV) == 0x210, "CTalentDefInfo::m_pTalentKV");
 
 void KVCopySubkeys(KeyValues* pDest, KeyValues* pSrc, int32_t nFlags); // src: server.dll:0xbe3ab0
@@ -173,6 +177,8 @@ public:
     virtual void LoadKV(); // slot 16 (+0x80): server.dll:0x34cd70 reads the optional auto-apply modifier settings from m_pTalentKV
 
     void LoadTalentFromItemDef(void* pErrOut);  // server.dll:0x34c9a0 (117 B)
+    // guess: name. Chooses the unit that the modifier of the talent goes to.
+    void ChooseRandomAffectedUnit(int32_t nTeam); // server.dll:0x34d050 (485 B)
     void KV3TransferSave(CKV3TransferSaveContext* pContext) const; // server.dll:0xbf7c0 (563 B), the body of slot 1. guess: name
 
     TalentAutoApply_t m_AutoApply;          // +0x08..+0x48 auto-apply modifier settings
@@ -191,6 +197,10 @@ static_assert(offsetof(CDAC_Talent, m_uItemDef) == 0x54, "CDAC_Talent::m_uItemDe
 static_assert(offsetof(CDAC_Talent, m_pTalentKV) == 0x58, "CDAC_Talent::m_pTalentKV");
 static_assert(offsetof(CDAC_Talent, m_pDef) == 0x60, "CDAC_Talent::m_pDef");
 static_assert(sizeof(CDAC_Talent) == 0x68, "CDAC_Talent size");
+
+// guess: name; most likely a CDAC_NPC member in the shipped source. The talent of the unit's player in the current combat, by the
+// name of its definition; null without one.
+CDAC_Talent* DAC_FindUnitTalent(CDAC_NPC* pUnit, const char* pszTalentName); // server.dll:0x2bfec0 (378 B)
 
 inline void CDAC_Talent::Init(PlayerSlot_t unPlayerSlot, DACTalentDetail::CTalentDefInfo* pDef)
 {

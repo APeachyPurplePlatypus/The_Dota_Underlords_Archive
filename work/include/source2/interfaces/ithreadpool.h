@@ -18,13 +18,40 @@ class CJob;
 class CFunctor;
 class CThreadEvent;
 
+enum ThreeState_t { TRS_FALSE, TRS_TRUE, TRS_NONE }; // public Source SDK public/tier0/platform.h
+
+// Public Source SDK vstdlib/jobthread.h. src: server.dll:0x72ed0c and 0xa1a155 build it on the stack.
+struct ThreadPoolStartParams_t {
+    enum { MAX_AFFINITY_THREADS = 128 }; // guess: name; the table ends at +0x218
+    enum { DEFAULT_THREAD_PRIORITY = -32768 };
+
+    ThreadPoolStartParams_t()
+        : m_nUnknown00(-1), nThreads(-1), nThreadsMax(-1), fDistribute(TRS_NONE), nStackSize(-1), iThreadPriority(DEFAULT_THREAD_PRIORITY),
+          m_nUnknown218(3), bIOThreads(false), bUseAffinityTable(false), bExecOnThreadPoolThreadsOnly(false) {}
+
+    int m_nUnknown00;                         // +0x00: -1 in both functions
+    int nThreads;                             // +0x04
+    int nThreadsMax;                          // +0x08
+    ThreeState_t fDistribute;                 // +0x0c
+    int nStackSize;                           // +0x10
+    int iThreadPriority;                      // +0x14
+    int iAffinityTable[MAX_AFFINITY_THREADS]; // +0x18
+    uint64_t m_nUnknown218;                   // +0x218: 3 in both functions
+    bool bIOThreads : 1;                      // +0x220; guess: which public flag each of the three bits is
+    bool bUseAffinityTable : 1;
+    bool bExecOnThreadPoolThreadsOnly : 1;
+};
+static_assert(sizeof(ThreadPoolStartParams_t) == 0x228, "ThreadPoolStartParams_t size");
+
 class IThreadPool {
 public:
     virtual int AddRef() = 0;                                                                                      // slot 0  (+0x00)
     virtual int Release() = 0;                                                                                     // slot 1  (+0x08)
     virtual ~IThreadPool() = 0;                                                                                    // slot 2  (+0x10)
-    virtual bool Start(const void* pStartParams = nullptr) = 0;                                                    // slot 3  (+0x18)
-    virtual bool StartWithName(const void* pStartParams, const char* pszNameOverride) = 0;                         // slot 4  (+0x20)
+    // Two overloads of one name: the compiler places them in the reverse order of their declaration.
+    // server.dll:0x72ed6f passes the name "SaveJob" through slot 3 (+0x18), 0xa1a1a8 only the parameters through slot 4 (+0x20).
+    virtual bool Start(const ThreadPoolStartParams_t& startParams = ThreadPoolStartParams_t()) = 0;                // slot 4  (+0x20)
+    virtual bool Start(const ThreadPoolStartParams_t& startParams, const char* pszNameOverride) = 0;               // slot 3  (+0x18)
     virtual void Stop(int nTimeout = -1) = 0;                                                                      // slot 5  (+0x28)
     virtual unsigned int GetJobCount() = 0;                                                                        // slot 6  (+0x30)
     virtual int GetMaxThreads() = 0;                                                                               // slot 7  (+0x38)
@@ -49,6 +76,7 @@ public:
 };
 
 extern "C" __declspec(dllimport) IThreadPool* g_pThreadPool;
+extern "C" __declspec(dllimport) IThreadPool* CreateNewThreadPool();
 extern "C" __declspec(dllimport) void DestroyThreadPool(IThreadPool* pPool);
 
 #endif // SOURCE2_ITHREADPOOL_DEFINED
