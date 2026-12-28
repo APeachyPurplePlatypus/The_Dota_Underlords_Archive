@@ -20,18 +20,6 @@ using EventNoDupeListTree_t = EventNoDupeListMap_t::CTree;
 using EventClaimRewardsMap_t = CUtlMap<const char*, EventClaimRewards_t*, int, EventNameLess_t>;
 using EventClaimRewardsTree_t = EventClaimRewardsMap_t::CTree;
 
-extern template int EventChallengeDefTree_t::NewNode(const EventChallengeDefMap_t::Node_t* pCopyFrom);
-extern template void EventChallengeDefTree_t::InsertRebalance(int elem);
-
-extern template int EventChallengeListTree_t::NewNode(const EventChallengeListMap_t::Node_t* pCopyFrom);
-extern template void EventChallengeListTree_t::InsertRebalance(int elem);
-
-extern template int EventNoDupeListTree_t::NewNode(const EventNoDupeListMap_t::Node_t* pCopyFrom);
-extern template void EventNoDupeListTree_t::InsertRebalance(int elem);
-
-extern template int EventClaimRewardsTree_t::NewNode(const EventClaimRewardsMap_t::Node_t* pCopyFrom);
-extern template void EventClaimRewardsTree_t::InsertRebalance(int elem);
-
 template <>
 int EventChallengeDefTree_t::InsertAllowDuplicates(const EventChallengeDefMap_t::Node_t& value) {
     int parent = InvalidIndex();

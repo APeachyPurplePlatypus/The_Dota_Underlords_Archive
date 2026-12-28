@@ -16,12 +16,6 @@ using EntityIndexFloatTree_t = EntityIndexFloatMap_t::CTree;
 using BasicGameStatsMap_t = CUtlMap<const char*, BasicGameStatsRecord_t, unsigned short, StrKeyLess_t>;
 using BasicGameStatsTree_t = BasicGameStatsMap_t::CTree;
 
-extern template unsigned short EntityIndexFloatTree_t::NewNode(const EntityIndexFloatMap_t::Node_t* pCopyFrom);
-extern template void EntityIndexFloatTree_t::InsertRebalance(unsigned short elem);
-
-extern template unsigned short BasicGameStatsTree_t::NewNode(const BasicGameStatsMap_t::Node_t* pCopyFrom);
-extern template void BasicGameStatsTree_t::InsertRebalance(unsigned short elem);
-
 template <>
 unsigned short EntityIndexFloatTree_t::InsertAllowDuplicates(const EntityIndexFloatMap_t::Node_t& value) {
     unsigned short parent = InvalidIndex();

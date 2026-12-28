@@ -4,9 +4,6 @@
 
 #include "source2/server_blocked_connections.h"
 
-extern template uint32_t CBlockedConnectionsFull::BlockTree_t::NewNode(const CBlockedConnectionsFull::Block_t* pCopyFrom);
-extern template void CBlockedConnectionsFull::BlockTree_t::InsertRebalance(uint32_t elem);
-
 void CBlockedConnectionsFull::InsertBlock(const Block_t& block) {
     auto insertIfNotFound = [&](BlockTree_t& tree) {
         uint32_t current = tree.Root();

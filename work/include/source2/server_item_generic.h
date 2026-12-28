@@ -1,6 +1,6 @@
 #pragma once
 // src: RTTI (.?AVCItemGeneric@@, .?AVCItem@@ in server.dll, COL off=0x0);
-//      schema (work/schemas/server.dll.json: CItem 0x878 [8 fields], CItemGeneric 0x9e8 [33 fields], base CBaseAnimating 0x7a8);
+//      schema (work/schemas/server.dll.json: CItem 0x878 [8 fields], CItemGeneric 0x9e8 [33 fields], base CBaseAnimating 0x7a0 + pickup interface);
 //      reads server_entities.h read-only.
 // Standalone Source 2 server CItem / CItemGeneric header.
 
@@ -54,9 +54,10 @@ struct CThinkContextHash {
 void Server_ItemSetThink(CBaseEntity* pSelf, void* pfnThink, float flTime, CThinkContextHash hContext, void* pUnused); // src: server.dll:0x3a5850
 void Server_ItemRemoveEntity(void* pMgr, CBaseEntity* pEntity);                                                    // src: server.dll:0xb2b7e0
 
-class IItemPickupInterface {
+// src: guess - retain the script pickup extension on the secondary physics pickup interface.
+class IItemPickupInterface : public CDefaultPlayerPickupVPhysics {
 public:
-    virtual void OnPlayerPickupScript(CBaseEntity* pActivator); // slot 0 (+0x00)
+    virtual void OnPlayerPickupScript(CBaseEntity* pActivator);
 };
 static_assert(sizeof(IItemPickupInterface) == 0x08, "IItemPickupInterface size");
 
@@ -77,6 +78,7 @@ public:
     virtual void OnGenericItemTimeout();                                    // slot 267 (+0x858); server.dll:0x95180; guess: name
     virtual void PickupBy(CBaseEntity* pOther);                             // slot 268 (+0x860); server.dll:0x871840; guess: name
 
+    void OnPhysGunPickup(CBasePlayer* pPhysGunUser, int reason) override; // secondary slot 2, server.dll:0x873d70
     void ItemTouch(CBaseEntity* pOther);                                    // server.dll:0x873850; public Source SDK item_world.cpp
 
     CEntityOutput m_OnPlayerTouch;      // +0x7a8
@@ -88,7 +90,7 @@ public:
     QAngle m_vOriginalSpawnAngles;      // +0x85c
     bool m_bPhysStartAsleep;            // +0x868
     uint8_t m_nPhysSleepRest[7];        // +0x869
-    uint64_t m_nItemTail70;             // +0x870
+    void* m_pConstraint;               // +0x870, passed to DestroyConstraint
 };
 static_assert(offsetof(CItem, m_OnPlayerTouch) == 0x7a8, "CItem::m_OnPlayerTouch");
 static_assert(offsetof(CItem, m_OnPlayerPickup) == 0x800, "CItem::m_OnPlayerPickup");

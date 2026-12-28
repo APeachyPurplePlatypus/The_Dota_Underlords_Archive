@@ -115,6 +115,11 @@ public:
     virtual void Close(void* hFile) = 0;                                                               // slot 1: server.dll:0x736f10
     virtual int Read(void* pOutput, int nSize, void* hFile) = 0;                                       // slot 2: server.dll:0x736f30
     virtual int Write(const void* pInput, int nSize, void* hFile) = 0;                                 // slot 3: server.dll:0x736f50
+    virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7();
+    virtual void Slot8(); virtual void Slot9(); virtual void Slot10(); virtual void Slot11();
+    virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15();
+    virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19();
+    virtual void DirectoryClear(const char* pWildcard, const char* pReason) = 0; // client.dll:0xe51d80 slot 20
 };
 
 class CSaveRestoreFileSystemPassthrough : public ISaveRestoreFileSystem {
@@ -125,8 +130,10 @@ public:
     int Write(const void* pInput, int nSize, void* hFile) override;
     int32_t AsyncWrite(const char* pFileName, const void* pSrc, int32_t nSrcBytes,
                        bool bFreeMemory, bool bAppend, void* pfnCallback, void* pUserData);
-    void DirectoryClear(const char* pWildcard, const char* pReason);
+    void DirectoryClear(const char* pWildcard, const char* pReason) override;
     bool DirectoryExtract(void* pFile, int32_t nFileCount, const char* pReason); // src: server.dll:0x737670
     void AuditFiles();                             // src: server.dll:0x737b50 (slot 21)
     bool LoadFileFromDisk(const char* pFilename); // src: server.dll:0x737b60 (slot 22)
 };
+
+extern CSaveRestoreFileSystemPassthrough g_SaveRestoreFileSystem; // client.dll:0x10b2f08

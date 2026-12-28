@@ -7,8 +7,8 @@
 
 #include <stddef.h>
 
-#include "source2/entity_handle_parts.h"
-#include "source2/networkvar.h"
+#include "entity_handle_parts.h"
+#include "networkvar.h"
 
 template <class Type, class Changer>
 class CNetworkEntityHandle : public CNetworkHandleBase<CHandle<Type>, Changer> {
