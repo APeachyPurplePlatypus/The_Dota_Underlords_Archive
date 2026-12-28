@@ -4,16 +4,11 @@
 // src: guess - ActivateFirstButton (finds ButtonContainer child 0 and dispatches onactivate if enabled).
 // Canonical game recipe: --profile valve --toolset 14.29.30148 -- /Ob3 /fp:fast /Iwork/include
 
-#include "source2/panorama_panel2d.h"
+#include "source2/client_ui_popup_generic.h"
 
 static inline void DispatchPanelEventByName(panorama::CPanel2D* pPanel, panorama::CPanoramaSymbol symEvent) {
     pPanel->m_pPanel->DispatchPanelEvent(symEvent);
 }
-
-class CUI_Popup_Generic : public panorama::CPanel2D {
-public:
-    bool ActivateFirstButton(); // src: guess - client.dll:0x940680
-};
 
 // client.dll:0x940680 (189 B)
 bool CUI_Popup_Generic::ActivateFirstButton() {

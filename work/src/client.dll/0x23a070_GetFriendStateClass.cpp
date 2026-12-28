@@ -29,7 +29,7 @@ static inline int GetFriendState(CSteamID steamID) {
 static inline const char* GetFriendStatus(CSteamID steamID) {
     const SteamFriendRecord_t* pFriend = g_SteamFriendRegistry.FindFriend(steamID);
     if (pFriend) {
-        return reinterpret_cast<const CUtlString*>(&pFriend->m_nUnk20)->Get();
+        return pFriend->m_strStatus.Get();
     }
     return "";
 }

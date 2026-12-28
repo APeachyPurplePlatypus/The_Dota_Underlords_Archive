@@ -36,6 +36,12 @@ public:
     void ClientSideAnimCycleReset();                                               // src: client.dll:0x5f69e0 guess: name
     void ChangeSequence(HSequence hSequence);                                      // src: client.dll:0x5f72d0 guess: name
 
+    // The slots behind the common base, as in server_animating_controller.h. The two names are not known.
+    virtual void NetworkStateChanged(uint32_t nOffset, int32_t nArrayIdx, ChangeAccessorFieldPathIndex_t nChainIdx); // slot 26 (+0xd0) guess: as on the server
+    virtual void ControllerSlot27();
+    virtual void ControllerSlot28();
+    virtual float GetPlaybackRate(); // slot 29 (+0xe8) SDK name; client.dll:0x6e49c0, 0x6e5d06
+
     C_BaseEntity* GetOwner() const { // guess: name
         return m_pSkeletonInstance ? static_cast<C_BaseEntity*>(m_pSkeletonInstance->m_pOwner) : nullptr;
     }
