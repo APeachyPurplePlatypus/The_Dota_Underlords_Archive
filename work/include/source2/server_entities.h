@@ -1869,6 +1869,7 @@ public:
     // src: script binding names in the class description builder server.dll:0x442f30 (#func strings); return and
     //      parameter types from the stored field types (0x1f = HSCRIPT, 0x1d = no deducer: an enum)
     HSCRIPT ScriptGetHMDAvatar();                         // server.dll:0x8df6b0 (150 B): script instance of m_hPropHMDAvatar's entity
+    int Save(ISaveFull& save) override; // slot 14, server.dll:0x8ea4f0
     int Restore(class IRestore& restore) override; // slot 15, server.dll:0x8ea5b0
     void Event_Killed(const CTakeDamageInfo& info) override; // slot 98, server.dll:0x8e1c10; public Source SDK player.cpp
     bool SetFOV(CBaseEntity* pRequester, int FOV, float zoomRate = 0.0f, int iZoomStart = 0); // server.dll:0x7ee930; public Source SDK player_shared.cpp
@@ -2227,6 +2228,7 @@ public:
     int GetTracerAttachment() override; // slot 139 (+0x458): 0x7c92d0; public Source SDK basecombatweapon_shared.h
     typedef CBaseCombatWeapon ThisClass;
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7, server.dll:0x7c6a60
+    void Activate(int nActivateType) override; // slot 9, server.dll:0x7c5f50
     void HandleAnimEvent(struct animevent_t* pEvent) override; // slot 240, server.dll:0x7c4f10
     // own vtable slots start at 260 (CBaseAnimating has 260 slots)
     virtual void WSlot260();
@@ -2369,6 +2371,7 @@ public:
 static_assert(sizeof(KeyValuesRules) == 0x14, "KeyValuesRules size");
 
 extern CGameEntitySystem* g_pGameEntitySystem;
+void Server_RemoveEntity(CGameEntitySystem* pEntitySystem, CBaseEntity* pEntity); // src: server.dll:0xb2b7e0
 static_assert(offsetof(CGameEntitySystem, m_nNumNetworkedEntities) == 0x2064, "CGameEntitySystem::m_nNumNetworkedEntities");
 
 // ---- CGameRules (schema server.dll.json: sizeof 0x90, 2 fields) ----

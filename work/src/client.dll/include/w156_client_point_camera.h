@@ -50,6 +50,8 @@ public:
 
     void InputChangeFOV(inputdata_t& inputdata);     // src: client.dll:0x28f4e0 (data description 0x28f8f0)
     void InputSetOff(inputdata_t& inputdata);        // src: client.dll:0x28f7f0 (data description 0x28f8f0)
+    void InputSetOnAndTurnOthersOff(inputdata_t& inputdata); // src: client.dll:0x28f750 (data description 0x28f8f0)
+    void InputForceActive(inputdata_t& inputdata);   // src: client.dll:0x28f820 (data description 0x28f8f0)
     void InputForceInactive(inputdata_t& inputdata); // src: client.dll:0x28f8a0 (data description 0x28f8f0)
     void ChangeFOVThink(); // src: client.dll:0x28f660 (think registered by the "ChangeFOV" input at 0x28f4e0)
 };

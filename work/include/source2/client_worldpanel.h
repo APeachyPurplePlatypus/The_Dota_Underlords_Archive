@@ -70,7 +70,8 @@ public:
 
     bool m_bActive;               // +0x08
     bool m_bDisabled;             // +0x09
-    uint8_t m_OpaqueHead[0x76];   // +0x0a..+0x80 // RULE-EXCEPTION: filler-member, opaque CBaseWorldPanel fields before m_ButtonStates (+0x80)
+    uint8_t m_OpaqueHead[0x6e];   // +0x0a..+0x78 // RULE-EXCEPTION: filler-member, opaque CBaseWorldPanel fields before m_pRenderUserData (+0x78)
+    void* m_pRenderUserData;      // +0x78 guess: passed to render callback registration at client.dll:0x07f455
     WorldPanelButtonMap_t m_ButtonStates; // +0x80 guess: name
     int32_t m_nOwnerSlot;         // +0xa8
 };
