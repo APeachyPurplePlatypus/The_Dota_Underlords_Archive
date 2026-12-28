@@ -1,7 +1,7 @@
 # The Dota Underlords Archive
 
 <<<<<<< HEAD
-**110,060 of 147,704 functions matched** across the Windows x64 client, server and host in build 552. The matches cover **62.21% of inventoried code bytes**. There are 37,644 functions left to match.
+**110,099 of 147,704 functions matched** across the Windows x64 client, server and host in build 552. The matches cover **62.23% of inventoried code bytes**. There are 37,605 functions left to match.
 =======
 <<<<<<< HEAD
 **110,052 of 147,704 functions matched** across the Windows x64 client, server and host in build 552. The matches cover **62.21% of inventoried code bytes**. There are 37,652 functions left to match.
@@ -39,10 +39,10 @@ A DLL is a library of code that Windows loads for a program. This archive tracks
 | Match records | Functions matched | Coverage | Code bytes matched | Byte coverage |
 |---|---:|---:|---:|---:|
 <<<<<<< HEAD
-| [Client](data/matches/client.jsonl) | 49,158 / 68,732 | 71.52% | 7,148,710 / 12,511,522 | 57.14% |
+| [Client](data/matches/client.jsonl) | 49,197 / 68,732 | 71.58% | 7,152,759 / 12,511,522 | 57.17% |
 | [Server](data/matches/server.jsonl) | 44,523 / 61,900 | 71.93% | 7,482,907 / 12,283,439 | 60.92% |
 | [Host](data/matches/host.jsonl) | 16,379 / 17,072 | 95.94% | 2,516,175 / 2,768,883 | 90.87% |
-| **Total** | **110,060 / 147,704** | **74.51%** | **17,147,792 / 27,563,844** | **62.21%** |
+| **Total** | **110,099 / 147,704** | **74.54%** | **17,151,841 / 27,563,844** | **62.23%** |
 =======
 <<<<<<< HEAD
 | [Client](data/matches/client.jsonl) | 49,158 / 68,732 | 71.52% | 7,148,710 / 12,511,522 | 57.14% |
@@ -83,7 +83,7 @@ The dashboard counts each inventoried function once per module and relative virt
 ## How to read a match
 
 <<<<<<< HEAD
-The records distinguish **28,052** matches with fully resolved references, **75,278** with masked references and **6,730** unbound records. The totals include all three tiers. A single C++ function can span several inventory entries. Use the `chain_root` field to group them and `src` to find the source when available.
+The records distinguish **28,053** matches with fully resolved references, **75,316** with masked references and **6,730** unbound records. The totals include all three tiers. A single C++ function can span several inventory entries. Use the `chain_root` field to group them and `src` to find the source when available.
 =======
 <<<<<<< HEAD
 The records distinguish **28,052** matches with fully resolved references, **75,270** with masked references and **6,730** unbound records. The totals include all three tiers. A single C++ function can span several inventory entries. Use the `chain_root` field to group them and `src` to find the source when available.
