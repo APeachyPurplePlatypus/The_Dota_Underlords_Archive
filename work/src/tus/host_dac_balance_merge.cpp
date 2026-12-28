@@ -100,7 +100,7 @@ bool CDACBalanceCollection<T>::LoadBaseSetsWithContext4(DACLoadContext4_t ctx) {
 }
 
 // The callers in CDACGameManager::Init (host.dll:0x1c2f6d..0x1c30d0) have no matching source yet: each line below only emits its
-// own function. MergeFrom (host.dll:0x1c5a70..0x1c74b9) does not match yet: work/nearmiss/host.dll/0x1c5a70_CDACBalanceCollection_MergeFrom.cpp.
+// own function. MergeFrom (host.dll:0x1c5a70..0x1c74b9) does not match yet.
 template bool CDACBalanceCollection<DAC_AbilityData_t>::LoadBaseSetsWithContext4(DACLoadContext4_t);        // host.dll:0x1c5760
 template bool CDACBalanceCollection<DACItemDef>::LoadBaseSetsWithContext4(DACLoadContext4_t);               // host.dll:0x1c57b0
 template bool CDACBalanceCollection<DACPuzzleDef>::LoadBaseSetsWithContext4(DACLoadContext4_t);             // host.dll:0x1c5800
