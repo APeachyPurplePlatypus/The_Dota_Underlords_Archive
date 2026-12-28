@@ -1,0 +1,45 @@
+{
+ "src": "work/src/client.dll/0x207c10_CDAC_UI_Settings_Panel_VideoSettings.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x207c10",
+   "size": 625,
+   "cat": "game",
+   "sym": "?SaveSettings@CDAC_UI_Settings_Panel@@QEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x207ff0",
+   "size": 483,
+   "cat": "game",
+   "sym": "?OnEnableCustomGraphics@CDAC_UI_Settings_Panel@@QEAA_NH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2081e0",
+   "size": 179,
+   "cat": "game",
+   "sym": "?OnSliderNotchChanged@CDAC_UI_Settings_Panel@@QEAA_NAEBV?$CPanelPtr@VIUIPanel@panorama@@@panorama@@H@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8205c0",
+   "size": 305,
+   "cat": "game",
+   "sym": "?Write@CVideoConfigConVars@@QEAAXPEAVKeyValues@@@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "client.dll",
+   "rva": "0x2082a0",
+   "size": 463,
+   "sym": "?ApplyVideoPreset@CDAC_UI_Settings_Panel@@QEAA_NAEBV?$CPanelPtr@VIUIPanel@panorama@@@panorama@@H@Z",
+   "cause": "Ours is 735 B, shipped 463 B: the link expands CVideoConfigConVars::Read (0x820470), whose other shipped callers 0x74d990 and 0x7443c0 are not written yet. No member calls Read. Why the members need this function: 0x207ff0 (call at 0x20819c) and 0x2081e0 (call at 0x208245) call it, and the shipped calls leave out the panel handle, because the function does not read it; the link has to see the body to know that. 0x207c10 is called by it (0x208453) and shares the callee Write (0x8205c0) with it: this is the second shipped caller of Write (0x208443). Control link without this function: 0x207ff0 and 0x2081e0 pass the handle, 0x207c10 contains the body of Write; none of the three matches. With it all three match."
+  }
+ ]
+}

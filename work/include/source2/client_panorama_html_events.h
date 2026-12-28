@@ -95,6 +95,22 @@ struct HTMLOpenLinkInNewTab {
     }
 };
 
+struct HTMLBackForwardState {
+    static CPanoramaSymbol s_symEvent; // src: client.dll:0x104d0ac (str "HTMLBackForwardState" @ 0xcd3da0)
+    static CUIEventType s_EventType;   // src: client.dll:0x104d0ac
+    static IUIEvent* MakeEvent(IUIPanelClient* pTarget, bool a0, bool a1) {
+        return new CUIPanelEvent2<bool, bool>(s_EventType, pTarget ? pTarget->UIPanel() : nullptr, a0, a1);
+    }
+};
+
+struct HTMLCloseWindow {
+    static CPanoramaSymbol s_symEvent; // src: client.dll:0x104d0c4 (str "HTMLCloseWindow" @ 0xcd3e28)
+    static CUIEventType s_EventType;   // src: client.dll:0x104d0c4
+    static IUIEvent* MakeEvent(IUIPanelClient* pTarget) {
+        return new CUIPanelEvent0(s_EventType, pTarget ? pTarget->UIPanel() : nullptr);
+    }
+};
+
 struct HTMLStartRequest {
     static CPanoramaSymbol s_symEvent; // src: client.dll:0x104d0d4
     static CUIEventType s_EventType;   // src: client.dll:0x104d0d4

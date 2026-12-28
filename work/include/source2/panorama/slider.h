@@ -1,14 +1,16 @@
 #pragma once
-// panorama::CSlider and panorama::CSlottedSlider (panorama.lib inside client.dll).
-// src: RTTI .?AVCSlider@panorama@@ (vtable client.dll:0xcd29f0; constructor 0xb73380, sizeof 0x70),
-//      .?AVCSlottedSlider@panorama@@ (vtable client.dll:0xcd2ca0; destructor 0xb73600, sizeof 0x90).
-#include "../panorama_panel2d.h"
+// panorama sliders. src: RTTI .?AVCSlider@panorama@@ (vtable client.dll:0xcd29f0, 0x70 bytes, constructor 0xb73380) and
+// .?AVCSlottedSlider@panorama@@ (vtable 0xcd2ca0, 0x90 bytes, destructor 0xb73600).
+#include <stddef.h>
+#include <stdint.h>
+#include "panel2d.h"
 #include "../tier1/utlvector.h"
 
 namespace panorama {
 
 class CSlider : public CPanel2D {
 public:
+    virtual ~CSlider() override;
     virtual void SetValue(float flValue);                                    // slot 79 (+0x278): client.dll:0xb755f0
     virtual void SetValueWithoutNotification(float flValue);                 // slot 80 (+0x280): client.dll:0xb75880
     virtual bool EventActivated(EPanelEventSource_t eSource);                // slot 81 (+0x288): client.dll:0xb74810 guess: name
@@ -42,20 +44,28 @@ static_assert(offsetof(CSlider, m_flMin) == 0x40, "CSlider::m_flMin");
 static_assert(offsetof(CSlider, m_flValue) == 0x4c, "CSlider::m_flValue");
 static_assert(offsetof(CSlider, m_bDragging) == 0x59, "CSlider::m_bDragging");
 static_assert(offsetof(CSlider, m_flMouseDownTime) == 0x5c, "CSlider::m_flMouseDownTime");
+static_assert(offsetof(CSlider, m_eDirection) == 0x60, "CSlider::m_eDirection");
 static_assert(offsetof(CSlider, m_flDragOffset) == 0x6c, "CSlider::m_flDragOffset");
 static_assert(sizeof(CSlider) == 0x70, "CSlider size");
 
+// A slider that stops at notches only.
 class CSlottedSlider : public CSlider {
 public:
+    virtual ~CSlottedSlider() override;                                      // src: client.dll:0xb73600
+    virtual bool OnMoveUp(int nRepeats) override;
+    virtual bool OnMoveDown(int nRepeats) override;
+    virtual bool OnMoveLeft(int nRepeats) override;
+    virtual bool OnMoveRight(int nRepeats) override;
     void SetValue(float flValue) override;                                   // slot 79 (+0x278): client.dll:0xb75800
     void OnLayoutTraverse(float flFinalWidth, float flFinalHeight) override; // slot 7: client.dll:0xb74ec0
 
-    int32_t m_nNumNotches;                 // +0x70
-    int32_t m_nCurrentNotch;               // +0x74
-    CUtlVector<CPanel2D*> m_vecNotchPanels; // +0x78..+0x90
+    int32_t m_nNumNotches;                   // +0x70
+    int32_t m_nCurrentNotch;                 // +0x74
+    CUtlVector<CPanel2D*> m_vecNotchPanels;  // +0x78..+0x90
 };
 static_assert(offsetof(CSlottedSlider, m_nNumNotches) == 0x70, "CSlottedSlider::m_nNumNotches");
 static_assert(offsetof(CSlottedSlider, m_vecNotchPanels) == 0x78, "CSlottedSlider::m_vecNotchPanels");
+static_assert(offsetof(CSlottedSlider, m_nCurrentNotch) == 0x74, "CSlottedSlider::m_nCurrentNotch");
 static_assert(sizeof(CSlottedSlider) == 0x90, "CSlottedSlider size");
 
 } // namespace panorama
