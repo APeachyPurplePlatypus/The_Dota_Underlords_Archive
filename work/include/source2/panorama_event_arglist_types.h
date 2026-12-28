@@ -3,6 +3,7 @@
 // read only their names. src: the RTTI type descriptors that the builders pass to type_info::name (addresses: client.dll).
 // guess: every member name, and int as the underlying type of the enumerations.
 #include <stdint.h>
+#include "client_notification_subtype.h" // SNotificationSubtype, 0x1352d0
 
 class CDACItemDefinition;
 class CUI_Page;
@@ -47,8 +48,4 @@ struct MatchStateTransition { // 0x132b50
     uint64_t m_nFromState;
     uint64_t m_nToState;
     uint64_t m_nReason;
-};
-
-struct SNotificationSubtype { // 0x1352d0
-    uint32_t m_nVal;
 };

@@ -280,7 +280,8 @@ static_assert(offsetof(optimized_field_t, m_pPredOps) == 0x58, "optimized_field_
 static_assert(sizeof(optimized_field_t) == 0x70, "optimized_field_t size");
 
 // public Source SDK predictioncopy.h; the two flattened lists of a data map. guess: PC_COPYTYPE_COUNT
-enum { PC_NON_NETWORKED_ONLY = 0, PC_NETWORKED_ONLY, PC_COPYTYPE_COUNT };
+enum { TD_OFFSET_NORMAL = 0, TD_OFFSET_PACKED, TD_OFFSET_COUNT }; // public Source SDK datamap.h
+enum { PC_NON_NETWORKED_ONLY = 0, PC_NETWORKED_ONLY, PC_COPYTYPE_COUNT, PC_EVERYTHING = PC_COPYTYPE_COUNT };
 
 // src: public Source SDK datamap.h flattenedoffsets_t, datamapinfo_t; client.dll:0x319da0 compares both vectors and the two sizes
 struct datarun_t { // stride 0x14; the length is printed by client.dll:0x31a0c0, the offset by 0x31a0b2
@@ -355,16 +356,7 @@ static_assert(sizeof(FindFieldResult_t) == 0x10, "FindFieldResult_t size");
 
 extern FindFieldResult_t PredictionCopy_FindField(const void* pQuery, datamap_t* pMap, void* pObj); // src: client.dll:0x319a90
 
-class IPredictionCopyBuffer { // src: client.dll:0x2ea23d..0x2ea26c, 0x2e8efb..0x2e8f02
-public:
-    virtual void v0();                                                            // slot 0 (+0x00)
-    virtual int32_t GetStorageType();                                             // slot 1 (+0x08)
-    virtual void v2();                                                            // slot 2 (+0x10)
-    virtual void* GetBasePtr();                                                   // slot 3 (+0x18)
-    virtual void* Alloc(int32_t nBytes, int32_t nAlign, int32_t nFlags);          // slot 4 (+0x20)
-    virtual int32_t GetWriteOffset();                                             // slot 5 (+0x28)
-    virtual void* GetFieldPtr(const CFieldPath* pPath, int32_t nPackedOffset);    // slot 6 (+0x30)
-};
+typedef IPredictionCopyable IPredictionCopyBuffer; // the older name in the sources
 
 struct PredictionSide_t {
     IPredictionCopyBuffer* m_pBuffer;
@@ -392,25 +384,55 @@ class Vector;
 
 class CPredictionCopy { // src: client.dll:0x3211a0 (+0x08 m_pDestBuffer, +0x24/+0x28 offset indices, +0x38 m_pszOperation, +0x90 m_bPerformCopy, +0x91 m_bSpew)
 public:
+    // src: public Source SDK predictioncopy.h (difftype_t, optype_t, the constructor and the members with their names)
+    enum difftype_t { DIFFERS = 0, IDENTICAL, WITHINTOLERANCE };
+    enum optype_t {
+        TRANSFERDATA_COPYONLY = 0,         // data copying only (uses runs)
+        TRANSFERDATA_ERRORCHECK_NOSPEW,    // checks for errors, returns after first error found
+        TRANSFERDATA_ERRORCHECK_SPEW,      // checks for errors, reports all errors to console
+        TRANSFERDATA_ERRORCHECK_DESCRIBE,  // used by hud_pdump, dumps values, etc, for all fields
+    };
+    typedef CUtlDelegate<void(const CFieldPath*, const char*, const char*, const char*, const char*, int, const char*)> DescribeFunc_t;
+    typedef CUtlDelegate<bool(const PredictionFieldDesc_t*, CUtlString*)> ElementNameFunc_t; // guess: name
+
+    // Expanded in client.dll:0x326a20, 0x7cb2b0, 0x7cbfd0, 0x7cc560.
+    CPredictionCopy(int type, IPredictionCopyable* dest, IPredictionCopyable* src, optype_t opType)
+        : m_nDestStorageType(0), m_nSrcStorageType(0), m_nDestOffsetIndex(0), m_nSrcOffsetIndex(0), m_nErrorCount(0), m_nEntIndex(-1),
+          m_pWatchField(nullptr), m_pOperation(nullptr), m_bPerformCopy(false), m_bSpew(false) {
+        static const int s_nTypeMasks[] = { 1, 2, 3 }; // PC_NON_NETWORKED_ONLY, PC_NETWORKED_ONLY, PC_EVERYTHING; client.dll:0xda8e00
+        m_OpType = opType;
+        m_nType = type;
+        m_nTypeMask = s_nTypeMasks[type];
+        m_pDestBuffer = dest;
+        m_pSrcBuffer = src;
+        m_nDestStorageType = dest->GetStorageType();
+        m_nSrcStorageType = src->GetStorageType();
+        m_nDestOffsetIndex = m_nDestStorageType == 1 ? TD_OFFSET_PACKED : TD_OFFSET_NORMAL;
+        m_nSrcOffsetIndex = m_nSrcStorageType == 1 ? TD_OFFSET_PACKED : TD_OFFSET_NORMAL;
+    }
+    void SetDescribeFunc(const DescribeFunc_t& func) { m_FnDescribe = func; }          // guess: name; client.dll:0x326af6
+    void SetElementNameFunc(const ElementNameFunc_t& func) { m_FnElementName = func; } // guess: name; client.dll:0x7cb421
+
+    int TransferData(const char* operation, int entindex, datamap_t* dmap); // src: client.dll:0x322aa0
+
+    optype_t m_OpType;
     int32_t m_nType;
-    int32_t m_nFlags;
-    IPredictionCopyBuffer* m_pDestBuffer;
-    IPredictionCopyBuffer* m_pSrcBuffer;
-    void* m_pDest;
-    int32_t m_nUnk20;           // +0x20
+    IPredictionCopyBuffer* m_pDestBuffer; // +0x08
+    IPredictionCopyBuffer* m_pSrcBuffer;  // +0x10
+    int32_t m_nDestStorageType; // +0x18 guess: name
+    int32_t m_nSrcStorageType;  // +0x1c guess: name
+    int32_t m_nTypeMask;        // +0x20 guess: name; bit 0 the fields without network, bit 1 the networked ones
     int32_t m_nDestOffsetIndex; // +0x24
     int32_t m_nSrcOffsetIndex;  // +0x28
     // src: public Source SDK predictioncopy.h (m_nErrorCount, m_nEntIndex, m_FnDescribe, m_FieldStack); client.dll:0x319560, 0x319830
     int32_t m_nErrorCount;      // +0x2c
     int32_t m_nEntIndex;        // +0x30
-    const char* m_pszOperation; // +0x38
-    typedef CUtlDelegate<void(const CFieldPath*, const char*, const char*, const char*, const char*, int, const char*)> DescribeFunc_t;
-    typedef CUtlDelegate<bool(const PredictionFieldDesc_t*, CUtlString*)> ElementNameFunc_t; // guess: name
+    CUtlString m_strOperation;  // +0x38 guess: name; printed as the operation (client.dll:0x319560)
     DescribeFunc_t m_FnDescribe;                     // +0x40
     ElementNameFunc_t m_FnElementName;               // +0x50 guess: name
     CUtlStack<const typedescription_t*> m_FieldStack; // +0x60
-    void* m_pUnk80;             // +0x80
-    void* m_pUnk88;             // +0x88
+    const typedescription_t* m_pWatchField;          // +0x80
+    const char* m_pOperation;                        // +0x88 (client.dll:0x319c00)
     bool m_bPerformCopy;
     bool m_bSpew;
 
@@ -419,7 +441,6 @@ public:
     void TransferData(const CFieldPath* pPath, datamap_t* pMap, void* pDst, void* pSrc); // src: client.dll:0x3211a0
 
     // src: public Source SDK predictioncopy.h CPredictionCopy
-    enum difftype_t { DIFFERS = 0, IDENTICAL, WITHINTOLERANCE };
     void ReportFieldsDiffer(const PredictionFieldDesc_t* pField, const char* fmt, ...); // client.dll:0x319560
     void DescribeFields(const CFieldPath* pPath, const PredictionFieldDesc_t* pField, difftype_t dt, const char* pszType, const char* fmt, ...); // client.dll:0x319830
     void DescribeVector(const CFieldPath* pPath, const PredictionFieldDesc_t* pField, difftype_t dt, const Vector& outValue, const Vector& inValue); // client.dll:0x318db0
@@ -432,9 +453,10 @@ public:
 static_assert(offsetof(CPredictionCopy, m_pDestBuffer) == 0x08, "CPredictionCopy::m_pDestBuffer offset");
 static_assert(offsetof(CPredictionCopy, m_nDestOffsetIndex) == 0x24, "CPredictionCopy::m_nDestOffsetIndex offset");
 static_assert(offsetof(CPredictionCopy, m_FieldStack) == 0x60, "CPredictionCopy::m_FieldStack offset");
-static_assert(offsetof(CPredictionCopy, m_pszOperation) == 0x38, "CPredictionCopy::m_pszOperation offset");
+static_assert(offsetof(CPredictionCopy, m_strOperation) == 0x38, "CPredictionCopy::m_strOperation offset");
 static_assert(offsetof(CPredictionCopy, m_bPerformCopy) == 0x90, "CPredictionCopy::m_bPerformCopy offset");
 static_assert(offsetof(CPredictionCopy, m_bSpew) == 0x91, "CPredictionCopy::m_bSpew offset");
+static_assert(sizeof(CPredictionCopy) == 0x98, "CPredictionCopy size"); // client.dll:0x7cb34d
 
 struct PredictionCopyContext_t { // src: client.dll:0x253fa0, 0x785990
     PredictionSide_t m_Dst;

@@ -18,7 +18,7 @@ static uint32_t StartClientSoundEvent(const char* pszEventName) {
 
 // src: str - event "DACStartDraggingUnit" handler on CDAC_UI_Hud (client.dll:0x157eb0)
 bool CDAC_UI_Hud_OnStartDraggingUnit(CDAC_UI_Hud* pHud) {
-    reinterpret_cast<uint32_t&>(pHud->m_Opaque1b8[4]) = StartClientSoundEvent("DAC_UI.Arena_HoldUnit_lp");
+    pHud->m_hDragSound.m_nGuid = StartClientSoundEvent("DAC_UI.Arena_HoldUnit_lp");
     pHud->m_pPanel->AddClass("DraggingUnit");
     CDACInput_UpdateDragVisuals(&g_DACInput);
     return true;

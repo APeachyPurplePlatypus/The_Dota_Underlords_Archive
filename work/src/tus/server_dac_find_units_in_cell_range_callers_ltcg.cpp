@@ -15,6 +15,7 @@
 #include "../server.dll/0x0caba0_SortUnitsVectorByFindRules.cpp"
 #include "../server.dll/include/i2_dac_modifier_synergy.h"
 #include "source2/server_dac_ability_cast.h"
+#include "source2/dac_ability_lists.h"
 
 void Server_SceneNodeUpdateWorldSpace(CGameSceneNode* pNode); // src: server.dll:0x0b49a0
 
@@ -50,17 +51,6 @@ void FUN_1f5360(CUtlVector<CDAC_NPC*>& vecUnits, const DACCellRangeFilter_t& fil
 }
 
 // ---- CDAC_Ability_VengefulSpirit_WaveOfTerror (server.dll:0x2f4880, 660 B, vtable slot 218) ----
-class CDAC_Ability_VengefulSpirit_WaveOfTerror : public CDAC_Ability {
-public:
-    void* FindBestTarget() override;
-
-    CUtlVector<int32_t> m_vecProjectileDamage; // +0x538
-    CUtlVector<float> m_vecDuration;           // +0x550
-    CUtlVector<int32_t> m_vecArmorLoss;        // +0x568
-    CUtlVector<int32_t> m_vecAbilityRange;     // +0x580
-};
-static_assert(offsetof(CDAC_Ability_VengefulSpirit_WaveOfTerror, m_vecAbilityRange) == 0x580,
-              "WaveOfTerror::m_vecAbilityRange offset");
 
 // src: guess - find enemies within ability_range cells, preferring caster's current enemy if castable and in range.
 void* CDAC_Ability_VengefulSpirit_WaveOfTerror::FindBestTarget()
@@ -86,10 +76,6 @@ void* CDAC_Ability_VengefulSpirit_WaveOfTerror::FindBestTarget()
 }
 
 // ---- CDAC_Ability_Jull_Beeftron (server.dll:0x3966e0, 414 B, vtable slot 236) ----
-class CDAC_Ability_Jull_Beeftron : public CDAC_Ability {
-public:
-    bool CheckCastCondition() override;
-};
 
 // src: guess - castable when at least one enemy is within 1 cell of the caster.
 bool CDAC_Ability_Jull_Beeftron::CheckCastCondition()
@@ -106,10 +92,6 @@ bool CDAC_Ability_Jull_Beeftron::CheckCastCondition()
 }
 
 // ---- CDAC_Ability_SpiritBreaker_ChargeOfDarkness (server.dll:0x2f9620, 418 B, vtable slot 218) ----
-class CDAC_Ability_SpiritBreaker_ChargeOfDarkness : public CDAC_Ability {
-public:
-    void* FindBestTarget() override;
-};
 
 // src: guess - find the farthest enemy within 8 cells (with flag 0x400000).
 void* CDAC_Ability_SpiritBreaker_ChargeOfDarkness::FindBestTarget()
@@ -131,6 +113,7 @@ void* CDAC_Ability_SpiritBreaker_ChargeOfDarkness::FindBestTarget()
 // ---- CDAC_Modifier_JullPassive (server.dll:0x395550, 543 B) ----
 class CDAC_Modifier_JullPassive : public CDAC_Modifier {
 public:
+    CModifierFunctionResult OnCombatStart(const CModifierParams& params); // server.dll:0x394f50
     CModifierFunctionResult GetModifierPhysicalArmorBonus(const CModifierParams& params);
 
     float m_flTickAmount;             // +0x840 ("tick_amount")

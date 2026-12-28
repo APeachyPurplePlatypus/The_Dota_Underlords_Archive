@@ -24,7 +24,7 @@ bool CDAC_UI_SwipePanel::SetActivePage(int nPage, bool bImmediate) {
     CUILength x = {FLT_MIN, 0};
     CUILength y = {FLT_MIN, 0};
     CUILength z = {FLT_MIN, 0};
-    ForwardStyleApply(x, y, z, true);
+    GetPosition(&x, &y, &z, true);
 
     int offset = m_nPageSize;
     if (!offset) {
@@ -39,11 +39,10 @@ bool CDAC_UI_SwipePanel::SetActivePage(int nPage, bool bImmediate) {
         offset *= m_nCurrentPage;
     }
 
-    // P21 helper names follow the shipped targets. See the axis note in panel2d.h.
     if (m_direction == Vertical)
-        SetHorizontalScrollPosition(offset * m_pPanel->GetActualUIScaleY(), bImmediate);
+        SetVerticalScrollPosition(offset * m_pPanel->GetActualUIScaleY(), bImmediate);
     else if (m_direction == Horizontal)
-        SetVerticalScrollPosition(offset * m_pPanel->GetActualUIScaleX(), bImmediate);
+        SetHorizontalScrollPosition(offset * m_pPanel->GetActualUIScaleX(), bImmediate);
 
     if (!offset && bImmediate)
         m_bRefreshPage = true;

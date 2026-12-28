@@ -1,4 +1,5 @@
 {
+ "note": "CSoundscapeSystem::GameShutdown server.dll:0x961900 (706 B) and PostSpawnGroupUnload server.dll:0x961be0 (557 B) are real neighbours that do not match yet and have no row: ours keeps the constructor and destructor of SoundscapeInfo_t as calls. GameShutdown is the other caller of the RemoveAll of the sound lists, which the destructor calls; without it that function is expanded into the destructor.",
  "src": "work/src/tus/server_soundscape_system.cpp",
  "toolset": "14.29.30148",
  "profile": "valve",
@@ -39,6 +40,32 @@
    "rva": "0x9618d0",
    "size": 40,
    "sym": "?GameInit@CSoundscapeSystem@@UEAAXAEBUEventGameInit_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x962d30",
+   "size": 331,
+   "sym": "?CreateGameSystem@?$CGameSystemReallocatingFactory@VCSoundscapeSystem@@V1@@@UEAAPEAVCSoundscapeSystem@@XZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9614f0",
+   "size": 554,
+   "sym": "??1CSoundscapeSystem@@UEAA@XZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xa58060",
+   "size": 477,
+   "sym": "?RemoveAll@?$CUtlDict@HG@@QEAAXXZ",
+   "cat": "tier1"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xa583b0",
+   "size": 330,
+   "sym": "?Purge@?$CUtlDict@HG@@QEAAXXZ",
+   "cat": "tier1"
   }
  ]
 }

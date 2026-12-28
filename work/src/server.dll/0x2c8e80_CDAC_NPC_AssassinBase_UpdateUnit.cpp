@@ -25,7 +25,7 @@ static_assert(offsetof(CDAC_NPC, m_pUnitData) == 0x608, "runtime");
 
 class CDAC_NPC_AssassinBase : public CDAC_NPC {
 public:
-    void UpdateUnit() override;
+    void Think() override;
     CountdownTimer m_NextLeapTimer;
 };
 static_assert(offsetof(CDAC_NPC_AssassinBase, m_NextLeapTimer) == 0x8a0, "leap timer");
@@ -37,9 +37,9 @@ static bool HasUnitModifierState(int64_t states, int bit)
 }
 
 // src: guess - update the unit and postpone the next leap while an active ability or state prevents it.
-void CDAC_NPC_AssassinBase::UpdateUnit()
+void CDAC_NPC_AssassinBase::Think()
 {
-    CDAC_NPC::UpdateUnit();
+    CDAC_NPC::Think();
     CDAC_Ability* pAbility = m_pUnitData->m_nUnitType == 4
         ? static_cast<CDAC_Ability*>(EntityFromHandle(m_hAbility)) : nullptr;
     constexpr int kStunned = 5; // MODIFIER_STATE_STUNNED (dac_modifier_events.h)
