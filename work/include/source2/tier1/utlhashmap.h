@@ -34,9 +34,9 @@
 class CUtlHashMapBitVec {
 public:
     void Resize(int nBits); // src: server.dll:0xbefcc0
-    // src: guess - signed pointer-sized bit index from the 64-bit word-index shift at 0x2da47a.
-    void Set(ptrdiff_t nBit) { m_pInt[nBit >> 5] |= 1u << (nBit & 31); }
-    bool IsBitSet(int nBit) const { return (m_pInt[nBit >> 5] & (1u << (nBit & 31))) != 0; }
+    // src: guess - signed 64-bit word index (0x2da47a / 0xb97600 sar rcx, 5) with 32-bit bit offset (and eax, 0x1f).
+    void Set(ptrdiff_t nBit) { m_pInt[nBit >> 5] |= 1u << (static_cast<int>(nBit) & 31); }
+    bool IsBitSet(ptrdiff_t nBit) const { return (m_pInt[nBit >> 5] & (1u << (static_cast<int>(nBit) & 31))) != 0; }
 
     int32_t m_numBits;            // +0x00
     int32_t m_numInts;            // +0x04
