@@ -3,7 +3,7 @@
 //      game/server/soundscape_system.cpp, soundscape.cpp.
 // /GL group: every caller passes g_pSoundscapeSystem as `this`, and the link puts the global into GetSoundscapeIndex and
 // AddSoundscapeEntity instead. InitGlobalSoundscapes (0x9610b0) is recorded in server_soundscape_spawngroup_rbtree.cpp.
-// GameShutdown and PostSpawnGroupUnload are real neighbours that do not match yet (work/notes/PARKED.md: ours keeps the
+// GameShutdown and PostSpawnGroupUnload are real neighbours that do not match yet (ours keeps the
 // constructor and destructor of SoundscapeInfo_t as calls); they have no row. They are the other users of the sound lists'
 // RemoveAll, which the destructor calls.
 #define SOURCE2_NO_GLOBAL_DELETE // the string table goes to the sized operator delete (server.dll:0x961a2d)

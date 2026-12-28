@@ -225,26 +225,6 @@ static inline IPhysicsJointBody* GetFirstBody(C_BaseEntity* pEntity) {
     return reinterpret_cast<IPhysicsJointBody*>(pAggregate->GetPart(0));
 }
 
-static inline IPhysicsJointWorld* GetPhysicsWorld(C_BaseEntity* pEntity) { // guess: name
-    uint32_t hSpawnGroup = pEntity->m_pEntity ? pEntity->m_pEntity->m_nFlagsHigh : 0; // +0x34, read as the spawn group here
-    return g_pPhysicsGameSystem->GetWorld(pEntity->m_worldGroupId, hSpawnGroup)->m_pWorld;
-}
-
-static inline void SetTransform(CTransform& transform, __m128 vPosition, const QAngle& angles) { // guess: name
-    transform.m_vPosition.m_Value = vPosition;
-    Quaternion orientation;
-    AngleQuaternion(RadianEuler(angles), orientation);
-    transform.m_orientation.m_Value = _mm_loadu_ps(&orientation.x);
-}
-
-static inline __m128 LoadVector(const Vector& v) { // guess: name
-    return _mm_movelh_ps(_mm_castpd_ps(_mm_load_sd(reinterpret_cast<const double*>(&v.x))), _mm_load_ss(&v.z));
-}
-
-static inline __m128 LoadMatrixOrigin(const matrix3x4_t& m) { // guess: name
-    return _mm_movelh_ps(_mm_unpacklo_ps(_mm_load_ss(&m[0][3]), _mm_load_ss(&m[1][3])), _mm_load_ss(&m[2][3]));
-}
-
 // client.dll:0x5dca10 (1499 B) guess: name. Not matching yet: registers and the stack frame differ.
 void BreakCreateJointRevolute(const KeyValues3* pParams, const breakablepropparams_t& params, const CUtlVector<C_BaseEntity*>& vecPieces) {
     CUtlStringToken parentPiece = PieceToken(pParams->GetMemberStringPtr(CKV3MemberName(0x81b38f7f, "parent_piece"), ""));
@@ -273,7 +253,8 @@ void BreakCreateJointRevolute(const KeyValues3* pParams, const breakableproppara
     IPhysicsJointBody* pChildBody = GetFirstBody(pChild);
     if (!pParentBody || !pChildBody)
         return;
-    IPhysicsJointWorld* pWorld = GetPhysicsWorld(pParent);
+    uint32_t hSpawnGroup = pParent->m_pEntity ? pParent->m_pEntity->m_nFlagsHigh : 0; // +0x34, read as the spawn group here
+    IPhysicsJointWorld* pWorld = g_pPhysicsGameSystem->GetWorld(pParent->m_worldGroupId, hSpawnGroup)->m_pWorld;
     if (!pWorld)
         return;
 
@@ -284,9 +265,16 @@ void BreakCreateJointRevolute(const KeyValues3* pParams, const breakableproppara
     pParams->GetMemberFloatArray(CKV3MemberName(0xc4a0fd4d, "anchor_angles"), 3, &angAnchor.x);
 
     CTransform propToWorld;
-    SetTransform(propToWorld, LoadMatrixOrigin(params.m_matTransform), params.angles);
+    const matrix3x4_t& matProp = params.m_matTransform;
+    propToWorld.m_vPosition.m_Value = _mm_movelh_ps(_mm_unpacklo_ps(_mm_load_ss(&matProp[0][3]), _mm_load_ss(&matProp[1][3])), _mm_load_ss(&matProp[2][3]));
+    Quaternion propOrientation;
+    AngleQuaternion(RadianEuler(params.angles), propOrientation);
+    propToWorld.m_orientation.m_Value = _mm_loadu_ps(&propOrientation.x);
     CTransform anchorToProp;
-    SetTransform(anchorToProp, LoadVector(vecAnchor), angAnchor);
+    anchorToProp.m_vPosition.m_Value = _mm_movelh_ps(_mm_castpd_ps(_mm_load_sd(reinterpret_cast<const double*>(&vecAnchor.x))), _mm_load_ss(&vecAnchor.z));
+    Quaternion anchorOrientation;
+    AngleQuaternion(RadianEuler(angAnchor), anchorOrientation);
+    anchorToProp.m_orientation.m_Value = _mm_loadu_ps(&anchorOrientation.x);
     CTransform anchorToWorld;
     ConcatTransforms(propToWorld, anchorToProp, anchorToWorld);
     Vector vecForward, vecRight, vecUp = vec3_origin;
