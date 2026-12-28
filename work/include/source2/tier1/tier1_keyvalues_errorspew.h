@@ -14,6 +14,7 @@ struct HKeySymbolSpew {
 };
 static_assert(sizeof(HKeySymbolSpew) == 4, "HKeySymbolSpew size");
 
+#ifndef SOURCE2_TIER1_KEYVALUES_H
 // src: imp:tier0.dll!KeyValuesSystem (vtable offsets verified in host.dll:0x2a0050..0x2a0198)
 class IKeyValuesSystemSpew {
 public:
@@ -26,6 +27,7 @@ public:
 extern "C" {
 __declspec(dllimport) IKeyValuesSystemSpew* KeyValuesSystem(); // src: imp:tier0.dll!KeyValuesSystem
 }
+#endif
 
 class IKVErrorSpewSink {
 public:

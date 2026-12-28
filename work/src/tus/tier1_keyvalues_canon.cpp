@@ -619,3 +619,28 @@ bool KeyValues::ReadAsBinary(CUtlBuffer& buffer) { // src: server.dll:0xbe4b90, 
     char szStringBuffer[0x8000];
     return ReadAsBinary(buffer, szStringBuffer, sizeof(szStringBuffer));
 }
+
+void KeyValues::RecursiveMergeKeyValues(KeyValues* baseKV) { // src: server.dll:0xbe6970, client.dll:0xc03a20, host.dll:0x29fb10
+    for (KeyValues* baseElement = baseKV->GetFirstSubKey(); baseElement != nullptr; baseElement = baseElement->m_pPeer) {
+        bool bFoundMatch = false;
+        for (KeyValues* newElement = Internal_GetSubKey(); newElement != nullptr; newElement = newElement->m_pPeer) {
+            const char* pszCurName = newElement->GetName();
+            const char* pszBaseName = baseElement->GetName();
+            if (!strcmp(pszBaseName, pszCurName)) {
+                newElement->RecursiveMergeKeyValues(baseElement);
+                bFoundMatch = true;
+                break;
+            }
+        }
+        if (!bFoundMatch) {
+            AddSubKey(baseElement->MakeCopy());
+        }
+    }
+}
+
+void KeyValues::MergeBaseKeys(CUtlVector<KeyValues*>& baseKeys) { // src: server.dll:0xbe3890, client.dll:0xc00850, host.dll:0x29e630
+    int c = baseKeys.Count();
+    for (int i = 0; i < c; ++i) {
+        RecursiveMergeKeyValues(baseKeys[i]);
+    }
+}
