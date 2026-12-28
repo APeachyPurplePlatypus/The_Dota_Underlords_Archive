@@ -24,7 +24,9 @@ static inline const CBodyGroupTable* GetEntityModelData(C_BaseModelEntity* pEnti
     return pSkeleton && pSkeleton->m_modelState.m_hModel ? *static_cast<const CBodyGroupTable**>(pSkeleton->m_modelState.m_hModel) : nullptr;
 }
 
-static inline void SetMaterialGroup(C_BaseModelEntity* pEntity, uint32_t nMaterialGroup) { // guess: name
+// The same test and call are expanded in client.dll:0x7b73a0, 0x876be0, 0x8c24d0 and 0x8c3bb0 (SetEntityMaterialGroup in
+// client_material_group.h). The name is a guess.
+static inline void SetMaterialGroup(C_BaseModelEntity* pEntity, uint32_t nMaterialGroup) {
     if (pEntity->m_CBodyComponent)
         SetBodyMaterialGroup(pEntity->m_CBodyComponent, nMaterialGroup);
 }

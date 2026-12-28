@@ -77,7 +77,7 @@ public:
     virtual void DoSlot47() = 0;
     virtual void AddBoxOverlayLegacy(const Vector& vOrigin, const Vector& vMins, const Vector& vMaxs, const void* pAngles, int r, int g, int b, int a, double flDuration) = 0;                                 // slot 48 (+0x180) // src: guess - server.dll:0x7480c4
     virtual void DoSlot49() = 0;
-    virtual void AddBoxOverlayFlags(const Vector& vOrigin, const Vector& vMins, const Vector& vMaxs, int r, int g, int b, int a, double flDuration, bool bFlag1, bool bFlag2) = 0;                             // slot 50 (+0x190) // src: guess - server.dll:0x87c0ff
+    virtual void AddSphereOverlay(const Vector& vOrigin, float flRadius, int nTheta, int nPhi, int r, int g, int b, int a, double flDuration, bool bUnknown10, bool bUnknown11) = 0; // slot 50 (+0x190): public Source SDK ivdebugoverlay.h, plus two flags whose names are guesses; read at all 13 calls, server.dll:0x87c0ff, 0x94ead7, 0x9502ab, 0x97abf0, 0x97bdfb
     virtual void AddTriangleOverlayRGB(const Vector& vP1, const Vector& vP2, const Vector& vP3, int r, int g, int b, int a, bool bNoDepthTest, double flDuration) = 0;                                         // slot 51 (+0x198) // src: guess - server.dll:0x815222
     virtual void AddLineOverlayAlphaRGB(const Vector& vOrigin, const Vector& vDest, int r, int g, int b, int a, bool bNoDepthTest, double flDuration) = 0;                                                     // slot 52 (+0x1a0) // src: guess - server.dll:0x95020a
     virtual void AddLineOverlayRGB(const Vector& vOrigin, const Vector& vDest, int r, int g, int b, bool bNoDepthTest, double flDuration) = 0;                                                                 // slot 53 (+0x1a8) // src: guess - server.dll:0x3a9fc0 (49 callers)
