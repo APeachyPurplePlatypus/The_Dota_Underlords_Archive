@@ -1,0 +1,73 @@
+{
+ "src": "work/src/tus/client_peer2peer_init.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x7fd980",
+   "size": 731,
+   "sym": "?Init@C_Peer2PeerInit@@UEAA_NXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x812690",
+   "size": 725,
+   "sym": "?RegisterListener@?$CEventDispatcher_Identified@UCEventIDManager_IPeerGroupHandler@IPeerGroupHandler@@@@QEAAXAEBVCUtlAbstractDelegate@@H_NVEventID_t@CEventIDManager_IPeerGroupHandler@IPeerGroupHandler@@HPEBD@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x813440",
+   "size": 362,
+   "sym": "?Insert@?$CUtlRBTree@UNode_t@?$CUtlMap@VEventID_t@CEventIDManager_IPeerGroupHandler@IPeerGroupHandler@@V?$CUtlVector@UEventListenerInfo_t@CEventDispatcher_Base@@V?$CUtlMemory@UEventListenerInfo_t@CEventDispatcher_Base@@H@@@@IP6A_NAEBV123@0@Z@@IVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@VEventID_t@CEventIDManager_IPeerGroupHandler@IPeerGroupHandler@@V?$CUtlVector@UEventListenerInfo_t@CEventDispatcher_Base@@V?$CUtlMemory@UEventListenerInfo_t@CEventDispatcher_Base@@H@@@@IP6A_NAEBV123@0@Z@@I@@I@@@@QEAAIAEBUNode_t@?$CUtlMap@VEventID_t@CEventIDManager_IPeerGroupHandler@IPeerGroupHandler@@V?$CUtlVector@UEventListenerInfo_t@CEventDispatcher_Base@@V?$CUtlMemory@UEventListenerInfo_t@CEventDispatcher_Base@@H@@@@IP6A_NAEBV123@0@Z@@H@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x12cc30",
+   "size": 697,
+   "sym": "?InsertRebalance@?$CUtlRBTree@UNode_t@?$CUtlMap@VEventID_t@CEventIDManager_IPeerGroupHandler@IPeerGroupHandler@@V?$CUtlVector@UEventListenerInfo_t@CEventDispatcher_Base@@V?$CUtlMemory@UEventListenerInfo_t@CEventDispatcher_Base@@H@@@@IP6A_NAEBV123@0@Z@@IVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@VEventID_t@CEventIDManager_IPeerGroupHandler@IPeerGroupHandler@@V?$CUtlVector@UEventListenerInfo_t@CEventDispatcher_Base@@V?$CUtlMemory@UEventListenerInfo_t@CEventDispatcher_Base@@H@@@@IP6A_NAEBV123@0@Z@@I@@I@@@@QEAAXI@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x74420",
+   "size": 4,
+   "cat": "game",
+   "sym": "?GetThis@GenericVirtualClass@utldelegate@@QEAAPEAU12@XZ",
+   "bytes_only": true
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x12de60",
+   "size": 401,
+   "sym": "?RotateLeft@?$CUtlRBTree@UNode_t@?$CUtlMap@VEventID_t@CEventIDManager_IPeerGroupHandler@IPeerGroupHandler@@V?$CUtlVector@UEventListenerInfo_t@CEventDispatcher_Base@@V?$CUtlMemory@UEventListenerInfo_t@CEventDispatcher_Base@@H@@@@IP6A_NAEBV123@0@Z@@IVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@VEventID_t@CEventIDManager_IPeerGroupHandler@IPeerGroupHandler@@V?$CUtlVector@UEventListenerInfo_t@CEventDispatcher_Base@@V?$CUtlMemory@UEventListenerInfo_t@CEventDispatcher_Base@@H@@@@IP6A_NAEBV123@0@Z@@I@@I@@@@QEAAXI@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x12e000",
+   "size": 413,
+   "sym": "?RotateRight@?$CUtlRBTree@UNode_t@?$CUtlMap@VEventID_t@CEventIDManager_IPeerGroupHandler@IPeerGroupHandler@@V?$CUtlVector@UEventListenerInfo_t@CEventDispatcher_Base@@V?$CUtlMemory@UEventListenerInfo_t@CEventDispatcher_Base@@H@@@@IP6A_NAEBV123@0@Z@@IVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@VEventID_t@CEventIDManager_IPeerGroupHandler@IPeerGroupHandler@@V?$CUtlVector@UEventListenerInfo_t@CEventDispatcher_Base@@V?$CUtlMemory@UEventListenerInfo_t@CEventDispatcher_Base@@H@@@@IP6A_NAEBV123@0@Z@@I@@I@@@@QEAAXI@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x7fdc60",
+   "size": 176,
+   "sym": "?Shutdown@C_Peer2PeerInit@@UEAAXXZ"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x812560",
+   "size": 297,
+   "sym": "?UnregisterListener@?$CEventDispatcher_Identified@UCEventIDManager_IPeerGroupHandler@IPeerGroupHandler@@@@QEAAXAEBVCUtlAbstractDelegate@@VEventID_t@CEventIDManager_IPeerGroupHandler@IPeerGroupHandler@@@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "client.dll",
+   "rva": "0x8162c0",
+   "size": 587,
+   "sym": "?NewNode@?$CUtlRBTree@UNode_t@?$CUtlMap@VEventID_t@CEventIDManager_IPeerGroupHandler@IPeerGroupHandler@@V?$CUtlVector@UEventListenerInfo_t@CEventDispatcher_Base@@V?$CUtlMemory@UEventListenerInfo_t@CEventDispatcher_Base@@H@@@@IP6A_NAEBV123@0@Z@@IVCKeyLess@2@V?$CUtlMemory@U?$UtlRBTreeNode_t@UNode_t@?$CUtlMap@VEventID_t@CEventIDManager_IPeerGroupHandler@IPeerGroupHandler@@V?$CUtlVector@UEventListenerInfo_t@CEventDispatcher_Base@@V?$CUtlMemory@UEventListenerInfo_t@CEventDispatcher_Base@@H@@@@IP6A_NAEBV123@0@Z@@I@@I@@@@QEAAIPEBUNode_t@?$CUtlMap@VEventID_t@CEventIDManager_IPeerGroupHandler@IPeerGroupHandler@@V?$CUtlVector@UEventListenerInfo_t@CEventDispatcher_Base@@V?$CUtlMemory@UEventListenerInfo_t@CEventDispatcher_Base@@H@@@@IP6A_NAEBV123@0@Z@@@Z",
+   "cause": "619 B against 587 B: the CUtlRBTree::NewNode family with an unsigned index (parked); shipped keeps the element and the tree in rbp and rdi, ours in r15 and rsi"
+  }
+ ]
+}
