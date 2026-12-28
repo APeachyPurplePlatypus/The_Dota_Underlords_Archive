@@ -331,6 +331,9 @@ public:
 
     bool BInitBinaryBuffer(CUtlBuffer& buffer, CUtlVector<CUtlString>* pVecErrors = nullptr); // server.dll:0x9af9d0 public SDK 2013 name
     bool BInitTextBuffer(CUtlBuffer& buffer, CUtlVector<CUtlString>* pVecErrors = nullptr);   // server.dll:0x9afbc0 public SDK 2013 name
+    bool BInitPrefabs(KeyValues* pKVPrefabs, CUtlVector<CUtlString>* pVecErrors);             // server.dll:0x9b1ef0 public SDK 2013 name
+    bool BInitItemSets(KeyValues* pKVItemSets, CUtlVector<CUtlString>* pVecErrors);           // server.dll:0x9b5590 public SDK 2013 name
+    bool BInitArmory(KeyValues* pKVArmory, CUtlVector<CUtlString>* pVecErrors);               // server.dll:0x9bb420 / client.dll:0x913b00; guess: name
     uint32_t GetVersion() const { return m_unVersion; }
     bool BGCPostSchemaInitStartupChecks(CUtlVector<CUtlString>* pVecErrors) const; // server.dll:0x9bc9b0 (name in its error text)
     CEconItemDefinition* FindItemDefinitionByName(const CUtlSymbolLarge& sName) const; // server.dll:0x9bc6c0 guess: name
@@ -407,11 +410,11 @@ public:
     };
     DefinitionMap<ItemPriceKey_t, uint32_t> m_mapItemPrices;
 #endif
-    // server.dll +0x548..+0x5d8; name at 0x9d5b13 / 0x92dd93, one parser fills the four (server.dll:0x9bb420)
-    NameMap<CEconSchemaSymbol> m_mapArmoryItemClasses;
-    NameMap<CEconSchemaSymbol> m_mapArmoryItemTypes;
-    NameMap<CEconSchemaSymbol> m_mapArmoryAttributes;
-    NameMap<CEconSchemaSymbol> m_mapArmoryItems;
+    // server.dll +0x548..+0x5d8 (client +0x578..+0x608); name at 0x9d5b13 / 0x92dd93, parser server.dll:0x9bb420 / client.dll:0x913b00
+    CUtlDict<CEconSchemaSymbol, int> m_mapArmoryItemTypes;
+    CUtlDict<CEconSchemaSymbol, int> m_mapArmoryItemClasses;
+    CUtlDict<CEconSchemaSymbol, int> m_mapArmoryAttributes;
+    CUtlDict<CEconSchemaSymbol, int> m_mapArmoryItems;
     class IDelayedSchemaData* m_pDelayedSchemaData; // +0x608 public TF2 name: replaced by the HTTP answer, server.dll:0x9c1977
     CUtlVector<CEconItemDefinition*> m_vecItemDefinitions;
     bool m_bSchemaInitialized;
