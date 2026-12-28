@@ -11,12 +11,7 @@
 
 const int KV3_CLUSTER_ELEMENTS = 63;
 
-struct CKV3Array {
-    int m_nClusterIndex;                                    // +0x00 -1 for an array allocated on its own
-    CUtlVectorFixedGrowableKV3<KeyValues3*, 4> m_vecElems;  // +0x08
-};
-static_assert(offsetof(CKV3Array, m_vecElems) == 0x08, "CKV3Array::m_vecElems offset");
-static_assert(sizeof(CKV3Array) == 0x40, "CKV3Array size");
+// CKV3Array is defined in kv3_context.h (shared with KeyValues3::Free).
 
 struct CKV3ArrayCluster {
     CKeyValues3Context* m_pContext;             // +0x00
