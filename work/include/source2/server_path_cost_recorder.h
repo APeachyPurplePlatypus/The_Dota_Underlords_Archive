@@ -7,8 +7,11 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "source2/mathlib/vector.h"
 #include "source2/tier1/utlvector.h"
+#include "source2/tier1_containers.h"
 
+class CBaseEntity;
 class CNavArea;
 class CNavLadder;
 
@@ -40,12 +43,25 @@ public:
     void PcSlot5(float* pCostOut) override;                                // server.dll:0xa2e070
     void PcSlot6(float* pCostOut) override;                                // server.dll:0xa2e090
 
+    // src: disasm server.dll:0xa2dab0 (446 B; sole caller server.dll:0xa30730 @ 0xa308a2).
+    // src: guess - method name StartRecording and fields +0x18..+0x4c inferred from initialization sequence.
+    void StartRecording(IPathCost* pPathCost, CBaseEntity* pEntity, CNavArea* pStartArea, const Vector& vecStart, CNavArea* pGoalArea, const Vector& vecGoal);
+
     void* m_pReserved08;                             // +0x08
     IPathCost* m_pPathCost;                          // +0x10 the wrapped cost
-    uint64_t m_aReserved18[7];                       // +0x18..+0x50 not read by the methods above
+    CBaseHandle m_hEntity;                           // +0x18
+    CNavArea* m_pStartArea;                          // +0x20
+    Vector m_vecStart;                               // +0x28
+    CNavArea* m_pGoalArea;                           // +0x38
+    Vector m_vecGoal;                                // +0x40
     CUtlVector<PathCostRecord_t> m_vecRejectedAreas; // +0x50
     CUtlVector<PathCostRecord_t> m_vecAreaCosts;     // +0x68
+    CUtlVector<CNavArea*> m_vecDebugAreas;           // +0x80, src: guess - collected recorded areas (server.dll:0xa2dc70)
 };
 static_assert(offsetof(CPathCostRecorder, m_pPathCost) == 0x10, "CPathCostRecorder::m_pPathCost");
 static_assert(offsetof(CPathCostRecorder, m_vecRejectedAreas) == 0x50, "CPathCostRecorder::m_vecRejectedAreas");
 static_assert(offsetof(CPathCostRecorder, m_vecAreaCosts) == 0x68, "CPathCostRecorder::m_vecAreaCosts");
+static_assert(offsetof(CPathCostRecorder, m_vecDebugAreas) == 0x80, "CPathCostRecorder::m_vecDebugAreas");
+
+extern CPathCostRecorder* g_pPathCostRecorder; // server.dll:0x12bdf98
+void CollectRecordedAreas();                   // server.dll:0xa2dc70 (692 B)
