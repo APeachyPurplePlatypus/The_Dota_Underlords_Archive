@@ -492,6 +492,16 @@ static_assert(offsetof(CUtlBuffer, m_PutOverflowFunc) == 0x30, "CUtlBuffer::m_Pu
 static_assert(offsetof(CUtlBuffer, m_Byteswap) == 0x38, "CUtlBuffer::m_Byteswap offset mismatch");
 static_assert(sizeof(CUtlBuffer) == 0x40, "CUtlBuffer size mismatch");
 
+// src: public SDK tier1/utlbuffer.h; expanded in client.dll 0x10cb60, 0x10cd40, 0x244290
+inline void CUtlBuffer::Purge() {
+    m_nGet = 0;
+    m_nPut = 0;
+    m_nOffset = 0;
+    m_nMaxPut = 0;
+    m_nError = 0;
+    m_Memory.Purge();
+}
+
 // ---- Get / put type templates (public/tier1/utlbuffer.h; GetObject / PutObject need the datadesc byteswap
 //      support of byteswap.h and are declared only) ----
 

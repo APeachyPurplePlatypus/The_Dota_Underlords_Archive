@@ -70358,12 +70358,6 @@
     "work/include/source2/variant.h",
     "work/src/server.dll/0x7ee2f0_CBasePlayer_MakeTracer.cpp"
   ],
-  "52686a2f06712209": [
-    "work/include/source2/kv_lookup_p21.h",
-    "work/include/source2/tier0_memalloc.h",
-    "work/include/source2/tier1/keyvalues.h",
-    "work/src/tus/kv_lookup_p21.cpp"
-  ],
   "5268fd62bd9b9095": [
     "work/include/source2/client_db_control_battlepass_reward_line.h",
     "work/include/source2/panorama/iuiengine.h",
@@ -142516,6 +142510,13 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/unknown_field_set.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
+  ],
+  "a798480b79693775": [
+    "work/include/source2/kv_lookup_p21.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/keyvalues.h",
+    "work/src/tus/kv_lookup_p21.cpp"
   ],
   "a79ab7290cf51b00": [
     "work/include/source2/anim_tag_listener.h",
