@@ -8,27 +8,10 @@
 #include <stdint.h>
 
 #include "source2/client_entities.h"
+#include "source2/scene_node_bone_merge.h"
 #include "source2/tier0_fastmutex.h"
 
 static const char* const kSkeletonInstanceCpp = "C:\\buildworker\\dac_rel_win64\\build\\src\\game\\shared\\skeletoninstance.cpp";
-
-// src: disasm server.dll:0x789dc0..0x789de8 & 0x789e56..0x789e7e (0x40-byte bone-merge entry at m_pAlignedData+0x40)
-struct BoneMergeEntry_t {
-    int32_t m_nChildBone;        // +0x00
-    int32_t m_nParentBone;       // +0x04
-    uint8_t m_OpaqueEntry[0x38]; // +0x08..+0x40 // RULE-EXCEPTION: filler-member, unread bone-merge transform span in UpdateBoneFlagsForHierarchy
-};
-static_assert(sizeof(BoneMergeEntry_t) == 0x40, "BoneMergeEntry_t size");
-
-// src: disasm server.dll:0x789da4..0x789db6 (m_pAlignedData header: count at +0x30, entries at +0x40)
-struct BoneMergeData_t {
-    uint8_t m_OpaqueHead[0x30];    // +0x00..+0x30 // RULE-EXCEPTION: filler-member, unread bone-merge header span
-    int32_t m_nCount;              // +0x30
-    uint8_t m_OpaqueMid[0x0c];     // +0x34..+0x40 // RULE-EXCEPTION: filler-member, unread span between m_nCount and m_Entries
-    BoneMergeEntry_t m_Entries[1]; // +0x40
-};
-static_assert(offsetof(BoneMergeData_t, m_nCount) == 0x30, "BoneMergeData_t::m_nCount");
-static_assert(offsetof(BoneMergeData_t, m_Entries) == 0x40, "BoneMergeData_t::m_Entries");
 
 extern void ModelState_ApplyModelBoneFlags(CModelState* pState, const void* pModel); // src: server.dll:0x789ee0, client.dll:0x76d450
 
@@ -68,9 +51,9 @@ bool CModelState::UpdateBoneFlagsForHierarchy() {
                 if (pEntries) {
                     int nCount = GetNodeBoneMerge(pOuter)->m_nCount;
                     for (int i = 0; i < nCount; ++i) {
-                        int nParentBone = pEntries[i].m_nParentBone;
-                        if (nParentBone >= 0 && nParentBone < m_nModelBoneCount) {
-                            GetModelBoneFlags(this)[nParentBone] |= 0x80000u;
+                        int nBone = pEntries[i].m_nBone;
+                        if (nBone >= 0 && nBone < m_nModelBoneCount) {
+                            GetModelBoneFlags(this)[nBone] |= 0x80000u;
                         }
                     }
                 }
@@ -83,9 +66,9 @@ bool CModelState::UpdateBoneFlagsForHierarchy() {
                 } else {
                     int nCount = (pEntries && GetNodeBoneMerge(pChild) && pChild->m_nHierarchyType == 1) ? GetNodeBoneMerge(pChild)->m_nCount : 0;
                     for (int i = 0; i < nCount; ++i) {
-                        int nChildBone = pEntries[i].m_nChildBone;
-                        if (nChildBone >= 0 && nChildBone < m_nModelBoneCount) {
-                            GetModelBoneFlags(this)[nChildBone] |= 0x40000u;
+                        int nParentBone = pEntries[i].m_nParentBone;
+                        if (nParentBone >= 0 && nParentBone < m_nModelBoneCount) {
+                            GetModelBoneFlags(this)[nParentBone] |= 0x40000u;
                         }
                     }
                 }
