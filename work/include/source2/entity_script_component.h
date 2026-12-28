@@ -12,14 +12,25 @@
 #include "source2/entity_script_scope.h"
 #include "source2/tier1/utlvector.h"
 
-// The outputs of a script class. src: read in server.dll:0xb3c8e0 and 0xb3d090; script class name in client.dll:0xa6cec0
-class CScriptNativeOutputs {
+// The runtime output instances allocated on a CScriptComponent (+0x28).
+// src: read in server.dll:0xb3c8e0 and 0xb3d090; allocated in CScriptComponent::Init (0xb3c250) from CScriptNativeOutputs.
+class CScriptNativeOutputList {
 public:
     int32_t m_nCount;              // +0x00
     int32_t m_nCapacity;           // +0x04
     CEntityIOOutput m_Outputs[1];  // +0x08
 };
-static_assert(offsetof(CScriptNativeOutputs, m_Outputs) == 0x08, "CScriptNativeOutputs::m_Outputs");
+static_assert(offsetof(CScriptNativeOutputList, m_Outputs) == 0x08, "CScriptNativeOutputList::m_Outputs");
+
+// The script-exposed output descriptor builder ("CScriptNativeOutputs", server.dll:0xb3b710 / client.dll:0xa6cec0).
+// src: server.dll:0xb3c0e0 / client.dll:0xa6d890 (AddOutput), server.dll:0xb3c250 (Init reads count at +0x00).
+class CScriptNativeOutputs {
+public:
+    void Init(int nCount);
+    void AddOutput(const char* pszName, const char* pszDescription);
+
+    CUtlVector<EntityIOOutputDesc_t> m_vecOutputs; // +0x00
+};
 
 extern CEntityInstance* g_pEntityBeingConstructed; // guess: name; src: server.dll:0x1253818, client.dll:0x111afb8
 
@@ -51,9 +62,9 @@ public:
     void FindOutputs(const char* pszName, CUtlVector<CEntityIOOutput*>* pOut);
     void GetOutputDescs(CUtlVector<EntityIOOutputDesc_t*>* pOut) const;
 
-    EntityBeingConstructedPtr m_pEntity;    // +0x20
-    CScriptNativeOutputs* m_pNativeOutputs; // +0x28
-    CUtlSymbolLarge m_scriptClassName;      // +0x30
+    EntityBeingConstructedPtr m_pEntity;       // +0x20
+    CScriptNativeOutputList* m_pNativeOutputs; // +0x28
+    CUtlSymbolLarge m_scriptClassName;         // +0x30
 };
 static_assert(offsetof(CScriptComponent, m_pNativeOutputs) == 0x28, "CScriptComponent::m_pNativeOutputs");
 static_assert(sizeof(CScriptComponent) == 0x38, "CScriptComponent size");

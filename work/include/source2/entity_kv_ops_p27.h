@@ -29,6 +29,12 @@ class CEntityKeyValuesOps : public CEntityKeyValues {
 public:
     void SetEntryKeyString(int32_t nIndex, const char* pszText);   // 3ch 166 B x2
     void SetEntryValueString(int32_t nIndex, const char* pszText); // 3ch 166 B x2
+    // src: server.dll:0xb36910 / client.dll:0xa61d60 (7ch 744 B x2); guess: name
+    void AddConnection(const char* pszOutputName, int32_t nTargetType, const char* pszTargetName,
+                       const char* pszInputName, const char* pszOverrideParam, int32_t nTimesToFire,
+                       float flDelay);
+    // src: server.dll:0xb383f0 / client.dll:0xa62ad0 (4ch 260 B x2); guess: name
+    void RemoveKeyAtIndex(int32_t nIndex);
 };
 static_assert(sizeof(CEntityKeyValuesOps) == sizeof(CEntityKeyValues), "CEntityKeyValuesOps size");
 
