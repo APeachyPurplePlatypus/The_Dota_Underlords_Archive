@@ -15,8 +15,6 @@ struct PlaceDecalEvent_t;
 class CProtobufBitRead : public bf_read {
 public:
     CProtobufBitRead(const char* pDebugName, const void* pData, int nBytes, int nBits = -1); // src: client.dll:0xc08900
-
-    const char* m_pDebugName; // +0x18
 };
 static_assert(sizeof(CProtobufBitRead) == 0x20, "CProtobufBitRead size");
 

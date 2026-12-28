@@ -5,6 +5,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "tier1/utlvector.h"
@@ -50,11 +51,36 @@ struct BonePoseCache {
     uint16_t m_nBones;
     bool m_bOwnsStorage;
 
+    BonePoseCache() : m_pBones(nullptr), m_pValid(nullptr), m_nBones(0), m_bOwnsStorage(false) {}
+    BonePoseCache(const BonePoseCache& other)
+        : m_pBones(other.m_pBones), m_pValid(other.m_pValid), m_nBones(other.m_nBones), m_bOwnsStorage(false) {}
+
     // guess: name
     bool IsValid(int32_t iBone) const {
         if (static_cast<uint32_t>(iBone) < m_nBones && m_pValid && IsBoneBitSet(m_pValid, iBone))
             return true;
         return false;
+    }
+    // src: server.dll:0x78fb30, client.dll:0x776c80 (signed bounds check + bit test); guess: name
+    int HasBone(int32_t iBone) const {
+        if (iBone >= 0 && iBone < m_nBones && m_pValid && (m_pValid[iBone >> 5] & (1 << (iBone & 31))))
+            return 1;
+        return 0;
+    }
+    void Set(int32_t iBone, const T& val) {
+        m_pBones[iBone] = val;
+        m_pValid[iBone >> 5] |= (1 << (iBone & 31));
+    }
+    // src: server.dll:0xb01ab0, client.dll:0xa36a50; guess: name
+    void SetExternalStorage(uint16_t nBones, T* pBones, uint32_t* pValid) {
+        if (m_bOwnsStorage) {
+            free(m_pBones);
+            free(m_pValid);
+        }
+        m_pBones = pBones;
+        m_pValid = pValid;
+        m_nBones = nBones;
+        m_bOwnsStorage = false;
     }
 };
 static_assert(sizeof(BonePoseCache<BoneTransform32_t>) == 0x18, "bone cache size");
@@ -63,8 +89,9 @@ static_assert(sizeof(BonePoseCache<BoneTransform32_t>) == 0x18, "bone cache size
 class IBonePoseAccessor {
 public:
     virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0;
-    virtual void SetLocalBoneTransform(int32_t iBone, const BoneTransform32_t& transform) = 0; // slot 3
-    virtual void v04() = 0; virtual void v05() = 0; virtual void v06() = 0;
+    virtual void SetLocalBoneTransform(int32_t iBone, const BoneTransform32_t& transform) = 0; // slot 3 (+0x18)
+    virtual BoneTransform32_t GetLocalBoneTransform(int32_t iBone) = 0;                        // slot 4 (+0x20)
+    virtual void v05() = 0; virtual void v06() = 0;
     virtual void SetBoneMatrixA(int32_t iBone, const BoneMatrix3x4a& mat) = 0; // slot 7 (+0x38)
     virtual BoneMatrix3x4a GetBoneMatrix(int32_t iBone) = 0;                   // slot 8 (+0x40): server.dll:0xb01f20 guess: name
 };
@@ -73,7 +100,14 @@ class CStudioModelData;
 
 class CSpaceAgnosticBoneAccessor : public IBonePoseAccessor {
 public:
-    void SetLocalBoneTransform(int32_t iBone, const BoneTransform32_t& transform) override;
+    CSpaceAgnosticBoneAccessor(
+        const BoneMatrix3x4a& rootToWorld,
+        const CStudioModelData* pModel,
+        const uint32_t* pWantedBones,
+        const BonePoseCache<BoneTransform32_t>& outputTransforms,
+        const BonePoseCache<BoneMatrix3x4a>& outputMatrices,
+        float flScale);
+    void SetLocalBoneTransform(int32_t iBone, const BoneTransform32_t& transform) override; // slot 3 (+0x18): server.dll:0xb02370, client.dll:0xa37230
     void InvalidateBoneMatrices(int32_t iBone); // src: guess - server.dll:0xb020c0 clears bone and descendant bits
 
     BonePoseCache<BoneMatrix3x4a> m_Matrices;

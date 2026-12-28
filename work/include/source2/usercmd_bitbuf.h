@@ -14,9 +14,17 @@ public:
     int m_nDataBits;         // +0x0c
     int m_iCurBit;           // +0x10
     bool m_bOverflow;        // +0x14 src: public/tier1/bitbuf.h (set at server.dll:0xbdea35, bf_read::ReadVarInt32)
+    bool m_bAssertOnOverflow;// +0x15 src: public/tier1/bitbuf.h (server.dll:0xbde622)
+    const char* m_pDebugName;// +0x18 src: public/tier1/bitbuf.h (server.dll:0xbde626)
 
-    void SetOverflowFlag();
+    bf_read() = default;
+    bf_read(const void* pData, int nBytes, int nBits = -1); // src: server.dll:0xbde620
+
+    int GetNumBitsLeft() const { return m_nDataBits - m_iCurBit; }
+    void SetOverflowFlag(); // src: server.dll:0xbdeb40
     float ReadBitFloat();
+    void ReadBytes(void* pOut, int nBytes);                 // src: server.dll:0xbde8c0
+    bool ReadString(char* pStr, int bufLen, bool bLine = false, int* pOutNumChars = nullptr); // src: server.dll:0xbde910
     uint32_t ReadVarInt32(); // src: public tier1/bitbuf.cpp; server.dll:0xbdea00 / client.dll:0xc08d70 (146 B)
     uint64_t ReadVarInt64(); // src: public tier1/bitbuf.cpp; server.dll:0xbdeaa0 / client.dll:0xc08e10 (142 B)
     bool IsOverflowed() const { return m_bOverflow; } // src: public/tier1/bitbuf.h
@@ -26,7 +34,7 @@ public:
     unsigned int ReadUBitLong(int numbits) {
         if (m_nDataBits - m_iCurBit < numbits) {
             m_iCurBit = m_nDataBits;
-            m_bOverflow = true;
+            SetOverflowFlag();
             return 0;
         }
 
