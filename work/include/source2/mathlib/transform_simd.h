@@ -6,6 +6,8 @@
 
 #include "vector.h"
 
+struct matrix3x4_t;
+
 struct alignas(16) VectorAligned { // guess: the SDK class is a Vector with a padding float
     __m128 m_Value;
 
@@ -24,6 +26,7 @@ struct alignas(16) QuaternionAligned {
     float GetY() const { return _mm_cvtss_f32(_mm_shuffle_ps(m_Value, m_Value, _MM_SHUFFLE(1, 1, 1, 1))); }
     float GetZ() const { return _mm_cvtss_f32(_mm_shuffle_ps(m_Value, m_Value, _MM_SHUFFLE(2, 2, 2, 2))); }
     float GetW() const { return _mm_cvtss_f32(_mm_shuffle_ps(m_Value, m_Value, _MM_SHUFFLE(3, 3, 3, 3))); }
+    matrix3x4_t ToMatrix(const VectorAligned& vPos) const; // src: client.dll:0xae04a0
 };
 
 struct CTransform {
