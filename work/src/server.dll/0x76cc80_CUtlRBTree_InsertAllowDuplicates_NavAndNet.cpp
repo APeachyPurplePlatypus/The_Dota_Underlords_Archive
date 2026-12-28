@@ -40,18 +40,6 @@ using NavCutAreaTree_t =
     CUtlRBTree<CNavObstacleSplit2Mgr::CutArea_t, unsigned int,
                bool (*)(const CNavObstacleSplit2Mgr::CutArea_t&, const CNavObstacleSplit2Mgr::CutArea_t&)>;
 
-extern template unsigned short Entity2NetworkableTree_t::NewNode(const Entity2NetworkableMap_t::Node_t* pCopyFrom);
-extern template void Entity2NetworkableTree_t::InsertRebalance(unsigned short elem);
-
-extern template unsigned int NavOverlapTree_t::NewNode(const CNavObstacleOverlap::Overlap_t* pCopyFrom);
-extern template void NavOverlapTree_t::InsertRebalance(unsigned int elem);
-
-extern template unsigned int NavCutPolyTree_t::NewNode(const CNavObstacleSplit2Mgr::CutPoly_t* pCopyFrom);
-extern template void NavCutPolyTree_t::InsertRebalance(unsigned int elem);
-
-extern template unsigned int NavCutAreaTree_t::NewNode(const CNavObstacleSplit2Mgr::CutArea_t* pCopyFrom);
-extern template void NavCutAreaTree_t::InsertRebalance(unsigned int elem);
-
 template <class T, class I, typename L, class M>
 I CUtlRBTree<T, I, L, M>::InsertAllowDuplicates(const T& value) {
     I parent = InvalidIndex();

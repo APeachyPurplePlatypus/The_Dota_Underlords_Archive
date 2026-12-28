@@ -136,6 +136,8 @@ public:
     virtual bool SpeakConceptInternal(CMultiplayerConcept concept, const char* pszModifiers, void* pOutResponse, void* pFilter, void* pRecipient); // slot 573 (+0x11e8)
     virtual void MpSlot574(); virtual void MpSlot575(); virtual void MpSlot576(); virtual void MpSlot577();
     virtual bool SpeakConceptIfAllowed(CMultiplayerConcept concept, int32_t bCheckAlive, const char* pszModifiers, void* pOutResponse, void* pFilter, void* pRecipient); // slot 578 (+0x1210 -> 0x7e9e50)
+    virtual void MpSlot579(); virtual void MpSlot580(); virtual void MpSlot581(); virtual void MpSlot582();
+    virtual void OnAchievementEarned(int iAchievement); // slot 583 (+0x1238): called at server.dll:0x89be30; public Source SDK basemultiplayerplayer.h
 
     bool SpeakConceptIfAllowedImpl(CMultiplayerConcept concept, int32_t bUnused, const char* pszModifiers, void* pOutResponse, void* pFilter, void* pRecipient); // server.dll:0x7e9e50 (130 B)
     bool SpeakConceptByIndex(int32_t iConcept, const char* pszModifiers, void* pOutResponse, void* pFilter, void* pRecipient); // server.dll:0x7e9ee0 (130 B)

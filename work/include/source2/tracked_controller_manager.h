@@ -53,7 +53,6 @@ public:
     int32_t m_nHardwareType;              // +0x83b4 guess: name (compared with a VR system query by 0x8a0f30)
     bool m_bStandby;                      // +0x83b8 guess: name (follows VR system slot 18)
 
-    void GameInit(const EventGameInit_t& msg) override;                                   // slot 3: client.dll:0x8a0810
     void OnFrame(const TrackedControllerFrameEvent_t& event);   // slot 22: client.dll:0x8a1330 guess: name
     void AssignControllers();                                   // src: client.dll:0x8a08e0 guess: name
     void UpdateHardwareType();                                  // src: client.dll:0x8a0f30 guess: name
@@ -65,6 +64,7 @@ public:
 #endif
 
     CTrackedControllerManager();
+    void GameInit(const EventGameInit_t& msg) override;         // slot 3: client.dll:0x8a0810, server.dll:0x96ddc0
     void GameShutdown(const EventGameShutdown_t& msg) override; // server.dll vtable 0xf91c78, slot 4
     void v25() override; // IGameSystem slot 25, server.dll 0x96e2e0
     void UpdateTrackedControllers(); // src: guess - server.dll 0x96e350, nested update under m_Mutex

@@ -15,7 +15,7 @@ inline CEntityIdentity* IdentityByIndex(const CConcreteEntityList* pList, CEntit
     CEntityIdentity* pChunk = pList->m_pIdentityChunks[nChunk];
     if (!pChunk)
         return nullptr;
-    CEntityIdentity* pIdentity = &pChunk[nIndex.Get() & 0x1FF];
+    CEntityIdentity* pIdentity = &pChunk[nIndex.Get() & 0x1FFu];
     if (!pIdentity)
         return nullptr;
     if ((pIdentity->m_EHandle & 0x7FFFu) != static_cast<uint32_t>(nIndex.Get()))
