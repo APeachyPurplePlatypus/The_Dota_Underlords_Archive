@@ -263,6 +263,7 @@ class CTextInputDaisyWheel;
 
 class ITextInputControl {
 public:
+    ~ITextInputControl() {} // src: client.dll:0xb66858 (resets sub-vtable to 0xcd1928 in ~CTextEntry)
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04();
     virtual uint32_t GetCursorOffset(); // slot 5 (+0x28) guess: name; CTextEntry::IME_GetCaretIndex (client.dll:0xb6b1b0) returns it (xp2)
@@ -328,6 +329,7 @@ namespace panorama {
 // Its Cancel and IsScheduled are recorded as CUIScheduledEventHandle (panorama_style_helpers_p20.h).
 class CUIScheduledDel {
 public:
+    ~CUIScheduledDel();            // src: client.dll:0xb63aa0 (called at 0xb665c0)
     void Schedule(double flDelay); // src: client.dll:0xb63b30
 
     double m_flTime;                    // +0x00
@@ -338,17 +340,29 @@ static_assert(sizeof(CUIScheduledDel) == 0x20, "CUIScheduledDel size");
 
 class CTextEntryIMEControls; // src: mac552 typeinfo N8panorama21CTextEntryIMEControlsE (candidate list / input window panel)
 
-// guess: name. The settings a text entry gives to its text input handler (client.dll:0xb6fa40 fills the mode).
+// src: client.dll:0xbb3ed0 (BSetProperty strings), 0xb666a9..0xb6670a (~CTextEntry destroys 6 CUtlStrings), 0xb6fa40.
 struct TextInputHandlerSettings_t {
-    uint8_t m_Opaque00[0x38]; // +0x00 // RULE-EXCEPTION: filler-member, settings not used here
-    int32_t m_eInputMode;     // +0x38 the CTextEntry value of the same name
-    uint8_t m_Opaque3c[0x04]; // +0x3c // RULE-EXCEPTION: filler-member, settings not used here
+    bool m_bCancellable;             // +0x00 str "textinputcancellable" (client.dll:0xbb3fcd)
+    bool m_bHideSuggestions;         // +0x01 str "textinputhidesuggestions" (client.dll:0xbb4025)
+    bool m_bDoubleSpace;             // +0x02 str "textinputdoublespace" (client.dll:0xbb4052)
+    bool m_bAutoCaps;                // +0x03 str "textinputautocaps" (client.dll:0xbb4038)
+    CUtlString m_strTextInputID;     // +0x08 str "textinputid" (client.dll:0xbb3fa3)
+    CUtlString m_strTextInputClass;  // +0x10 str "textinputclass" (client.dll:0xbb3ffb)
+    CUtlString m_strDoneAction;      // +0x18 str "textinputdoneactionstring" (client.dll:0xbb3fdf)
+    CUtlString m_strExtraLabel;      // +0x20 guess: name; destroyed in ~CTextEntry (client.dll:0xb666dc)
+    CUtlString m_strHeaderLabel;     // +0x28 str "headerlabel" (client.dll:0xbb4084)
+    CUtlString m_strHeaderDetail;    // +0x30 str "headerdetaillabel" (client.dll:0xbb409d)
+    int32_t m_eInputMode;            // +0x38 str "textinputmode" (client.dll:0xbb4074)
+    uint8_t m_Opaque3c[0x04];        // +0x3c // RULE-EXCEPTION: filler-member, settings not used here
 };
+static_assert(offsetof(TextInputHandlerSettings_t, m_strTextInputID) == 0x08, "TextInputHandlerSettings_t::m_strTextInputID");
+static_assert(offsetof(TextInputHandlerSettings_t, m_eInputMode) == 0x38, "TextInputHandlerSettings_t::m_eInputMode");
 static_assert(sizeof(TextInputHandlerSettings_t) == 0x40, "TextInputHandlerSettings_t size");
 
 // src: RTTI (.?AVCTextEntry@panorama@@: CPanel2D + ITextInputControl at +0x20 + IIMEUITextField at +0x28)
 class CTextEntry : public CPanel2D, public ITextInputControl, public IIMEUITextField {
 public:
+    virtual ~CTextEntry() override; // src: client.dll:0xb66270 (1541 B, 5 chunks)
     uint8_t m_OpaqueEntryHead[0x10]; // +0x30..+0x40 // RULE-EXCEPTION: filler-member, opaque CTextEntry state before m_bUndoEnabled (+0x40)
     bool m_bUndoEnabled;             // +0x40
     bool m_bDirtyFlag41;             // +0x41
@@ -360,7 +374,8 @@ public:
     bool m_bMultiline;               // +0x51 the enter key adds a line break
     uint8_t m_OpaqueEntryMid3[0x0e]; // +0x52..+0x60 // RULE-EXCEPTION: filler-member, opaque CTextEntry state before m_vecText (+0x60)
     CUtlVector<uchar32> m_vecText;   // +0x60 the characters and a closing zero
-    uint8_t m_OpaqueEntryMid4[0x20]; // +0x78..+0x98 // RULE-EXCEPTION: filler-member, opaque CTextEntry state before m_bTextChanged (+0x98)
+    CUtlVector<uint32_t> m_vecDisplayText; // +0x78 src: client.dll:0xb66792; guess: name
+    CUtlString m_strInitialText;     // +0x90 src: client.dll:0xb66781, 0xb670f8 str "text"; guess: name
     bool m_bTextChanged;             // +0x98
     int32_t m_nMaxChars;             // +0x9c
     int32_t m_nCursorPos;            // +0xa0
@@ -375,17 +390,18 @@ public:
     uint8_t m_OpaqueEntryMid7[0x10]; // +0xbc..+0xcc // RULE-EXCEPTION: filler-member, opaque CTextEntry state before m_flScrollX (+0xcc)
     float m_flScrollX;               // +0xcc
     CPanelPtr<CTextInputDaisyWheel> m_hTextInputHandler; // +0xd0 the daisy wheel while it is open
-    uint8_t m_OpaqueEntryMid8[0x18]; // +0xd8..+0xf0 // RULE-EXCEPTION: filler-member, opaque CTextEntry state before m_TextInputSettings (+0xf0)
+    CUtlVector<uint32_t> m_vecHighlights; // +0xd8 src: client.dll:0xb6670f; guess: name
     TextInputHandlerSettings_t m_TextInputSettings; // +0xf0
     CUtlVector<uchar32*> m_vecUndo;  // +0x130 earlier texts, newest last; at most 64
     CUtlVector<uchar32*> m_vecRedo;  // +0x148 the texts taken back by Undo, newest last
     double m_flLastChangeTime;       // +0x160
     bool m_bRaiseChangeEvents;       // +0x168
     int32_t m_eInputMode;            // +0x16c 2 (password entry): words are not told apart
-    uint8_t m_OpaqueEntryMid9[0x01]; // +0x170..+0x171 // RULE-EXCEPTION: filler-member, opaque CTextEntry flag before m_bCapsLockWarning (+0x171)
+    bool m_bAllowCopyPaste;          // +0x170 src: client.dll:0xb663c9, 0xb672ec; guess: name
     bool m_bCapsLockWarning;         // +0x171 the panel gets the class CapsLock while the lock is on
     CUIScheduledDel m_ScheduledCapsLockCheck; // +0x178
-    uint8_t m_OpaqueEntryMid10[0x10]; // +0x198..+0x1a8 // RULE-EXCEPTION: filler-member, opaque CTextEntry state before the IME members
+    CLabel* m_pPlaceholderLabel;     // +0x198 src: client.dll:0xb67346 str "PlaceholderText"; guess: name
+    CPanelPtr<CPanel2D> m_hAutoComplete; // +0x1a0 src: client.dll:0xb663f9; guess: name
     // IME state (xp2): every member below is read or written by an IME_ method; names are guesses except where an
     // IME log format names the value.
     bool m_bIMEWideCursor;                           // +0x1a8 IME_SetWideCursor(bWide) stores it

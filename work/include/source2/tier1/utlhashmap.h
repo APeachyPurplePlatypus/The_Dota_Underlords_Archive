@@ -94,6 +94,7 @@ public:
     void RehashNodesInBucket(int iBucketSrc);
     void LinkNodeIntoBucket(int iBucket, int iNewNode);
     bool RemoveNodeFromBucket(int iBucket, int iNodeToRemove);
+    void RemoveAll();
 
     struct HashBucket_t {
         IndexType_t m_iNode;
@@ -263,5 +264,26 @@ inline void CUtlHashMap<K, T, L, H>::RehashNodesInBucket(int iBucketSrc)
             LinkNodeIntoBucket(iBucketDest, iNode);
         }
         iNode = iNodeNext;
+    }
+}
+
+// src: public tier1 utlhashmap.h RemoveAll; client.dll:0xb88635, 0xb889bc (CDebugLayout::Rebuild)
+template <typename K, typename T, typename L, typename H>
+inline void CUtlHashMap<K, T, L, H>::RemoveAll()
+{
+    if (m_cElements > 0) {
+        for (int i = 0; i < m_nMaxElement; i++) {
+            if (IsValidIndex(i)) {
+                Destruct(&m_memNodes[i].m_key);
+                Destruct(&m_memNodes[i].m_elem);
+            }
+        }
+        m_cElements = 0;
+        m_nMaxElement = 0;
+        m_iNodeFreeListHead = kInvalidIndex;
+        m_nMinRehashedBucket = m_vecHashBuckets.Count();
+        m_nMaxRehashedBucket = kInvalidIndex;
+        m_bitsMigratedBuckets.Resize(0);
+        memset(m_vecHashBuckets.Base(), 0xFF, m_vecHashBuckets.Count() * sizeof(HashBucket_t));
     }
 }
