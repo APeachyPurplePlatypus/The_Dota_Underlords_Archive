@@ -42,6 +42,8 @@ bool BRadioSelectionAffectsPanel(CPanel2D* pPanel, const char* pchGroup, CPanel2
 // src: RTTI .?AVCRadioButton@panorama@@ (79 virtual slots, sizeof 0x50)
 class CRadioButton : public CButton {
 public:
+    static CPanoramaSymbol GetStaticPanelType() { return s_symPanelType; } // guess: name
+
     CRadioButton(CPanel2D* pParent, const char* pchPanelID); // src: client.dll:0xaff720
 
     virtual void SetSelected(bool bSelected) override; // slot 68: 0xb01070
@@ -58,6 +60,8 @@ public:
     int32_t m_eLabelTextType;      // +0x38 guess: name
     CUtlString m_sGroup;           // +0x40 guess: name (radio group; freed by the destructor 0xaffaa0)
     bool m_bSelected;              // +0x48 guess: name
+
+    static CPanoramaSymbol s_symPanelType; // src: client.dll:0x104b9a4 (panel type "RadioButton"); guess: name
 };
 static_assert(offsetof(CRadioButton, m_sGroup) == 0x40, "CRadioButton::m_sGroup");
 static_assert(sizeof(CRadioButton) == 0x50, "CRadioButton size");

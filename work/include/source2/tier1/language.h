@@ -34,6 +34,18 @@ inline ELanguage PchLanguageToELanguage(const char* pchShortName, ELanguage eDef
     return eDefault;
 }
 
+inline const char* GetLanguageShortName(ELanguage eLang) { // public SDK
+    if (s_LanguageNames[eLang + 1].m_ELanguage == eLang)
+        return s_LanguageNames[eLang + 1].m_pchShortName;
+    return s_LanguageNames[0].m_pchShortName;
+}
+
+inline const char* GetLanguageVGUISelectName(ELanguage eLang) { // guess: name (GetLanguageVGUILocalization of the public source)
+    if (s_LanguageNames[eLang + 1].m_ELanguage == eLang)
+        return s_LanguageNames[eLang + 1].m_pchVGUILocalizationSelectName;
+    return s_LanguageNames[0].m_pchVGUILocalizationSelectName;
+}
+
 // guess: name (GetLanguageICUName of the public source with the two-letter name).
 inline const char* GetLanguageISOName(ELanguage eLang) {
     if (s_LanguageNames[eLang + 1].m_ELanguage == eLang)
