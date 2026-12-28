@@ -27,7 +27,7 @@ The dashboard counts each inventoried function once per module and relative virt
 
 ## How to read a match
 
-The records distinguish **28,053** matches with fully resolved references, **75,316** with masked references and **6,730** unbound records. The totals include all three tiers. A single C++ function can span several inventory entries. Use the `chain_root` field to group them and `src` to find the source when available.
+The records distinguish **28,061** matches with fully resolved references, **75,308** with masked references and **6,730** unbound records. The totals include all three tiers. A single C++ function can span several inventory entries. Use the `chain_root` field to group them and `src` to find the source when available.
 
 - Browse [reconstructed C++](work/src), [shared headers](work/include/source2) and [generated C++](work/protos/gen).
 - Check [source dependencies](data/matches/closures.json) using the record’s `closure_id`.
