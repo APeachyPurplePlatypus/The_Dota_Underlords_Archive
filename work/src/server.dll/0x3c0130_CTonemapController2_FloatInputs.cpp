@@ -10,7 +10,7 @@
 // The input value read as a float (variant conversion at 0x3c2130 into a zeroed local).
 static float InputFloat(const CEntityInputData& inputdata) {
     float flValue = 0.0f;
-    FUN_003c2130(&inputdata.m_Value, &flValue);
+    VariantToFloat(&inputdata.m_Value, &flValue);
     return flValue;
 }
 

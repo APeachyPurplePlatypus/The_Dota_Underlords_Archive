@@ -14,8 +14,8 @@ enum ScriptStatus_t { // public SDK
     SCRIPT_RUNNING,
 };
 
-// src: public Source 2 SDK public/variant.h CVariantBase::operator=(HSCRIPT). A function here and not a member of variant.h,
-//      because 1,254 recorded units depend on that header. guess: name
+// src: public Source 2 SDK public/variant.h CVariantBase::operator=(HSCRIPT). A function here and not a member of variant.h.
+//      guess: name
 inline void AssignVariant(CVariant& value, HSCRIPT hScript) {
     value.Clear();
     value.m_pData = hScript;
@@ -49,15 +49,23 @@ public:
     virtual void* GetInstanceValue(HSCRIPT hInstance, ScriptClassDesc_t* pExpectedType) = 0;
     virtual void Slot27() = 0; virtual void Slot28() = 0; virtual void Slot29() = 0;
     virtual bool SetValue(HSCRIPT hScope, const char* pszKey, const CVariant& value) = 0; // slot 30 (+0xf0) src: server.dll:0xb19b90
-    virtual void Slot31() = 0; virtual void Slot32() = 0; virtual void Slot33() = 0; virtual void Slot34() = 0;
-    virtual void Slot35() = 0; virtual void Slot36() = 0; virtual void Slot37() = 0; virtual void Slot38() = 0;
-    virtual void Slot39() = 0;
+    virtual void Slot31() = 0; virtual void Slot32() = 0;
+    virtual void CreateTable(CVariant& table) = 0; // slot 33 (+0x108) public SDK name; src: client.dll:0xa688a0
+    virtual void Slot34() = 0; virtual void Slot35() = 0;
+    virtual int GetNumElements(HSCRIPT hTable) = 0; // slot 36 (+0x120) public SDK name; src: client.dll:0x27b290
+    // slot 37 (+0x128) public SDK; returns the next iterator. src: client.dll:0x27b290
+    virtual int GetKeyValue(HSCRIPT hTable, int nIterator, CVariant* pKey, CVariant* pValue) = 0;
+    virtual void Slot38() = 0;
     virtual bool GetValue(HSCRIPT hScope, const char* pszKey, CVariant* pValue) = 0; // slot 40 (+0x140) src: client.dll:0x27ceb0
+    // slot 39 (+0x138): overloads stand in the vtable in reverse order. src: client.dll:0xa6e550 guess: name
+    virtual bool GetValue(HSCRIPT hArray, int nIndex, CVariant* pValue) = 0;
     virtual void Slot41() = 0; virtual void Slot42() = 0;
     // slot 43 (+0x158)
     virtual void ReleaseValue(CVariant& value) = 0;
-    virtual void Slot44() = 0; virtual void Slot45() = 0; virtual void Slot46() = 0; virtual void Slot47() = 0;
-    virtual void Slot48() = 0; virtual void Slot49() = 0; virtual void Slot50() = 0; virtual void Slot51() = 0;
+    virtual void Slot44() = 0; virtual void Slot45() = 0; virtual void Slot46() = 0;
+    virtual int GetArrayCount(HSCRIPT hArray) = 0; // slot 47 (+0x178) public SDK name; src: client.dll:0xa6e550
+    virtual void Slot48() = 0; virtual void Slot49() = 0; virtual void Slot50() = 0;
+    virtual void CollectGarbage(const char* pszUnk, bool bUnk) = 0; // slot 51 (+0x198) public SDK name; src: client.dll:0x27d9e0
     virtual void Slot52() = 0; virtual void Slot53() = 0; virtual void Slot54() = 0; virtual void Slot55() = 0;
     virtual void Slot56() = 0;
     virtual HSCRIPT CopyFunction(HSCRIPT hFunction) = 0; // slot 57 (+0x1c8) src: server.dll:0x3a599b guess: name
@@ -91,7 +99,14 @@ template <class T>
 class CUtlVectorConservative {
 public:
     CUtlVectorConservative() : m_pData(nullptr) {} // src: server.dll:0xb3c59c
-    int AddToTail(const T& src); // src: server.dll:0xb1f120 for HSCRIPT*
+    // src: server.dll:0xb1f120, client.dll:0xa4d200 (199 B) for HSCRIPT*
+    int AddToTail(const T& src) {
+        int iNew = Count();
+        EnsureCapacity(Count() + 1);
+        m_pData->m_Elements[iNew] = src;
+        m_pData->m_Size++;
+        return iNew;
+    }
     // src: server.dll:0x3c0dd0 (a vector without a block is empty)
     int Count() const { return m_pData ? m_pData->m_Size : 0; }
     T& operator[](int i) { return m_pData->m_Elements[i]; }
@@ -103,9 +118,21 @@ public:
     }
 
 private:
+    void EnsureCapacity(int num) {
+        if (num <= Count())
+            return;
+        size_t nNeeded = sizeof(Data_t) + num * sizeof(T);
+        if (!m_pData) {
+            m_pData = static_cast<Data_t*>(g_pMemAlloc->Alloc(nNeeded));
+            m_pData->m_Size = 0;
+        } else if (nNeeded > g_pMemAlloc->GetSize(m_pData)) {
+            m_pData = static_cast<Data_t*>(g_pMemAlloc->Realloc(m_pData, static_cast<int>(nNeeded)));
+        }
+    }
+
     struct Data_t {
         int m_Size;
-        T m_Elements[1];
+        T m_Elements[]; // the size of the block is 8 + num * 8 (client.dll:0xa4d22e)
     };
     Data_t* m_pData;
 };
