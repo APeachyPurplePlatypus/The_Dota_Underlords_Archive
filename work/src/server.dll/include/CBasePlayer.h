@@ -225,7 +225,7 @@ static_assert(sizeof(CServerFogParams) == 0x60, "CServerFogParams size");
 
 // ---- Server CCollisionProperty helper calls (CCollisionProperty defined in client_entities.h) ----
 void CollisionProp_SetSolidParams(CCollisionProperty* pProp, int nSolid, int nFlags, int nExtra); // server.dll:0x8044c0
-void CollisionProp_UpdateCollision(CCollisionProperty* pProp);                                     // server.dll:0x804db0
+bool CollisionProp_UpdateCollision(CCollisionProperty* pProp);                                     // server.dll:0x804db0
 void CollisionProp_SetSolid(CCollisionProperty* pProp, int8_t nSolid);                             // server.dll:0x8056a0
 void CollisionProp_SetCollisionBounds(CCollisionProperty* pProp, const Vector& mins, const Vector& maxs); // server.dll:0x8057e0
 void CollisionProp_MarkSurroundingBoundsDirty(CCollisionProperty* pProp);                          // server.dll:0x8064e0

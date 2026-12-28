@@ -10,7 +10,7 @@ extern uint32_t g_nClientSimDirtyFlags; // src: client.dll:0x115a938; guess: nam
 bool CDAC_UI_Hud_OnSelectedPlayerChanged(CDAC_UI_Hud* pHud) {
     g_nClientSimDirtyFlags |= 1u;
     g_DACClientSimulation.m_flUnk9a0 = 0.0f;
-    pHud->m_Opaque1b8[8] = 1;
-    pHud->RefreshSelectedPlayer();
+    pHud->m_bUnk1c0 = true;
+    pHud->UpdateSelectedPlayerData();
     return true;
 }

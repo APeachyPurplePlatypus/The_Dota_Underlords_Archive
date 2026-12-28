@@ -1,15 +1,9 @@
 // src: RTTI CDAC_Ability_Omniknight_Purification; particle, sound and attachment names
 // Third group of functions that act on every unit found by FindUnitsInCellRange and call the small getters whose bodies the shipped link knew.
 #include "server_area_effect_callers_ltcg.cpp"
+#include "source2/dac_ability_lists.h"
 
 // Members as in dac_ability_lists.h
-class CDAC_Ability_Omniknight_Purification : public CDAC_Ability {
-public:
-    void OnSpellStart() override;
-
-    CUtlVector<int32_t> m_vecRadius; // +0x538
-    CUtlVector<int32_t> m_vecHeal;   // +0x550
-};
 
 // server.dll:0x118e30 (2098 B, slot 245). Heals the target and damages the enemies around it by the same amount.
 void CDAC_Ability_Omniknight_Purification::OnSpellStart()
@@ -19,7 +13,7 @@ void CDAC_Ability_Omniknight_Purification::OnSpellStart()
         return;
     int32_t nHeal = GetLevelSpecialValue(m_vecHeal, m_iLevel);
     int32_t nRadius = GetLevelSpecialValue(m_vecRadius, m_iLevel);
-    FUN_2b6880(pTarget, (float)nHeal, this, false, true, GetAbilityCaster(this));
+    DAC_HealUnit(pTarget, (float)nHeal, this, false, true, GetAbilityCaster(this));
 
     ParticleIndex_t nFXIndex = GameParticleManager()->CreateParticle("particles/units/heroes/hero_omniknight/omniknight_purification.vpcf", 2, GetAbilityCaster(this));
     GameParticleManager()->SetParticleControlEnt(nFXIndex, 0, pTarget, 1, nullptr, vec3_invalid);

@@ -8,7 +8,7 @@
 #include "source2/client_ui_popup_settings.h"
 
 extern panorama::CPanoramaSymbol g_Event_UIPopupButtonClicked; // src: client.dll:0x10c9cb8
-extern panorama::CPanoramaSymbol g_Event_UIPopupWithPanel;     // src: client.dll:0x10c9bdc guess: name
+extern panorama::CPanoramaSymbol g_Event_UIPopupButtonClickedEvent; // src: client.dll:0x10c9bdc
 
 CUI_PopupManager* GetActivePopupManager(); // src: client.dll:0x1c34e0
 
@@ -30,7 +30,7 @@ CUI_Popup::CUI_Popup(panorama::CPanel2D* pParent, const char* pchPanelID, panora
     m_pPanel->SetAcceptsFocus(true);
     m_pPanel->AddClass("Hidden");
     RegisterEventHandler(g_Event_UIPopupButtonClicked, this, this, &CUI_Popup::OnPopupButtonClicked);
-    RegisterEventHandler(g_Event_UIPopupWithPanel, this, this, &CUI_Popup::OnPopupEventWithPanel);
+    RegisterEventHandler(g_Event_UIPopupButtonClickedEvent, this, this, &CUI_Popup::OnPopupButtonClickedEvent);
 }
 
 // client.dll:0x113070, event "DACShowSettingsPopup"

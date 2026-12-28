@@ -1,0 +1,53 @@
+{
+ "src": "work/src/tus/server_soundent.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x9562f0",
+   "size": 355,
+   "cat": "game",
+   "sym": "?InputInsertSound@CAISound@@QEAAXAEAUinputdata_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x9566f0",
+   "size": 338,
+   "cat": "game",
+   "sym": "?InputStopAISound@CAISound@@QEAAXAEAUinputdata_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x709790",
+   "size": 392,
+   "cat": "game",
+   "sym": "?Ignite@CBreakableProp@@UEAAXM_NM0@Z"
+  }
+ ],
+ "note": "soundent.cpp with its callers and callees, chosen by the file and the caller list of InsertSound. Two things were changed in the link that made 0x9566f0 strict: g_pSoundEnt is static as in the public file (before: extern), and FreeSound writes through it. It is not known which one was needed. CSoundEnt::OnRestore (0x9540f0, recorded as a plain object) is in the source as the real function that writes the variable.",
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x955770",
+   "cause": "the link removes the argument g of NDebugOverlay::Sphere, which is 0 in every caller here; waits for a real caller of Sphere with g not 0",
+   "size": 1064,
+   "sym": "?InsertSound@CSoundEnt@@SAHHAEBVVector@@HMPEAVCBaseEntity@@H1@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x8158f0",
+   "cause": "same cause as 0x955770, seen from the callee; waits for a real caller of Sphere with g not 0",
+   "size": 1452,
+   "sym": "?Sphere@NDebugOverlay@@YAXAEBVVector@@MHHH_NM@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x956460",
+   "cause": "the shipped code reads m_flDuration before the stores of volume and origin; the public file has no helper that would do so",
+   "size": 651,
+   "sym": "?InputEmitAISound@CAISound@@QEAAXAEAUinputdata_t@@@Z"
+  }
+ ]
+}

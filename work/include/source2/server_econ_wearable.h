@@ -54,7 +54,7 @@ extern Vector g_WearableVecOrigin; // src: server.dll:0x12557a0
 void Server_WearableGlowDestroy(void* pGlow, bool bImmediate);                                       // src: server.dll:0x865140
 void Server_WearableBaseSetModel(CBaseModelEntity* pSelf, CWearableModelArg a, CWearableModelArg b); // src: server.dll:0x7e71f0
 void Server_WearableUpdateCollisionBounds(CCollisionProperty* pProp);                                // src: server.dll:0x806810
-void Server_WearableDisableCollision(CCollisionProperty* pProp);                                     // src: server.dll:0x804e80
+bool Server_WearableDisableCollision(CCollisionProperty* pProp); // src: server.dll:0x804e80; clears bit 5 of the function mask, true when it was set
 void Server_WearableFollowEntity(CBaseEntity* pSelf, CBaseEntity* pOther, bool bBoneMerge);          // src: server.dll:0x3ac830
 void Server_WearableStopFollowing(CBaseEntity* pSelf);                                               // src: server.dll:0x3ac6c0
 bool Server_WearableIsEntityActive(CBaseEntity* pSelf);                                              // src: server.dll:0xb19590

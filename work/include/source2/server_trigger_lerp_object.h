@@ -58,8 +58,8 @@ public:
     uint64_t m_OpaqueLerpingVec[3];          // +0x808..+0x820 // RULE-EXCEPTION: filler-member, opaque CUtlVector<lerpdata_t> storage
     const char* m_iszLerpEffect;             // +0x820
     const char* m_iszLerpSound;              // +0x828
-    CTriggerIOOutput m_OnLerpStarted;        // +0x830..+0x858
-    CTriggerIOOutput m_OnLerpFinished;       // +0x858..+0x880
+    CEntityIOOutput m_OnLerpStarted;         // +0x830..+0x858
+    CEntityIOOutput m_OnLerpFinished;        // +0x858..+0x880
 };
 static_assert(offsetof(CTriggerLerpObject, m_iszLerpEffect) == 0x820, "CTriggerLerpObject::m_iszLerpEffect");
 static_assert(offsetof(CTriggerLerpObject, m_OnLerpStarted) == 0x830, "CTriggerLerpObject::m_OnLerpStarted");

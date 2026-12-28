@@ -10,6 +10,7 @@ public:
     void SetMeasureReference(const char* pszName); // src: server.dll:0x878590
     void SetTarget(const char* pszName); // src: server.dll:0x8786a0
     void SetTargetReference(const char* pszName); // src: server.dll:0x8787b0
+    void InputSetMeasureTarget(inputdata_t& inputdata); // server.dll:0x878eb0 (data description 0x877b20)
 
     const char* m_strMeasureTarget;    // +0x440
     const char* m_strMeasureReference; // +0x448

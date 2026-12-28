@@ -100,14 +100,14 @@ struct DACUnitDef : public IDACGameDefinition {
         CUtlString m_strDescription;            // +0x10 (+0x2e0) key "description" (host.dll:0x1b36e1)
         CUtlString m_strTitle;                  // +0x18 (+0x2e8) key "title" (host.dll:0x1b36b0)
     } m_Legendary;
-    const char* m_pszBeautifulCorner;           // +0x2f0 key "beautiful_corner" (host.dll:0x1b1c7e)
+    KeyValues3* m_pBeautifulCorner;             // +0x2f0 key "beautiful_corner"; the member found in the KV3 table is stored itself (host.dll:0x1b1cb0)
 
     DACUnitDef& operator=(const DACUnitDef& other); // src: host.dll:0x1dab70 (2442 B, 5 chunks)
 };
 static_assert(offsetof(DACUnitDef, m_vecHypeBarBaseColor) == 0x280, "DACUnitDef::m_vecHypeBarBaseColor");
 static_assert(offsetof(DACUnitDef, m_unHypeBarColorStart) == 0x2c8, "DACUnitDef::m_unHypeBarColorStart");
 static_assert(offsetof(DACUnitDef, m_Legendary) == 0x2d0, "DACUnitDef::m_Legendary");
-static_assert(offsetof(DACUnitDef, m_pszBeautifulCorner) == 0x2f0, "DACUnitDef::m_pszBeautifulCorner");
+static_assert(offsetof(DACUnitDef, m_pBeautifulCorner) == 0x2f0, "DACUnitDef::m_pBeautifulCorner");
 static_assert(sizeof(DACUnitDef) == 0x2f8, "DACUnitDef size");
 static_assert(offsetof(DACUnitDef, m_strName) == 0x10, "DACUnitDef::m_strName");
 static_assert(offsetof(DACUnitDef, m_nGoldCost) == 0x1c, "DACUnitDef::m_nGoldCost");
@@ -191,6 +191,9 @@ struct DACItemID_t {
 };
 static_assert(sizeof(DACItemID_t) == 4, "DACItemID_t size");
 
+// src: protobuf enum EUnitKeyword (dac_gamemessages.proto); the shipped copy moves 4-byte elements (host.dll:0x1db620)
+enum EUnitKeyword : int;
+
 struct DACItemDef : public IDACGameDefinition {
     DACItemID_t m_nID;             // +0x08 key "id" hash 0x18be5e5f (host.dll:0x1b5dbd); CDAC_Item keeps it at +0x538
     int32_t m_eType;               // +0x0c key "type", parsed with "EDACItemType_%s"; -1 when missing (host.dll:0x1b6c41)
@@ -201,7 +204,7 @@ struct DACItemDef : public IDACGameDefinition {
     const char* m_pszUnitName;     // +0x30 key "unitName"
     // Members below (xp4, 2026-11-29): constructor host.dll:0x1dc9b8 (inline at the allocation of 0x140 bytes), the
     // loader's keys (work/notes/dac-definition-loader-keys.md) and the destructor host.dll:0x1deef0. Names are the KV3
-    // keys in member spelling (guess: spelling); element types of the per-level vectors are guesses (4-byte elements).
+    // keys in member spelling (guess: spelling); element types of the per-level vectors as the loader reads them.
     // src: assert text "!pItemDef->m_pUnitDef" (server.dll:0xdfcb28, CDACPlayerState::OnItemRemoved 0x3296a3 tests this
     //      pointer); compared with CDACUnitState::m_pUnitDef at server.dll:0x329584. The unit named by "unitName".
     const DACUnitDef* m_pUnitDef;  // +0x38 zeroed by the constructor
@@ -212,11 +215,11 @@ struct DACItemDef : public IDACGameDefinition {
     int32_t m_nSupportUnitCount;   // +0x44
     bool m_bStealable;             // +0x48 key "stealable" (constructor: true)
     KeyValues3* m_pKVData;         // +0x50 str "pItemDef->m_pKVData" (assert in CDACPlayerState::IterateGlobalItems, server.dll:0x3317bd); the loader's KV3 argument (server.dll:0x220c60 returns it)
-    CUtlVector<float> m_vecHealthBonus;          // +0x58 key "health_bonus"
-    CUtlVector<float> m_vecAttackDamage;         // +0x70 key "attack_damage"
-    CUtlVector<float> m_vecAttackRange;          // +0x88 key "attack_range"
-    CUtlVector<float> m_vecBonusArmor;           // +0xa0 key "bonus_armor"
-    CUtlVector<float> m_vecAttackSpeed;          // +0xb8 key "attack_speed"
+    CUtlVector<int32_t> m_vecHealthBonus;        // +0x58 key "health_bonus"; int or float as the loader reads them (host.dll:0x1b5dda calls the float reader 0x1b1020 for "cooldown_percentage" only)
+    CUtlVector<int32_t> m_vecAttackDamage;       // +0x70 key "attack_damage"
+    CUtlVector<int32_t> m_vecAttackRange;        // +0x88 key "attack_range"
+    CUtlVector<int32_t> m_vecBonusArmor;         // +0xa0 key "bonus_armor"
+    CUtlVector<int32_t> m_vecAttackSpeed;        // +0xb8 key "attack_speed"
     CUtlVector<float> m_vecCooldownPercentage;   // +0xd0 key "cooldown_percentage"
     int32_t m_nTier;               // +0xe8 key "tier"
     int32_t m_nMaxAllowed;         // +0xec key "max_allowed" (constructor: -1)
@@ -238,8 +241,10 @@ struct DACItemDef : public IDACGameDefinition {
     float m_flAITierOffset;        // +0x100 key "aiTierOffset"
     int32_t m_nStartingCharges;    // +0x104 key "starting_charges"
     int32_t m_nAISynergyKeyword;   // +0x108 key "aiSynergyKeyword", an EUnitKeyword
-    CUtlVector<int32_t> m_vecHighlightKeywords; // +0x110 key "highlight_keywords", EUnitKeyword values (read by client.dll:0x16aa60)
+    CUtlVector<EUnitKeyword> m_vecHighlightKeywords; // +0x110 key "highlight_keywords", EUnitKeyword values (read by client.dll:0x16aa60); own element type: host.dll:0x1d9ae0 calls a separate operator= (0x1db620)
     CUtlVector<const char*> m_vecPrecache;      // +0x128 key "precache" (host.dll:0x1dc9b8 / 0x1deef0; sizeof 0x140)
+
+    DACItemDef& operator=(const DACItemDef& other); // src: host.dll:0x1d9ae0 (899 B)
 
     // src: host.dll:0x1dc9b8 (inlined in CDACBalanceCollection<DACItemDef>::ParseSet 0x1dc930)
     DACItemDef()

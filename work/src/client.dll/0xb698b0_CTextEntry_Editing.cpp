@@ -24,7 +24,6 @@ const int k_eInputMode_Password = 2;
 
 // guess: names. The forwarders of CPanel2D to its UI panel; the by-value symbol is copied once more for the inner call.
 inline bool IsPanelEventSet(CPanel2D* pPanel, CPanoramaSymbol symEvent) { return pPanel->m_pPanel->IsPanelEventSet(symEvent); }
-inline bool DispatchPanelEvent(CPanel2D* pPanel, CPanoramaSymbol symEvent) { return pPanel->m_pPanel->DispatchPanelEvent(symEvent); }
 inline void SetHasClass(CPanel2D* pPanel, const char* pchClass, bool bHasClass) { pPanel->m_pPanel->SetHasClass(pchClass, bHasClass); }
 
 // client.dll:0xb698b0
@@ -89,11 +88,11 @@ bool CTextEntry::OnInputFocusTopLevelChanged(const CPanelPtr<IUIPanel>& hPanel) 
 bool CTextEntry::OnTextInputFinished(const CPanelPtr<IUIPanel>& hPanel, bool bSubmitted, const char* pchText) {
     if (bSubmitted) {
         if (IsPanelEventSet(this, CPanoramaSymbol(g_pchOnInputSubmit))) {
-            DispatchPanelEvent(this, CPanoramaSymbol(g_pchOnInputSubmit));
+            DispatchPanelEvent(CPanoramaSymbol(g_pchOnInputSubmit));
             return true;
         }
         if (IsPanelEventSet(this, CPanoramaSymbol(g_pchOnTextEntrySubmit))) {
-            DispatchPanelEvent(this, CPanoramaSymbol(g_pchOnTextEntrySubmit));
+            DispatchPanelEvent(CPanoramaSymbol(g_pchOnTextEntrySubmit));
             return true;
         }
     }
@@ -120,7 +119,7 @@ void CTextEntry::OnTextChanged() {
     if (m_bRaiseChangeEvents)
         DispatchEvent(TextEntryChanged(), this);
     if (IsPanelEventSet(this, CPanoramaSymbol(g_pchOnTextEntryChange)))
-        DispatchPanelEvent(this, CPanoramaSymbol(g_pchOnTextEntryChange));
+        DispatchPanelEvent(CPanoramaSymbol(g_pchOnTextEntryChange));
 }
 
 // client.dll:0xb713b0

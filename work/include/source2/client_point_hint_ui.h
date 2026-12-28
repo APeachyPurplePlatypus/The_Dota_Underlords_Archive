@@ -43,6 +43,12 @@ struct CHintPrecacheContext {
 extern CHintEntitySystem* g_pHintEntitySystem;                                             // src: client.dll:0x111b040
 extern void HintEntityInstance_Precache(CEntityInstance* pEnt, CHintPrecacheContext* pCtx); // src: client.dll:0xa68790
 
+template <typename Signature> class CUtlDelegate;
+using WorldPanelRenderDelegate = CUtlDelegate<void(void*, bool)>;
+
+// src: guess - client.dll:0x2527e0 registers a delegate with the render component.
+extern void* RegisterRenderCallback(CRenderComponent* pRender, const WorldPanelRenderDelegate& callback, void* pUserData);
+
 struct datamap_t;
 class C_PointClientUIWorldPanel : public C_BaseClientUIEntity {
 public:
@@ -56,13 +62,16 @@ public:
     virtual void v217(); virtual void v218(); virtual void v219();
     virtual void EnableClientThink(); // slot 220: client.dll:0x84d50 guess: name, counterpart of slot 227
     virtual void v221();
-    virtual void v222(); virtual void v223(); virtual void v224(); virtual void v225(); virtual void v226();
+    virtual void v222(); virtual void v223(); virtual void v224(); virtual void v225();
+    virtual void RegisterRenderCallback(); // slot 226, client.dll:0x07f400 (guess: name)
     virtual void DisableClientThink(); // slot 227: client.dll:0x7f480 guess: name
     virtual void v228(); virtual void v229();
     virtual const char* GetDialogLayoutFile() const; // slot 230: client.dll:0x84f70 guess: name (m_DialogXMLName)
     virtual void OnOffScreenIndicatorCreated(class CPointOffScreenIndicatorUi* pIndicator); // slot 231: client.dll:0x84fa0 guess: name
 
-    void* m_pWorldPanelSceneObject;              // +0x720 guess: name
+    void OnRender(void* pContext, bool bEnabled); // src: guess - render delegate at client.dll:0x07ffd0
+
+    void* m_hRenderCallback;                     // +0x720 guess: result of client.dll:0x2527e0
     bool m_bForceRecreateNextUpdate;             // +0x728 (1832)
     bool m_bMoveViewToPlayerNextThink;           // +0x729 (1833)
     bool m_bCheckCSSClasses;                     // +0x72a (1834)

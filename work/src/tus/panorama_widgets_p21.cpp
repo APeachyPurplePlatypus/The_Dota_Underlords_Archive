@@ -55,18 +55,18 @@ void CTooltipTitleTextOps::OnInitialized() {
 // 4. EdgeScrollBar factories
 // ---------------------------------------------------------------------------
 IUIScrollBar* CPanel2DScrollFactoryOps::CreateHorizontalScrollBar(float flPos) {
-    static_cast<IUIPanelScrollCreateHost*>(static_cast<void*>(UIPanel()))->SetSuppressPanelCreateEvents(true);
-    CEdgeScrollBarCreate* pBar = new CEdgeScrollBarCreate(this, "HorizontalScrollBar", true, m_bOverlayScrollBar);
-    static_cast<IUIPanelScrollCreateHost*>(static_cast<void*>(UIPanel()))->SetSuppressPanelCreateEvents(false);
+    UIPanel()->SetInScrollbarConstruction(true);
+    CEdgeScrollBar* pBar = new CEdgeScrollBar(this, "HorizontalScrollBar", true, m_bOverlayScrollBar);
+    UIPanel()->SetInScrollbarConstruction(false);
     pBar->SetScrollPosition(flPos, false);
     pBar->m_pPanel->SetVisible(true);
     return static_cast<IUIScrollBar*>(pBar);
 }
 
 IUIScrollBar* CPanel2DScrollFactoryOps::CreateVerticalScrollBar(float flPos) {
-    static_cast<IUIPanelScrollCreateHost*>(static_cast<void*>(UIPanel()))->SetSuppressPanelCreateEvents(true);
-    CEdgeScrollBarCreate* pBar = new CEdgeScrollBarCreate(this, "VerticalScrollBar", false, m_bOverlayScrollBar);
-    static_cast<IUIPanelScrollCreateHost*>(static_cast<void*>(UIPanel()))->SetSuppressPanelCreateEvents(false);
+    UIPanel()->SetInScrollbarConstruction(true);
+    CEdgeScrollBar* pBar = new CEdgeScrollBar(this, "VerticalScrollBar", false, m_bOverlayScrollBar);
+    UIPanel()->SetInScrollbarConstruction(false);
     pBar->SetScrollPosition(flPos, false);
     pBar->m_pPanel->SetVisible(true);
     return static_cast<IUIScrollBar*>(pBar);

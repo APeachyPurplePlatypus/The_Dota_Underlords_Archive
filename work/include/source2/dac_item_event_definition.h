@@ -57,6 +57,11 @@ void ParseKV3Tags(CUtlVector<CUtlSymbol>* pOutTags, KeyValues3* pKV);
 // One item an underlord gets once the criteria are met. guess: names; src: client.dll:0x6968e0
 struct EventUnlockItem_t;
 
+// src: compared inline, not through a function pointer: client.dll:0x110527 (SetSelectedUnderlord) and 0xe2b69
+struct UnderlordIDLess {
+    bool operator()(UnderlordID_t a, UnderlordID_t b) const { return a.m_Value < b.m_Value; }
+};
+
 class CDACEventDefinition {
 public:
     DACChallengeConfig_t* FindChallengeConfig(uint16_t nChallenge, uint8_t nConfig) const;
@@ -68,6 +73,8 @@ public:
     void GetUnderlordTalents(UnderlordID_t nUnderlord, uint32_t nLevel, CUtlVector<item_definition_index_t>* pTalents) const;
     int GetTalentLevel(item_definition_index_t nTalentItemDef) const; // -1 when no underlord has it. src: server.dll:0x1a17b0
 
+    EventID_t GetEventID() const { return m_nEventID; } // guess: name; src: expanded in client.dll:0x10fabd
+
     // Queries of the client. guess: names
     CUtlVector<EventClaim_t*> FindClaimsWithItem(item_definition_index_t nItemDef) const;       // src: client.dll:0x695380
     CUtlVector<EventChallengeSlot_t*> FindChallengeSlotsWithTag(const char* pszTag) const;      // src: client.dll:0x695a60
@@ -77,6 +84,9 @@ public:
     item_definition_index_t FindUnlockedItem(IDACEventProgress* pProgress, uint32_t nOwner, uint16_t nSlot) const; // src: client.dll:0x6968e0
     bool CanClaim(EventClaimID_t nClaimID, uint32_t nTimesClaimed, IDACEventProgress* pProgress) const; // src: client.dll:0x696a80 (parked)
     void GetUnderlords(CUtlVector<UnderlordID_t>* pUnderlords) const;                           // src: client.dll:0x697e40
+    bool HasUnderlord(UnderlordID_t nUnderlord) const { // src: expanded in client.dll:0x1104fb
+        return m_mapUnderlords.Find(nUnderlord) != m_mapUnderlords.InvalidIndex();
+    }
 
     // The KeyValues3 loader; every function appends a line per error to pError. guess: names
     bool CreateChallengeLists(KeyValues3* pKV, CUtlString* pError); // an empty list for every name. src: server.dll:0x197020, client.dll:0x68b690
@@ -96,7 +106,8 @@ public:
     bool ParseRewards(KeyValues3* pKV, EventClaimRewards_t* pRewards, KeyValues3* pVariables, CUtlString* pError); // src: server.dll:0x19cd30
 
 private:
-    uint8_t m_Opaque000[8]; // RULE-EXCEPTION: filler-member, members not reconstructed yet
+    EventID_t m_nEventID;   // +0x000 src: client.dll:0x10fabd, the key of the player's event info
+    uint32_t m_Opaque004;   // RULE-EXCEPTION: filler-member, meaning not known
     uint32_t m_unStartTime; // +0x008 RTime32, 0 when the event never starts
     uint32_t m_Opaque00c;   // RULE-EXCEPTION: filler-member, meaning not known
     uint32_t m_unEndTime;   // +0x010 RTime32, 0 when the event does not end
@@ -113,7 +124,7 @@ private:
     uint8_t m_Opaque2a0[0x18]; // RULE-EXCEPTION: filler-member, members not reconstructed yet
     CUtlVector<EventMatchReward_t*> m_vecMatchRewards;                        // +0x2b8 "match_rewards"
     CUtlHashMapLarge<uint32_t, CUtlVector<item_definition_index_t>> m_mapUnderlordTalents;   // +0x2d0 key: underlord << 16 | level
-    CUtlMap<UnderlordID_t, bool, int> m_mapUnderlords;                        // +0x328 "underlords": id, "enabled"
+    CUtlMap<UnderlordID_t, bool, int, UnderlordIDLess> m_mapUnderlords;       // +0x328 "underlords": id, "enabled"
     uint8_t m_Opaque358[0x50]; // RULE-EXCEPTION: filler-member, members not reconstructed yet
     CUtlDict<EventClaimRewards_t*> m_dictRewardTemplates;                     // +0x3a8 rewards that other blocks refer to by name
     CUtlMap<uint32_t, CUtlVector<EventUnlockItem_t*>, int, CDefLess<uint32_t>> m_mapUnlockItems; // +0x3d8 key: owner << 16 | slot
@@ -134,6 +145,8 @@ public:
     CUtlVector<EventID_t> GetEventIDs() const; // src: client.dll:0x6985b0
 
     EventID_t GetCurrentEventID() const { return m_nCurrentEvent; } // guess: name; src: expanded in client.dll:0x64d339
+
+    bool HasEvents() const { return m_mapEvents.Count() > 0; } // guess: name; src: expanded in client.dll:0x10faa5
 
     // src: expanded in client.dll:0x21ca13
     CDACEventDefinition* GetCurrentEvent() const {
