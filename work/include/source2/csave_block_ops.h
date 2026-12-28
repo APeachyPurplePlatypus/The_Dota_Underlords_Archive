@@ -20,6 +20,7 @@
 #include "source2/tier1/utlvector.h"
 
 struct SaveDataMapDesc_t; // csave_header_ops.h
+struct EmptyFieldDesc_t;  // crestore_empty_fields.h
 class CBaseEntity;
 
 // src: public/isaverestore.h ISave (vtable server.dll:0xef3760)
@@ -111,6 +112,7 @@ public:
 
     void WriteHeader(const char* pname, int32_t size);                                                    // server.dll:0x73bc60, client.dll:0x6fb2b0
     int32_t DoWriteAll(const void* pLeafObject, SaveDataMapDesc_t* pLeafMap, SaveDataMapDesc_t* pCurMap); // server.dll:0x73ba40, client.dll:0x6fb090
+    bool ShouldSaveField(const void* pData, const EmptyFieldDesc_t* pField);                              // server.dll:0x73b630, client.dll:0x6fac80
 
     void BufferField(const char* pname, int32_t size, const void* pData)
     {
