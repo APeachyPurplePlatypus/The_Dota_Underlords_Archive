@@ -16,6 +16,8 @@
 // ABI: CPanoramaSymbol arguments are BY VALUE (stack copy, address passed).
 // Owner: i10.
 
+#include <functional>
+
 #include "panorama_types.h"
 
 namespace panorama {
@@ -289,7 +291,7 @@ public:
     virtual void FireScrolledIntoViewEvent() = 0;                                                    // slot 261 (+0x828) [M]
     virtual void FireScrolledOutOfViewEvent() = 0;                                                   // slot 262 (+0x830) [M]
     virtual bool IsScrolledIntoView() = 0;                                                           // slot 263 (+0x838) [M]
-    virtual void SortChildren(int (*pfnCompare)(IUIPanelClient* const*, IUIPanelClient* const*)) = 0; // slot 264 (+0x840) [M]
+    virtual void SortChildren(std::function<int(IUIPanelClient*, IUIPanelClient*)> fnCompare) = 0;   // slot 264 (+0x840) [H] src: client.dll:0xb62641 (RTTI 0xcd0b90)
     virtual void AddChild(IUIPanel* pChild) = 0;                                                     // slot 265 (+0x848) [M]
     virtual void AddChildSorted(bool (*pfnLess)(IUIPanelClient* const&, IUIPanelClient* const&), IUIPanel* pChild) = 0; // slot 266 (+0x850) [M]
     virtual void ResortChild(bool (*pfnLess)(IUIPanelClient* const&, IUIPanelClient* const&), IUIPanel* pChild) = 0; // slot 267 (+0x858) [H]
