@@ -8,8 +8,12 @@
 
 extern "C" __declspec(dllimport) void V_qsort_s(void* pBase, size_t nNum, size_t nWidth, int (*pfnCompare)(void*, const void*, const void*), void* pContext); // src: imp:tier0.dll!V_qsort_s
 
+#ifdef SOURCE2_NO_ASSERTS
+#define UTLSORTVECTOR_ASSERT_SORTED(_line) ((void)0)
+#else
 #define UTLSORTVECTOR_ASSERT_SORTED(_line) \
     AssertMsgAt(!m_bNeedsSort, nullptr, "C:\\buildworker\\dac_rel_win64\\build\\src\\public\\tier1\\utlsortvector.h", _line)
+#endif
 
 template <class T, class LessFunc, class BaseVector = CUtlVector<T> >
 class CUtlSortVector : public BaseVector {

@@ -15,6 +15,7 @@
 
 #include "source2/interpolated_var.h"
 #include "source2/mathlib_types.h"
+#include "source2/mathlib/transform_simd.h"
 #include "source2/tier1_containers.h"
 
 extern "C" __declspec(dllimport) int V_snprintf(char* pDest, int destLen, const char* pFormat, ...);
@@ -49,20 +50,32 @@ struct CIKInterpolationState {
 };
 static_assert(sizeof(CIKInterpolationState) == 0x58, "CIKInterpolationState size");
 
-// Cloth snapshot state (0x78 B; client.dll:0x77b690; uses canonical CUtlVector<void*>)
+// Cloth instance debug info accessed by CClothSnapshotState::GetDebugString (client.dll:0x766b00); guess: struct name
+struct CClothInstance {
+    uint8_t m_Opaque00[0x250];          // +0x000..+0x250 // RULE-EXCEPTION: filler-member, opaque non-schema span
+    const char** m_pNodeNames;          // +0x250
+
+    const char* GetNodeName(uint32_t nNode) const {
+        return m_pNodeNames ? m_pNodeNames[nNode] : nullptr;
+    }
+};
+static_assert(offsetof(CClothInstance, m_pNodeNames) == 0x250, "CClothInstance::m_pNodeNames offset");
+
+// Cloth snapshot state (0x78 B; client.dll:0x77b690, 0x766b00; m_vecNodes holds VectorAligned)
 struct CClothSnapshotState {
-    void* m_pSnapshot;                  // +0x00
+    CClothInstance* m_pSnapshot;        // +0x00
     void* m_pOwner;                     // +0x08
     float m_vBoundsMin[3];              // +0x10
     float m_vBoundsMax[3];              // +0x1c
     float m_flTime;                     // +0x28
     uint32_t m_nReserved2C;             // +0x2c
-    CUtlVector<void*> m_vecNodes;       // +0x30..+0x48
+    CUtlVector<VectorAligned> m_vecNodes; // +0x30..+0x48
     CUtlVector<void*> m_vecSim;         // +0x48..+0x60
     CUtlVector<void*> m_vecConstr;      // +0x60..+0x78
 
     CClothSnapshotState() : m_pSnapshot(nullptr) {}
     ~CClothSnapshotState();             // src: client.dll:0x768330
+    CUtlString GetDebugString() const;  // src: client.dll:0x766b00
 };
 static_assert(sizeof(CClothSnapshotState) == 0x78, "CClothSnapshotState size");
 

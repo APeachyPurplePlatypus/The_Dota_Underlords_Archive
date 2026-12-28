@@ -7,7 +7,14 @@
 #include <stddef.h>
 #include <stdint.h>
 
+class CUtlString;
+template <class T, class I> class CUtlMemory;
+template <class T, class A> class CUtlVector;
+template <class T, class LessFunc, class BaseVector> class CUtlSortVector;
+
 namespace panorama {
+
+struct CStylePropertyNameLess;
 
 struct CStyleLength {
     float m_flValue;   // +0x00
@@ -39,6 +46,7 @@ struct CStyleSymbol {
     // src: client.dll:0xb90ba0 construction loop stores invalid symbol 0xff.
     CStyleSymbol() : m_nId(0xff) {}
     CStyleSymbol(const CStyleSymbol& rhs) : m_nId(rhs.m_nId) {} // passed by address of a copy: client.dll:0xaf774d
+    bool operator==(const CStyleSymbol& rhs) const { return m_nId == rhs.m_nId; }
     uint8_t m_nId;
 };
 static_assert(sizeof(CStyleSymbol) == 0x01, "CStyleSymbol size");
@@ -115,6 +123,8 @@ public:
     virtual void v10();
     virtual void v11();
     virtual const char* GetDescription(CStyleSymbol symProperty); // slot 12 (+0x60) guess: name; the help text of the style panel, client.dll:0xb95080
+    virtual bool BCanBeInherited() const;                         // slot 13 (+0x68) guess: name; 0x74430/0x74440 across CStyleProperty vtables
+    virtual void GetAutoCompleteValues(CStyleSymbol symProperty, const char* pchCurrentValue, ::CUtlVector<::CUtlString, ::CUtlMemory<::CUtlString, int>>* pvecSuggestions); // slot 14 (+0x70) guess: name; client.dll:0xb8d960, 0xb4bc30
 
     CStyleSymbol m_eSym;     // +0x08
     bool m_bImportant;       // +0x09
@@ -127,10 +137,11 @@ class IUIStyleFactory {
 public:
     virtual bool BRegisteredProperty(CStyleSymbol symName) = 0;            // slot 0 (+0x00) guess: name; asked before the creation, client.dll:0xb3e46d
     virtual void Unk_01() = 0;                                             // slot 1 (+0x08) (placeholder)
-    virtual void Unk_02() = 0;                                             // slot 2 (+0x10) (placeholder)
+    virtual CStyleSymbol FindBasePropertySymbol(CStyleSymbol symName) = 0; // slot 2 (+0x10) guess: name; client.dll:0xb8d960
     virtual CStyleProperty* CreateStyleProperty(CStyleSymbol symName) = 0; // slot 3 (+0x18)
     virtual void Unk_04() = 0;                                             // slot 4 (+0x20) (placeholder)
     virtual void FreeStyleProperty(CStyleProperty* pProperty) = 0;         // slot 5 (+0x28)
+    virtual const ::CUtlSortVector<::CUtlString, CStylePropertyNameLess, ::CUtlVector<::CUtlString, ::CUtlMemory<::CUtlString, int>>>& GetPropertyNames() = 0; // slot 6 (+0x30) guess: name; client.dll:0xb8d560
 };
 
 // The symbol of a style property name; an unknown name gives the invalid symbol. guess: name

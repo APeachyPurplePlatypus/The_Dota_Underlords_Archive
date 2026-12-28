@@ -196,6 +196,7 @@ struct NavObstacleLinks_t {
         m_pairs.RemoveAll();
         m_pairCosts.RemoveAll();
     }
+    void RemoveByObstacle(uint64_t nObstacleId, CUtlVectorFixedGrowable<uint64_t, 16>* pOutLinks); // server.dll:0x9e51d0; guess: name
 
     CNavIdPairIndex m_pairs;         // +0x00
     CNavIdPairCostIndex m_pairCosts; // +0x60
@@ -209,6 +210,7 @@ public:
 
     void AddObstacle(INavObstacle* pObstacle);    // server.dll:0xa21330 (339 B)
     void RemoveObstacle(INavObstacle* pObstacle); // server.dll:0xa21490 (379 B)
+    void RemoveIgnoredObstacle();                 // server.dll:0xa21610 (492 B); guess: name
     void RebuildActiveObstacles();                // server.dll:0xa22490 (365 B)
     void OnObstacleRemoved(uint64_t nObstacleId); // server.dll:0xa21800; guess: name
     void Reset() {
@@ -225,6 +227,56 @@ static_assert(offsetof(CNavObstacleRegistry, m_links) == 0x38, "CNavObstacleRegi
 static_assert(sizeof(CNavObstacleRegistry) == 0x130, "CNavObstacleRegistry size");
 
 // Obstacles of type 3 when nav_obstacle_use_split2 is set.
+// src: disasm server.dll:0xa22860 (~CNavObstacleSplit2), 0xa23b70 (Reset), 0xa2bd70 (ClearSplitState).
+// guess: helper struct and member names.
+struct NavSplit2HullInfo_t {
+    float m_flMinRadius; // +0x00
+    float m_flMaxRadius; // +0x04
+    int32_t m_nCount;    // +0x08
+};
+static_assert(sizeof(NavSplit2HullInfo_t) == 0x0c, "NavSplit2HullInfo_t size");
+
+struct NavSplit2TreeEntry_t {
+    uint64_t m_nKey; // +0x00
+    void* m_pValue;  // +0x08
+};
+static_assert(sizeof(UtlRBTreeNode_t<NavSplit2TreeEntry_t, unsigned int>) == 0x20, "NavSplit2TreeEntry_t node size");
+
+struct NavSplit2AreaLists_t {
+    ~NavSplit2AreaLists_t(); // server.dll:0x3de7f0
+    void ApplyPending();     // server.dll:0x9e5850
+
+    CUtlVector<void*> m_vecPendingAdd;    // +0x00
+    CUtlVector<void*> m_vecPendingRemove; // +0x18
+};
+static_assert(sizeof(NavSplit2AreaLists_t) == 0x30, "NavSplit2AreaLists_t size");
+
+struct NavSplit2PoolBase_t {
+    CUtlVector<void*> m_vecFree;   // +0x00
+    CUtlVector<void*> m_vecBlocks; // +0x18
+};
+
+struct NavSplit2EdgePool_t : public NavSplit2PoolBase_t {
+    ~NavSplit2EdgePool_t(); // server.dll:0xa415f0
+};
+
+struct NavSplit2NodePool_t : public NavSplit2PoolBase_t {
+    ~NavSplit2NodePool_t(); // server.dll:0xa41430
+};
+
+struct NavSplit2CellPool_t : public NavSplit2PoolBase_t {
+    ~NavSplit2CellPool_t(); // server.dll:0xa41270
+};
+
+struct NavSplit2Obstacle_t {
+    INavObstacle* m_pObstacle; // +0x00
+};
+
+struct NavSplit2Tree_t : public CUtlRBTree<NavSplit2TreeEntry_t, unsigned int> {
+    void InsertKey(uint64_t nKey); // server.dll:0x9e56c0
+};
+static_assert(sizeof(NavSplit2Tree_t) == 0x30, "NavSplit2Tree_t size");
+
 class CNavObstacleSplit2 {
 public:
     CNavObstacleSplit2();  // server.dll:0xa22600
@@ -232,10 +284,36 @@ public:
 
     void AddObstacle(INavObstacle* pObstacle);    // server.dll:0xa22c00 (770 B)
     void RemoveObstacle(INavObstacle* pObstacle); // server.dll:0xa22f10
-    void Reset();                                 // server.dll:0xa23b70
+    void Reset();                                 // server.dll:0xa23b70 (357 B)
+    void RebuildAll();                            // server.dll:0xa257d0
+    void RemoveIgnoredObstacle();                 // server.dll:0xa2b180 (495 B); guess: name
+    void ClearSplitState();                       // server.dll:0xa2bd70 (1203 B)
 
-    uint64_t m_nUnknown[0x270 / sizeof(uint64_t)]; // RULE-EXCEPTION: filler-member, the members are not worked out yet
+    CUtlHashtable<uint64_t, NavSplit2Obstacle_t*> m_htObstacles; // +0x000
+    CUtlHashtable<uint64_t, uint64_t> m_htActivePolys;    // +0x020
+    NavSplit2Tree_t m_treeDirtyObstacles;                 // +0x040
+    NavSplit2Tree_t m_treePendingObstacles;               // +0x070
+    CUtlVector<uint64_t> m_vecTrackedObstacles;           // +0x0a0
+    CUtlVector<uint64_t> m_vecPendingAdds;                // +0x0b8
+    CUtlVector<uint64_t> m_vecPendingRemovals;            // +0x0d0
+    CUtlVector<uint64_t> m_vecDirtyRegions;               // +0x0e8
+    uint64_t m_nNextGeneration;                           // +0x100
+    NavSplit2AreaLists_t m_areaLists;                     // +0x108
+    int32_t m_nHullCount;                                 // +0x138
+    NavSplit2HullInfo_t m_aHullInfo[3];                   // +0x13c
+    NavSplit2EdgePool_t m_edgePool;                       // +0x160
+    NavSplit2NodePool_t m_nodePool;                       // +0x190
+    NavSplit2CellPool_t m_cellPool;                       // +0x1c0
+    NavSplit2Tree_t m_mapActiveNodes;                     // +0x1f0
+    NavSplit2Tree_t m_mapSplitAreas;                      // +0x220
+    CUtlHashtable<uint64_t, uint64_t> m_htAreaIndex;      // +0x250
 };
+static_assert(offsetof(CNavObstacleSplit2, m_areaLists) == 0x108, "CNavObstacleSplit2::m_areaLists");
+static_assert(offsetof(CNavObstacleSplit2, m_nHullCount) == 0x138, "CNavObstacleSplit2::m_nHullCount");
+static_assert(offsetof(CNavObstacleSplit2, m_edgePool) == 0x160, "CNavObstacleSplit2::m_edgePool");
+static_assert(offsetof(CNavObstacleSplit2, m_mapActiveNodes) == 0x1f0, "CNavObstacleSplit2::m_mapActiveNodes");
+static_assert(offsetof(CNavObstacleSplit2, m_mapSplitAreas) == 0x220, "CNavObstacleSplit2::m_mapSplitAreas");
+static_assert(offsetof(CNavObstacleSplit2, m_htAreaIndex) == 0x250, "CNavObstacleSplit2::m_htAreaIndex");
 static_assert(sizeof(CNavObstacleSplit2) == 0x270, "CNavObstacleSplit2 size");
 
 struct NavObstructionLists_t {
@@ -257,15 +335,15 @@ public:
         return manager;
     }
 
-    virtual void Unk_0();                 // slot 0: 0xa1a900 (839 B)
+    virtual void UpdateObstructions();    // slot 0: 0xa1a900 (839 B); guess: name
     virtual void ResetForNewMesh();       // slot 1: 0xa1b380 (209 B)
     virtual void ResetAndAddObstacles();  // slot 2: 0xa1af50 (127 B)
     virtual void ResetAndClear();         // slot 3: 0xa1b0e0 (150 B)
     virtual void ResetObstructionTimer(); // slot 4: 0xa1b4f0 (184 B)
     virtual void ResetLinksAndBlocks();   // slot 5: 0xa1b460 (133 B)
-    virtual void Unk_6();                 // slot 6: 0xa1a720 (453 B)
-    virtual void Unk_7();                 // slot 7: 0xa1a8f0
-    virtual void Unk_8();                 // slot 8: 0xa1ac50 (760 B)
+    virtual void OnMeshUpdated();         // slot 6: 0xa1a720 (453 B); guess: name
+    virtual void OnMeshShutdown();        // slot 7: 0xa1a8f0; guess: name
+    virtual void DebugDrawObstructions(); // slot 8: 0xa1ac50 (760 B); guess: name
 
     void UnregisterObstacle(INavObstacle* pObstacle); // server.dll:0xa1b850 (381 B)
     // Expanded in server.dll:0xa01dd0, 0xa01ef0 and 0xa01c60.

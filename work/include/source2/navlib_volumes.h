@@ -106,11 +106,35 @@ static_assert(offsetof(CNavPoly, m_bInGrid) == 0x72, "CNavPoly::m_bInGrid offset
 static_assert(offsetof(CNavPoly, m_nVertCount) == 0x6c, "CNavPoly::m_nVertCount offset");
 static_assert(sizeof(CNavPoly) == 0x78, "CNavPoly size");
 
-// src: server.dll:0xbba200 (area directional adjacency list at CNavArea+0xb0)
+// src: server.dll:0xbb13c0 (ComputeCrossingPoint), 0xbb2290 (ComputeEdgeClosestPoints), 0xa37820 (CPathData::OptimizeSegment)
+struct NavPortalSegment {
+    Vector m_vStart;  // +0x00
+    Vector m_vEnd;    // +0x0c
+    float m_flDist2D; // +0x18
+
+    Vector ComputeCrossingPoint(const Vector& vFrom, const Vector& vTo) const; // server.dll:0xbb13c0
+};
+static_assert(sizeof(NavPortalSegment) == 0x1c, "NavPortalSegment size");
+
+// src: server.dll:0xa21800 (CNavObstacleRegistry::OnObstacleRemoved clears m_nBlocked at +0x09), 0xbba200 (adjacency list at CNavArea+0xb0)
+struct NavConnect_t {
+    CNavArea* m_pArea;    // +0x00
+    int8_t m_nEdge;       // +0x08
+    uint8_t m_nBlocked;   // +0x09; guess: name
+};
+static_assert(sizeof(NavConnect_t) == 0x10, "NavConnect_t size");
+
+// src: server.dll:0xbba200, 0xa21800 (area directional adjacency list at CNavArea+0xb0)
 struct NavConnectList_t {
     uint32_t m_nCount;
     uint32_t m_nReserved;
-    CNavArea* m_aAreas[1];
+    union {
+        CNavArea* m_aAreas[1];
+        NavConnect_t m_aConnects[1];
+    };
+
+    NavConnect_t* begin() { return m_aConnects; }
+    NavConnect_t* end() { return m_aConnects + (this ? static_cast<int>(m_nCount) : 0); }
 };
 
 // src: server.dll:0xbbab20 (area ladder connection list at CNavArea+0x90)
@@ -147,6 +171,27 @@ public:
     int SplitByPlane(CNavMesh* pNavMesh, const Vector& normal, float distance, bool bDestroyOriginal, CNavArea** ppNewAreas, bool bUnknown);
     uint32_t GetID() const { return m_nID; }
     bool IsConnectedToLadder(const CNavLadder* pLadder, int nDir) const;  // src: server.dll:0xbbab20 (138 B, exact-refs)
+    // src: server.dll:0xbb2290 (ComputeEdgeClosestPoints), called by server.dll:0xa37820 (CPathData::OptimizeSegment); guess: name
+    void ComputePortal(const CNavArea* pOther, int nEdge, int nOtherEdge, NavPortalSegment* pOut) const;
+    // src: server.dll:0xa21800 (inlined in CNavObstacleRegistry::OnObstacleRemoved); guess: name
+    NavConnect_t* FindConnect(int nFromEdge, CNavArea* pToArea, int nToEdge) {
+        NavConnect_t* pFound = nullptr;
+        for (NavConnect_t& entry : *m_pConnect[nFromEdge]) {
+            if (entry.m_pArea == pToArea && entry.m_nEdge == nToEdge) {
+                pFound = &entry;
+                break;
+            }
+        }
+        if (!pFound) {
+            for (NavConnect_t& entry : *m_pConnect[nFromEdge + 4]) {
+                if (entry.m_pArea == pToArea && entry.m_nEdge == nToEdge) {
+                    pFound = &entry;
+                    break;
+                }
+            }
+        }
+        return pFound;
+    }
 
     uint32_t m_nBlockFlags;          // +0x78 (-1 in ctor)
     uint32_t m_nID;                  // +0x7c (assigned from g_nNavAreaNextID++)
