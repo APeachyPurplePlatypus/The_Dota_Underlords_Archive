@@ -5098,13 +5098,6 @@
   "068101f2bc885b2a": [
     "work/src/client.dll/0x6c59d0_FUN_6c59d0_RemoveStringKey.cpp"
   ],
-  "06860c2e4584baec": [
-    "work/include/source2/tier0_memalloc_iface.h",
-    "work/include/source2/tier1/utlmemory.h",
-    "work/include/source2/tier1/utlstring.h",
-    "work/include/source2/tier1/utlvector.h",
-    "work/src/host.dll/0x1d9710_DAC_AbilityData_assign.cpp"
-  ],
   "068880a08c5688dc": [
     "work/include/source2/panorama/button.h",
     "work/include/source2/panorama/iuiengine.h",
@@ -165094,12 +165087,6 @@
     "work/include/source2/variant.h",
     "work/src/tus/entity_class_info/client_C_BaseToggle.cpp"
   ],
-  "bcb7a4c231bfd685": [
-    "work/include/source2/tier0_memalloc_iface.h",
-    "work/include/source2/tier1/utlmemory.h",
-    "work/include/source2/tier1/utlvector.h",
-    "work/src/host.dll/0x1d9ae0_DAC_GameDef_assign.cpp"
-  ],
   "bcbdc1f5a5634069": [
     "work/include/source2/anim_tag_listener.h",
     "work/include/source2/anim_tag_listener_helper.h",
@@ -182145,6 +182132,20 @@
     "work/include/source2/tier1/utlvector.h",
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x21a5e0_CDAC_UI_SwipePanel_SetActivePage.cpp"
+  ],
+  "d10baa1c06fcfb92": [
+    "work/include/source2/dac_ability_data.h",
+    "work/include/source2/dac_bot_data.h",
+    "work/include/source2/dac_definitions.h",
+    "work/include/source2/dac_modifier_data.h",
+    "work/include/source2/host_game_ops.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/kv3.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/tus/host_dac_def_assign.cpp"
   ],
   "d1171dedd0d24d49": [
     "work/src/server.dll/0x078980_CConstraintAnchor_DataDesc.cpp",
