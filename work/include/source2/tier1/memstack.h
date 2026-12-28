@@ -144,7 +144,8 @@ inline void* CMemoryStack::Alloc(unsigned bytes, bool bClear) {
 
     unsigned char* pResult;
     for (;;) {
-        pResult = m_pNextAlloc;
+        // volatile: atomic load of lock-free CAS target m_pNextAlloc (client.dll:0xa4d474, server.dll:0xb1f394)
+        pResult = *reinterpret_cast<unsigned char* volatile*>(&m_pNextAlloc);
         unsigned char* pNextAlloc = pResult + bytes;
         if (pNextAlloc > m_pCommitLimit) {
             CAutoLockT<CThreadFastMutex> lock(m_allocMutex, "C:\\buildworker\\dac_rel_win64\\build\\src\\public\\tier1\\memstack.h", 0x6f);
