@@ -18,6 +18,7 @@ public:
     // The script instance of an entity. With a script class the "CreateEntity" function of the scripts makes it, and the entity
     // gets a script component. src: server.dll:0xb3c4b0 guess: name
     HSCRIPT CreateScriptInstance(CEntityInstance* pEntity, const char* pszClassName);
+    void UnregisterEntity(CEntityInstance* pEntity, HSCRIPT hInstance); // src: guess - server.dll:0xb3c630, client.dll:0xa6df20
     // guess: name. The class that the script function "GetClassNameOverride" gives for a class (written to the buffer), or the
     // class itself. src: server.dll:0xb3d440
     const char* ResolveScriptClassName(const char* pszClassName, char* pszBuffer, int nBufferSize);
@@ -64,3 +65,9 @@ static_assert(offsetof(CEntityScriptScope, m_hScriptFunc_DispatchSpawn) == 0x70,
 static_assert(offsetof(CEntityScriptScope, m_hScriptFunc_GetNativeOutputsForClass) == 0x88, "GetNativeOutputsForClass");
 
 extern CEntityScriptScope g_EntityScriptScope; // src: server.dll:0x1253aa0 guess: name
+
+class CScriptComponent;
+// src: guess - removal flag, server.dll:0x12537f7 and client.dll:0x111b1e7.
+extern bool g_bUpdateOnRemoveCalled;
+// src: guess - server.dll:0xb3dde0 and client.dll:0xa6f550, dispatches through the component's script object.
+extern void CScriptComponent_UpdateOnRemove(CScriptComponent* pComponent, CEntityInstance* pEntity);

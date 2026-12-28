@@ -1,0 +1,31 @@
+{
+ "src": "work/src/tus/server_puzzle_no_other_killer_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "The lost puzzle on top of the group server_modifier_active_units_ltcg (see its note for the getter 0x2a4660, a leaf without .pdata). Counted before the link: link 1 = form 1 of 5 for 0x2f32f0, never tried before. Link 1 differed only in the exit: 1159 of 1133 B, the result was stored before the vector was destroyed. Counted before the link: link 2 = form 2 of 5, the vector lives inside the condition. Link 2: 1231 of 1133 B, one level deeper the getter 0x2a4660 is expanded in the loop; the exit is right now. Counted before the link: link 3 = form 3 of 5, the condition in a named bool.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x134e50",
+   "size": 478,
+   "cat": "game",
+   "sym": "?GetManaFromDamagePercentage@CDAC_Modifier_ArcWarden_Clone@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x338ed0",
+   "size": 519,
+   "cat": "game",
+   "sym": "?FUN_338ed0@CDAC_Modifier_Synergy_Demon@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2f32f0",
+   "size": 1133,
+   "cat": "game",
+   "sym": "?OnDeath@CDAC_Modifier_Puzzle_NoOtherKillerWinCondition@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  }
+ ],
+ "neighbours": []
+}

@@ -59,6 +59,7 @@ public:
         return CEntityHandle();
     }
 
+    void UpdateOnRemove(); // src: str "UpdateOnRemove", RTTI slot 10, server.dll:0xb1a540, client.dll:0xa69640
     void RunVScripts(); // public Source SDK 2013 CBaseEntity::RunVScripts. src: server.dll:0xb19b90
 
     CUtlSymbolLarge m_iszPrivateVScripts; // +0x08
