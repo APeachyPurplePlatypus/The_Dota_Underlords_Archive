@@ -13,8 +13,9 @@ public:
 
     ~CUtlDict() { Purge(); }
 
-    void Purge() { RemoveAll(); }
-    void RemoveAll(); // src: client.dll:0x6b0ca0 for <int, int> (frees every key, then empties the tree)
+    // Both are only declared; a source that needs a body writes the loop over the keys itself.
+    void Purge();     // src: server.dll:0xa583b0 for <int, unsigned short>, client.dll:0x851f50 (frees every key, then purges the tree)
+    void RemoveAll(); // src: server.dll:0xa58060 for <int, unsigned short> (frees every key, then empties the tree)
     void PurgeAndDeleteElements();
 
     unsigned int Count() const { return m_Elements.Count(); } // public SDK
@@ -27,11 +28,14 @@ public:
     I First() const { return m_Elements.FirstInorder(); }
     I Next(I i) const { return m_Elements.NextInorder(i); }
     T& operator[](I i) { return m_Elements.Element(i); }
+    const char* GetElementName(I i) const { return m_Elements.Key(i); } // public SDK; expanded in server.dll:0xa57bc0
     void RemoveAt(I i) {
         g_pMemAlloc->Free(const_cast<char*>(m_Elements.Key(i)));
         m_Elements.RemoveAt(i);
     }
     I Insert(const char* pName, const T& element) { return m_Elements.Insert(DuplicateName(pName), element); }
+    // guess: name; client.dll:0x7055c1 calls the insertion that does not test for an equal key (0x94bac0)
+    I InsertWithDupes(const char* pName, const T& element) { return m_Elements.InsertWithDupes(DuplicateName(pName), element); }
 
     DictElementMap_t m_Elements;
 

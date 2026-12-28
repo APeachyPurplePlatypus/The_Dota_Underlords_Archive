@@ -19,7 +19,10 @@ public:
         LOGIC_BRANCH_LISTENER_MIXED,
     };
 
+    void Activate(int nActivateType) override; // server.dll:0x888c70 (680 B, slot 9)
     int32_t DrawDebugTextOverlays(uint64_t nOverlayBits, uint32_t nFlags); // server.dll:0x8892d0
+    void Input_OnLogicBranchRemoved(inputdata_t& inputdata); // server.dll:0x888f20 (382 B, data description 0x888780)
+    void DoTest(CBaseEntity* pActivator); // server.dll:0x8890d0; src: public Source SDK logicentities.cpp
 
     CUtlSymbolLarge m_nLogicBranchNames[16];             // +0x440 (Branch01..Branch16 keyvalues)
     CUtlVector<CHandle<CBaseEntity>> m_LogicBranchList; // +0x4c0

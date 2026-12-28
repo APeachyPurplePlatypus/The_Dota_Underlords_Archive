@@ -13,11 +13,6 @@
 #include "variant.h"
 
 class CEntityInstance;
-// A hand pose: position, then angles. guess: name
-struct RemapperHandPose_t {
-    Vector m_vecOrigin; // +0x00
-    QAngle m_angAngles; // +0x0c
-};
 struct datamap_t;
 
 extern "C" {
@@ -36,9 +31,13 @@ public:
     CSchemaClassBinding* Schema_DynamicBinding() override;                  // slot 0
     static void Schema_RegisterFieldTypes(ISchemaSystemTypeScope* pScope);  // inlined into the class ops 0x910d60 (op 0)
 
+    typedef CBaseEntity BaseClass;
+    void Activate(int nActivateType) override;                              // slot 9, server.dll:0x90d0c0 (638 B)
+    void SetEnabled(bool bEnabled, bool bForce);                            // server.dll:0x90d550 (313 B) guess: name
+    void AddOutputEntities(const CUtlSymbolLarge& iszName);                 // server.dll:0x90ff30 (598 B) guess: name
     void Spawn(CEntityKeyValues* pKV);                                      // server.dll:0x90d030 (130 B)
-    // slot 133: a hand of the player moved. guess: name and parameter names
-    void OnHandPoseUpdate(CBaseEntity* pPlayer, int nHand, const RemapperHandPose_t* const* ppPose); // server.dll:0x90f730 (219 B)
+    // The entity it listens to was teleported: the previous test point moves along.
+    void NotifySystemEvent(CBaseEntity* pNotify, notify_system_event_t eventType, const notify_system_event_params_t& params) override; // slot 133, server.dll:0x90f730 (219 B)
     void UpdateFromTestPoint(const Vector& vecTestPoint, const float& flPreviousValue);              // server.dll:0x90db70 guess: name
     int32_t DrawDebugTextOverlays(uint64_t nOverlayBits, uint32_t nFlags);  // server.dll:0x90d340 (181 B)
     void UpdateThink();                                                     // server.dll:0x90d690; name: data description (0x90b540)
@@ -61,8 +60,8 @@ public:
     bool m_bDisabled;                         // +0x440
     bool m_bUpdateOnClient;                   // +0x441
     alignas(4) int32_t m_nInputType;          // +0x444
-    int64_t m_iszRemapLineStartName;          // +0x448
-    int64_t m_iszRemapLineEndName;            // +0x450
+    CUtlSymbolLarge m_iszRemapLineStartName = { nullptr }; // +0x448
+    CUtlSymbolLarge m_iszRemapLineEndName = { nullptr }; // +0x450
     CBaseHandle m_hRemapLineStart;            // +0x458
     CBaseHandle m_hRemapLineEnd;              // +0x45c
     float m_flMaximumChangePerSecond;         // +0x460
@@ -70,10 +69,10 @@ public:
     float m_flEngageDistance;                 // +0x468
     uint32_t m_bRequiresUseKey;               // +0x46c
     int64_t m_nOutputType;                    // +0x470
-    int64_t m_iszOutputEntityName;            // +0x478
-    int64_t m_iszOutputEntity2Name;           // +0x480
-    int64_t m_iszOutputEntity3Name;           // +0x488
-    int64_t m_iszOutputEntity4Name;           // +0x490
+    CUtlSymbolLarge m_iszOutputEntityName = { nullptr }; // +0x478
+    CUtlSymbolLarge m_iszOutputEntity2Name = { nullptr }; // +0x480
+    CUtlSymbolLarge m_iszOutputEntity3Name = { nullptr }; // +0x488
+    CUtlSymbolLarge m_iszOutputEntity4Name = { nullptr }; // +0x490
     CUtlVectorRaw m_hOutputEntities;          // +0x498..+0x4b0
     int32_t m_nHapticsType;                   // +0x4b0
     int32_t m_nMomentumType;                  // +0x4b4

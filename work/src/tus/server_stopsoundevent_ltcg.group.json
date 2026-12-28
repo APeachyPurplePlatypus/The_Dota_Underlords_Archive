@@ -24,6 +24,21 @@
    "size": 88,
    "cat": "game",
    "sym": "?InputDisable@CPointValueRemapper@@QEAAXPEAVCEntityInstance@@PEAX0AEBV?$CVariantBase@VCVariantDefaultAllocator@@@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x90d550",
+   "size": 313,
+   "cat": "game",
+   "sym": "?SetEnabled@CPointValueRemapper@@QEAAX_N0@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x90d400",
+   "size": 239,
+   "cat": "game",
+   "sym": "?InputEnable@CPointValueRemapper@@QEAAXPEAVCEntityInstance@@PEAX0AEBV?$CVariantBase@VCVariantDefaultAllocator@@@@@Z"
   }
- ]
+ ],
+ "note": "Unmatched neighbour in the source, not a member: server.dll 0x90d0c0 CPointValueRemapper::Activate, shipped 638 B, ours 642 B; cause: other registers in the first of two handle lookups. Control link without it: 0x3f5a40, 0x958c40, 0x90d4f0 and 0x90d400 match, 0x90d550 does not, because every other caller passes false for bForce and the parameter is folded away. Link this group again when Activate changes."
 }

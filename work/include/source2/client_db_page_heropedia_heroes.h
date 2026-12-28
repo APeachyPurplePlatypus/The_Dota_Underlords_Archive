@@ -124,6 +124,7 @@ public:
     CDAC_DB_Page_Heropedia_Items(panorama::CPanel2D* pParent, const char* pchPanelID); // src: client.dll:0xb8240
     void Populate();                 // src: client.dll:0x0b85d0; guess: name
     bool SetOwnedOnly(bool bOwned);  // src: client.dll:0x0b8770; guess: name
+    bool OnShowItemsByTierPage();    // src: client.dll:0x0b8620; guess: name (class "TierPageSwitch")
     bool OnShowItemsByTypePage();    // src: client.dll:0x0b8670; guess: name (class "TypePageSwitch")
     bool OnShowItemsByNamePage();    // src: client.dll:0x0b86f0; guess: name (class "NamePageSwitch")
 

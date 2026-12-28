@@ -16,8 +16,8 @@ void CCommentarySystem::LevelInitPostEntity() {
     if (!g_bInCommentaryMode && !g_pCommentaryConVar->m_nValue) {
         return;
     }
-    int32_t nLoadType = gpGlobals->m_nPaused;
-    if (nLoadType == 1 || nLoadType == 3) {
+    MapLoadType_t eLoadType = gpGlobals->m_eLoadType;
+    if (eLoadType == MapLoad_LoadGame || eLoadType == MapLoad_Background) {
         return;
     }
     bool bFirstLoad = m_bIsFirstSpawnGroupToLoad;

@@ -7,6 +7,7 @@
 
 #include "w162_panorama_border.h"
 #include "../../../include/source2/panorama/panorama_types.h"
+#include "../../../include/source2/panorama/transition_properties.h"
 
 namespace panorama {
 
@@ -141,50 +142,6 @@ static_assert(offsetof(CStylePropertyExitSound, m_vecSounds) == 0x10, "CStylePro
 //      and the per-entry comparison (client.dll:0xb45ca0: 0x48-byte entries, name, duration, timing function,
 //      four bezier points, iteration count, direction, delay).
 namespace panorama {
-
-struct Vector2D {
-    Vector2D() {}
-    Vector2D(float fX, float fY) : x(fX), y(fY) {}
-    // src: public SDK mathlib/vector2d.h; client.dll:0xb4e910 copies the control points of an entry float by float
-    Vector2D(const Vector2D& other) {
-        x = other.x;
-        y = other.y;
-    }
-    // src: the members are copied one by one (client.dll:0xb4e6ab, 0xb4e896), as in the public SDK mathlib/vector2d.h
-    Vector2D& operator=(const Vector2D& other) {
-        x = other.x;
-        y = other.y;
-        return *this;
-    }
-
-    float x, y;
-};
-
-// The four control points of a timing function. A class of its own: client.dll:0xb35160 collects them in a CUtlVector with
-// elements of 0x20 bytes. guess: names
-struct CubicBezierCurve_t {
-    CubicBezierCurve_t() {}
-    // src: the copy of an entry copies the points one by one (client.dll:0xb4e910); the assignment is the implicit one (0xb4ed0e)
-    CubicBezierCurve_t(const CubicBezierCurve_t& other) {
-        for (int i = 0; i < 4; i++)
-            m_vecPoints[i] = other.m_vecPoints[i];
-    }
-
-    Vector2D m_vecPoints[4];
-};
-static_assert(sizeof(CubicBezierCurve_t) == 0x20, "CubicBezierCurve_t size");
-
-// Timing functions with their curves (client.dll:0xb4e5f8..0xb4e63b). guess: names, after the style keywords of client.dll:0xb3d320
-enum EAnimationTimingFunction : uint8_t {
-    k_EAnimationTimingFunctionNone = 0,
-    k_EAnimationTimingFunctionEase = 1,
-    k_EAnimationTimingFunctionEaseIn = 2,
-    k_EAnimationTimingFunctionEaseOut = 3,
-    k_EAnimationTimingFunctionEaseInOut = 4,
-    k_EAnimationTimingFunctionLinear = 5,
-    k_EAnimationTimingFunctionCubicBezier = 6,
-    k_EAnimationTimingFunctionUnset = 7,
-};
 
 // The four control points of a timing function; the points of a cubic-bezier( ) are given by the style itself. guess: name
 inline void GetTimingFunctionControlPoints(uint8_t eTimingFunction, Vector2D* pPoints) {

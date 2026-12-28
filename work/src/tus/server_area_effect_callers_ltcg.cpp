@@ -42,7 +42,7 @@ static_assert(offsetof(CDAC_Ability_Dazzle_ShadowWave, m_vecDamage) == 0x590, "m
 void CDAC_Ability_Dazzle_ShadowWave::HealTarget(CDAC_NPC* pTarget)
 {
     float flAmount = (float)GetLevelSpecialValue(m_vecDamage, m_iLevel);
-    FUN_2b6880(pTarget, flAmount, this, false, true, GetAbilityCaster(this));
+    DAC_HealUnit(pTarget, flAmount, this, false, true, GetAbilityCaster(this));
     ParticleIndex_t nHealFX = GameParticleManager()->CreateParticle("particles/units/heroes/hero_dazzle/dazzle_shadow_wave_impact_heal.vpcf", 2, pTarget, nullptr, GetAbilityCaster(this));
     GameParticleManager()->SetParticleControlEnt(nHealFX, 0, pTarget, 5, "attach_hitloc", UnitOrigin(pTarget));
     GameParticleManager()->SetParticleControlEnt(nHealFX, 1, pTarget, 1, nullptr, vec3_invalid);
@@ -91,7 +91,7 @@ void CDAC_Modifier_RaiseZombiesAura::OnIntervalThink()
     while (ppUnit != ppEnd) {
         CDAC_NPC* pUnit = *ppUnit;
         if (pUnit->m_nUnitID == k_nZombieUnitID && HasSupportGem(k_nTombstoneItemID)) {
-            FUN_2b6880(pUnit, (float)m_nHealPerSecond, GetModifierAbility(this), false, true, GetParent());
+            DAC_HealUnit(pUnit, (float)m_nHealPerSecond, GetModifierAbility(this), false, true, GetParent());
             KeyValues kv("modifier_tombstone_particles");
             kv.AddInt("duration", 1);
             pUnit->AddNewModifier(GetParent(), GetModifierAbility(this), "modifier_tombstone_particles", &kv, false);
@@ -127,6 +127,7 @@ void CDAC_Modifier_Lich_FrostShield::OnIntervalThink()
 // Members as in 0x114820
 class CDAC_Modifier_Treant_LeechSeed : public CDAC_Modifier {
 public:
+    void OnIntervalThink() override; // server.dll:0x114930
     CModifierFunctionResult OnDeath(const CModifierParams& params);
 
     int32_t m_nLeechDamage;     // +0x840
