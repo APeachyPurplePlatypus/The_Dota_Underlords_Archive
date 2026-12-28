@@ -1,0 +1,23 @@
+{
+ "src": "work/src/client.dll/0x1fd7e0_CDAC_UI_SettingsEnumDropDown_Ctor.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/protos/gen",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x1fd7e0",
+   "size": 457,
+   "cat": "game",
+   "sym": "??0CDAC_UI_SettingsEnumDropDown@@QEAA@PEAVCPanel2D@panorama@@PEBD@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x74420",
+   "size": 4,
+   "cat": "game",
+   "sym": "?GetThis@GenericVirtualClass@utldelegate@@QEAAPEAU12@XZ",
+   "bytes_only": true
+  }
+ ]
+}

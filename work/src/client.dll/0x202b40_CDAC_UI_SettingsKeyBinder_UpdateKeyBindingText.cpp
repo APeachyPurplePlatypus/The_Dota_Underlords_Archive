@@ -5,6 +5,7 @@
 #define SOURCE2_NO_GLOBAL_NEW
 #define SOURCE2_NO_GLOBAL_DELETE
 #include "source2/client_ui_settings_panel.h"
+#include "source2/panorama_panel2d.h"
 #include "source2/interfaces/iinputsystem.h"
 #include "source2/interfaces/ilocalize.h"
 

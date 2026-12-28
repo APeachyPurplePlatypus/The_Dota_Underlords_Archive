@@ -9,16 +9,29 @@
 #include "panorama/panelptr.h"
 
 namespace panorama {
+class CButton;
+
 class CContextMenu : public CPanel2D {
 public:
     CContextMenu(CPanel2D* pManager, const char* pchPanelID, CPanel2D* pTarget); // src: client.dll:0xb64840; guess: parameter names
     virtual ~CContextMenu() override;                                         // src: client.dll:0xb64900
+    virtual void OnDismissMenu();                                             // slot 79 (+0x278); guess: name
 
     void SetTarget(const CPanelPtr<IUIPanel>& hTarget); // src: client.dll:0xb65a50; guess: name
     void BaseOnLayoutComplete();                        // src: client.dll:0xb65880; guess: name
+    CButton* AddSimpleButton(const char* pchText, IUIEvent* pEvent);                           // src: client.dll:0xb64b30; guess: name
+    bool OnContextMenuEvent(const CPanelPtr<IUIPanel>& pPanel, IUIEvent* pEvent);              // src: client.dll:0xb65600; guess: name
+    bool OnContextMenuEventFromString(const CPanelPtr<IUIPanel>& pPanel, const char* pchEvent); // src: client.dll:0xb65710; guess: name
 
-    uint64_t m_aUnk20[5]; // +0x20 not read yet
+    CPanelPtr<CPanel2D> m_pTargetPanel;  // +0x20
+    CPanelPtr<CPanel2D> m_pContentPanel; // +0x28
+    IUIEvent* m_pDismissEvent;           // +0x30
+    double m_flLastDismissTime;          // +0x38
+    float m_flDismissDelay;              // +0x40 guess: name
+    bool m_bNeedsReposition;             // +0x44 guess: name
 };
+static_assert(offsetof(CContextMenu, m_flLastDismissTime) == 0x38, "CContextMenu::m_flLastDismissTime");
+static_assert(offsetof(CContextMenu, m_flDismissDelay) == 0x40, "CContextMenu::m_flDismissDelay");
 static_assert(sizeof(CContextMenu) == 0x48, "CContextMenu size");
 } // namespace panorama
 

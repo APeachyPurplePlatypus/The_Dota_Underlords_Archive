@@ -33,11 +33,11 @@ public:
     }
 
     virtual void Unk_16() = 0;
-    virtual void Unk_17() = 0;
+    virtual void SetString(uint64_t handle, const char* text, CSplitScreenSlot slot) = 0; // slot 17; guess: name, src: client.dll:0x1fd65b
     virtual void Unk_18() = 0;
     virtual void Unk_19() = 0;
     virtual void Unk_20() = 0;
-    virtual void Unk_21() = 0;
+    virtual void ResetToDefault(uint64_t handle, CSplitScreenSlot slot) = 0; // slot 21; guess: name, src: client.dll:0x20a732
     virtual void Unk_22() = 0;
     virtual void Unk_23() = 0;
     virtual void Unk_24() = 0;
@@ -55,7 +55,7 @@ public:
     virtual void Unk_36() = 0;
     virtual uint64_t FindSetting(CUtlStringToken nameToken, int index) = 0;
     virtual bool GetString(uint64_t handle, char* text, int size, CSplitScreenSlot slot) = 0;
-    virtual void Unk_39() = 0;
+    virtual bool GetDefaultString(uint64_t handle, char* text, int size) = 0; // slot 39; guess: name, src: client.dll:0x1fd5df
     virtual const void* GetValue(uint64_t handle, int type, CSplitScreenSlot slot) = 0;
 };
 extern IClientSettings* g_pClientSettings; // src: client.dll:0x111bbd0
