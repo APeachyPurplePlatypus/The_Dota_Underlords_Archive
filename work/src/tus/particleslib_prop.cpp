@@ -1,6 +1,7 @@
 // src: client.dll:0xbc29c0 (CParticleProperty::ReplaceParticleEffectAttachment, 131 B, exact-refs)
 //      client.dll:0xbc3e50 (ParticleEffectListVector_t::Remove, 232 B)
 //      client.dll:0xbc4730 (CParticleProperty::SetControlPointOffset, 190 B, exact-refs)
+//      client.dll:0xbc4a90 (CParticleProperty::StopEmissionAndDestroyImmediately, 462 B, 5ch)
 // Reconstructed Source 2 client CParticleProperty attachment, control-point offset, and effect list TU.
 // Canonical recipe: area=game (`14.29.30037`, `--profile valve`, `/Iwork/include`, 0 `/d2`).
 
@@ -46,6 +47,29 @@ void CParticleProperty::SetControlPointOffset(CNewParticleEffect* pEffect, int n
     for (int i = 0; i < m_ParticleEffects.m_Size; ++i) {
         if (m_ParticleEffects.m_Memory[i].m_pParticleEffect == pEffect) {
             SetEffectControlPointOffset(m_ParticleEffects.m_Memory[i], nControlPoint, vOffset);
+        }
+    }
+}
+
+// client.dll:0xbc4a90 (462 B, 5 chunks)
+void CParticleProperty::StopEmissionAndDestroyImmediately(CNewParticleEffect* pEffect) {
+    if (pEffect) {
+        int nIdx = GetParticleEffectIndex(pEffect);
+        if (nIdx != -1) {
+            pEffect->m_pSceneObject = nullptr;
+            m_ParticleEffects.Remove(nIdx);
+            pEffect->m_pOwnerEntity = nullptr;
+            pEffect->StopEmission(false, true, false, false);
+            pEffect->MarkDestroyImmediately();
+        }
+    } else {
+        for (int i = m_ParticleEffects.m_Size - 1; i >= 0; --i) {
+            CNewParticleEffect* pCur = m_ParticleEffects.m_Memory[i].m_pParticleEffect;
+            pCur->m_pSceneObject = nullptr;
+            m_ParticleEffects.Remove(i);
+            pCur->m_pOwnerEntity = nullptr;
+            pCur->StopEmission(false, true, false, false);
+            pCur->MarkDestroyImmediately();
         }
     }
 }
