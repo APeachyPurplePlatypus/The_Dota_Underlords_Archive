@@ -8,6 +8,11 @@ class CDropDownMenu : public CPanel2D {
 public:
     CDropDownMenu(CPanel2D* pParent, const char* pchPanelID); // src: client.dll:0xb5e090
 
+    void OnShow();                                             // src: client.dll:0xb603a0; guess: name
+    void CloseMenu(bool bSelected);                            // src: client.dll:0xb5f960; guess: name
+    bool OnOptionEvent(const CPanelPtr<IUIPanel>& pPanel);     // src: client.dll:0xb5f380; guess: name
+    void SetSelected(const char* pchID);                       // src: client.dll:0xb607f0; guess: name
+
     CPanel2D* m_pOwnerDropDown;
     CPanel2D* m_pSelectedOption;
     bool m_bScrollToSelected;
@@ -18,6 +23,7 @@ class CDropDown : public CPanel2D {
 public:
     CDropDown(CPanel2D* pParent, const char* pchPanelID); // src: client.dll:0xb5dcf0
     bool BSetProperty(CPanoramaSymbol symName, const char* value) override; // src: client.dll:0xb5e660
+    void OnInitializedFromLayout() override; // src: client.dll:0xb5fdf0
 
     // Handlers for all drop-downs, registered by the first constructor. guess: names
     bool OnDropDownHidden(const CPanelPtr<CPanel2D>& pPanel);           // src: client.dll:0xb5f560 event "Activated"
@@ -41,6 +47,7 @@ public:
     void AddOption(CPanel2D* pOption);             // src: client.dll:0xb5e460; guess: name
     void SetSelected(const char* id, bool notify); // src: guess - client.dll:0xb60960
     void UpdateSelection(bool notify); // src: guess - client.dll:0xb5fae0
+    void UpdateSelection(bool bNotify, bool bForce); // src: client.dll:0xb60a20; guess: name
 
     CPanelPtr<CDropDownMenu> m_pDropDownMenu;
     CPanelPtr<CPanel2D> m_pOption;
