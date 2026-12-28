@@ -10,11 +10,13 @@
 extern Vector vec3_origin;        // src: public Source SDK mathlib; server.dll:0x12557a0
 extern const Vector vec3_invalid; // src: public Source SDK mathlib; server.dll:0x1134bf0
 
+class CDAC_AttackRecord;
+
 // What a caller of CreateTrackingProjectile (0x2ef230) fills in. The constructor stands in every caller (0x102820, 0xed070, 0x302430 ..).
 // The two names are set before the handles (0x0ffb80, 0x3828f0), the rest after them.
 // guess: type and member names; the members after m_bDodgeable that no caller sets are named after the projectile they are copied to
 struct DACTrackingProjectileInfo_t {
-    DACTrackingProjectileInfo_t() : m_pszEffectName(nullptr), m_pszHitEffect(nullptr)
+    DACTrackingProjectileInfo_t() : m_pszEffectName(nullptr), m_pAttackRecord(nullptr)
     {
         m_vecOrigin.x = vec3_origin.x;
         m_vecOrigin.y = vec3_origin.y;
@@ -36,7 +38,7 @@ struct DACTrackingProjectileInfo_t {
 
     const char* m_pszEffectName; // +0x00
     CDAC_Ability* m_pAbility;    // +0x08
-    const char* m_pszHitEffect;  // +0x10
+    CDAC_AttackRecord* m_pAttackRecord; // +0x10
     int32_t m_nSpeed;            // +0x18
     CEntityHandle m_hSource;     // +0x1c
     CEntityHandle m_hTarget;     // +0x20
@@ -63,7 +65,7 @@ struct DACTrackingProjectile {
     ParticleIndex_t m_nFXIndex;  // +0x14
     CEntityHandle m_hTarget;     // +0x18
     Vector m_vecTargetPosition;  // +0x1c
-    const char* m_pszHitEffect;  // +0x28
+    CDAC_AttackRecord* m_pAttackRecord; // +0x28 src: 0x2f23e0 reads m_iRecord, m_hSource and m_flDamagePhysical of it
     CEntityHandle m_hAbility;    // +0x30
     CEntityHandle m_hSource;     // +0x34
     bool m_bDodgeable;           // +0x38
@@ -154,7 +156,29 @@ static_assert(sizeof(DACLinearProjectile) == 0x90, "DACLinearProjectile size");
 class CDAC_ProjectileManager : public CAutoGameSystem {
 public:
     int32_t CreateTrackingProjectile(const DACTrackingProjectileInfo_t& info); // server.dll:0x2ef230
+    void ProjectileDodge(CEntityHandle hUnit);                                 // server.dll:0x2f23e0 guess: name
     int32_t CreateLinearProjectile(const DACLinearProjectileInfo_t& info);     // server.dll:0x2ef980
+
+    // Expanded in 0xe2820 and 0x15e290, which show the test of the bit, the search and the mark. guess: names
+    DACLinearProjectile* FindLinearProjectile(int32_t nID) const
+    {
+        for (int i = 0; i < m_vecLinear.Count(); ++i) {
+            if (m_vecLinear[i] && m_vecLinear[i]->m_nID == nID)
+                return m_vecLinear[i];
+        }
+        return nullptr;
+    }
+
+    void DestroyLinearProjectile(int32_t nID)
+    {
+        if (nID == -1 || (nID & TRACKING_PROJECTILE_ID))
+            return;
+        DACLinearProjectile* pProjectile = FindLinearProjectile(nID);
+        if (pProjectile)
+            pProjectile->m_bHit = true;
+    }
+
+    enum { TRACKING_PROJECTILE_ID = 1 << 30 }; // set in the numbers of tracking projectiles
 
     void* m_pState;                                   // +0x10
     CUtlVector<DACTrackingProjectile*> m_vecTracking; // +0x18

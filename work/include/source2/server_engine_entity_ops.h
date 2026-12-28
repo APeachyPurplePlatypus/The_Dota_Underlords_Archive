@@ -73,7 +73,7 @@ public:
     void Spawn(CEntityKeyValues* pKV);              // server.dll:0x973f70 (97 B)
     bool PassesTriggerFilters(CBaseEntity* pOther); // server.dll:0x974280 (19 B)
 
-    CTriggerIOOutput m_OnTrigger; // +0x7e0..+0x808
+    CEntityIOOutput m_OnTrigger; // +0x7e0..+0x808
 };
 static_assert(offsetof(CTriggerMultipleOps, m_OnTrigger) == 0x7e0, "CTriggerMultipleOps::m_OnTrigger");
 static_assert(sizeof(CTriggerMultipleOps) == 0x808, "CTriggerMultipleOps size");

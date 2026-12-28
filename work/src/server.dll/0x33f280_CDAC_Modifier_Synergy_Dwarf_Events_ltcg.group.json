@@ -1,0 +1,23 @@
+{
+ "src": "work/src/server.dll/0x33f280_CDAC_Modifier_Synergy_Dwarf_Events_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "As an object the assignment of the unit list stays a call of CUtlVector::operator= (0x33f280: 534 B); the shipped functions have it expanded, like the recorded 0x33f500 of the same class.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x33f280",
+   "size": 626,
+   "cat": "game",
+   "sym": "?OnValidateTargetReportInvalid@CDAC_Modifier_Synergy_Dwarf@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x33f830",
+   "size": 727,
+   "cat": "game",
+   "sym": "?OnDeath@CDAC_Modifier_Synergy_Dwarf@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  }
+ ]
+}

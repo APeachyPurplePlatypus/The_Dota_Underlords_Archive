@@ -18,6 +18,10 @@ __declspec(dllimport) int V_snprintf(char* pDest, int destLen, const char* pForm
 class CTriggerLook : public CTriggerOnce {
 public:
     CSchemaClassBinding* Schema_DynamicBinding() override; // slot 0
+    // public Source SDK game/server/triggers.cpp
+    void StartTouch(CBaseEntity* pOther) override; // slot 117, server.dll:0x975230
+    void EndTouch(CBaseEntity* pOther) override;   // slot 119, server.dll:0x975570
+    void TimeoutThink();                           // server.dll:0x975440
     int32_t DrawDebugTextOverlays(uint64_t nOverlayBits, uint32_t nFlags); // server.dll:0x9760e0 (204 B)
 
     CBaseHandle m_hLookTarget;          // +0x808

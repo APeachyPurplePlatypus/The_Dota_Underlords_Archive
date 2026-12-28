@@ -2,7 +2,7 @@
 //      disasm (server.dll:0x717660, 0x7176d0, 0x717750 via work/include/source2/server_nav_obstacle_entity.h);
 //      reads server_entities.h read-only.
 // Reconstructed Source 2 server CNavObstacleEntity engine methods (3 RVAs / 325 B):
-//   GetObstacleId (0x717660, 107 B), GetObstacleHandle (0x7176d0, 117 B),
+//   GetNavObstacleEntIndex (0x717660, 107 B), GetObstacleHandle (0x7176d0, 117 B),
 //   GetObstacleEntIndex (0x717750, 101 B).
 // Compiler: MSVC 14.29.30037 (`--profile valve --toolset 14.29.30037`, 0 extra flags).
 
@@ -24,7 +24,7 @@ inline CEntityIdentity* NavObstacle_GetIdentity(uint32_t nIdx) {
 } // namespace
 
 // server.dll:0x717660 (107 B)
-int64_t CNavObstacleEntity::GetObstacleId() {
+int64_t CNavObstacleEntity::GetNavObstacleEntIndex() {
     uint32_t nHandle = m_hEntity.m_Index;
     if (nHandle <= 0xFFFFFFFDu) {
         uint32_t nEntry = nHandle & CBaseHandle::ENT_ENTRY_MASK;
