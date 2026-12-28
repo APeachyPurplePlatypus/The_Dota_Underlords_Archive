@@ -129,7 +129,6 @@ public:
     void* m_pUnk98;               // +0x98 zeroed by the constructor
 
     bool OnKeyDown(const panorama::KeyData_t& code) override; // slot 8, src: client.dll:0x1bd6c0
-    void ClosePopup(bool bImmediate); // of the base CUI_Popup, src: client.dll:0x93f5d0 (named as in client_dac_ui_popup_rank_tier_desc.h)
     bool OnPreviousHero(); // src: client.dll:0x1bd600 (event symbol 0x10a90f8); guess: name (str "previous_hero_name")
     bool OnNextHero();     // src: client.dll:0x1bd660 (event symbol 0x10a90fc); guess: name (str "next_hero_name")
     bool OnSetHeroRank(int nRank); // src: client.dll:0x1bd550 event "HeroPopupSetHeroRank"

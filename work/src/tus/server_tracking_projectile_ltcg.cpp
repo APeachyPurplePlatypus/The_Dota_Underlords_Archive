@@ -34,7 +34,7 @@ int32_t CDAC_ProjectileManager::CreateTrackingProjectile(const DACTrackingProjec
     pProjectile->m_nSpeed = info.m_nSpeed;
     pProjectile->m_hTarget = info.m_hTarget;
     pProjectile->m_vecTargetPosition = IdentityOfHandle(info.m_hTarget) ? EntityOfHandle(info.m_hTarget)->m_pGameSceneNode->GetAbsOrigin() : info.m_vecTargetPosition;
-    pProjectile->m_pszHitEffect = info.m_pszHitEffect;
+    pProjectile->m_pAttackRecord = info.m_pAttackRecord;
     SetHandlePartsFromEntity(pProjectile->m_hAbility, info.m_pAbility);
     pProjectile->m_pExtraData = info.m_pExtraData ? info.m_pExtraData->MakeCopy() : nullptr;
     pProjectile->m_bDodgeable = info.m_bDodgeable;
