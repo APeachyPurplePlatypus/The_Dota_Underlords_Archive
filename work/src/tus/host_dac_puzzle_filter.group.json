@@ -1,0 +1,37 @@
+{
+ "src": "work/src/tus/host_dac_puzzle_filter.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "protobuf_obj": "dac_gamemessages",
+ "members": [
+  {
+   "module": "host.dll",
+   "rva": "0x1b4700",
+   "size": 462,
+   "cat": "game",
+   "sym": "??$FilterByName@UDAC_SynergyData_t@@@@YA?AV?$CUtlVector@PEBUDAC_SynergyData_t@@V?$CUtlMemory@PEBUDAC_SynergyData_t@@H@@@@PEBDV0@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1bdbf0",
+   "size": 462,
+   "cat": "game",
+   "sym": "??$FilterByName@UDACUnitDef@@@@YA?AV?$CUtlVector@PEBUDACUnitDef@@V?$CUtlMemory@PEBUDACUnitDef@@H@@@@PEBDV0@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1bc7c0",
+   "size": 1232,
+   "cat": "game",
+   "sym": "??$FilterByOperation@UDAC_SynergyData_t@@@@YA?AV?$CUtlVector@PEBUDAC_SynergyData_t@@V?$CUtlMemory@PEBUDAC_SynergyData_t@@H@@@@PEBDV0@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1bcc90",
+   "size": 1323,
+   "cat": "game",
+   "sym": "??$FilterByOperation@UDACUnitDef@@@@YA?AV?$CUtlVector@PEBUDACUnitDef@@V?$CUtlMemory@PEBUDACUnitDef@@H@@@@PEBDV0@@Z"
+  }
+ ]
+}

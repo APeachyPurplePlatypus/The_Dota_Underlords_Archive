@@ -5,35 +5,41 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "source2/dac_definitions.h"
 #include "source2/tier1/kv3.h"
 #include "source2/tier1/utlvector.h"
+#include "source2/tier1/tier1_utlvector_nested.h"
 #include "dac_gamemessages.pb.h"
 
 static_assert(sizeof(CMsgGameModeState_Puzzle_ActiveRule) == 56, "CMsgGameModeState_Puzzle_ActiveRule size");
 
+// src: host.dll:0x1bb360 (CUtlVector<DACPuzzleSetup*>::PurgeAndDeleteElements, 343 B, exact-refs),
+//      host.dll:0x1bb0c0 (CUtlVectorKV3<DACSetupActionEntry>::~CUtlVectorKV3).
+struct DACPuzzleSetup {
+    CUtlVector<void*> m_vecItems;                    // +0x00
+    CUtlVector<void*> m_vecUnits;                    // +0x18
+    CUtlVectorKV3<DACSetupActionEntry> m_vecActions; // +0x30 (dtor host.dll:0x1bb0c0)
+};
+static_assert(sizeof(DACPuzzleSetup) == 0x48, "DACPuzzleSetup size");
+
 namespace DACPuzzleDetail {
 
-struct OutOfLineVectorAssign {
-    int m_Size;             // +0x00
-    void* m_pMemory;        // +0x08
-    int m_nAllocationCount; // +0x10
-    int m_nGrowSize;        // +0x14
-
+struct OutOfLineVectorAssign : public CUtlVector<void*> {
     OutOfLineVectorAssign& operator=(const OutOfLineVectorAssign& other); // src: host.dll:0x1bc5c0
 };
 static_assert(sizeof(OutOfLineVectorAssign) == 0x18, "OutOfLineVectorAssign size");
 
-struct ActiveRuleVector {
-    int m_Size;                                     // +0x00
-    CMsgGameModeState_Puzzle_ActiveRule* m_pMemory; // +0x08
-    int m_nAllocationCount;                         // +0x10
-    int m_nGrowSize;                                // +0x14
+struct OutOfLineSetupAutoPurgeAssign : public CUtlVectorAutoPurge<DACPuzzleSetup*> {
+    OutOfLineSetupAutoPurgeAssign& operator=(const OutOfLineSetupAutoPurgeAssign& other); // src: host.dll:0x1bc5c0
+};
+static_assert(sizeof(OutOfLineSetupAutoPurgeAssign) == 0x18, "OutOfLineSetupAutoPurgeAssign size");
 
+struct ActiveRuleVector : public CUtlVector<CMsgGameModeState_Puzzle_ActiveRule> {
     int InsertMultipleBefore(int elem, int num); // src: host.dll:0x1e39e0
 
     void RemoveMultipleFromTail(int num) {
         for (int i = m_Size - num; i < m_Size; ++i) {
-            Destruct(&m_pMemory[i]);
+            Destruct(&m_Memory.Base()[i]);
         }
         m_Size -= num;
     }
@@ -52,7 +58,7 @@ struct ActiveRuleVector {
             int n = other.m_Size;
             SetCount(n);
             for (int i = 0; i < n; ++i) {
-                m_pMemory[i] = other.m_pMemory[i];
+                m_Memory.Base()[i] = other.m_Memory.Base()[i];
             }
         }
         return *this;
@@ -72,12 +78,7 @@ struct PuzzleRewardPair {
 };
 static_assert(sizeof(PuzzleRewardPair) == 0x10, "PuzzleRewardPair size");
 
-struct RewardPairVector {
-    int m_Size;                  // +0x00
-    PuzzleRewardPair* m_pMemory; // +0x08
-    int m_nAllocationCount;      // +0x10
-    int m_nGrowSize;             // +0x14
-
+struct RewardPairVector : public CUtlVector<PuzzleRewardPair> {
     int InsertMultipleBefore(int elem, int num); // src: host.dll:0x1e3be0
 
     void SetCount(int count) {
@@ -94,7 +95,7 @@ struct RewardPairVector {
             int n = other.m_Size;
             SetCount(n);
             for (int i = 0; i < n; ++i) {
-                m_pMemory[i] = other.m_pMemory[i];
+                m_Memory.Base()[i] = other.m_Memory.Base()[i];
             }
         }
         return *this;
@@ -104,22 +105,22 @@ static_assert(sizeof(RewardPairVector) == 0x18, "RewardPairVector size");
 
 } // namespace DACPuzzleDetail
 
-struct DACPuzzleDef {
-    virtual ~DACPuzzleDef();                                 // +0x00
-    int m_nPuzzleID;                                         // +0x08
+// src: RTTI .?AUDACPuzzleDef@@ : IDACGameDefinition (host.dll:0x1dfa70 dtor, 0x1da500 operator=)
+struct DACPuzzleDef : public IDACGameDefinition {
+    int m_nPuzzleID;                                                 // +0x08
     // src: client.dll:0x1e0770 reads the KV3 member "difficulty" from +0x10 and formats +0x18 into
     //      "#dac_challenge_puzzle_%s_title". guess: names (as in DACItemDef, dac_definitions.h)
-    KeyValues3* m_pKVData;                                   // +0x10
-    const char* m_pszName;                                   // +0x18
-    uint64_t m_nUnlockCondition;                             // +0x20
-    CUtlStringKV3 m_strName;                                 // +0x28
-    DACPuzzleDetail::OutOfLineVectorAssign m_vecPlayerUnits; // +0x30
-    DACPuzzleDetail::ActiveRuleVector m_vecActiveRules;      // +0x48
-    DACPuzzleDetail::OutOfLineVectorAssign m_vecEnemyUnits;  // +0x60
-    DACPuzzleDetail::OutOfLineVectorAssign m_vecBenchUnits;  // +0x78
-    DACPuzzleDetail::OutOfLineVectorAssign m_vecItems;       // +0x90
-    DACPuzzleDetail::RewardPairVector m_vecRewards;          // +0xA8
-    DACPuzzleDetail::OutOfLineVectorAssign m_vecModifiers;   // +0xC0
+    KeyValues3* m_pKVData;                                           // +0x10
+    const char* m_pszName;                                           // +0x18
+    uint64_t m_nUnlockCondition;                                     // +0x20
+    CUtlStringKV3 m_strName;                                         // +0x28
+    DACPuzzleDetail::OutOfLineVectorAssign m_vecPlayerUnits;         // +0x30
+    DACPuzzleDetail::ActiveRuleVector m_vecActiveRules;              // +0x48
+    DACPuzzleDetail::OutOfLineVectorAssign m_vecEnemyUnits;          // +0x60
+    DACPuzzleDetail::OutOfLineVectorAssign m_vecBenchUnits;          // +0x78
+    DACPuzzleDetail::OutOfLineSetupAutoPurgeAssign m_vecSetups;      // +0x90
+    DACPuzzleDetail::RewardPairVector m_vecRewards;                  // +0xA8
+    DACPuzzleDetail::OutOfLineVectorAssign m_vecModifiers;           // +0xC0
 
     DACPuzzleDef& operator=(const DACPuzzleDef& other); // src: host.dll:0x1da500 (429 B, 5 chunks)
 };
