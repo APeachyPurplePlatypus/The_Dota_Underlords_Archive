@@ -1,6 +1,6 @@
 # The Dota Underlords Archive
 
-**110,200 of 147,704 functions matched** across the Windows x64 client, server and host in build 552. The matches cover **62.27% of inventoried code bytes**. There are 37,504 functions left to match.
+**110,206 of 147,704 functions matched** across the Windows x64 client, server and host in build 552. The matches cover **62.28% of inventoried code bytes**. There are 37,498 functions left to match.
 
 ![Function coverage by address for the client, server and host](docs/progress.svg)
 
@@ -19,15 +19,15 @@ A DLL is a library of code that Windows loads for a program. This archive tracks
 | Match records | Functions matched | Coverage | Code bytes matched | Byte coverage |
 |---|---:|---:|---:|---:|
 | [Client](data/matches/client.jsonl) | 49,211 / 68,732 | 71.60% | 7,155,732 / 12,511,522 | 57.19% |
-| [Server](data/matches/server.jsonl) | 44,573 / 61,900 | 72.01% | 7,490,504 / 12,283,439 | 60.98% |
+| [Server](data/matches/server.jsonl) | 44,579 / 61,900 | 72.02% | 7,491,223 / 12,283,439 | 60.99% |
 | [Host](data/matches/host.jsonl) | 16,416 / 17,072 | 96.16% | 2,518,495 / 2,768,883 | 90.96% |
-| **Total** | **110,200 / 147,704** | **74.61%** | **17,164,731 / 27,563,844** | **62.27%** |
+| **Total** | **110,206 / 147,704** | **74.61%** | **17,165,450 / 27,563,844** | **62.28%** |
 
 The dashboard counts each inventoried function once per module and relative virtual address. Byte coverage weights larger functions more heavily. These figures measure matching progress and do not indicate how much of the game is playable.
 
 ## How to read a match
 
-The records distinguish **28,072** matches with fully resolved references, **75,398** with masked references and **6,730** unbound records. The totals include all three tiers. A single C++ function can span several inventory entries. Use the `chain_root` field to group them and `src` to find the source when available.
+The records distinguish **28,073** matches with fully resolved references, **75,403** with masked references and **6,730** unbound records. The totals include all three tiers. A single C++ function can span several inventory entries. Use the `chain_root` field to group them and `src` to find the source when available.
 
 - Browse [reconstructed C++](work/src), [shared headers](work/include/source2) and [generated C++](work/protos/gen).
 - Check [source dependencies](data/matches/closures.json) using the record’s `closure_id`.
