@@ -19,20 +19,75 @@ public:
     // guess: parameter names after the public Source 2 SDK. src: server.dll:0xbece00
     CUtlMemoryPoolBase(int nBlockSize, int nBlocksPerBlob, int nAlignment, int nGrowMode, const char* pszAllocOwner);
     ~CUtlMemoryPoolBase(); // src: server.dll:0xbed120
+    void* Alloc();         // src: server.dll:0xbed560
     void Clear();          // src: server.dll:0xbeda80
+    void Free(void* pMem); // src: server.dll:0xbee110
     int Count() const { return m_BlocksAllocated; }
 
 private:
+    void ClearBlobs(void* pBlobs, void* pFree); // src: server.dll:0xbee7b0; guess: name
+
+    struct CMemPoolQueue { // guess: name; lock-free intrusive FIFO queue used for m_FreeBlocks and m_Blobs
+        void* volatile m_ppTail; // volatile: atomic _InterlockedExchangePointer tail (server.dll:0xbeda80, 0xbee110)
+        void* volatile m_pHead;  // volatile: atomic _InterlockedExchangePointer head (server.dll:0xbeda80, 0xbece00)
+
+        CMemPoolQueue() {
+            m_pHead = nullptr;
+            m_ppTail = const_cast<void**>(&m_pHead);
+        }
+
+        // volatile: atomic head pointer exchanged with nullptr during lock-free detach (server.dll:0xbedb3c)
+        void* DetachHead(void* volatile* ppHead) {
+            void* pHead = _InterlockedExchangePointer(ppHead, nullptr);
+            while (!pHead) {
+                if (m_ppTail == const_cast<void**>(ppHead)) {
+                    return nullptr;
+                }
+                pHead = _InterlockedExchangePointer(ppHead, nullptr);
+            }
+            return pHead;
+        }
+
+        // volatile: atomic head pointer and intrusive next links spun on during lock-free detach (server.dll:0xbedbac)
+        void DetachTail(void* volatile* ppHead, void* pHead) {
+            void** ppTail = reinterpret_cast<void**>(
+                _InterlockedExchangePointer(&m_ppTail, const_cast<void**>(ppHead))
+            );
+            *ppTail = reinterpret_cast<void*>(static_cast<uintptr_t>(1));
+            // volatile: spin-wait for concurrent Push to publish each intrusive next pointer (server.dll:0xbedbb7)
+            void* volatile* pCur = reinterpret_cast<void* volatile*>(pHead);
+            for (;;) {
+                void* pNext = *pCur;
+                if (!pNext) {
+                    continue;
+                }
+                if (pNext == reinterpret_cast<void*>(static_cast<uintptr_t>(1))) {
+                    break;
+                }
+                // volatile: advance to next intrusive node in lock-free queue (server.dll:0xbedbc5)
+                pCur = reinterpret_cast<void* volatile*>(pNext);
+            }
+            *pCur = nullptr;
+        }
+
+        void* DetachAll() {
+            void* pHead = DetachHead(&m_pHead);
+            if (pHead) {
+                DetachTail(&m_pHead, pHead);
+            }
+            return pHead;
+        }
+    };
+
     int m_BlockSize;       // +0x00
     int m_BlocksPerBlob;   // +0x04
     int m_GrowMode;        // +0x08
     CInterlockedIntT<int> m_BlocksAllocated; // +0x0c
     CInterlockedIntT<int> m_PeakAlloc;       // +0x10
     uint16_t m_nAlignment; // +0x14
-    void** m_ppFreeTail;   // +0x18 guess: name; starts as &m_pFreeHead
-    void* m_pFreeHead;     // +0x20 guess: name
-    void** m_ppBlobTail;   // +0x28 guess: name; starts as &m_pBlobHead
-    void* m_pBlobHead;     // +0x30 guess: name
+    uint16_t m_nNumBlobs;  // +0x16 guess: name; incremented when allocating a new blob, zeroed in Ctor/Clear
+    CMemPoolQueue m_FreeBlocks; // +0x18..+0x28 guess: name
+    CMemPoolQueue m_Blobs;      // +0x28..+0x38 guess: name
 };
 static_assert(sizeof(CUtlMemoryPoolBase) == 0x38, "CUtlMemoryPoolBase size");
 

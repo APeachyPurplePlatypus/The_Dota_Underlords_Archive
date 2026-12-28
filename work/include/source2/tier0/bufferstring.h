@@ -36,7 +36,7 @@ public:
     char* Base() { return IsStackAllocated() ? m_szString : m_pString; }
     const char* Base() const { return IsStackAllocated() ? m_szString : m_pString; }
     const char* Get() const {
-        if (IsStackAllocated()) {
+        if (m_nAllocatedSize & STACK_ALLOCATED_MARKER) {
             return m_szString;
         }
         return AllocatedNum() > 0 ? m_pString : "";

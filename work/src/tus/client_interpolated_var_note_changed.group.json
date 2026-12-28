@@ -1,0 +1,121 @@
+{
+ "src": "work/src/tus/client_interpolated_var_note_changed.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
+ "note": "InternalReset, 4 forms. Control: as a plain object the last argument of AddToHead is stored and the functions do not match. AddToHead and FillGap have their rows from 0x258870_CInterpolatedVar_AddToHead.cpp and match in this link too. The instance of Vector (0x309dd0) is left out: the shipped caller does not use what the link knows about the registers of 0x8f040. That of TransformHistory_t (0x725b30) is left out too: parked.",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x60e5a0",
+   "size": 612,
+   "cat": "game",
+   "sym": "?InternalReset@?$CInterpolatedVarArrayBase@M$0A@$00V?$CGlobalInterpolationLerpFuncs@M@@@@QEAA_NHPEAMH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x258dc0",
+   "size": 664,
+   "cat": "game",
+   "sym": "?InternalReset@?$CInterpolatedVarArrayBase@UEnableRenderingInfo_t@@$0A@$00V?$CGlobalInterpolationLerpFuncs@UEnableRenderingInfo_t@@@@@@QEAA_NHPEAUEnableRenderingInfo_t@@H@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x79df60",
+   "size": 633,
+   "cat": "game",
+   "sym": "?InternalReset@?$CInterpolatedVarArrayBase@UMeshGroupMaskInfo_t@@$0A@$00V?$CGlobalInterpolationLerpFuncs@UMeshGroupMaskInfo_t@@@@@@QEAA_NHPEAUMeshGroupMaskInfo_t@@H@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2d5910",
+   "size": 629,
+   "cat": "game",
+   "sym": "?InternalReset@?$CInterpolatedVarArrayBase@VCHistoryId@@$0A@$00V?$COwnerInterpolationLerpFuncs@VCHistoryId@@VCAnimGraphHistoryInterpolationHook@@@@@@QEAA_NHPEAVCHistoryId@@H@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x6143a0",
+   "size": 583,
+   "cat": "game",
+   "sym": "?AddToHead@?$CInterpolatedVarArrayBase@M$0A@$00V?$CGlobalInterpolationLerpFuncs@M@@@@QEAAXHHPEBM_N@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x258b70",
+   "size": 583,
+   "cat": "game",
+   "sym": "?AddToHead@?$CInterpolatedVarArrayBase@UEnableRenderingInfo_t@@$0A@$00V?$CGlobalInterpolationLerpFuncs@UEnableRenderingInfo_t@@@@@@QEAAXHHPEBUEnableRenderingInfo_t@@_N@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x79dd10",
+   "size": 585,
+   "cat": "game",
+   "sym": "?AddToHead@?$CInterpolatedVarArrayBase@UMeshGroupMaskInfo_t@@$0A@$00V?$CGlobalInterpolationLerpFuncs@UMeshGroupMaskInfo_t@@@@@@QEAAXHHPEBUMeshGroupMaskInfo_t@@_N@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2ea5f0",
+   "size": 585,
+   "cat": "game",
+   "sym": "?AddToHead@?$CInterpolatedVarArrayBase@VCHistoryId@@$0A@$00V?$COwnerInterpolationLerpFuncs@VCHistoryId@@VCAnimGraphHistoryInterpolationHook@@@@@@QEAAXHHPEBVCHistoryId@@_N@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x615770",
+   "size": 748,
+   "cat": "game",
+   "sym": "?FillGap@?$CInterpolatedVarArrayBase@M$0A@$00V?$CGlobalInterpolationLerpFuncs@M@@@@QEAAHHHH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x258870",
+   "size": 764,
+   "cat": "game",
+   "sym": "?FillGap@?$CInterpolatedVarArrayBase@UEnableRenderingInfo_t@@$0A@$00V?$CGlobalInterpolationLerpFuncs@UEnableRenderingInfo_t@@@@@@QEAAHHHH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x79da10",
+   "size": 764,
+   "cat": "game",
+   "sym": "?FillGap@?$CInterpolatedVarArrayBase@UMeshGroupMaskInfo_t@@$0A@$00V?$CGlobalInterpolationLerpFuncs@UMeshGroupMaskInfo_t@@@@@@QEAAHHHH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2f1060",
+   "size": 748,
+   "cat": "game",
+   "sym": "?FillGap@?$CInterpolatedVarArrayBase@VCHistoryId@@$0A@$00V?$COwnerInterpolationLerpFuncs@VCHistoryId@@VCAnimGraphHistoryInterpolationHook@@@@@@QEAAHHHH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2586c0",
+   "size": 432,
+   "cat": "game",
+   "sym": "?EnsureCapacity@?$CHistoryRingBuffer@UEnableRenderingInfo_t@@@@QEAAXH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x79d850",
+   "size": 433,
+   "cat": "game",
+   "sym": "?EnsureCapacity@?$CHistoryRingBuffer@UMeshGroupMaskInfo_t@@@@QEAAXH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x60e1e0",
+   "size": 439,
+   "cat": "game",
+   "sym": "?EnsureCapacity@?$CHistoryRingBuffer@M@@QEAAXH@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x2d5640",
+   "size": 462,
+   "cat": "game",
+   "sym": "?EnsureCapacity@?$CHistoryRingBuffer@VCHistoryId@@@@QEAAXH@Z"
+  }
+ ]
+}

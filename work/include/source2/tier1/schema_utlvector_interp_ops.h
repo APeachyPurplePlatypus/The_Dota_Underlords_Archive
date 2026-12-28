@@ -22,7 +22,7 @@ class CInterpAnimOpHistoryVar
 public:
     virtual ~CInterpAnimOpHistoryVar();
 
-    CHistoryRingBuffer m_InlineHistory;            // +0x28..+0x47 (0x20 B)
+    CHistoryRingBuffer<AnimationOperationHistory_t> m_InlineHistory; // +0x28..+0x47 (0x20 B)
     C_BaseAnimatingOverlayController* m_pOwner;    // +0x48..+0x4f (0x08 B)
 };
 static_assert(sizeof(CInterpAnimOpHistoryVar) == 0x50, "CInterpAnimOpHistoryVar size");

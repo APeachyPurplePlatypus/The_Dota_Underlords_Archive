@@ -9,6 +9,8 @@
 #include "panel2d.h"
 #include "panelptr.h"
 
+template <int SIZE_BUF, bool QUIET_TRUNCATION> class CFmtStrN;
+
 namespace panorama {
 
 // The list of suggestions below a text entry of the panel debugger. src: RTTI .?AVCDebugAutoComplete@panorama@@ (vtable
@@ -16,6 +18,7 @@ namespace panorama {
 class CDebugAutoComplete : public CPanel2D {
 public:
     CDebugAutoComplete(CPanel2D* pTextEntry, const char* pchPanelID); // src: client.dll:0xb8ce40
+    bool EventInputFocusSet(const CPanelPtr<IUIPanel>& hPanel);       // src: client.dll:0xb8d010 guess: name
     void ShowNameSuggestions();                                       // src: client.dll:0xb8d560 guess: name
     void ShowValueSuggestions(const char* pchPropertyName);           // src: client.dll:0xb8d960 guess: name
 
@@ -76,6 +79,7 @@ public:
     void AddPropertyError(CPanel2D* pPropRow, const char* pchError);        // client.dll:0xb98670
     void SetPropertyHelpTooltip(CPanel2D* pPropRow, const char* pchHelp);   // client.dll:0xb98860 guess: name
     void RemovePropertyError(CPanel2D* pPropRow);                           // client.dll:0xb94ba0 guess: name
+    void WriteStyleText(CFmtStrN<8192, false>* pBuf);                       // client.dll:0xb96c40 guess: name
 
     StyleRuleLocation_t m_Location; // +0x28 guess: name
     int32_t m_nField30;             // +0x30
