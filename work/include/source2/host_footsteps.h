@@ -47,6 +47,14 @@ struct FootstepSoundHashes_t {
     uint32_t m_nWalkRight; // +0x04
     uint32_t m_nRunLeft;   // +0x08
     uint32_t m_nRunRight;  // +0x0c
+
+    // src: host.dll:0x1e7650 (CUtlVector<footstep_sounds_t>::InsertMultipleBefore fills all 4 hashes with -1;
+    //      RTTI .?AV?$CSurfacePropDataTable@Ufootstep_sounds_t@@@@ @ host.dll:0x33de68)
+    FootstepSoundHashes_t()
+        : m_nWalkLeft(0xffffffffu),
+          m_nWalkRight(0xffffffffu),
+          m_nRunLeft(0xffffffffu),
+          m_nRunRight(0xffffffffu) {}
 };
 static_assert(sizeof(FootstepSoundHashes_t) == 0x10, "FootstepSoundHashes_t size");
 
