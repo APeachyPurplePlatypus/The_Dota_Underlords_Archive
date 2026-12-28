@@ -13375,6 +13375,15 @@
   "103979915e9cced2": [
     "work/src/server.dll/sv_timeout_nogcconnection_instances.cpp"
   ],
+  "10441b2d4ba959c5": [
+    "work/include/source2/interpolated_var.h",
+    "work/include/source2/interpolated_var_entries.h",
+    "work/include/source2/interpolated_var_history.h",
+    "work/include/source2/interpolated_var_value_types.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/src/tus/server_interpolated_var_note_changed.cpp"
+  ],
   "104bfc69553996bc": [
     "work/include/source2/anim_tag_listener.h",
     "work/include/source2/anim_tag_listener_helper.h",
@@ -64505,6 +64514,17 @@
     "work/include/source2/variant.h",
     "work/src/client.dll/0x6ca990_CDAC_Speech_GetCurrentUnderlord.cpp",
     "work/src/client.dll/include/w193_entity_lookup.h"
+  ],
+  "48ca4135af6cad84": [
+    "work/include/source2/client_interpolated_var_owner_lerp.h",
+    "work/include/source2/interpolated_var.h",
+    "work/include/source2/interpolated_var_entries.h",
+    "work/include/source2/interpolated_var_history.h",
+    "work/include/source2/interpolated_var_value_types.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/src/tus/client_interpolated_var_note_changed.cpp"
   ],
   "48d6c69fbb36671f": [
     "work/protos/gen/netmessages.pb.cc",
@@ -229397,6 +229417,17 @@
     "work/include/source2/tier1/utlvector.h",
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x7e3090_Client_WrappedInterpolatedVar.cpp"
+  ],
+  "f9f640f105607a60": [
+    "work/include/source2/client_interpolated_var_owner_lerp.h",
+    "work/include/source2/interpolated_var.h",
+    "work/include/source2/interpolated_var_entries.h",
+    "work/include/source2/interpolated_var_history.h",
+    "work/include/source2/interpolated_var_value_types.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/src/client.dll/0x258870_CInterpolatedVar_AddToHead.cpp"
   ],
   "fa08401febde084d": [
     "work/include/source2/interpolated_var.h",

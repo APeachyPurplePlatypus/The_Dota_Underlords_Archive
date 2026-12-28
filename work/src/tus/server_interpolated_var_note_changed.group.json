@@ -1,0 +1,65 @@
+{
+ "src": "work/src/tus/server_interpolated_var_note_changed.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
+ "note": "Server twins of client 0x258dc0 and 0x79df60, first form. AddToHead and FillGap have their rows from 0x258870_CInterpolatedVar_AddToHead.cpp and match in this link too.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0xb3540",
+   "size": 664,
+   "cat": "game",
+   "sym": "?InternalReset@?$CInterpolatedVarArrayBase@UEnableRenderingInfo_t@@$0A@$00V?$CGlobalInterpolationLerpFuncs@UEnableRenderingInfo_t@@@@@@QEAA_NHPEAUEnableRenderingInfo_t@@H@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x7ac650",
+   "size": 633,
+   "cat": "game",
+   "sym": "?InternalReset@?$CInterpolatedVarArrayBase@UMeshGroupMaskInfo_t@@$0A@$00V?$CGlobalInterpolationLerpFuncs@UMeshGroupMaskInfo_t@@@@@@QEAA_NHPEAUMeshGroupMaskInfo_t@@H@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xb32f0",
+   "size": 583,
+   "cat": "game",
+   "sym": "?AddToHead@?$CInterpolatedVarArrayBase@UEnableRenderingInfo_t@@$0A@$00V?$CGlobalInterpolationLerpFuncs@UEnableRenderingInfo_t@@@@@@QEAAXHHPEBUEnableRenderingInfo_t@@_N@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x7ac400",
+   "size": 585,
+   "cat": "game",
+   "sym": "?AddToHead@?$CInterpolatedVarArrayBase@UMeshGroupMaskInfo_t@@$0A@$00V?$CGlobalInterpolationLerpFuncs@UMeshGroupMaskInfo_t@@@@@@QEAAXHHPEBUMeshGroupMaskInfo_t@@_N@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xb2ff0",
+   "size": 764,
+   "cat": "game",
+   "sym": "?FillGap@?$CInterpolatedVarArrayBase@UEnableRenderingInfo_t@@$0A@$00V?$CGlobalInterpolationLerpFuncs@UEnableRenderingInfo_t@@@@@@QEAAHHHH@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x7ac100",
+   "size": 764,
+   "cat": "game",
+   "sym": "?FillGap@?$CInterpolatedVarArrayBase@UMeshGroupMaskInfo_t@@$0A@$00V?$CGlobalInterpolationLerpFuncs@UMeshGroupMaskInfo_t@@@@@@QEAAHHHH@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0b2e40",
+   "size": 432,
+   "cat": "game",
+   "sym": "?EnsureCapacity@?$CHistoryRingBuffer@UEnableRenderingInfo_t@@@@QEAAXH@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x7abf40",
+   "size": 433,
+   "cat": "game",
+   "sym": "?EnsureCapacity@?$CHistoryRingBuffer@UMeshGroupMaskInfo_t@@@@QEAAXH@Z"
+  }
+ ]
+}

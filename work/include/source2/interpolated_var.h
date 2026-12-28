@@ -15,13 +15,9 @@
 #define SOURCE2_NO_GLOBAL_NEW
 #include "source2/tier0_memalloc.h"
 
-// Region-aware extension of IMemAlloc (slot 10 +0x50 = FreeRegion) without redefining IMemAlloc
-class IMemAllocRegion : public IMemAlloc {
-public:
-    // slot 10 (+0x50) is IMemAlloc::RegionFree now that the shared interface declares all its slots (hs3 2026-11-29)
-    void FreeRegion(uint8_t nRegion, void* pMem) { RegionFree(nRegion, pMem); }
-};
+#include "source2/interpolated_var_history.h"
 
+#ifndef SOURCE2_ENTITY_MATH_TYPES_DEFINED // the entity headers bring their own Color
 // ODR-identical with work/include/source2/tier1/kv3.h & client_entities.h
 class Color {
 public:
@@ -40,6 +36,7 @@ public:
     }
 };
 static_assert(sizeof(Color) == 4, "Color size");
+#endif
 
 // Owning CUtlString helper (avoids ODR clash with read-only tier1_containers.h CUtlString)
 struct CInterpUtlString {
@@ -92,26 +89,31 @@ inline const char* LookupInterpContextName(int32_t nContext) {
     return "__UNKNOWN__";
 }
 
-struct InterpSampleState {
-    uint64_t m_Field0;
-    uint32_t m_Field1;
-    uint64_t m_Field2;
-    uint32_t m_Field3;
-    uint64_t m_Field4;
-    uint32_t m_Field5;
-    union {
-        uint64_t m_Field6;
-        struct {
-            uint32_t m_nField6Lo;
-            float m_flFraction;
-        };
-    };
-    uint16_t m_Field7;
+// One entry of the history as the sample functions take it: its tick and where its values lie. src: InterpSampleState below holds three
+// of them, and client.dll:0x258060 fills it. guess: names
+struct InterpSampleEntry_t {
+    const void* m_pValues; // of the type of the variable
+    int32_t m_nTick;
 
-    InterpSampleState()
-        : m_Field0(0), m_Field1(0), m_Field2(0), m_Field3(0)
-        , m_Field4(0), m_Field5(0), m_Field6(0), m_Field7(0)
-    {}
+    InterpSampleEntry_t() : m_pValues(nullptr), m_nTick(0) {}
+
+    template <typename T>
+    const T* Values() const {
+        return static_cast<const T*>(m_pValues);
+    }
+};
+
+// Where a time lies in the history. src: CInterpolationInfo of the public SDK; client.dll:0x258060 fills it. guess: names
+struct InterpSampleState {
+    InterpSampleEntry_t m_Newer;
+    InterpSampleEntry_t m_Older;
+    InterpSampleEntry_t m_Oldest;
+    float m_flLerpFraction;  // +0x30
+    float m_flFraction;      // +0x34
+    bool m_bHermite;         // +0x38
+    bool m_bNewestEntryOnly; // +0x39
+
+    InterpSampleState() : m_flLerpFraction(0.0f), m_flFraction(0.0f), m_bHermite(false), m_bNewestEntryOnly(false) {}
 };
 static_assert(offsetof(InterpSampleState, m_flFraction) == 0x34, "InterpSampleState::m_flFraction");
 
@@ -140,56 +142,6 @@ struct CInterpolationUpdateFuncs {
 };
 
 
-// One history entry of the ring (8 bytes, client.dll:0x8d182 and 0x8d1d8); newest entry first.
-struct InterpHistoryEntry_t {
-    int32_t m_nTick;
-    uint8_t m_nSlot; // guess: name, the value storage that the entry uses
-};
-
-struct CHistoryRingBuffer {
-    void* m_pData;
-    uint32_t m_nHeadIdx : 6;
-    uint32_t m_nStride : 7;
-    uint32_t m_nCount : 6;
-    uint32_t m_nCapacity : 6;
-    uint32_t m_nFlags : 7;
-    int32_t m_nLastHead; // bit mask of the free value slots: Clear sets every bit, client.dll:0x8d1dd sets those of dropped entries
-    uint64_t m_nMeta0;
-    uint64_t m_nMeta1;
-
-    void Clear() {
-        m_nHeadIdx = 0;
-        m_nCount = 0;
-        m_nLastHead = -1;
-    }
-
-    // The ring helpers below are expanded in client.dll:0x8d100; guess: names.
-    const InterpHistoryEntry_t& Entry(int nIndex) const {
-        int nPosition = m_nHeadIdx + nIndex;
-        if (nPosition >= static_cast<int>(m_nCapacity))
-            nPosition -= m_nCapacity;
-        return static_cast<const InterpHistoryEntry_t*>(m_pData)[nPosition];
-    }
-
-    void Truncate(int nNewCount) {
-        if (nNewCount < static_cast<int>(m_nCount)) {
-            for (int i = nNewCount; i < static_cast<int>(m_nCount); ++i)
-                m_nLastHead |= 1 << Entry(i).m_nSlot;
-            m_nCount = nNewCount;
-        }
-    }
-
-    ~CHistoryRingBuffer() {
-        m_nCapacity = 0;
-        if (m_pData) {
-            void** pAligned = reinterpret_cast<void**>(reinterpret_cast<uintptr_t>(m_pData) & ~static_cast<uintptr_t>(7));
-            static_cast<IMemAllocRegion*>(g_pMemAlloc)->FreeRegion(0x37, pAligned[-1]);
-        }
-        m_pData = nullptr;
-        Clear();
-    }
-};
-static_assert(sizeof(CHistoryRingBuffer) == 0x20, "CHistoryRingBuffer size");
 
 template <typename T>
 class CGlobalInterpolationLerpFuncs {};
@@ -202,8 +154,12 @@ public:
     virtual ~IInterpolatedVar() {} // slot 0 (+0x00)
     virtual void v01(); virtual void v02();
     virtual float GetInterpolationAmount(int nHistory); // slot 3 (+0x18), public SDK name
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v04();
+    virtual void Reset(); // slot 5 (+0x28), as in client_wrapped_interpolated_var.h; called at the end of SetMaxCount
+    virtual void v06(); virtual void v07();
+    virtual void v08();
+    virtual bool v09(int nUnknown); // slot 9 (+0x48) client.dll:0x258945
+    virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14();
     virtual CInterpUtlString GetDebugName(int nDebugIndex); // slot 15 (+0x78)
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
@@ -215,7 +171,9 @@ public:
     virtual void CopyToOutput(void* pOut); // slot 36 (+0x120); guess: name, the value without interpolation
     virtual void v37(); virtual void v38(); virtual void v39();
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46();
+    virtual void v44();
+    virtual int GetSimulationTickIndex(); // slot 45 (+0x168) guess: name; client.dll:0x2588d8 finds the last tick of the simulation with it
+    virtual void v46();
     virtual void FormatDebugHeader(const char* pszOp, int nContext, InterpLogHeader* pOut); // slot 47 (+0x178)
     virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
     virtual void v52(); virtual void v53();
@@ -223,32 +181,83 @@ public:
     virtual CInterpolationUpdateFuncs* GetUpdateFuncs(); // slot 55 (+0x1b8): client.dll:0x2577c7
 };
 
-#define INTERP_MAX_INT(a, b) (((a) > (b)) ? (a) : (b))
 
 template <typename T, bool ALLOW_STATIC, bool PROCEDURAL, typename LERP_FUNCS>
 class CInterpolatedVarArrayBase : public IInterpolatedVar {
 public:
     T* m_pValue;                  // +0x08
-    CHistoryRingBuffer* m_pHistory; // +0x10
-    int32_t m_nHistoryCount;      // +0x18
+    CHistoryRingBuffer<T>* m_pHistory; // +0x10
+    uint32_t m_nLoopingMask;      // +0x18 a bit for each element (client.dll:0x2575e5)
     int32_t m_nLastNetworkedTick; // +0x1c
-    uint8_t m_nType;              // +0x20
-    uint8_t m_nMaxCountBits;      // +0x21
-    uint8_t m_nFlags;             // +0x22
-    int8_t m_nDebugIndex;         // +0x23
+    union {
+        uint8_t m_nType; // +0x20
+        struct {
+            uint8_t m_nTypeBits : 5;
+            uint8_t m_bTwoHistories : 1;
+            uint8_t m_bPlainCopy : 1;
+            uint8_t m_bTypeFlag7 : 1;
+        };
+    };
+    union {
+        uint8_t m_nMaxCountBits; // +0x21
+        struct {
+            uint8_t m_nMaxCount : 6; // public SDK name
+            uint8_t m_nCountFlags : 2;
+        };
+    };
+    union {
+        uint8_t m_nFlags; // +0x22
+        struct { // guess: names; the constructors write the three parts apart
+            uint8_t m_nLowFlags : 3;
+            uint8_t m_nValueKind : 3; // 0 when static values are allowed, 7 when not
+            uint8_t m_nHighFlags : 2;
+        };
+    };
+    union {
+        int8_t m_nDebugIndex; // +0x23
+        struct {
+            int8_t m_nDebugFlags : 2;
+            int8_t m_nDebugNameIndex : 6; // the argument of GetDebugName
+        };
+    };
+
+    CInterpolatedVarArrayBase(); // expanded in the constructors of the final classes, client.dll:0x60bad0, 0x894770, 0x302390
+
+    // Sets the number of values and starts the history again. public SDK name; client.dll:0x60d300, 0x894a40, 0x302880, 0x30ab20
+    void SetMaxCount(int nNewMax);
 
     int InternalInterpolate(int nMode, T* pOut, float flCurrentTime, int nInterpFlags, int nExtra);
     bool IsInterpolatedEqual(int nMode, float flCurrentTime, int nInterpFlags); // slot 33, client.dll:0x30a6d0, 0x7e2ad0. guess: name
     void EvaluateInterpolation(int nMode, T* pOut, float flCurrentTime, InterpSampleState* pState); // client.dll:0x8ce80, 0x285e80, 0x30cb10
     void RemoveEntriesPreviousTo(int nHistory, int nTick); // client.dll:0x8d100, public SDK name
+    // The three functions of the public SDK _Interpolate_Hermite, _Interpolate and _Extrapolate. interpolated_var_evaluate.h
+    void InterpolateHermite(T* pOut, float flFraction, InterpSampleEntry_t* pPrevious, const InterpSampleEntry_t* pStart, const InterpSampleEntry_t* pEnd);
+    void InterpolateEntries(T* pOut, float flFraction, const InterpSampleEntry_t* pStart, const InterpSampleEntry_t* pEnd); // client.dll:0x616520
+    void ExtrapolateEntries(T* pOut, const InterpSampleEntry_t* pOld, const InterpSampleEntry_t* pNew, float flDestinationTime, float flMaxExtrapolationTime);
     bool InternalSample(int nMode, InterpSampleState* pState, float flCurrentTime, int nInterpFlags, InterpQueryOut* pOut);
-    bool InternalReset(int nMode, T* pValue, int nFlags);
+    bool InternalReset(int nMode, T* pValue, int nTick);
+    int GetMaxCount() const { return m_nMaxCountBits & 0x3F; } // public SDK name
+    // Copies an entry; an entry of the newest tick is given the last tick of the simulation. client.dll:0x7210b0 guess: name
+    void GetHistoryValue(int nMode, int nIndex, T* pOut, int* pTick);
+    // client.dll:0x258b70, public SDK names. Nothing reads bFlushNewer: an older entry always goes, and the shipped link drops the
+    // argument. The frame of the callers still has its place (client.dll:0x258dc0).
+    void AddToHead(int nMode, int nTick, const T* pValue, bool bFlushNewer);
+    // Entries at the last tick of the simulation, when the one before the new entry is too old; where the new one is now.
+    int FillGap(int nMode, int nTick, int nIndex); // client.dll:0x258870 guess: name
+
+    // One history or a second one that is kept apart from it; the entries stay in the first. guess: names
+    void SetHistoryMode(bool bSingleHistory, bool bTypeFlag7); // slot 44, client.dll:0x779c20, 0x257b30
+
+    virtual void v56();
+    virtual void v57();
+    virtual CInterpolationLerpFuncs* GetDefaultLerpFuncs(); // slot 58
+    virtual LERP_FUNCS* GetInterpolationFuncs();            // slot 59 (+0x1d8) guess: name
 
     int GetNumHistories() const {
         return (m_nType & 0x20) ? 2 : 1;
     }
 
-    CHistoryRingBuffer* GetHistory(int nIndex) {
+    CHistoryRingBuffer<T>* GetHistory(int nIndex) {
         if (nIndex == 0) {
             return m_pHistory;
         }
@@ -261,7 +270,7 @@ public:
     // client.dll:0x2590a0..0x2591c9 (297 B coalesced 3-chunk CHAININFO dtor)
     virtual ~CInterpolatedVarArrayBase() override {
         for (int i = 0; i < GetNumHistories(); ++i) {
-            CHistoryRingBuffer* pHist = GetHistory(i);
+            CHistoryRingBuffer<T>* pHist = GetHistory(i);
             if (pHist) {
                 pHist->Clear();
             }
@@ -298,12 +307,12 @@ public:
     }
 
     // client.dll:0x258630 (112 B, slot 51)
-    bool ResetAndCopy(int nMode, int nFlags) {
+    bool ResetAndCopy(int nMode, int nTick) {
         int nCount = m_nMaxCountBits & 0x3F;
         T* pValue = m_pValue;
         CInterpolationLerpFuncs* pFuncs = GetLerpFuncs();
         pFuncs->m_pfnCopy(pFuncs->m_pContext, pValue, nCount, this);
-        return InternalReset(nMode, m_pValue, nFlags);
+        return InternalReset(nMode, m_pValue, nTick);
     }
 
     // client.dll:0x257e50 (374 B, slot 47)
@@ -321,6 +330,30 @@ public:
         pOut->m_Color = GetInterpContextColor(nContext);
     }
 };
+
+template <typename T, bool ALLOW_STATIC, bool PROCEDURAL, typename LERP_FUNCS>
+void CInterpolatedVarArrayBase<T, ALLOW_STATIC, PROCEDURAL, LERP_FUNCS>::SetHistoryMode(bool bSingleHistory, bool bTypeFlag7) {
+    bool bTwoHistories = !bSingleHistory;
+    m_bTypeFlag7 = bTypeFlag7;
+    if (m_bTwoHistories == bTwoHistories)
+        return;
+
+    CHistoryRingBuffer<T>* pOldHistory = m_pHistory;
+    m_bTwoHistories = bTwoHistories;
+    if (!bTwoHistories) {
+        m_pHistory = new CHistoryRingBuffer<T>[1];
+    } else {
+        m_pHistory = new CHistoryRingBuffer<T>[2];
+        m_pHistory[1].SetStride(m_nMaxCountBits & 0x3F);
+        m_pHistory[1].m_bPlainCopy = m_bPlainCopy;
+    }
+
+    pOldHistory->MoveTo(*m_pHistory);
+    m_pHistory->m_nLastChangedTick = pOldHistory->m_nLastChangedTick;
+    m_pHistory->m_nGapTicks = pOldHistory->m_nGapTicks;
+    m_pHistory->m_flInterpolationAmount = pOldHistory->m_flInterpolationAmount;
+    delete[] pOldHistory;
+}
 
 // src: RTTI CInterpolatedVar<QAngle> in client.dll, vftable 0xd97990.
 template <typename T>
@@ -347,3 +380,22 @@ public:
         return &funcs;
     }
 };
+
+template <typename T, bool ALLOW_STATIC, bool PROCEDURAL, typename LERP_FUNCS>
+void CInterpolatedVarArrayBase<T, ALLOW_STATIC, PROCEDURAL, LERP_FUNCS>::SetMaxCount(int nNewMax) {
+    nNewMax = INTERP_MAX_INT(1, nNewMax);
+    if (nNewMax == m_nMaxCount)
+        return;
+
+    m_nMaxCount = nNewMax;
+    m_nLoopingMask = 0;
+    if (PROCEDURAL) {
+        if (m_pValue)
+            g_pMemAlloc->Free(m_pValue);
+        m_pValue = new T[m_nMaxCount];
+        memset(m_pValue, 0, m_nMaxCount * sizeof(T));
+    }
+    for (int i = 0; i < GetNumHistories(); ++i)
+        GetHistory(i)->SetStride(m_nMaxCount);
+    Reset();
+}
