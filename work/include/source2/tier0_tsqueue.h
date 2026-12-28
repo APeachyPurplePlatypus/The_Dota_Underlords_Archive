@@ -20,10 +20,17 @@ public:
             UTL_ERROR(TIER0_PATH "tslist.h", 0x354, __FUNCTION__, "CTSQueue: Misaligned queue\n");
         }
         m_Count = 0;
-        m_Head.m_nDepthSeq = m_Tail.m_nDepthSeq = 0;
-        m_Head.Next = m_Tail.Next = reinterpret_cast<TSLNodeBase_t*>(new Node_t); // the list always contains a dummy node
-        reinterpret_cast<Node_t*>(m_Head.Next)->pNext = End();
+        m_Tail.m_nDepthSeq = 0;
+        m_Head.m_nDepthSeq = 0;
+        Node_t* pNode = new Node_t; // the list always contains a dummy node
+        m_Tail.Next = reinterpret_cast<TSLNodeBase_t*>(pNode);
+        m_Head.Next = reinterpret_cast<TSLNodeBase_t*>(pNode);
+        pNode->pNext = End();
     }
+
+#ifdef TIER1_CALLQUEUE_INLINE_DTOR
+    ~CTSQueue(); // src: public SDK public/tier0/tslist.h (called out-of-line by inline ~CCallQueue in client.dll:0xc14f70, 0xc15830, 0xc16db0)
+#endif
 
     void PushItem(const T& init); // src: client.dll:0x2d01d0, server.dll:0x76b690
     Node_t* Pop();                // src: client.dll:0x2d0370, server.dll:0x76b830
