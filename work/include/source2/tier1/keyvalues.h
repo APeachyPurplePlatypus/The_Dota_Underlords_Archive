@@ -1,4 +1,6 @@
 #pragma once
+#ifndef SOURCE2_TIER1_KEYVALUES_H
+#define SOURCE2_TIER1_KEYVALUES_H
 // src: public/tier1/keyvalues.h, tier1/keyvalues.cpp
 //      imp:tier0.dll!KeyValuesSystem, host.dll:0x29c3f0..0x29efc4 (3-DLL shared across host, server, client)
 // Reconstructed Source 2 header: tier1/keyvalues.h (CKeyValuesTier1 & IKeyValuesSystem).
@@ -11,6 +13,11 @@
 #define SOURCE2_NO_GLOBAL_NEW
 #endif
 #include "../tier0_memalloc.h"
+#include "utlvector.h"
+
+class CUtlCharConversion;
+class CUtlBuffer;
+class CKeyValuesErrorSpew;
 
 struct HKeySymbolTier1 {
     uint32_t m_Value;
@@ -46,6 +53,10 @@ public:
     virtual void FreeKeyValuesString(char* pStr) = 0;                                                             // +0x60 (slot 12)
     virtual wchar_t* AllocKeyValuesWString(const wchar_t* pStr) = 0;                                              // +0x68 (slot 13)
     virtual void FreeKeyValuesWString(wchar_t* pStr) = 0;                                                         // +0x70 (slot 14)
+    virtual CUtlCharConversion* GetConversionForKeyValues(bool bUsesEscapeSequences) = 0;                         // +0x78 (slot 15), guess: name; src: server.dll:0xbe5ad5
+    virtual void* CreateMemoryPool() = 0;                                                                         // +0x80 (slot 16), guess: name; src: server.dll:0xbe33b0
+    virtual void DestroyMemoryPool(void* pPool) = 0;                                                              // +0x88 (slot 17), guess: name; src: server.dll:0xbe33b0
+    virtual void* SetCurrentMemoryPool(void* pPool) = 0;                                                          // +0x90 (slot 18), guess: name; src: server.dll:0xbe33b0
 };
 
 extern "C" {
@@ -296,6 +307,7 @@ public:
     void SwapSubKey(KeyValues* pExistingSubKey, KeyValues* pNewSubKey);
 
     KeyValues* GetFirstSubKey() const;                                                  // src: server.dll:0xbe0870
+    KeyValues* Internal_GetSubKey() const;                                              // guess: name; src: server.dll:0xbe13a0 (no null-this check)
     KeyValues* GetNextKey() const;                                                      // src: server.dll:0xbe0b60
     KeyValues* GetFirstTrueSubKey();
     KeyValues* GetNextTrueSubKey();
@@ -355,6 +367,8 @@ public:
         MERGE_KV_OP_4,   // guess: no SDK name; server.dll:0x34d240 passes 4
     };
     void MergeFrom(KeyValues* kvMerge, MergeKeyValuesOp_t eOp = MERGE_KV_ALL);          // src: server.dll:0xbe3ab0
+    void MergeBaseKeys(CUtlVector<KeyValues*>& baseKeys);                               // src: public/tier1/keyvalues.h, server.dll:0xbe3890, client.dll:0xc00850
+    void RecursiveMergeKeyValues(KeyValues* baseKV);                                    // src: public/tier1/keyvalues.h, server.dll:0xbe6970, client.dll:0xc03a20
     void CopySubkeys(KeyValues* pParent) const;
     void Clear();
     void RemoveEverything();
@@ -397,3 +411,25 @@ static_assert(offsetof(KeyValues, m_pPeer) == 0x0c, "KeyValues::m_pPeer");
     for (KeyValues* kvSubKey = (kvRoot)->GetFirstTrueSubKey(); kvSubKey != nullptr; kvSubKey = kvSubKey->GetNextTrueSubKey())
 #define FOR_EACH_VALUE(kvRoot, kvValue) \
     for (KeyValues* kvValue = (kvRoot)->GetFirstValue(); kvValue != nullptr; kvValue = kvValue->GetNextValue())
+
+// src: public/tier1/keyvalues.h, tier1/keyvalues.cpp (server.dll:0xbe5a00, client.dll:0xc02ab0)
+class CKeyValuesTokenReader {
+public:
+    enum { KEYVALUES_TOKEN_SIZE = 32768 };
+
+    const char* ReadToken(bool& wasQuoted, bool& wasConditional); // src: server.dll:0xbe5a00, client.dll:0xc02ab0
+
+    CKeyValuesErrorSpew* m_pErrorSpew;   // +0x0000
+    KeyValues* m_pKeyValues;             // +0x0008
+    CUtlBuffer* m_pBuf;                  // +0x0010
+    char m_cBuf[KEYVALUES_TOKEN_SIZE];   // +0x0018
+    int m_nTokensRead;                   // +0x8018
+    bool m_bHasValidToken;               // +0x801c
+    bool m_bWasQuoted;                   // +0x801d
+    bool m_bWasConditional;              // +0x801e
+};
+static_assert(offsetof(CKeyValuesTokenReader, m_cBuf) == 0x18, "CKeyValuesTokenReader::m_cBuf");
+static_assert(offsetof(CKeyValuesTokenReader, m_nTokensRead) == 0x8018, "CKeyValuesTokenReader::m_nTokensRead");
+static_assert(offsetof(CKeyValuesTokenReader, m_bHasValidToken) == 0x801c, "CKeyValuesTokenReader::m_bHasValidToken");
+
+#endif // SOURCE2_TIER1_KEYVALUES_H

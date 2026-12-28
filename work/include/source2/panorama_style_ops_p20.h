@@ -75,9 +75,7 @@ public:
 
 class CStylePropertyVisibleOps : public CStylePropertyVisible {
 public:
-    virtual void v13(); // slots 0 to 12 are in CStyleProperty
-    virtual void v14();
-    virtual bool BEquals(const CStyleProperty* pOther) const;            // slot 15 (+0x78)
+    virtual bool BEquals(const CStyleProperty* pOther) const;            // slot 15 (+0x78; slots 0 to 14 are in CStyleProperty)
 
     bool BParseProperty(const CStyleSymbol& sym, const char* pszValue);  // src: client.dll:0xb44670 (107 B, exact-refs)
     bool BIsVisibleOrDiffers(const CStyleProperty* pOther) const;        // src: client.dll:0xb44780 (38 B, exact-refs)
