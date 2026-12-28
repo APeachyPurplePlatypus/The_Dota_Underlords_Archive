@@ -29,6 +29,14 @@ public:
     double m_flTime; // +0x00
 
     CHistoryId() : m_flTime(0.0) {}
+
+    // Of its own, so that the growing ring (client.dll:0x2ea5f0, 0x2f1060) keeps the test for plain copies.
+    CHistoryId& operator=(const CHistoryId& other) {
+        m_flTime = other.m_flTime;
+        return *this;
+    }
+
+    bool operator==(const CHistoryId& other) const { return m_flTime == other.m_flTime; } // client.dll:0x2d5b50
 };
 static_assert(sizeof(CHistoryId) == 0x08, "CHistoryId size");
 
