@@ -44,6 +44,7 @@ public:
     Vector m_vecColor;                 // +0xcc (+0x5a4)
     CCubemapSceneResource m_CubemapResource; // +0xd8 (+0x5b0)
 
+    void RefreshTextureResources(); // src: guess - client.dll:0x269680 rebuilds texture data and updates the scene resource
     void* CreateCubemapInternal(void* pWorld); // src: client.dll:0x269880
     void UpdateCubemapObject(void* pObj, const matrix3x4_t& transform, bool bEnabled); // src: client.dll:0x269aa0
     void* CreateCubemapSceneObject(const matrix3x4_t& transform, void* pWorld);

@@ -6,6 +6,7 @@
 // a virtual destructor; the vtable has no destructor slot, and +0x08..+0x20 are the reloadable base's members below.
 
 #include "../../../include/source2/tier1/kv3.h"
+#include "../../../include/source2/surface_prop_data_table.h"
 
 extern "C" __declspec(dllimport) int V_atoi(const char* pszStr); // src: imp:tier0.dll!V_atoi
 
@@ -39,29 +40,6 @@ struct CGameSurfaceProperties {
     bool m_bIsStairs;                            // +0x17 "isstairs"
 };
 static_assert(sizeof(CGameSurfaceProperties) == 0x18, "CGameSurfaceProperties size");
-
-// Slot names as in the tier1 surface-property loader interface (host.dll:0x29b7b0 calls them through slots 0..2).
-class CSurfacePropDataTableBase {
-public:
-    virtual void SetCount(int nCount) = 0;                       // slot 0 (server.dll:0x769b90)
-    virtual void PrepareSurface(int nIdx, int nBaseIdx) = 0;     // slot 1 (server.dll:0x769b60, copies the base surface)
-    virtual void ApplySurfaceKV3(int nIdx, KeyValues3* pKV) = 0; // slot 2
-};
-
-class CSurfacePropReloadableDataTableBase : public CSurfacePropDataTableBase {
-public:
-    CSurfacePropReloadableDataTableBase(const char* pszFileName); // server.dll:0xbce7e0
-
-    CSurfacePropReloadableDataTableBase* m_pNextTable; // +0x08 guess: the ctor links each table into a global list
-    CUtlStringKV3 m_FileName;                          // +0x10 ctor argument; LoadFromFile (0x753760) parses this file
-    int m_nSurfaceCount;                               // +0x18 set by LoadFromFile from the registry's surface count
-};
-
-template <class T>
-class CSurfacePropReloadableDataTable : public CSurfacePropReloadableDataTableBase {
-public:
-    CUtlVectorKV3<T> m_Data; // +0x20 (slot 0 empties and resizes it)
-};
 
 class CGameSurfacePropertiesList : public CSurfacePropReloadableDataTable<CGameSurfaceProperties> {
 public:

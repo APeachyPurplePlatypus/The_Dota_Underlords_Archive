@@ -12,6 +12,14 @@
 struct CKV3ArrayCluster;
 struct CKV3TableCluster;
 
+// src: host.dll:0x27d0c0, 0x2823c0, server.dll:0xb5b260 (63-element cluster element for KV3 arrays)
+struct CKV3Array {
+    int m_nClusterIndex;                                    // +0x00 -1 for an array allocated on its own
+    CUtlVectorFixedGrowableKV3<KeyValues3*, 4> m_vecElems;  // +0x08
+};
+static_assert(offsetof(CKV3Array, m_vecElems) == 0x08, "CKV3Array::m_vecElems offset");
+static_assert(sizeof(CKV3Array) == 0x40, "CKV3Array size");
+
 struct CKV3ContextSlot : public KeyValues3 {
     void ClearAux();
 
@@ -79,6 +87,12 @@ struct CKeyValues3Context : public CKeyValues3ContextBase {
     // guess: name. Releases an array or a table; defined in kv3_cluster.h (server.dll:0xb5b260, 0xb5b6b0).
     template <class ELEMENT, class CLUSTER, class VECTOR>
     void FreeClusterElement(ELEMENT* pElement, CLUSTER* pInlineCluster, VECTOR* pClusters, CLUSTER** ppNextFree);
+
+    // guess: name. Allocates a KeyValues3 value from the cluster pool (host.dll:0x27c5d0).
+    KeyValues3* AllocValueFromPool(
+        CKV3ValueClusterInline** ppActive,
+        CUtlVectorFixedGrowableKV3<CKV3ValueClusterInline*, 8>* pClusters,
+        uint8_t* peDefaultTypeEx);
 };
 static_assert(offsetof(CKeyValues3Context, m_nContextFlags) == 0x5b8, "CKeyValues3Context::m_nContextFlags offset");
 static_assert(sizeof(CKeyValues3Context) == 0x630, "CKeyValues3Context size");
