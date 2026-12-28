@@ -8,9 +8,11 @@ extern "C" __declspec(dllimport) int V_snprintf(char* pDest, int destLen, const 
 class CNumStr {
 public:
     explicit CNumStr(int32_t n32) { SetInt32(n32); }
+    explicit CNumStr(uint32_t un32) { SetUint32(un32); } // expanded in client.dll:0x106bd0
     explicit CNumStr(float f) { SetFloat(f); }
 
     void SetInt32(int32_t n32) { V_snprintf(m_szBuf, sizeof(m_szBuf), "%d", n32); }
+    void SetUint32(uint32_t un32) { V_snprintf(m_szBuf, sizeof(m_szBuf), "%u", un32); }
     void SetFloat(float f) { V_snprintf(m_szBuf, sizeof(m_szBuf), "%.18g", f); }
 
     operator const char*() const { return m_szBuf; }

@@ -4,6 +4,7 @@
 #include <stdint.h>
 
 #include "client_ui_popup.h"
+#include "econ_item_definition_index.h"
 #include "tier1/utlvector.h"
 
 class CDAC_UI_Popup_Reward : public CUI_Popup {
@@ -14,7 +15,9 @@ public:
     void PlayMusicStinger();                  // src: client.dll:0x1ce6e0 (slot 79) guess: name
     void OnPopupClosed();                     // src: client.dll:0x1ce650 (slot 80) guess: name, dispatches "DACRewardPopupClosed"
 
-    void* m_pUnk58; // +0x58 not read yet
+    bool OnEquip();                           // src: client.dll:0x1ce4c0, job "CDAC_UI_EquipControl::EquipLoadoutItem"; guess: name
+
+    item_definition_index_t m_unItemDefIndex; // +0x58 the shown reward (client.dll:0x1ce4c0)
 };
 static_assert(sizeof(CDAC_UI_Popup_Reward) == 0x60, "CDAC_UI_Popup_Reward size");
 

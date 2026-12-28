@@ -60,6 +60,14 @@ public:
     virtual void DispatchEventAsync(float flDelay, panorama::IUIEvent* pEvent); // slot 51 (+0x198)
 };
 
+// src: schema atomic DACLobbyID_t (host.dll). guess: member name, as in its sibling value classes
+class DACLobbyID_t {
+public:
+    DACLobbyID_t() : m_Value(0) {}
+    explicit DACLobbyID_t(uint64_t nValue) : m_Value(nValue) {}
+    uint64_t m_Value;
+};
+
 class IDacGCSharedObject : public GCSDK::CSharedObject {
 public:
 
@@ -102,8 +110,16 @@ extern uint8_t g_DacAssertListener;          // src: client.dll:0x10aedf0
 extern IDacGCUIEngine* g_pDacGCUIEngine;     // src: client.dll:0x1121670
 extern CUIEventType g_DacLobbyDestroyedEvt;  // src: client.dll:0x10aeca8
 
+class item_definition_index_t;
+class DACEquipSubSlot_t;
+enum EDACGlobalLoadoutSlot : int;
+
 class CDACClientGCSystem : public CDacGCSystemBase, public GCSDK::ISharedObjectListener {
 public:
+    // guess: name. Expanded in client.dll:0x0f9140 and 0x1557d0.
+    DACLobbyID_t GetLobbyID() const { return m_pLobby ? DACLobbyID_t(m_pLobby->m_ulLobbyID) : DACLobbyID_t(); }
+    // guess: name. The sub slot is a class here: only then the default one goes through eax (client.dll:0x1d439b).
+    bool BYieldingEquipLoadout(item_definition_index_t unItemDefIndex, EDACGlobalLoadoutSlot eLoadoutSlot, DACEquipSubSlot_t unSubSlot); // src: client.dll:0x648610
     void SaveSOCache(GCSDK::CGCClientSharedObjectCache* pCache, uint32_t unVersion, const char* pszFileName); // src: client.dll:0x936e40; guess: name
     CEconItem* FindEquippedItem(uint32_t unClass, uint16_t unSlot); // src: client.dll:0x6462f0; guess: name
     void OnLobbyCreated(IDacGCSharedObject* pObject, bool bJoin);   // src: client.dll:0x645d90 str "Lobby %llu for Match %llu created\n"; guess: name

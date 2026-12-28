@@ -9,6 +9,8 @@ class CDAC_UI_Popup_FriendCode : public CUI_Popup {
 public:
     bool OnCopyCode();          // src: client.dll:0x1b4880 event "DACPopupFriendCodeReconnectCopyCode"
     bool OnCodeTextChanged(const panorama::CPanelPtr<panorama::IUIPanel>& hPanel);   // src: client.dll:0x1b51d0
+    bool OnGenerateCode();      // src: client.dll:0x1b4a70, str "CDAC_UI_Popup_FriendCode::OnGenerateCode::Get"
+    void UpdateDisplay();       // src: client.dll:0x1b4fa0; guess: name
     bool HasCompleteCode();     // src: client.dll:0x1b5360
 
     panorama::CTextEntry* m_pCodeEntry;  // +0x58 child "FriendCodeEntry"
