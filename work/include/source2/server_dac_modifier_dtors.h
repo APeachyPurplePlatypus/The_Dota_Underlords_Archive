@@ -67,6 +67,8 @@ static_assert(sizeof(CDAC_Modifier_Synergy_Rogue) == 0x880, "CDAC_Modifier_Syner
 // ---- CDAC_Modifier_Synergy_DemonHunter (server.dll:0x3784a0, 296 B, sizeof 0x888) ----
 class CDAC_Modifier_Synergy_DemonHunter : public CDAC_Modifier_Synergy {
 public:
+    CDAC_NPC* GetRedirectedTarget(CDAC_NPC* pTarget) override; // slot 91: server.dll:0x33a5e0
+
     CUtlVector<int32_t> m_vecSpecial0;                    // +0x850..+0x868
     CUtlVector<int32_t> m_vecSpecial1;                    // +0x868..+0x880
     bool m_bCritAttack;                                        // +0x880 guess: set by the ON_ATTACK_RECORD handler 0x339d60, read by
@@ -78,6 +80,8 @@ public:
     CModifierFunctionResult OnAttackLanded(const CModifierParams& params);     // server.dll:0x33a060 (221 B)
     // src: schema enum modifierfunction MODIFIER_EVENT_ON_ATTACK_RECORD; registered at +0x550 by FUN_339700 (DeclareFunctions)
     CModifierFunctionResult OnAttackRecord(const CModifierParams& params);     // server.dll:0x339d60 (761 B)
+    // src: schema enum modifierfunction MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE
+    CModifierFunctionResult GetModifierTotalDamageOutgoing_Percentage(const CModifierParams& params); // server.dll:0x33a2f0 (741 B)
 };
 static_assert(offsetof(CDAC_Modifier_Synergy_DemonHunter, m_bCritAttack) == 0x880, "Synergy_DemonHunter::m_bCritAttack");
 static_assert(offsetof(CDAC_Modifier_Synergy_DemonHunter, m_vecSpecial0) == 0x850, "Synergy_DemonHunter::m_vecSpecial0");
