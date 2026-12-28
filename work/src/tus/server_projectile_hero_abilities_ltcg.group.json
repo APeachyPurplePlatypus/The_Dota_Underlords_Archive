@@ -1,0 +1,144 @@
+{
+ "src": "work/src/tus/server_projectile_hero_abilities_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "Waveform (0xe2820) and the function of the projectile manager that ends tracking projectiles (0x2f23e0). The shipped calls pass neither the manager, a global object, nor the unread parameters of 0x2a2d00, so the bodies are in the link. As an object 0x2f23e0 reads the vector through the pointer, in the link from the global object as shipped. 0x15e290 is the other shipped caller of 0x2f23e0 and stays in the link although it does not match. Forms, counted before each link: 0x2f23e0 one object and link 1; 0xe2820 links 1 and 2; 0x15e290 links 1 to 4. Controls: 0x2f23e0 only declared 11 of 12, 0x2a2d00 only declared 8 of 13, 0x2ef980 only declared 8 of 12 (0xe2820 fails in all three), 0x15e290 left out 13 of 13, all present 13 of 13. The members from the two included sources keep their rows there. If one of these bodies is corrected, check this group again.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a3a20",
+   "size": 371,
+   "cat": "game",
+   "sym": "?AddParticle@CDAC_Modifier@@QEAAXH_N0H00@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x11a120",
+   "size": 1736,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_LoneDruid_SpiritBear_Entangle_Effect@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x158180",
+   "size": 1741,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Shadow_Demon_Purge_Slow@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2ef980",
+   "size": 1093,
+   "cat": "game",
+   "sym": "?CreateLinearProjectile@CDAC_ProjectileManager@@QEAAHAEBUDACLinearProjectileInfo_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x11cc10",
+   "size": 1771,
+   "cat": "game",
+   "sym": "?OnSpellStart@CDAC_Ability_Venomancer_VenomousGale@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xee2c0",
+   "size": 1421,
+   "cat": "game",
+   "sym": "?OnSpellStart@CDAC_Ability_Puck_IllusoryOrb@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x30a5b0",
+   "size": 536,
+   "cat": "game",
+   "sym": "?LaunchDagger@CDAC_Ability_Spectre_SpectralDagger@@QEAAX_N@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0f9c00",
+   "size": 361,
+   "cat": "game",
+   "sym": "?OnCreated@CDAC_Modifier_Puck_PhaseShift_Shifted@@UEAAXPEAVKeyValues@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x1537b0",
+   "size": 296,
+   "cat": "game",
+   "sym": "?OnChannelFinish@CDAC_Ability_Wisp_Relocate@@UEAAXM@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2fe870",
+   "size": 325,
+   "cat": "game",
+   "sym": "?OnChannelFinish@CDAC_Ability_Meepo_Poof@@UEAAXM@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x33fb10",
+   "size": 496,
+   "cat": "game",
+   "sym": "?ClearTargetMarker@CDAC_Modifier_Synergy_Dwarf@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2f23e0",
+   "size": 805,
+   "cat": "game",
+   "sym": "?ProjectileDodge@CDAC_ProjectileManager@@QEAAXVCBaseHandle@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xe2820",
+   "size": 2189,
+   "cat": "game",
+   "sym": "?OnSpellStart@CDAC_Ability_Morphling_Waveform@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0c3650",
+   "size": 290,
+   "cat": "game",
+   "sym": "?InsertMultipleBefore@?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@QEAAHHH@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a34a0",
+   "size": 968,
+   "sym": "?CreateModifierParticles@CDAC_Modifier@@QEAAXXZ",
+   "cause": "CreateModifierParticles (968 B, ours 968 B): complete body, one register pair (r9/r10: effect name and entity list) swapped in the first block; it is a real caller of AddParticle and the one that passes a varying priority, status, hero and overhead flag"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x725f60",
+   "size": 2057,
+   "sym": "?SetParticleControlEnt@CGameParticleManager@@QEAA_NVParticleIndex_t@@HPEAVCBaseEntity@@HPEBDVVector@@_NPEAVIRecipientFilter@@@Z",
+   "cause": "SetParticleControlEnt (2057 B, ours 1231 B): complete body. The constructors of CMsgVector, of the particle message and of the recipient filter and the destructor of the message are calls in this link and expanded in the shipped code (inline limit)"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2a2d00",
+   "size": 976,
+   "sym": "?Server_DACModifierDestroy@@YAXPEAVCDAC_Modifier@@_NPEAVCDAC_NPC@@PEAVCDAC_Ability@@@Z",
+   "cause": "Real body, not matching: the Add of the combat log expands in the link (1202 B here, shipped 976 B), the search loop for the handler differs."
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x15e290",
+   "size": 2455,
+   "cause": "Four forms, 2438 B: the shipped code keeps a zero in a register from the search on and writes the row of the start cell before it computes the column. It is the second and last shipped caller of 0x2f23e0.",
+   "sym": "?OnSpellStart@CDAC_Ability_Storm_Spirit_Ball_Lightning@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2a4660",
+   "size": 86,
+   "sym": "?GetParent@CDAC_Modifier@@QEBAPEAVCDAC_NPC@@XZ",
+   "cause": "a leaf of 86 B without unwind data that reads the global entity list: the comparators need unwind data and the check by bytes allows no reference, so there is no proof and no row. Its instructions are those of the shipped function (compared without the address of the global)."
+  }
+ ]
+}

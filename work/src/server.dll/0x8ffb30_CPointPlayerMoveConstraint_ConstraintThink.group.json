@@ -1,0 +1,16 @@
+{
+  "src": "work/src/server.dll/0x8ffb30_CPointPlayerMoveConstraint_ConstraintThink.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x8ffb30",
+      "size": 628,
+      "cat": "game",
+      "sym": "?ConstraintThink@CPointPlayerMoveConstraint@@QEAAXXZ"
+    }
+  ],
+  "note": "One-member link: only the link keeps the last stores to the temporary variant of FireOutput. 0x8ffa30 stands in the same source, matches as an object too and has its own object row."
+}
