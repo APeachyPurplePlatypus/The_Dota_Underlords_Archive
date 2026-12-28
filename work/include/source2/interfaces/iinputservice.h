@@ -16,7 +16,8 @@ public:
     virtual ~IInputService() = 0;                                                          // slot 22 (+0xb0)
     virtual void InpSvcSlot23() = 0;
     virtual void InpSvcSlot24() = 0;
-    virtual void InpSvcSlot25() = 0;
+    // slot 25 (+0xc8) guess: names; server.dll:0x73125c, 0x731ad4 put a command back into the command buffer
+    virtual void AddCommandText(int nBuffer, const char* pszCommand, int nSource, int nTicks) = 0;
     virtual void InpSvcSlot26() = 0;
     virtual void InpSvcSlot27() = 0;
     virtual void InpSvcSlot28() = 0;
@@ -52,7 +53,7 @@ public:
     virtual void InpSvcSlot58() = 0;
     virtual bool IsMouseCursorVisible() = 0;                                               // slot 59 (+0x1d8) // src: guess - macOS slot 60 delegates +0x88
     virtual bool IsInputButtonHeld(int nCode) = 0;                                         // slot 60 (+0x1e0) // src: guess - client.dll:0x653373 tests bool return
-    virtual void GetCursorPos(void* pOutPos) = 0;                                          // slot 61 (+0x1e8) // src: guess - client.dll:0x63c431 reads 2x int out
+    virtual void GetCursorPos(int* pnX, int* pnY) = 0;                                     // slot 61 (+0x1e8) // src: guess - two results at client.dll:0x657d10; 0x63c431 reads 2x int out
     virtual void SetCursorPos(int nX, int nY) = 0;                                         // slot 62 (+0x1f0) // src: guess - client.dll:0x1170f3 passes (int, int)
     virtual void InpSvcSlot63() = 0;
     virtual void InpSvcSlot64() = 0;

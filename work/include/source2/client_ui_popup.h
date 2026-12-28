@@ -19,9 +19,14 @@ public:
     virtual void Unk_79(); // slot 79 (base body is the shared empty stub client.dll:0x74100; no override found)
     virtual void Unk_80(); // slot 80 (base body 0x74100; CDAC_UI_Popup_Season1Intro overrides it at client.dll:0x1cf5a0)
 
-    bool OnPopupButtonClicked(const char* pchButton);          // src: client.dll:0x93f570 (UIPopupButtonClicked handler)
-    void ClosePopupWithEvents(const CUtlVector<panorama::IUIEvent*>& vecEvents); // src: client.dll:0x93f850; guess: name
-    bool OnPopupEventWithPanel(panorama::IUIPanel* pPanel);    // src: client.dll:0x93f590; guess: name (second handler the constructor registers)
+    typedef panorama::CPanelPtr<panorama::IUIPanel> PanelRef_t;
+    bool OnPopupButtonClicked(const PanelRef_t& hPanel, const char* pchEvents);           // src: client.dll:0x93f570 event "UIPopupButtonClicked"
+    bool OnPopupButtonClickedEvent(const PanelRef_t& hPanel, panorama::IUIEvent* pEvent); // src: client.dll:0x93f590 event "UIPopupButtonClickedEvent"
+
+    // guess: names. The events are sent, or kept for the job that waits for a modal popup, and the popup closes.
+    void ClosePopup(const char* pchEvents);                                      // src: client.dll:0x93f5d0
+    void ClosePopupWithEvent(panorama::IUIEvent* pEvent);                        // src: client.dll:0x93f760
+    void ClosePopupWithEvents(const CUtlVector<panorama::IUIEvent*>& vecEvents); // src: client.dll:0x93f850
 
     CPanelHandle m_hInvokingPanel;                 // +0x20 guess: name
     CUtlVector<panorama::IUIEvent*> m_vecEvents;   // +0x28 guess: name; the destructor deletes every element
