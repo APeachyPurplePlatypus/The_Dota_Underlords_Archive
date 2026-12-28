@@ -20,6 +20,7 @@ class CStylePropertyBackgroundColor : public CStylePropertyFillColor {
 public:
     float m_flOpacity; // +0x30 (-1.0f = unset)
 
+    bool BSetFromString(CStyleSymbol symParsedName, const char* pchString) override; // src: client.dll:0xb3efd0
     void MergeInto(CStyleProperty* pTarget) const; // vtable slot 1, src: client.dll:0xb3ef00
 };
 static_assert(offsetof(CStylePropertyBackgroundColor, m_flOpacity) == 0x30, "CStylePropertyBackgroundColor::m_flOpacity");

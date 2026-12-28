@@ -82,6 +82,7 @@ public:
     CBaseCamera* GetActiveCamera() override;
     const Vector& GetCameraPosition() override;
     const Vector& GetCameraTarget() override;
+    const QAngle& GetCameraAngles() override;
     virtual void v34();
     virtual bool InitCamera(CBaseCamera* pCamera, unsigned int nCameraType, const CUserMessageCameraTransition& msg); // slot 35 (+0x118): client.dll:0x816e36 guess: name
     virtual void v36();
