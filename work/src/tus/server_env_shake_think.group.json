@@ -9,7 +9,7 @@
    "rva": "0x833200",
    "size": 749,
    "cat": "game",
-   "sym": "?Think@CEnvShake@@QEAAXXZ"
+   "sym": "?Think@CEnvShake@@UEAAXXZ"
   }
  ],
  "note": "CEnvShake::Think in a one-member link-time build. The object build reads gpGlobals again after sinf and after the stores to m_maxForce; the shipped code keeps it."

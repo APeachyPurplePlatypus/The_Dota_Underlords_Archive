@@ -141,6 +141,7 @@ public:
     void GetPositionWithinWindow(float* px, float* py); // src: client.dll:0xaf9d60 (public SDK panel2d.h; ancestor null)
     void SetSize(CUILength width, CUILength height); // src: guess - client.dll:0xaff150, sets style width and height
     void SetPosition(CUILength x, CUILength y, CUILength z, bool bImmediate); // src: guess - client.dll:0xafef80
+    void SetPositionWithoutTransition(CUILength x, CUILength y, CUILength z, bool bImmediate); // src: client.dll:0xafefd0; guess: name
     void DeleteAsync(float flDelay);                                    // src: client.dll:0xaf6830 (public SDK panel2d.h; sends "DeletePanel")
     void TransformPoint(const void* pRel, const PanelVec3_t& inPos, PanelVec3_t& outPos, int32_t nMode); // src: client.dll:0xaf94a0
     // guess: names. The same for a list of 2D points, and the bounds of the four transformed corners of this panel.
@@ -176,6 +177,8 @@ public:
     void ScrollHorizontally(float flDelta, bool bImmediate);                           // src: client.dll:0xafded0; guess: name
     void ScrollVertically(float flDelta, bool bImmediate);                             // src: client.dll:0xafe250; guess: name
     bool EventSetPanelEvent(const CPanelPtr<IUIPanel>& pPanel, const char* pchEvent, const char* pchValue); // src: client.dll:0xaf8800 str "Failed to parse and set new panel event for %s=\"%s\"\n"
+    // public SDK forwarder style; client.dll:0xaf6ec0 copies the symbol once more for the inner call, as AddClass does
+    bool DispatchPanelEvent(CPanoramaSymbol symEvent) { return m_pPanel->DispatchPanelEvent(symEvent); }
     // guess: name. Inline forwarder evidenced by 0xaf8800: the symbol built from the event name is a separate object
     // from the by-value copy handed to the IUIPanel slot, and the context argument is evaluated before it.
     bool ParsePanelEvent(CPanoramaSymbol symEvent, const char* pchValue, IUIPanel* pJSContextParent) { return m_pPanel->ParsePanelEvent(symEvent, pchValue, pJSContextParent); }
@@ -183,6 +186,20 @@ public:
     // guess: name. Stores pEvent as the panel's "onactivate" panel event (function-local static symbol, then the
     // IUIPanel slot at +0x9e8); p8 / p9: called by the CDAC_UI_Party constructor client.dll:0x1a5f40.
     void SetOnActivate(IUIEvent* pEvent);                                // src: client.dll:0xafe980 str "onactivate"
+    void SetOnActivate(const char* pchValue);                            // src: client.dll:0xafea20 str "onactivate"; guess: name
+    void SetOnCancel(IUIEvent* pEvent);                // src: client.dll:0xafeae0 str "oncancel"; guess: name
+    void SetOnContextMenu(IUIEvent* pEvent);           // src: client.dll:0xafeb80 str "oncontextmenu"; guess: name
+    void SetOnDblClick(IUIEvent* pEvent);              // src: client.dll:0xafec20 str "ondblclick"; guess: name
+    void SetOnMouseActivate(IUIEvent* pEvent);         // src: client.dll:0xafecc0 str "onmouseactivate"; guess: name
+    void SetOnMouseOut(IUIEvent* pEvent);              // src: client.dll:0xafed60 str "onmouseout"; guess: name
+    void SetOnMouseOver(IUIEvent* pEvent);             // src: client.dll:0xafee00 str "onmouseover"; guess: name
+    void SetOnSelect(IUIEvent* pEvent);                // src: client.dll:0xafeea0 str "onselect"; guess: name
+    void ClearOnActivate();                                              // src: client.dll:0xaf6310 str "onactivate"; guess: name
+    bool EventDispatchPanelEvent(const CPanelPtr<IUIPanel>& pPanel, const char* pchEvent);     // src: client.dll:0xaf6ec0 "DispatchPanelEvent"
+    bool EventClearPanelEvent(const CPanelPtr<IUIPanel>& pPanel, const char* pchEvent);        // src: client.dll:0xaf6e80 "ClearPanelEvent"
+    bool EventScrollPanelIntoView(const CPanelPtr<IUIPanel>& pPanel, ScrollBehavior_t eBehavior, bool bImmediate); // src: client.dll:0xaf8680 "ScrollPanelIntoView"
+    bool EventCancelled(const CPanelPtr<IUIPanel>& pPanel, EPanelEventSource_t eSource); // src: client.dll:0xaf8070 "Cancelled", str "oncancel"
+    bool EventContextMenu(const CPanelPtr<IUIPanel>& pPanel); // src: client.dll:0xaf8100 "ContextMenu", str "oncontextmenu"
 
     explicit CPanel2D(void* pInitArg)
     {
@@ -215,12 +232,30 @@ public:
         return static_cast<CPanel2D*>(pParentClient);
     }
 
-    // src: guess - style and scroll helpers from panorama_panel_ops_p21.h.
-    // Retain the P21 names. SwipePanel (0x21a5e0) pairs Horizontal with
-    // height/scale Y and Vertical with width/scale X, so the axes are uncertain.
-    bool ForwardStyleApply(const CUILength& x, const CUILength& y, const CUILength& z, bool bImmediate); // client.dll:0xaf9cb0
-    void SetVerticalScrollPosition(float flPos, bool bImmediate);   // client.dll:0xafdf40
-    void SetHorizontalScrollPosition(float flPos, bool bImmediate); // client.dll:0xafe2c0
+    // Style and scroll helpers. The two directions come from client.dll:0x21a5e0 (height and scale Y with 0xafe2c0) and from the
+    // events of the scroll handlers below.
+    void GetPosition(CUILength* pX, CUILength* pY, CUILength* pZ, bool bIncludeUIScaleFactor); // src: client.dll:0xaf9cb0 (public SDK panel2d.h)
+    CUILength GetStyleWidth();                                      // src: client.dll:0xaf9e00 guess: name
+    CUILength GetStyleHeight();                                     // src: client.dll:0xaf9dc0 guess: name
+    void SetOpacity(float flOpacity);                               // src: client.dll:0xafef40 (public SDK panel2d.h)
+    void ClearStyleProperty(const struct CStyleSymbol& symProperty);     // src: client.dll:0xaf63a0 guess: name
+    void SetHorizontalScrollPosition(float flPos, bool bImmediate); // src: client.dll:0xafdf40 guess: name
+    void SetVerticalScrollPosition(float flPos, bool bImmediate);   // src: client.dll:0xafe2c0 guess: name
+
+    // Handlers registered by InitPanel client.dll:0xafa260 for the event in the comment; those with two events are one function in
+    // the image. client.dll:0x1bd6c0 calls EventScrollUp and EventScrollDown without an argument. guess: function names
+    bool EventScrollUp();                                           // src: client.dll:0xaf8700 "ScrollUp", "ScrollPanelUp"
+    bool EventScrollDown();                                         // src: client.dll:0xaf85c0 "ScrollDown", "ScrollPanelDown"
+    bool EventScrollLeft();                                         // src: client.dll:0xaf8620 "ScrollLeft", "ScrollPanelLeft"
+    bool EventScrollRight();                                        // src: client.dll:0xaf86a0 "ScrollRight", "ScrollPanelRight"
+    bool EventPageDown();                                           // src: client.dll:0xaf79d0 "PageDown", "PagePanelDown"
+    bool EventPageRight();                                          // src: client.dll:0xaf7ab0 "PageRight", "PagePanelRight"
+    bool EventScrollToTop(const CPanelPtr<IUIPanel>& pPanel);       // src: client.dll:0xaf87a0 "ScrollToTop"
+    bool EventScrollToBottom(const CPanelPtr<IUIPanel>& pPanel);    // src: client.dll:0xaf8760 "ScrollToBottom"
+    bool EventSetPanelEnabled(const CPanelPtr<IUIPanel>& pPanel, bool bEnabled); // src: client.dll:0xaf87e0 "SetPanelEnabled"
+    bool EventDragScrollStart(const CPanelPtr<IUIPanel>& pPanel);   // src: client.dll:0xaf7060 "DragScrollStart"
+    bool EventDragScrollMouseMove(const CPanelPtr<IUIPanel>& pPanel, int nX, int nY, int nStartX, int nStartY); // src: client.dll:0xaf6fb0 "DragScrollMouseMove"
+    bool EventDragScrollEnd(const CPanelPtr<IUIPanel>& pPanel, int nX, int nY, float flVelocityX, float flVelocityY); // src: client.dll:0xaf6f00 "DragScrollEnd"
 
     // public SDK panel2d.h forwarders: CCarousel::OnMoveRight client.dll:0xb1b110 (m_pPanel is loaded before the index
     // argument is finished, its vtable after).
@@ -258,6 +293,7 @@ public:
     void SetDialogVariableLocString(const char* pchName, const char* pchToken);
     void GetContentPosition(const void* pRel, float* pOutX, float* pOutY);
     bool BAllChildrenCanClone();
+    bool AreChildrenClonable();                                     // src: client.dll:0xaf6110 guess: name
 
     virtual IUIPanel* UIPanel() override;                                                            // slot 0
     virtual void OnDeletePanel() override;                                                           // slot 1

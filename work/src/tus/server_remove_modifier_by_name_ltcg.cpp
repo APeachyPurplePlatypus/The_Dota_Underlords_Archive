@@ -9,11 +9,13 @@
 #include "../server.dll/include/i2_dac_modifier_synergy.h"
 #include "source2/dac_npc_modifiers.h"
 #include "source2/server_dac_ability_cast.h"
+#include "source2/dac_ability_lists.h"
 #include "source2/dac_unit_runtime.h"
 #include "source2/schemasystem/schema_utlvector_manipulator.h"
 #include "../server.dll/include/dac_ability_owner_handles.h"
 #include "../server.dll/include/dac_unit_search.h"
 #include "source2/tier1/keyvalues.h"
+#include "server_modifier_get_parent_ltcg.cpp"
 
 extern ConVar dac_ability_refcount_modifiers; // src: str, server.dll:0x126f810
 
@@ -29,12 +31,6 @@ void FUN_2b1d90(CDAC_NPC* pUnit, bool bUnknown); // server.dll:0x2b1d90
 
 // src: RTTI server.dll vtable 0xc99920
 template class CSchemaUtlVectorManipulator<CUtlVector<CDAC_NPC*>, CDAC_NPC*>;
-
-// server.dll:0x2a4660 (86 B leaf)
-CDAC_NPC* CDAC_Modifier::GetParent() const
-{
-    return GetModifierParent(this);
-}
 
 // server.dll:0x2a2d00 (976 B, not matching). guess: name
 void Server_DACModifierDestroy(CDAC_Modifier* pModifier, bool bPurged, CDAC_NPC* pSource, CDAC_Ability* pSourceAbility)
@@ -168,16 +164,6 @@ void CDAC_Ability_Wisp_Relocate::OnChannelFinish(float flChannelTime)
 {
     RemoveModifierByName(GetOwnerUnit(this)->m_pModifierManager, "modifier_wisp_relocate_channel");
 }
-
-class CDAC_Ability_Meepo_Poof : public CDAC_Ability {
-public:
-    void OnChannelFinish(float flChannelTime) override;
-
-    CUtlVectorRaw m_vecUnk538; // +0x538 not read here
-    CUtlVectorRaw m_vecUnk550; // +0x550 not read here
-    int32_t m_nFXIndex;        // +0x568 guess: name
-};
-static_assert(offsetof(CDAC_Ability_Meepo_Poof, m_nFXIndex) == 0x568, "m_nFXIndex");
 
 // server.dll:0x2fe870 (325 B)
 void CDAC_Ability_Meepo_Poof::OnChannelFinish(float flChannelTime)

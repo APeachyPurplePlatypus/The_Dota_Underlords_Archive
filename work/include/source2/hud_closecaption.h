@@ -12,17 +12,24 @@
 
 struct CaptionLookup_t {
     uint32_t hash;
-    int blockNum;
-    int nReserved08; // guess: the file has 16 bytes per entry, the SDK's 16-bit offset and length may be here and at +0x0c
-    int nReserved0C;
+    int nReserved04;       // guess: not read by any known function
+    int blockNum;          // src: client.dll:0x8b1e05
+    unsigned short offset; // src: client.dll:0x8b1e0b
+    unsigned short length; // guess: SDK order
 };
 static_assert(sizeof(CaptionLookup_t) == 0x10, "CaptionLookup_t size");
 
-class CCaptionLookupLess;
+// src: public Source SDK captioncompiler.h; expanded in the sort helper client.dll:0x8bca90
+class CCaptionLookupLess {
+public:
+    bool Less(const CaptionLookup_t& lhs, const CaptionLookup_t& rhs, void* pContext) { return lhs.hash < rhs.hash; }
+};
+
+// public SDK captioncompiler.h; this build compares with version 2 (client.dll:0x8b971a)
+#define COMPILED_CAPTION_FILEID (('D' << 24) + ('C' << 16) + ('C' << 8) + 'V')
+#define COMPILED_CAPTION_VERSION 2
 
 struct CompiledCaptionHeader_t {
-    CompiledCaptionHeader_t() { memset(this, 0, sizeof(*this)); } // src: expanded in server.dll:0x98e781
-
     int magic;
     int version;
     int numblocks;
@@ -40,7 +47,8 @@ struct AsyncCaption_t {
         static bool Less(const BlockInfo_t& lhs, const BlockInfo_t& rhs); // client.dll:0x8b1900
     };
 
-    AsyncCaption_t() : m_RequestedBlocks(0, 0, BlockInfo_t::Less) {} // src: expanded in server.dll:0x98e77a
+    // src: public Source SDK; server.dll:0x9630c0 clears the header after the symbol
+    AsyncCaption_t() : m_RequestedBlocks(0, 0, BlockInfo_t::Less) { memset(&m_Header, 0, sizeof(m_Header)); }
 
     bool LoadFromFile(const char* pszFullPath);          // server.dll:0x98e660, client.dll:0x8b93c0; name: public Source SDK
     bool LoadFromFile_Internal(const char* pszFullPath); // server.dll:0x98e8a0, client.dll:0x8b9600 (str)

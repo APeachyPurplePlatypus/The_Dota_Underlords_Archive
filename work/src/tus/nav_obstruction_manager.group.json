@@ -1,0 +1,65 @@
+{
+ "src": "work/src/tus/nav_obstruction_manager.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "note": "0xa019b0 UpdateOnRemove and 0xa01c60 CreateObstacle are in their own link, because the shipped code calls BlockNav and UnblockNav. Control: with both bodies in one link the linker expands them, UpdateOnRemove becomes 773 B (shipped 173) and CreateObstacle 664 B (shipped 367). Why the shipped link kept the calls is not known. This group has the bodies of BlockNav and UnblockNav; all of its members match.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0xa19f90",
+   "size": 1358,
+   "cat": "game",
+   "sym": "??0CNavObstructionManager@@QEAA@XZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xa1a4e0",
+   "size": 574,
+   "cat": "game",
+   "sym": "??1CNavObstructionManager@@QEAA@XZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xa01dd0",
+   "size": 286,
+   "cat": "game",
+   "sym": "?BlockNav@CFuncNavBlocker@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xa01ef0",
+   "size": 286,
+   "cat": "game",
+   "sym": "?UnblockNav@CFuncNavBlocker@@QEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xa1b380",
+   "size": 209,
+   "cat": "game",
+   "sym": "?ResetForNewMesh@CNavObstructionManager@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xa1af50",
+   "size": 127,
+   "cat": "game",
+   "sym": "?ResetAndAddObstacles@CNavObstructionManager@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xa1b0e0",
+   "size": 150,
+   "cat": "game",
+   "sym": "?ResetAndClear@CNavObstructionManager@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xa1b460",
+   "size": 133,
+   "cat": "game",
+   "sym": "?ResetLinksAndBlocks@CNavObstructionManager@@UEAAXXZ"
+  }
+ ]
+}

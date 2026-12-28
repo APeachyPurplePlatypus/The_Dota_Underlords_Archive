@@ -7,7 +7,7 @@
 // ---- CPointVelocitySensor (schema server.dll.json: sizeof 0x488, 6 fields; declared up to m_bEnabled) ----
 class CPointVelocitySensor : public CPointEntity {
 public:
-    void Think();          // vtable slot 123 (+0x3d8), server.dll:0x914470
+    void Think() override; // vtable slot 123 (+0x3d8), server.dll:0x914470
     void Activate(int nActivateType); // vtable slot 9, server.dll:0x914250
     void FUN_914530();     // server.dll:0x914530 (called from Think while enabled; SDK name SampleVelocity)
 

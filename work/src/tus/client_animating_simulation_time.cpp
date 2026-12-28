@@ -29,28 +29,18 @@ static inline void MarkSurroundingBoundsDirty(CCollisionProperty* pProp) {
         MarkRenderCallbacksChanged(GetOuter(pProp)->m_pRenderComponent);
 }
 
-static inline ISkeletonAnimationController* GetAnimationController(C_BaseEntity* pEntity) { // guess: name
-    CSkeletonInstance* pSkeleton = static_cast<CSkeletonInstance*>(pEntity->m_pGameSceneNode->GetSkeletonForAnim());
-    return pSkeleton ? pSkeleton->m_pAnimationController : nullptr;
-}
-
-static inline C_BaseEntity* GetOwner(const CSkeletonAnimationController* pController) { // guess: name
-    return pController->m_pSkeletonInstance ? static_cast<C_BaseEntity*>(pController->m_pSkeletonInstance->m_pOwner) : nullptr;
-}
-
-static inline void InvalidateAnimation(CSkeletonAnimationController* pController, int nChangeFlags) { // guess: name
-    if (nChangeFlags & SEQUENCE_CHANGED) {
-        if (C_BaseAnimating* pAnimating = GetOwner(pController)->GetBaseAnimating())
-            pAnimating->v221();
-    }
-    pController->m_pSkeletonInstance->InvalidateRecursive(nChangeFlags);
-}
-
 // client.dll:0x5e85e0 (307 B)
 // guess: name; the entity takes a new simulation time, and its animation is out of date in the ways the flags say
 void BaseAnimating_OnAnimationChanged(C_BaseAnimating* pEntity, float flTime, int nChangeFlags) {
     BaseEntity_SetSimulationTime(pEntity, flTime, 3);
-    InvalidateAnimation(GetAnimationController(pEntity), nChangeFlags);
+    CSkeletonInstance* pSkeleton = static_cast<CSkeletonInstance*>(pEntity->m_pGameSceneNode->GetSkeletonForAnim());
+    CSkeletonAnimationController* pController = pSkeleton ? pSkeleton->m_pAnimationController : nullptr;
+    if (nChangeFlags & SEQUENCE_CHANGED) {
+        C_BaseEntity* pOwner = pController->m_pSkeletonInstance ? static_cast<C_BaseEntity*>(pController->m_pSkeletonInstance->m_pOwner) : nullptr;
+        if (C_BaseAnimating* pAnimating = pOwner->GetBaseAnimating())
+            pAnimating->v221();
+    }
+    pController->m_pSkeletonInstance->InvalidateRecursive(nChangeFlags);
     if (pEntity->m_Collision.m_nSurroundType == USE_HITBOXES)
         MarkSurroundingBoundsDirty(&pEntity->m_Collision);
 }

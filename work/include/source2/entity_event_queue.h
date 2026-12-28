@@ -10,9 +10,11 @@
 class CEntitySystemEventQueue : public CEntitySystem {
 public:
     // public SDK CEventQueue::AddEvent. src: server.dll:0xb1dfc0, 0xb1e340, 0xb1da40
-    void AddEvent(CEntityHandle hTarget, const CUtlSymbolLarge& iszTargetInput, CEntityInstance* pActivator,
+    // The names are passed by value: the caller makes a copy of each (client.dll:0xa6b688, 0xa6b6dc). CUtlSymbolLarge has a copy
+    // constructor in the public SDK; a source that calls or defines these two needs SOURCE2_UTLSYMBOLLARGE_USER_COPY.
+    void AddEvent(CEntityHandle hTarget, CUtlSymbolLarge iszTargetInput, CEntityInstance* pActivator,
                   CEntityInstance* pCaller, const CVariant& value, float flDelay, int nOutputID);
-    void AddEvent(int32_t nTargetType, const CUtlSymbolLarge& iszTarget, const CUtlSymbolLarge& iszTargetInput,
+    void AddEvent(int32_t nTargetType, CUtlSymbolLarge iszTarget, CUtlSymbolLarge iszTargetInput,
                   CEntityInstance* pActivator, CEntityInstance* pCaller, const CVariant& value, float flDelay, int nOutputID);
     // An input without a value; the name goes through the string pool. src: server.dll:0xb1dda0
     void AddEvent(CEntityInstance* pTarget, const char* pszTargetInput, CEntityInstance* pActivator, CEntityInstance* pCaller,
