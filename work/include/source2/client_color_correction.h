@@ -31,6 +31,8 @@ public:
         m_flFadeDuration = 0.0f;
     }
     CSchemaClassBinding* Schema_DynamicBinding() override; // slot 0
+    void UpdateOnRemove() override;                        // slot 10, src: client.dll:0x7ef1b0
+    void OnDataChanged(int32_t updateType);                // src: client.dll:0x7ef260 (public Source SDK name)
 
     Vector m_vecOrigin;                         // +0x04d8
     CNetworkVarBase<float> m_MinFalloff;        // +0x04e4
@@ -57,3 +59,5 @@ static_assert(offsetof(C_ColorCorrection, m_netlookupFilename) == 0x4fc, "C_Colo
 static_assert(offsetof(C_ColorCorrection, m_bEnabled) == 0x600, "C_ColorCorrection::m_bEnabled");
 static_assert(offsetof(C_ColorCorrection, m_CCHandle) == 0x620, "C_ColorCorrection::m_CCHandle");
 static_assert(sizeof(C_ColorCorrection) == 0x628, "C_ColorCorrection size");
+
+extern CUtlVector<C_ColorCorrection*> g_ColorCorrections; // src: client.dll:0x115c208 (guess: name; atexit dtor client.dll:0xc7f3f0)
