@@ -30,3 +30,5 @@ public:
     float m_flDamageAccumulator;          // +0x14 (not set by the constructor: ops 2 / 4 of server.dll:0x3dd110)
 };
 static_assert(sizeof(CHealthComponent) == 0x18, "CHealthComponent size");
+
+extern int g_nHealthComponentIndex; // src: guess - component index at server.dll:0x11f8ee0

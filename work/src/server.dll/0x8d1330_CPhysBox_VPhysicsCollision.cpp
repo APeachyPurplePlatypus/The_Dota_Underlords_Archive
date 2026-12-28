@@ -2,7 +2,6 @@
 #include "source2/server_entity_handle_lookup.h"
 #include "source2/server_phys_box.h"
 
-inline bool HasSpawnFlags(const CBaseEntity* pEntity, uint32_t nFlags) { return (pEntity->m_spawnflags & nFlags) != 0; }
 
 // server.dll:0x8d1330 (230 B)
 void CPhysBox::VPhysicsCollision(int index, gamevcollisionevent_t* pEvent) {
@@ -15,7 +14,7 @@ void CPhysBox::VPhysicsCollision(int index, gamevcollisionevent_t* pEvent) {
         CBaseEntity* pOther = EntityInstanceFromHandle(g_pEntityList, CBaseHandle(pPhysObj->GetEntityHandle()));
 
         // Don't allow the player to bump an object active if we've requested not to
-        if ((pOther && pOther->IsPlayer() && HasSpawnFlags(this, SF_PHYSBOX_PREVENT_PLAYER_TOUCH_ENABLE)) == false) {
+        if ((pOther && pOther->IsPlayer() && HasSpawnFlags(SF_PHYSBOX_PREVENT_PLAYER_TOUCH_ENABLE)) == false) {
             // Large enough to enable motion?
             float flForce = pEvent->collisionSpeed * pEvent->pObjects[!index]->GetMass();
             if (flForce >= m_flForceToEnableMotion)

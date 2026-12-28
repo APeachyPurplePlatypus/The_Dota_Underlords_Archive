@@ -25,6 +25,6 @@ void Server_IntermissionSetAbsAngles(CGameSceneNode* pNode, const QAngle& ang); 
 class CInfoIntermission : public CBaseEntity {
 public:
     void Spawn(CEntityKeyValues* pKV); // server.dll:0x86eaf0 (325 B)
-    void Think();                      // server.dll:0x86ec40 (208 B, slot 123)
+    void Think() override;             // server.dll:0x86ec40 (208 B, slot 123)
 };
 static_assert(sizeof(CInfoIntermission) == 0x440, "CInfoIntermission size");

@@ -8,7 +8,9 @@
 #include <stdint.h>
 
 #include "server_entities.h"
+#include "server_networkutlvector.h"
 #include "server_prop_vr_tracked_object.h"
+#include "server_vr_hand_attachment.h"
 #include "vscript/hscript.h"
 
 struct CVRHandSceneNode {
@@ -27,6 +29,8 @@ void Server_VRHandMatrixAngles(const matrix3x4_t& mat, QAngle& angOut);   // src
 //      IVRHandSkeletonProxy (+0x868)
 class CPropVRHand : public CPropVRTrackedObject, public IVRHandSkeletonProxy {
 public:
+    typedef CPropVRHand ThisClass;
+
     void Activate(int nActivateType) override; // slot 9, server.dll:0x91c100
     uint8_t GetRootAttachment() override; // slot 261, server.dll:0x91cde0
     void Unk_212() override; // server.dll:0x91c7f0, resets use and hold attachment indices
@@ -34,6 +38,10 @@ public:
     // Read the transform of an attachment, looked up once; false without one. guess: names
     bool UpdateUseTransform();  // server.dll:0x91c200
     bool UpdateHoldTransform(); // server.dll:0x91c300
+    void StorePhysicallyConstrainedTransform(); // slot 272, server.dll:0x91ceb0 (609 B); guess: name
+    void UpdateHandAttachments(); // slot 274, server.dll:0x91d120 (415 B); guess: name
+    void UpdateHandAttachments(const Vector& vecOrigin, const QAngle& angles, float flScale); // expanded in slot 274; guess: name
+    matrix3x4_t GetOriginTransform(); // expanded in slot 274; guess: name
     // Slots 282..286 of the vtable; they can be virtual once slots 270..281 are declared.
     matrix3x4_t GetHoverTransform(); // server.dll:0x91c6b0 (309 B), slot 286; guess: name
     Vector GetUseForwardVector(); // server.dll:0x91c420 (111 B)
@@ -48,6 +56,8 @@ public:
     HSCRIPT ScriptGetHandAttachment(); // server.dll:0x91b410
     void ScriptAddHandAttachment(HSCRIPT hAttachment); // server.dll:0x91ad30
     void ScriptRemoveHandAttachmentByHandle(HSCRIPT hAttachment); // server.dll:0x91ad90
+    CBaseVRHandAttachment* GetHandAttachment(int i) const; // expanded with its range check in server.dll:0x7b6f30, 0x91ae80, 0x91b0f0; guess: name
+    int FindHandModelOverride(const char* pModelName); // server.dll:0x91a970 (325 B); guess: name
     HSCRIPT ScriptFindHandModelOverride(const char* pModelName); // server.dll:0x91ae80
     HSCRIPT ScriptAddHandModelOverride(const char* pModelName); // server.dll:0x91af20
     void ScriptRemoveHandModelOverride(const char* pModelName); // server.dll:0x91b0f0
@@ -57,7 +67,8 @@ public:
     int ScriptGetLiteralHandType(); // server.dll:0x91b500
     Vector ScriptGetVelocity(); // server.dll:0x89e1e0
 
-    uint8_t m_OpaqueHandHead[0xa8];        // +0x870..+0x918 // RULE-EXCEPTION: filler-member, opaque hand state through m_hAttachments
+    uint8_t m_OpaqueHandHead[0x90];        // +0x870..+0x900 // RULE-EXCEPTION: filler-member, opaque hand state before m_hAttachments
+    CNetworkUtlVector(CHandle<CBaseVRHandAttachment>, m_hAttachments); // +0x900
     bool m_bInitialized;                   // +0x918
     uint8_t m_OpaqueHandInput[0x147];      // +0x919..+0xa60 // RULE-EXCEPTION: filler-member, hand input and pose state before m_matUseTransform
     matrix3x4_t m_matUseTransform;     // +0xa60..+0xa90
@@ -70,6 +81,7 @@ public:
     uint8_t m_nAttachOriginIndex;         // +0xaf9
     uint8_t m_OpaqueHandTail[0x3e];      // +0xafa..+0xb38 // RULE-EXCEPTION: filler-member, opaque CPropVRHand tail after attachment indices
 };
+static_assert(offsetof(CPropVRHand, m_hAttachments) == 0x900, "CPropVRHand::m_hAttachments");
 static_assert(offsetof(CPropVRHand, m_bInitialized) == 0x918, "CPropVRHand::m_bInitialized");
 static_assert(offsetof(CPropVRHand, m_nAttachUseIndex) == 0xa90, "CPropVRHand::m_nAttachUseIndex");
 static_assert(offsetof(CPropVRHand, m_nAttachHoldIndex) == 0xac4, "CPropVRHand::m_nAttachHoldIndex");

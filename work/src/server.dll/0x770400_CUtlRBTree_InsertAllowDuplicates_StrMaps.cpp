@@ -7,6 +7,9 @@
 //      server.dll:0x9d0aa0 / client.dll:0x927bc0 (354 B) CUtlMap<const char*, CEconItemSetDefinition*, int>::CTree::InsertAllowDuplicates (NewNode 0x9d5c00 / 0x92de80)
 #include <stdint.h>
 
+// The assert text of the NewNode of 0x7709f0 (server.dll:0xeedc10) names class CEntityHandle, while tier1_containers.h has the
+// class as CBaseHandle with CEntityHandle as an alias. The symbol of the map needs the true name.
+#define CBaseHandle CEntityHandle
 #include "source2/tier1/utlmap.h"
 #include "source2/tier1/utlvector.h"
 #include "source2/decal_emitter_system.h"
@@ -34,24 +37,6 @@ using EconSchemaSymbolTree_t = EconSchemaSymbolMap_t::CTree;
 
 using EconItemSetMap_t = CUtlMap<const char*, CEconItemSetDefinition*, int, StrKeyLess_t>;
 using EconItemSetTree_t = EconItemSetMap_t::CTree;
-
-extern template int ByteVecPtrTree_t::NewNode(const ByteVecPtrMap_t::Node_t* pCopyFrom);
-extern template void ByteVecPtrTree_t::InsertRebalance(int elem);
-
-extern template int EntityHandleNameTree_t::NewNode(const EntityHandleNameMap_t::Node_t* pCopyFrom);
-extern template void EntityHandleNameTree_t::InsertRebalance(int elem);
-
-extern template int DecalEntryTree_t::NewNode(const DecalEntryMap_t::Node_t* pCopyFrom);
-extern template void DecalEntryTree_t::InsertRebalance(int elem);
-
-extern template int ItemLevelingVecTree_t::NewNode(const ItemLevelingVecMap_t::Node_t* pCopyFrom);
-extern template void ItemLevelingVecTree_t::InsertRebalance(int elem);
-
-extern template int EconSchemaSymbolTree_t::NewNode(const EconSchemaSymbolMap_t::Node_t* pCopyFrom);
-extern template void EconSchemaSymbolTree_t::InsertRebalance(int elem);
-
-extern template int EconItemSetTree_t::NewNode(const EconItemSetMap_t::Node_t* pCopyFrom);
-extern template void EconItemSetTree_t::InsertRebalance(int elem);
 
 template <>
 int ByteVecPtrTree_t::InsertAllowDuplicates(const ByteVecPtrMap_t::Node_t& value) {

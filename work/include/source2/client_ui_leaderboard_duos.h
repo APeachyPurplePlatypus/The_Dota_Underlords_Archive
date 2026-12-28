@@ -37,6 +37,9 @@ class CDAC_UI_Leaderboard_Duos : public panorama::CPanel2D {
 public:
     virtual ~CDAC_UI_Leaderboard_Duos() override; // src: client.dll:0x172010
 
+    bool OnPlayerCombatResult(PlayerSlot_t playerSlot, const class CMsgPlayerCombatResult& result); // src: client.dll:0x174dd0 event "DACPlayerCombatResult"
+    // src: client.dll:0x1744f0; guess: every name (finds or makes the panel of a team's combat)
+    panorama::CPanel2D* GetTeamCombatPanel(int nTeam, bool bNeutral, bool bCreate);
     bool OnSelectCombat(panorama::CPanel2D* pCombat, PlayerSlot_t playerSlot); // src: client.dll:0x1757b0 event "DACLeaderboardDuosSelectCombat"
 
     uint64_t m_nUnk20[2];         // +0x20..+0x30 use unknown

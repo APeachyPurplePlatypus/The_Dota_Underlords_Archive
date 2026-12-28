@@ -8,7 +8,7 @@
 
 // src: public SDK tier1/utldict.h (the keys are allocated by the dictionary)
 template <class T, class I>
-void CUtlDict<T, I>::RemoveAll() {
+void CUtlDict<T, I>::Purge() {
     for (I i = m_Elements.FirstInorder(); i != m_Elements.InvalidIndex(); i = m_Elements.NextInorder(i))
         g_pMemAlloc->Free(const_cast<char*>(m_Elements.Key(i)));
     m_Elements.Purge();
@@ -41,7 +41,7 @@ struct VectorElementWithTail_t {
 
 // client.dll:0x851f50, server.dll:0x826580: CDecalEmitterSystem::m_Decals. The only callers are Shutdown (client.dll:0x845bd0,
 // server.dll:0x817280), the destructor (client.dll:0x8452b0, server.dll:0x816a00) and the exit function of the one object.
-template void CUtlDict<CDecalEmitterSystem::DecalEntry, int>::RemoveAll();
+template void CUtlDict<CDecalEmitterSystem::DecalEntry, int>::Purge();
 
 // client.dll:0x662710, server.dll:0x1f5840: the destructor of the same kind of dictionary (its tree: client.dll:0x664ff0, server.dll:0x1f9180)
 template CUtlDict<CUtlVector<int>, int>::~CUtlDict();

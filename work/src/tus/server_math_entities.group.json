@@ -1,0 +1,16 @@
+{
+ "src": "work/src/tus/server_math_entities.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x880b50",
+   "size": 551,
+   "cat": "game",
+   "sym": "?InputValue@CMathRemap@@QEAAXAEAUinputdata_t@@@Z"
+  }
+ ],
+ "note": "CMathRemap::InputValue of the public logicentities.cpp in a link-time build. The link keeps the last stores to the empty value of the expanded FireOutput; the object build (505 B in the first form) drops them (work/notes/link-keeps-stores-of-expanded-locals.md). CMathCounter::UpdateOutValue in the same link still differs in stack homes (work/nearmiss)."
+}

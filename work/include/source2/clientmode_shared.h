@@ -163,7 +163,9 @@ public:
     virtual void StartMessageMode(int iMessageModeType); // slot 22 (+0xb0): called by client.dll:0x82fa54 (Source SDK name)
     virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029();
     virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
-    virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043();
+    virtual void v040();
+    virtual void OnColorCorrectionRemoved(class C_ColorCorrection* pColorCorrection); // slot 41 (+0x148) guess: name; called by C_ColorCorrection::UpdateOnRemove (client.dll:0x7ef242)
+    virtual void v042(); virtual void v043();
     virtual int HudElementKeyInput(int nDown, int nKeyNum, const char* pszBinding); // slot 44 (+0x160): called by client.dll:0x82fab1 (Source SDK name)
     virtual void v045();
     virtual SplitScreenSlot_t GetSplitScreenPlayerSlot(); // slot 46 (+0x170)

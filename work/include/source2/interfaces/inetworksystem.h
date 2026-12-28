@@ -11,6 +11,7 @@
 #include "iapp_system.h"
 
 class ISteamNetworkingSockets;
+class ISteamNetworkingUtils;
 
 class INetworkSystem : public IAppSystem {
 public:
@@ -42,7 +43,8 @@ public:
     virtual void NsSlot48() = 0; virtual void NsSlot49() = 0; virtual void NsSlot50() = 0;
     virtual void NsSlot51() = 0; virtual void NsSlot52() = 0; virtual void NsSlot53() = 0;
     virtual void NsSlot54() = 0; virtual void NsSlot55() = 0; virtual void NsSlot56() = 0;
-    virtual void NsSlot57() = 0; virtual void NsSlot58() = 0; virtual void NsSlot59() = 0;
+    virtual void NsSlot57() = 0; virtual void NsSlot58() = 0;
+    virtual ISteamNetworkingUtils* GetSteamNetworkingUtils() = 0;                        // slot 59 (+0x1d8, server.dll:0x39e846) guess: name
     virtual ISteamNetworkingSockets* NsSlot60() = 0;                                     // slot 60 (+0x1e0): connects (client.dll:0x6c0b30)
     virtual void NsSlot61() = 0;
     virtual ISteamNetworkingSockets* GetSteamNetworkingSockets() = 0;                    // slot 62 (+0x1f0): sends and closes (client.dll:0x6be1e0, 0x6c0950) guess: name

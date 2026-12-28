@@ -14,5 +14,5 @@ void CPredictionCopy_WatchMsg(const CPredictionCopy* pCopy, const typedescriptio
     V_vsnprintf(data, sizeof(data), fmt, argptr);
     va_end(argptr);
 
-    Msg("%s %s : %s\n", static_cast<const char*>(pCopy->m_pUnk88), pField->m_pszFieldName, data);
+    Msg("%s %s : %s\n", pCopy->m_pOperation, pField->m_pszFieldName, data);
 }

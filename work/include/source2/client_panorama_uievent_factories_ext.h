@@ -18,14 +18,7 @@
 #include "dac_event_ids.h"   // EventID_t, EventCurrencyID_t, EventChallengeSlotID_t
 #include "dac_shareddefs.h" // UnderlordID_t
 #include "client_panorama_uievent_factories.h"
-
-// Strong typedef value wrappers matching tier1_rbtree_newnode_instances.cpp (0 header ODR)
-class item_definition_index_t {
-public:
-    item_definition_index_t() : m_nValue(0) {}
-    uint32_t m_nValue;
-};
-static_assert(sizeof(item_definition_index_t) == 4, "item_definition_index_t size");
+#include "econ_item_definition_index.h" // item_definition_index_t
 
 namespace panorama {
 
