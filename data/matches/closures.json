@@ -9693,6 +9693,37 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
   ],
+  "0c0a556275253dec": [
+    "work/include/source2/anim_tag_listener.h",
+    "work/include/source2/anim_tag_listener_helper.h",
+    "work/include/source2/client_entities.h",
+    "work/include/source2/entity_common.h",
+    "work/include/source2/entity_event.h",
+    "work/include/source2/entityindex.h",
+    "work/include/source2/fieldtype.h",
+    "work/include/source2/gamesystem_factory.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/networkvar.h",
+    "work/include/source2/pose_data.h",
+    "work/include/source2/scene_node_handle.h",
+    "work/include/source2/space_agnostic_bone_accessor.h",
+    "work/include/source2/studio_sequence.h",
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/bitvec.h",
+    "work/include/source2/tier1/utldelegate.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlscratchmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/include/source2/variant.h",
+    "work/src/server.dll/0x78fb30_ComputeBoneWorldMatrix.cpp"
+  ],
   "0c101c5fe5b68a6d": [
     "work/include/source2/anim_tag_listener.h",
     "work/include/source2/anim_tag_listener_helper.h",
@@ -78525,6 +78556,18 @@
     "work/include/source2/variant.h",
     "work/src/server.dll/0x8527d0_CGameMovement_StartTrackPredictionErrors.cpp"
   ],
+  "5a96a72294f130c7": [
+    "work/include/source2/tier0/bufferstring.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/kv3.h",
+    "work/include/source2/tier1/kv3_textparser.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1_resource_name_table.h",
+    "work/src/server.dll/0xbd06f0_CResourceNameTable_AddResourceName.cpp"
+  ],
   "5a9becb8475fa681": [
     "work/protos/gen/dac_gamemessages.pb.h",
     "work/protos/gen/dac_gcmessages_client.pb.h",
@@ -94301,6 +94344,14 @@
     "work/include/source2/variant.h",
     "work/include/source2/vscript/hscript.h",
     "work/src/server.dll/0x2c92a0_CDAC_NPC_Bloodseeker_Spawn.cpp"
+  ],
+  "6eb17145b317b817": [
+    "work/include/source2/bone_accessor_ops_g14.h",
+    "work/include/source2/space_agnostic_bone_accessor.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xb02370_CSpaceAgnosticBoneAccessor_SetLocalBoneTransform.cpp"
   ],
   "6eca5ca872468f0b": [
     "work/include/source2/entity_data_instantiator.h",
@@ -115103,6 +115154,19 @@
   ],
   "860dabae0b97370b": [
     "work/src/client.dll/0x8307b0_CClientModeGameSystem_VFunc_4.cpp"
+  ],
+  "8616c31a86138382": [
+    "work/include/source2/tier0/bufferstring.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/kv3.h",
+    "work/include/source2/tier1/kv3_textparser.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1_resource_name_table.h",
+    "work/include/source2/usercmd_bitbuf.h",
+    "work/src/server.dll/0xbd1360_CResourceNameTable_ReadFromBitBuf.cpp"
   ],
   "86176301e5741619": [
     "work/protos/gen/c_peer2peer_netmessages.pb.cc",
@@ -185715,6 +185779,13 @@
     "work/src/client.dll/include/cdac_ui_notifications_handlers.h",
     "work/src/client.dll/include/w162_fmtstr.h"
   ],
+  "d11df363918713c1": [
+    "work/include/source2/space_agnostic_bone_accessor.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xb01ab0_CSpaceAgnosticBoneAccessor_ctor.cpp"
+  ],
   "d124bf1d555747d9": [
     "work/include/source2/anim_tag_listener.h",
     "work/include/source2/anim_tag_listener_helper.h",
@@ -198320,6 +198391,14 @@
     "work/include/source2/tier1/utlvector.h",
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0xb26f70_RemoveStyle_CreateEventFromString.cpp"
+  ],
+  "e093b4b951a7653e": [
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_resource_name_table.h",
+    "work/src/server.dll/0xbd0a60_CUtlVector_ResourceNameTableEntry_InsertMultipleBefore.cpp"
   ],
   "e09465ce5b01758c": [
     "work/include/source2/gcsdk_mempool.h",
