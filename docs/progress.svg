@@ -3,11 +3,11 @@
 <rect width="1080" height="540" rx="20" fill="#101923"/>
 <g font-family="Segoe UI,Arial,sans-serif" fill="#f5f7fa">
 <text x="30" y="42" font-size="17" font-weight="700" fill="#b4c5d6" text-anchor="start">FUNCTIONS MATCHED</text>
-<text x="30" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">74.17%</text>
-<text x="30" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">109,551 / 147,704</text>
+<text x="30" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">74.18%</text>
+<text x="30" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">109,571 / 147,704</text>
 <text x="555" y="42" font-size="17" font-weight="700" fill="#b4c5d6" text-anchor="start">CODE BYTES MATCHED</text>
-<text x="555" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">61.97%</text>
-<text x="555" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">17,082,163 / 27,563,844</text>
+<text x="555" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">61.98%</text>
+<text x="555" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">17,084,552 / 27,563,844</text>
 <text x="30" y="200" font-size="24" font-weight="700" fill="#f5f7fa" text-anchor="start">client.dll</text>
 <text x="1050" y="200" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">48,850 / 68,732   ·   71.07%</text>
 <rect x="30" y="215" width="13" height="28" rx="2" fill="#4deeb9"/>
@@ -75,7 +75,7 @@
 <rect x="1022" y="215" width="13" height="28" rx="2" fill="#47cfa7"/>
 <rect x="1038" y="215" width="13" height="28" rx="2" fill="#4ae0b1"/>
 <text x="30" y="295" font-size="24" font-weight="700" fill="#f5f7fa" text-anchor="start">server.dll</text>
-<text x="1050" y="295" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">44,335 / 61,900   ·   71.62%</text>
+<text x="1050" y="295" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">44,355 / 61,900   ·   71.66%</text>
 <rect x="30" y="310" width="13" height="28" rx="2" fill="#4defba"/>
 <rect x="46" y="310" width="13" height="28" rx="2" fill="#4deeb9"/>
 <rect x="62" y="310" width="13" height="28" rx="2" fill="#4deeba"/>
@@ -126,7 +126,7 @@
 <rect x="782" y="310" width="13" height="28" rx="2" fill="#356e6c"/>
 <rect x="798" y="310" width="13" height="28" rx="2" fill="#39867a"/>
 <rect x="814" y="310" width="13" height="28" rx="2" fill="#398379"/>
-<rect x="830" y="310" width="13" height="28" rx="2" fill="#3c9483"/>
+<rect x="830" y="310" width="13" height="28" rx="2" fill="#3d9885"/>
 <rect x="846" y="310" width="13" height="28" rx="2" fill="#3fa48d"/>
 <rect x="862" y="310" width="13" height="28" rx="2" fill="#3b9080"/>
 <rect x="878" y="310" width="13" height="28" rx="2" fill="#2e4b57"/>
