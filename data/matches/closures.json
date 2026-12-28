@@ -7732,15 +7732,6 @@
     "work/include/source2/info_world_layer.h",
     "work/src/tus/info_world_layer_server.cpp"
   ],
-  "09820cacf25d823e": [
-    "work/include/source2/color.h",
-    "work/include/source2/tier0_memalloc.h",
-    "work/include/source2/tier0_memalloc_iface.h",
-    "work/include/source2/tier1/keyvalues.h",
-    "work/include/source2/tier1/utlbuffer.h",
-    "work/include/source2/tier1/utlmemory.h",
-    "work/src/tus/tier1_keyvalues_canon.cpp"
-  ],
   "098682633e0e5fcb": [
     "work/src/server.dll/0x8cc180_CJobOuter_ExecuteParallelUpdateDirect.cpp"
   ],
@@ -13725,77 +13716,6 @@
     "work/include/source2/tier1_containers.h",
     "work/include/source2/variant.h",
     "work/src/server.dll/0x899b20_CMultiplayRules_Think.cpp"
-  ],
-  "10721f3d352a3953": [
-    "work/include/source2/anim_tag_listener.h",
-    "work/include/source2/anim_tag_listener_helper.h",
-    "work/include/source2/appframework/iappsystem.h",
-    "work/include/source2/appsysteminfo.h",
-    "work/include/source2/client_dac_db_page_home.h",
-    "work/include/source2/client_dac_input_mode.h",
-    "work/include/source2/client_dac_map_prop.h",
-    "work/include/source2/client_dac_npc.h",
-    "work/include/source2/client_dac_worldparticles.h",
-    "work/include/source2/client_entities.h",
-    "work/include/source2/client_panorama_social_hud_handlers.h",
-    "work/include/source2/client_player_slot.h",
-    "work/include/source2/client_props.h",
-    "work/include/source2/client_sound_guid.h",
-    "work/include/source2/client_ui_page.h",
-    "work/include/source2/client_ui_root.h",
-    "work/include/source2/dac_game_manager.h",
-    "work/include/source2/dac_shareddefs.h",
-    "work/include/source2/entity_common.h",
-    "work/include/source2/entity_event.h",
-    "work/include/source2/entityindex.h",
-    "work/include/source2/fieldtype.h",
-    "work/include/source2/gameeventlistener.h",
-    "work/include/source2/gameeventmanager.h",
-    "work/include/source2/gamesystem_factory.h",
-    "work/include/source2/interfaces/iapp_system.h",
-    "work/include/source2/interfaces/iscenesystem.h",
-    "work/include/source2/interfaces/isoundopsystem.h",
-    "work/include/source2/mathlib/vector.h",
-    "work/include/source2/networkvar.h",
-    "work/include/source2/panorama/iuiengine.h",
-    "work/include/source2/panorama/iuiimagemanager.h",
-    "work/include/source2/panorama/iuiinputengine.h",
-    "work/include/source2/panorama/iuipanel.h",
-    "work/include/source2/panorama/panel2d.h",
-    "work/include/source2/panorama/panelptr.h",
-    "work/include/source2/panorama/panorama_types.h",
-    "work/include/source2/panorama/parsed_panel_property.h",
-    "work/include/source2/panorama_event.h",
-    "work/include/source2/panorama_panel2d.h",
-    "work/include/source2/pose_data.h",
-    "work/include/source2/scene_node_handle.h",
-    "work/include/source2/scene_object.h",
-    "work/include/source2/simd_token_map.h",
-    "work/include/source2/studio_sequence.h",
-    "work/include/source2/tier0_fastmutex.h",
-    "work/include/source2/tier0_memalloc.h",
-    "work/include/source2/tier0_memalloc_iface.h",
-    "work/include/source2/tier0_threadtools.h",
-    "work/include/source2/tier1/bitvec.h",
-    "work/include/source2/tier1/convar.h",
-    "work/include/source2/tier1/generichash.h",
-    "work/include/source2/tier1/keyvalues.h",
-    "work/include/source2/tier1/splitscreenslot.h",
-    "work/include/source2/tier1/utldelegate.h",
-    "work/include/source2/tier1/utlhashmap.h",
-    "work/include/source2/tier1/utlhashmaplarge.h",
-    "work/include/source2/tier1/utlhashtable.h",
-    "work/include/source2/tier1/utlleanvector.h",
-    "work/include/source2/tier1/utlmap.h",
-    "work/include/source2/tier1/utlmemory.h",
-    "work/include/source2/tier1/utlrbtree.h",
-    "work/include/source2/tier1/utlscratchmemory.h",
-    "work/include/source2/tier1/utlstring.h",
-    "work/include/source2/tier1/utlvector.h",
-    "work/include/source2/tier1_containers.h",
-    "work/include/source2/variant.h",
-    "work/src/client.dll/0x659050_CDACInputMode_Default_EndDrag.cpp",
-    "work/src/client.dll/include/utlblockmemory.h"
   ],
   "10771842545b5edf": [
     "work/include/source2/client_entities.h",
@@ -20064,6 +19984,38 @@
     "work/include/source2/protobuf_binding.h",
     "work/src/client.dll/0xc70840_CProtobufBinding_s_strName_dtors.cpp"
   ],
+  "17cd8ef936e419ca": [
+    "work/include/source2/client_ik_interp_state.h",
+    "work/include/source2/client_interpolated_var_ops.h",
+    "work/include/source2/interpolated_var.h",
+    "work/include/source2/interpolated_var_history.h",
+    "work/include/source2/mathlib/transform_simd.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuiimagemanager.h",
+    "work/include/source2/panorama/iuiinputengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama/scroll_bar.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_fillcolor_p17.h",
+    "work/include/source2/panorama_panel2d.h",
+    "work/include/source2/panorama_panels_tier1_p24.h",
+    "work/include/source2/panorama_style_border.h",
+    "work/include/source2/panorama_style_factory_p24.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/tus/panorama_panels_tier1_p24.cpp"
+  ],
   "17d2e728cbddf437": [
     "work/include/source2/client_panorama_panel_state_handlers.h",
     "work/include/source2/client_panorama_uievent_factories.h",
@@ -23048,6 +23000,16 @@
     "work/include/source2/tier0_memalloc_iface.h",
     "work/src/server.dll/0x3e0600_TransitioningLayer_SchemaClassOps.cpp"
   ],
+  "1af7613343e48fb0": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/particles_raytrace_p18.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0xbedcb0_RayTracingEnvironment_AddTriangle.cpp",
+    "work/src/client.dll/include/utlblockmemory.h"
+  ],
   "1b0b990609e478ef": [
     "work/include/source2/csave_block_ops.h",
     "work/include/source2/csave_writer.h",
@@ -24273,6 +24235,17 @@
     "work/include/source2/tier0_memalloc.h",
     "work/include/source2/tier0_memalloc_iface.h",
     "work/src/client.dll/0x6ed3e0_CEntity2SaveRestore_DispatchAsyncSave.cpp"
+  ],
+  "1c2a1822c844978c": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xbbdc90_CNavLadder_Save.cpp"
   ],
   "1c2c67a5838af2b2": [
     "work/src/server.dll/0x3803c0_CBasePlayer_Apply.cpp"
@@ -29120,6 +29093,13 @@
     "work/include/source2/tier1/utlvector.h",
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x1476f0_DACGameActivate_MakeEvent.cpp"
+  ],
+  "20b6b34bfd49b18f": [
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_tslist_g13.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/src/tus/tier1_win32_file.cpp"
   ],
   "20c092c0c7b8f4dd": [
     "work/include/source2/client_entities.h",
@@ -37946,6 +37926,22 @@
   ],
   "29db51d3b4a96edd": [
     "work/src/server.dll/0x9d8860_CInventoryIconModifier.cpp"
+  ],
+  "29db541b45642348": [
+    "work/include/source2/appframework/iappsystem.h",
+    "work/include/source2/appsysteminfo.h",
+    "work/include/source2/client_ik_interp_state.h",
+    "work/include/source2/mathlib/transform_simd.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector_inlines.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/convar.h",
+    "work/include/source2/tier1/splitscreenslot.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0xc25400_CIKTargetInterpData.cpp"
   ],
   "29dc2ab0e1222af2": [
     "work/include/source2/client_panorama_uievent_factories.h",
@@ -47812,6 +47808,56 @@
     "work/include/source2/vscript_concmd_g13.h",
     "work/src/tus/vscript_debug_toggle_g13.cpp"
   ],
+  "34953119874416ae": [
+    "work/include/source2/anim_tag_listener.h",
+    "work/include/source2/anim_tag_listener_helper.h",
+    "work/include/source2/appframework/iappsystem.h",
+    "work/include/source2/appsysteminfo.h",
+    "work/include/source2/client_dac_input_mode.h",
+    "work/include/source2/client_dac_map_prop.h",
+    "work/include/source2/client_dac_npc.h",
+    "work/include/source2/client_dac_worldparticles.h",
+    "work/include/source2/client_entities.h",
+    "work/include/source2/client_props.h",
+    "work/include/source2/entity_common.h",
+    "work/include/source2/entity_event.h",
+    "work/include/source2/entityindex.h",
+    "work/include/source2/fieldtype.h",
+    "work/include/source2/gameeventlistener.h",
+    "work/include/source2/gameeventmanager.h",
+    "work/include/source2/gamesystem_factory.h",
+    "work/include/source2/interfaces/iapp_system.h",
+    "work/include/source2/interfaces/iscenesystem.h",
+    "work/include/source2/interfaces/isoundopsystem.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/networkvar.h",
+    "work/include/source2/pose_data.h",
+    "work/include/source2/scene_node_handle.h",
+    "work/include/source2/scene_object.h",
+    "work/include/source2/simd_token_map.h",
+    "work/include/source2/studio_sequence.h",
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/bitvec.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/keyvalues.h",
+    "work/include/source2/tier1/utldelegate.h",
+    "work/include/source2/tier1/utlhashmap.h",
+    "work/include/source2/tier1/utlhashmaplarge.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlscratchmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/include/source2/variant.h",
+    "work/include/source2/world_group_id.h",
+    "work/src/client.dll/0x64eda0_CDACInputMode_Default_Dtor.cpp",
+    "work/src/client.dll/include/utlblockmemory.h"
+  ],
   "349cd0188c47f1dd": [
     "work/include/source2/anim_tag_listener.h",
     "work/include/source2/anim_tag_listener_helper.h",
@@ -48624,6 +48670,22 @@
   ],
   "35a69d76250dc6f7": [
     "work/src/server.dll/0x14e520_CDAC_Modifier_Sven_Knight_Bonus.cpp"
+  ],
+  "35b79ab267128ac2": [
+    "work/include/source2/appframework/iappsystem.h",
+    "work/include/source2/appsysteminfo.h",
+    "work/include/source2/client_ik_interp_state.h",
+    "work/include/source2/mathlib/transform_simd.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector_inlines.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/convar.h",
+    "work/include/source2/tier1/splitscreenslot.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0xc24250_CIKInterpolationState.cpp"
   ],
   "35bdb85d48daabaf": [
     "work/include/source2/appframework/iappsystem.h",
@@ -52315,10 +52377,18 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
   ],
-  "39bb35e4b3583ff4": [
-    "work/include/source2/mathlib_types.h",
-    "work/include/source2/particles_raytrace_p18.h",
-    "work/src/tus/particles_raytrace_p18.cpp"
+  "39bbd75cd54ab96b": [
+    "work/include/source2/interfaces/ithreadpool.h",
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier0_tslist_g13.h",
+    "work/include/source2/tier0_tsqueue.h",
+    "work/include/source2/tier1/callqueue.h",
+    "work/include/source2/tier1/functors.h",
+    "work/include/source2/tier1/soacontainer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/src/tus/tier1_soacontainer_gamma.cpp"
   ],
   "39c7a4b2dfd631e1": [
     "work/include/source2/entity_common.h",
@@ -55056,19 +55126,6 @@
   "3dc8fa9bd0415d50": [
     "work/src/server.dll/0x426d60_ClassOpsDispatch.cpp"
   ],
-  "3dd5d07ac2580268": [
-    "work/include/source2/client_interpolated_var_ops.h",
-    "work/include/source2/interpolated_var.h",
-    "work/include/source2/mathlib/vector.h",
-    "work/include/source2/mathlib_types.h",
-    "work/include/source2/tier0_memalloc.h",
-    "work/include/source2/tier0_memalloc_iface.h",
-    "work/include/source2/tier1/utlmemory.h",
-    "work/include/source2/tier1/utlstring.h",
-    "work/include/source2/tier1/utlvector.h",
-    "work/include/source2/tier1_containers.h",
-    "work/src/client.dll/0x309cf0_Client_InterpolatedVarOps.cpp"
-  ],
   "3de907d028173ecc": [
     "work/include/source2/base_temp_entity_list_node.h",
     "work/include/source2/client_entities.h",
@@ -56389,34 +56446,6 @@
     "work/include/source2/tier1/utlvector.h",
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x6783e0_Client_DACConCommands.cpp"
-  ],
-  "3f391d9faee2a5c0": [
-    "work/include/source2/client_interpolated_var_ops.h",
-    "work/include/source2/interpolated_var.h",
-    "work/include/source2/mathlib/vector.h",
-    "work/include/source2/mathlib_types.h",
-    "work/include/source2/panorama/iuiengine.h",
-    "work/include/source2/panorama/iuiimagemanager.h",
-    "work/include/source2/panorama/iuiinputengine.h",
-    "work/include/source2/panorama/iuipanel.h",
-    "work/include/source2/panorama/panel2d.h",
-    "work/include/source2/panorama/panelptr.h",
-    "work/include/source2/panorama/panorama_types.h",
-    "work/include/source2/panorama/parsed_panel_property.h",
-    "work/include/source2/panorama_event.h",
-    "work/include/source2/panorama_fillcolor_p17.h",
-    "work/include/source2/panorama_panel2d.h",
-    "work/include/source2/panorama_panels_tier1_p24.h",
-    "work/include/source2/panorama_style_border.h",
-    "work/include/source2/panorama_style_factory_p24.h",
-    "work/include/source2/tier0_memalloc.h",
-    "work/include/source2/tier0_memalloc_iface.h",
-    "work/include/source2/tier1/utlleanvector.h",
-    "work/include/source2/tier1/utlmemory.h",
-    "work/include/source2/tier1/utlstring.h",
-    "work/include/source2/tier1/utlvector.h",
-    "work/include/source2/tier1_containers.h",
-    "work/src/tus/panorama_panels_tier1_p24.cpp"
   ],
   "3f5027a477f32e19": [
     "work/include/source2/resource_strong_handle.h",
@@ -77457,6 +77486,17 @@
     "work/include/source2/tier1/utlmemory.h",
     "work/src/host.dll/0x27d700_CKeyValues3Context_Ctor.cpp"
   ],
+  "55b193dc5b52089d": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utllinkedlist.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstablehashtable.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xba9360_CNavMesh_GetNavAreaByID.cpp"
+  ],
   "55b8136c63ceeefa": [
     "work/src/server.dll/0x3676e0_CModifierFactory_CreateNewModifier_Siblings.cpp"
   ],
@@ -80152,6 +80192,16 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/unknown_field_set.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
+  ],
+  "58c857cba203cd59": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/particles_raytrace_p18.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/include/utlblockmemory.h",
+    "work/src/tus/particles_raytrace_p18.cpp"
   ],
   "58e30d2c4901498a": [
     "work/include/source2/anim_tag_listener.h",
@@ -87898,6 +87948,16 @@
     "work/include/source2/tier1_containers.h",
     "work/include/source2/variant.h",
     "work/src/server.dll/0x09e740_CPointClientUIWorldPanel.cpp"
+  ],
+  "62f510931fcc5cf0": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/nav_extent.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xba6810_CNavSpatialGrid_AddNavArea.cpp"
   ],
   "62fbec94cdef837c": [
     "work/include/source2/panorama/iuiengine.h",
@@ -96101,6 +96161,15 @@
     "work/include/source2/tier1_containers.h",
     "work/src/tus/asset_modifiers_g10.cpp"
   ],
+  "6c375c2b33aa8748": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xbadcd0_CNavVolumeSphericalShell_IntersectsBox.cpp"
+  ],
   "6c443949026c5ce0": [
     "work/include/source2/econ_item_definition_index.h",
     "work/include/source2/econ_item_schema.h",
@@ -97464,6 +97533,16 @@
   ],
   "6ddb80cb1c11a58b": [
     "work/src/client.dll/dota_modifier_debug_instances.cpp"
+  ],
+  "6de04e71e4bac1bf": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_ext.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xbb7a30_InitNavAttributeTable.cpp"
   ],
   "6de339be8146191c": [
     "work/include/source2/client_entities.h",
@@ -106948,6 +107027,12 @@
   ],
   "785f6a9def8552f8": [
     "work/src/client.dll/0x7fb390_CGameInstructorSaveRestoreBlockHandler_Load.cpp"
+  ],
+  "786303f910d1204a": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/tier1_math_fp_p24.h",
+    "work/src/client.dll/0xc236d0_CRandomFloatRange_Parse.cpp"
   ],
   "78787517a5674dac": [
     "work/include/source2/anim_tag_listener.h",
@@ -116498,19 +116583,6 @@
     "work/src/client.dll/include/w162_panorama_border.h",
     "work/src/client.dll/include/w162_panorama_style_strings.h"
   ],
-  "82d7eca049d6d0ac": [
-    "work/include/source2/client_interpolated_var_ops.h",
-    "work/include/source2/interpolated_var.h",
-    "work/include/source2/mathlib/vector.h",
-    "work/include/source2/mathlib_types.h",
-    "work/include/source2/tier0_memalloc.h",
-    "work/include/source2/tier0_memalloc_iface.h",
-    "work/include/source2/tier1/utlmemory.h",
-    "work/include/source2/tier1/utlstring.h",
-    "work/include/source2/tier1/utlvector.h",
-    "work/include/source2/tier1_containers.h",
-    "work/src/client.dll/0x30ac30_CopyInterpolatedVectors.cpp"
-  ],
   "82dbf08237433504": [
     "work/include/source2/tier1/schemaregistration.h",
     "work/src/tus/tier1_schemaregistration_connect.cpp"
@@ -124210,6 +124282,22 @@
     "work/include/source2/client_game_client_exports.h",
     "work/include/source2/tier1/tier1_appinterfaces.h",
     "work/src/client.dll/0x6a9410_CGameClientExports_Connect.cpp"
+  ],
+  "8a23e783dd90f498": [
+    "work/include/source2/client_ik_interp_state.h",
+    "work/include/source2/client_interpolated_var_ops.h",
+    "work/include/source2/interpolated_var.h",
+    "work/include/source2/interpolated_var_history.h",
+    "work/include/source2/mathlib/transform_simd.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x309cf0_Client_InterpolatedVarOps.cpp"
   ],
   "8a2c39a8ca658f6f": [
     "work/src/client.dll/0x1ee260_RefreshCachedIndex.cpp"
@@ -135018,6 +135106,22 @@
     "work/include/source2/tier1/utlstring.h",
     "work/src/tus/client_panorama_batch23.cpp"
   ],
+  "9653b8b6c26f4c80": [
+    "work/include/source2/client_ik_interp_state.h",
+    "work/include/source2/client_interpolated_var_ops.h",
+    "work/include/source2/interpolated_var.h",
+    "work/include/source2/interpolated_var_history.h",
+    "work/include/source2/mathlib/transform_simd.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x30ac30_CopyInterpolatedVectors.cpp"
+  ],
   "966156f247b972b4": [
     "work/src/client.dll/0x0fc120_IsSteamFriendMatch.cpp"
   ],
@@ -143679,6 +143783,19 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
   ],
+  "9f49d21be0b1cf59": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_ext.h",
+    "work/include/source2/navlib_p12.h",
+    "work/include/source2/navlib_p13.h",
+    "work/include/source2/navlib_p15.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xbb0510_CNavVolumeVector_PreFilter.cpp"
+  ],
   "9f4a372d178ace79": [
     "work/include/source2/client_command_args.h",
     "work/include/source2/client_dac_concommands.h",
@@ -144246,57 +144363,6 @@
     "work/include/source2/tier1_containers.h",
     "work/include/source2/variant.h",
     "work/src/tus/modelstate_update_bone_flags.cpp"
-  ],
-  "9ff056eacd1985e9": [
-    "work/include/source2/anim_tag_listener.h",
-    "work/include/source2/anim_tag_listener_helper.h",
-    "work/include/source2/client_entities.h",
-    "work/include/source2/dac_modifier.h",
-    "work/include/source2/entity_common.h",
-    "work/include/source2/entity_event.h",
-    "work/include/source2/entity_io_output.h",
-    "work/include/source2/entity_thinkfunc.h",
-    "work/include/source2/entityindex.h",
-    "work/include/source2/fieldtype.h",
-    "work/include/source2/flex_local_to_global.h",
-    "work/include/source2/gameentitysystem.h",
-    "work/include/source2/gamesystem_factory.h",
-    "work/include/source2/mathlib/vector.h",
-    "work/include/source2/networkvar.h",
-    "work/include/source2/playernet_vars.h",
-    "work/include/source2/pose_data.h",
-    "work/include/source2/ragdoll_types.h",
-    "work/include/source2/scene_node_handle.h",
-    "work/include/source2/server_entities.h",
-    "work/include/source2/server_entity_aliases.h",
-    "work/include/source2/server_fog.h",
-    "work/include/source2/studio_sequence.h",
-    "work/include/source2/takedamageinfo.h",
-    "work/include/source2/tier0_fastmutex.h",
-    "work/include/source2/tier0_memalloc.h",
-    "work/include/source2/tier0_memalloc_iface.h",
-    "work/include/source2/tier0_threadtools.h",
-    "work/include/source2/tier1/bitvec.h",
-    "work/include/source2/tier1/generichash.h",
-    "work/include/source2/tier1/utldelegate.h",
-    "work/include/source2/tier1/utlhash.h",
-    "work/include/source2/tier1/utlhashdict.h",
-    "work/include/source2/tier1/utlhashmap.h",
-    "work/include/source2/tier1/utlhashmaplarge.h",
-    "work/include/source2/tier1/utlhashtable.h",
-    "work/include/source2/tier1/utlleanvector.h",
-    "work/include/source2/tier1/utlmap.h",
-    "work/include/source2/tier1/utlmemory.h",
-    "work/include/source2/tier1/utlrbtree.h",
-    "work/include/source2/tier1/utlscratchmemory.h",
-    "work/include/source2/tier1/utlstring.h",
-    "work/include/source2/tier1/utlvector.h",
-    "work/include/source2/tier1_containers.h",
-    "work/include/source2/variant.h",
-    "work/include/source2/vscript/hscript.h",
-    "work/src/server.dll/0x914470_CPointVelocitySensor_Think.cpp",
-    "work/src/server.dll/include/w174_dac_entity_lookup.h",
-    "work/src/server.dll/include/w190_point_velocity_sensor.h"
   ],
   "9ff793b4df8d39aa": [
     "work/include/source2/panorama/button.h",
@@ -145535,6 +145601,18 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/unknown_field_set.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
+  ],
+  "a0ffa5cb2475f1db": [
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier0_tslist_g13.h",
+    "work/include/source2/tier0_tsqueue.h",
+    "work/include/source2/tier1/callqueue.h",
+    "work/include/source2/tier1/functors.h",
+    "work/include/source2/tier1/soacontainer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/src/tus/tier1_soacontainer.cpp"
   ],
   "a11c23ad24f5119d": [
     "work/include/source2/client_entities.h",
@@ -155960,6 +156038,16 @@
   "ab32c3e03eecd1f1": [
     "work/src/server.dll/0x99adf0_CPlayerInventory_HasRoomFor.cpp"
   ],
+  "ab3707afd448e9ec": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xbc33f0_NavLoadLegacyEncounterPaths.cpp"
+  ],
   "ab38e9ff5b6bd3d8": [
     "work/include/source2/ambient_cube.h",
     "work/include/source2/debug_overlay_spawn_group.h",
@@ -160050,6 +160138,79 @@
     "work/include/source2/interfaces/iapp_system.h",
     "work/include/source2/interfaces/iworldrenderermgr.h",
     "work/src/client.dll/0x86de30_CParticleSystemQuery.cpp"
+  ],
+  "aec5a3b8e48fd63f": [
+    "work/include/source2/anim_tag_listener.h",
+    "work/include/source2/anim_tag_listener_helper.h",
+    "work/include/source2/appframework/iappsystem.h",
+    "work/include/source2/appsysteminfo.h",
+    "work/include/source2/client_dac_db_page_home.h",
+    "work/include/source2/client_dac_input_mode.h",
+    "work/include/source2/client_dac_map_prop.h",
+    "work/include/source2/client_dac_npc.h",
+    "work/include/source2/client_dac_worldparticles.h",
+    "work/include/source2/client_entities.h",
+    "work/include/source2/client_panorama_social_hud_handlers.h",
+    "work/include/source2/client_player_slot.h",
+    "work/include/source2/client_props.h",
+    "work/include/source2/client_sound_guid.h",
+    "work/include/source2/client_ui_page.h",
+    "work/include/source2/client_ui_root.h",
+    "work/include/source2/dac_game_manager.h",
+    "work/include/source2/dac_shareddefs.h",
+    "work/include/source2/entity_common.h",
+    "work/include/source2/entity_event.h",
+    "work/include/source2/entityindex.h",
+    "work/include/source2/fieldtype.h",
+    "work/include/source2/gameeventlistener.h",
+    "work/include/source2/gameeventmanager.h",
+    "work/include/source2/gamesystem_factory.h",
+    "work/include/source2/interfaces/iapp_system.h",
+    "work/include/source2/interfaces/iscenesystem.h",
+    "work/include/source2/interfaces/isoundopsystem.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/networkvar.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuiimagemanager.h",
+    "work/include/source2/panorama/iuiinputengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama/scroll_bar.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_panel2d.h",
+    "work/include/source2/pose_data.h",
+    "work/include/source2/scene_node_handle.h",
+    "work/include/source2/scene_object.h",
+    "work/include/source2/simd_token_map.h",
+    "work/include/source2/studio_sequence.h",
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/bitvec.h",
+    "work/include/source2/tier1/convar.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/keyvalues.h",
+    "work/include/source2/tier1/splitscreenslot.h",
+    "work/include/source2/tier1/utldelegate.h",
+    "work/include/source2/tier1/utlhashmap.h",
+    "work/include/source2/tier1/utlhashmaplarge.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utlmap.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/include/source2/tier1/utlscratchmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/include/source2/variant.h",
+    "work/include/source2/world_group_id.h",
+    "work/src/client.dll/0x659050_CDACInputMode_Default_EndDrag.cpp",
+    "work/src/client.dll/include/utlblockmemory.h"
   ],
   "aec656803cbdfbc8": [
     "work/src/tus/crossdll_twins_batch16_ctor.cpp"
@@ -193388,54 +193549,6 @@
     "work/include/source2/tier1/utlvector.h",
     "work/src/server.dll/0xb01ab0_CSpaceAgnosticBoneAccessor_ctor.cpp"
   ],
-  "d124bf1d555747d9": [
-    "work/include/source2/anim_tag_listener.h",
-    "work/include/source2/anim_tag_listener_helper.h",
-    "work/include/source2/appframework/iappsystem.h",
-    "work/include/source2/appsysteminfo.h",
-    "work/include/source2/client_dac_input_mode.h",
-    "work/include/source2/client_dac_map_prop.h",
-    "work/include/source2/client_dac_npc.h",
-    "work/include/source2/client_dac_worldparticles.h",
-    "work/include/source2/client_entities.h",
-    "work/include/source2/client_props.h",
-    "work/include/source2/entity_common.h",
-    "work/include/source2/entity_event.h",
-    "work/include/source2/entityindex.h",
-    "work/include/source2/fieldtype.h",
-    "work/include/source2/gameeventlistener.h",
-    "work/include/source2/gameeventmanager.h",
-    "work/include/source2/gamesystem_factory.h",
-    "work/include/source2/interfaces/iapp_system.h",
-    "work/include/source2/interfaces/iscenesystem.h",
-    "work/include/source2/interfaces/isoundopsystem.h",
-    "work/include/source2/mathlib/vector.h",
-    "work/include/source2/networkvar.h",
-    "work/include/source2/pose_data.h",
-    "work/include/source2/scene_object.h",
-    "work/include/source2/simd_token_map.h",
-    "work/include/source2/studio_sequence.h",
-    "work/include/source2/tier0_fastmutex.h",
-    "work/include/source2/tier0_memalloc.h",
-    "work/include/source2/tier0_memalloc_iface.h",
-    "work/include/source2/tier0_threadtools.h",
-    "work/include/source2/tier1/bitvec.h",
-    "work/include/source2/tier1/generichash.h",
-    "work/include/source2/tier1/keyvalues.h",
-    "work/include/source2/tier1/utldelegate.h",
-    "work/include/source2/tier1/utlhashmap.h",
-    "work/include/source2/tier1/utlhashmaplarge.h",
-    "work/include/source2/tier1/utlhashtable.h",
-    "work/include/source2/tier1/utlleanvector.h",
-    "work/include/source2/tier1/utlmemory.h",
-    "work/include/source2/tier1/utlscratchmemory.h",
-    "work/include/source2/tier1/utlstring.h",
-    "work/include/source2/tier1/utlvector.h",
-    "work/include/source2/tier1_containers.h",
-    "work/include/source2/variant.h",
-    "work/src/client.dll/0x64eda0_CDACInputMode_Default_Dtor.cpp",
-    "work/src/client.dll/include/utlblockmemory.h"
-  ],
   "d12ab151278d9c84": [
     "work/include/source2/appframework/iappsystem.h",
     "work/include/source2/appsysteminfo.h",
@@ -204751,6 +204864,10 @@
   "ddf91e1761ed9e67": [
     "work/src/host.dll/0x1c0870_CDACGameManager_GetCachedObj10.cpp"
   ],
+  "de10eeb3193c769d": [
+    "work/include/source2/mathlib/vector.h",
+    "work/src/server.dll/0xbb5be0_SplitConvexPolyByPlane.cpp"
+  ],
   "de167bb3a7b03ea5": [
     "work/include/source2/client_entities.h",
     "work/include/source2/dac_modifier.h",
@@ -205956,6 +206073,18 @@
   ],
   "dfc04cd730a6f949": [
     "work/src/server.dll/0xb47090_CProtoBufMsgMemoryPool_Alloc_CMsgClientHello.cpp"
+  ],
+  "dfc5719ff34175ed": [
+    "work/include/source2/tier0/bufferstring.h",
+    "work/include/source2/tier0/bufferstring_growable.h",
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0xc2aa50_CPackedStore_OpenFile.cpp",
+    "work/src/client.dll/include/utlblockmemory.h",
+    "work/src/client.dll/include/vpklib_packedstore.h"
   ],
   "dfeed1b0068d2af7": [
     "work/include/source2/client_entities.h",
@@ -211236,6 +211365,16 @@
   "e6076fcdb9c88f3d": [
     "work/src/server.dll/0xb20c80_CEntitySystem_ScopedVCall.cpp"
   ],
+  "e60860c911244de5": [
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier0_tslist_g13.h",
+    "work/include/source2/tier0_tsqueue.h",
+    "work/include/source2/tier1/functors.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/src/tus/tier0_tslist_ops.cpp"
+  ],
   "e60bb5c3ae0af819": [
     "work/src/server.dll/0x96b7b0_CTeam.cpp"
   ],
@@ -215365,6 +215504,17 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/unknown_field_set.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
+  ],
+  "e980d83d635c01b2": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/keyvalues.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xbbcab0_InitNavGenParams.cpp"
   ],
   "e9986158e46c8e2d": [
     "work/include/source2/client_dac_ui_underlord_scene_panel.h",
