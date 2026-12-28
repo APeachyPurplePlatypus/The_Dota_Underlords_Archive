@@ -47451,6 +47451,12 @@
   "36632a48afab8ae4": [
     "work/src/server.dll/0x9e14d0_GatedSubsystemThunkArg.cpp"
   ],
+  "36686f8cbc8d7da9": [
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/tus/utlvector_growth_anim_and_puzzle_types.cpp"
+  ],
   "366c87a7d9a4d1f4": [
     "work/include/source2/server_blocked_connections.h",
     "work/include/source2/tier0_memalloc_iface.h",
@@ -50263,6 +50269,29 @@
     "work/include/source2/mathlib_types.h",
     "work/include/source2/particles_raytrace_p18.h",
     "work/src/tus/particles_raytrace_p18.cpp"
+  ],
+  "39c7a4b2dfd631e1": [
+    "work/include/source2/entity_common.h",
+    "work/include/source2/entity_event.h",
+    "work/include/source2/entityindex.h",
+    "work/include/source2/fieldtype.h",
+    "work/include/source2/gamesystem_factory.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/bitvec.h",
+    "work/include/source2/tier1/utldelegate.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlscratchmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/include/source2/variant.h",
+    "work/src/tus/utlvector_growth_saverestore_types.cpp"
   ],
   "39cce5920156e9e7": [
     "work/include/source2/anim_tag_listener.h",
@@ -80055,6 +80084,56 @@
   "5c50285e6c201408": [
     "work/src/client.dll/0x63d8a0_CDACCameraParamsBlender_AnyActive.cpp"
   ],
+  "5c5278fd925f7f1f": [
+    "work/include/source2/anim_tag_listener.h",
+    "work/include/source2/anim_tag_listener_helper.h",
+    "work/include/source2/client_entities.h",
+    "work/include/source2/entity_common.h",
+    "work/include/source2/entity_event.h",
+    "work/include/source2/entity_io_output.h",
+    "work/include/source2/entity_thinkfunc.h",
+    "work/include/source2/entityindex.h",
+    "work/include/source2/fieldtype.h",
+    "work/include/source2/flex_local_to_global.h",
+    "work/include/source2/gameentitysystem.h",
+    "work/include/source2/gamemovement.h",
+    "work/include/source2/gamesystem_factory.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector_inlines.h",
+    "work/include/source2/networkvar.h",
+    "work/include/source2/playernet_vars.h",
+    "work/include/source2/pose_data.h",
+    "work/include/source2/ragdoll_types.h",
+    "work/include/source2/scene_node_handle.h",
+    "work/include/source2/server_entities.h",
+    "work/include/source2/server_entity_aliases.h",
+    "work/include/source2/server_fog.h",
+    "work/include/source2/studio_sequence.h",
+    "work/include/source2/takedamageinfo.h",
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/bitvec.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/utldelegate.h",
+    "work/include/source2/tier1/utlhash.h",
+    "work/include/source2/tier1/utlhashdict.h",
+    "work/include/source2/tier1/utlhashmap.h",
+    "work/include/source2/tier1/utlhashmaplarge.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utlmap.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/include/source2/tier1/utlscratchmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/include/source2/variant.h",
+    "work/include/source2/vscript/hscript.h",
+    "work/src/tus/utlvector_growth_physics_types.cpp"
+  ],
   "5c5d114886e12b36": [
     "work/src/tus/server_low_dtors_r49c.cpp"
   ],
@@ -88943,6 +89022,16 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/unknown_field_set.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
+  ],
+  "677850710a15ba82": [
+    "work/include/source2/econ_item.h",
+    "work/include/source2/econ_loot_list_definition.h",
+    "work/include/source2/econ_style_index.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/tus/utlvector_growth_econ_loot_list.cpp"
   ],
   "67882182a285f4d6": [
     "work/src/server.dll/0x434e80_GetBodyModelField2f8.cpp"
@@ -211364,6 +211453,15 @@
   ],
   "edd5738a7934eda2": [
     "work/src/server.dll/0x2a39d0_CDAC_Modifier_Jull_HappyHour_Set.cpp"
+  ],
+  "edd7c156dfa19f5d": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/tus/utlvector_growth_vphysics_types.cpp"
   ],
   "ede317ab29f4032a": [
     "work/include/source2/entity_common.h",
