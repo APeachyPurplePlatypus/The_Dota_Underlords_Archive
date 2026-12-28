@@ -64,6 +64,6 @@ void CDAC_Modifier_Puzzle_ForceKillCount::OnCreated(KeyValues* pKV)
         KeyValues kv("modifier_refresh");
         kv.SetInt("stack_count", pBrawny->m_iStackCount);
         kv.SetInt("duration", static_cast<int>(pBrawny->GetDuration()));
-        pBrawny->FUN_2a42d0(&kv, nullptr, nullptr);
+        pBrawny->Refresh(&kv, nullptr, nullptr);
     }
 }

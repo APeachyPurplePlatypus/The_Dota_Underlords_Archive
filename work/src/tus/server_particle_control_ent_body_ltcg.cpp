@@ -1,6 +1,8 @@
+#pragma once
 // src: str "CGameParticleManager::SetParticleControlEnt: Unable to lookup attachment %s on model %s"; protobuf CUserMsg_ParticleManager.UpdateParticleEnt
-// The body of 0x725f60 for the groups of its callers: the shipped calls do not pass its last two parameters. It does not match: one constructor of
-// CMsgVector is a call in this link and expanded in the shipped code (inline limit).
+// The body of 0x725f60 for the groups of its callers: the shipped calls do not pass its last two parameters. It does not match (2057 B,
+// here 1231 B): the constructors of CMsgVector, of the particle message and of the recipient filter and the destructor of the message are calls in
+// this link and expanded in the shipped code (inline limit).
 #include "server_add_particle_bodies_ltcg.cpp"
 #include "source2/server_entity_component.h"
 #include "source2/server_dac_talent.h"
@@ -28,7 +30,7 @@ static inline const char* SkeletonModelName(const CBaseEntity* pEntity)
     return "";
 }
 
-// server.dll:0x725f60 (2064 B)
+// server.dll:0x725f60 (2057 B)
 bool CGameParticleManager::SetParticleControlEnt(ParticleIndex_t nIndex, int32_t nControlPoint, CBaseEntity* pEntity, int32_t nAttachType,
                                                  const char* pszAttachment, Vector vecOffset, bool bIncludeWearables, IRecipientFilter* pFilter)
 {

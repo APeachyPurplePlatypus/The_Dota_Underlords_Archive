@@ -1,0 +1,30 @@
+{
+ "src": "work/src/tus/server_hobgen_passive_think_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "Callers of FindUnits (0x0cae00) beside the recorded callers of the included source, with the body of the parent lookup 0x2a4660. Control: 0x2a4660 only declared 0 of 2 members match, with its body 2 of 2.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x38a890",
+   "size": 627,
+   "cat": "game",
+   "sym": "?OnIntervalThink@CDAC_Modifier_HobgenPassive@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x38a040",
+   "size": 898,
+   "cat": "game",
+   "sym": "?OnValidateTargetReportInvalid@CDAC_Modifier_HobgenPassive@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x2a4660",
+   "cause": "86 B leaf without an unwind entry, so it cannot have a row"
+  }
+ ]
+}
