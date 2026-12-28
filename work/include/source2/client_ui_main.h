@@ -52,6 +52,7 @@ public:
     void PreloadImage(const char* pszURL); // src: client.dll:0x178d20 (the constructor passes 13 images of the dashboard); guess: name
     void StartIntroLogo();                 // src: client.dll:0x17ad90, str "-novid"; guess: name
     void UpdateMusic();             // src: client.dll:0x17c530 (stops the sound of +0x10c and starts one for the state of the match); guess: name
+    void UpdateDevMMStatus();       // src: client.dll:0x17c640 (called by 0x0f6d40 after a new CMsgGCToClientDevMMStatus); guess: name
     bool OnNavigateForward(); // src: client.dll:0x182c60 event "DACNavigateForward"
     void StartLocalGame(const class CMsgClientToServerInitData& initData); // src: client.dll:0x17ef00; guess: name
     bool OnUpdateAutoSave(); // src: client.dll:0x180050 event "DACDeleteSaveGame"
@@ -78,7 +79,11 @@ public:
     CWorldMapSoundGuid m_hIntroSound;                 // +0x108 guess: name (stopped when the intro starts again, client.dll:0x17ae1a)
     CWorldMapSoundGuid m_hMusic;                      // +0x10c guess: name (client.dll:0x17c62e)
     CUtlVector<panorama::IImageSourceRef*> m_vecPreloadedImages; // +0x110 guess: name (client.dll:0x178dca)
-    uint64_t m_aFields128[6];                         // +0x128..+0x158 not read yet
+#ifdef PROTOBUF_dac_5fgcmessages_5fclient_2eproto__INCLUDED
+    CMsgGCToClientDevMMStatus m_DevMMStatus;          // +0x128 guess: name (client.dll:0x0f6d40 merges the message into it)
+#else
+    uint64_t m_aFields128[6];                         // +0x128..+0x158 CMsgGCToClientDevMMStatus
+#endif
 };
 static_assert(offsetof(CDAC_UI_Main, m_pUnderlordPortrait) == 0x90, "CDAC_UI_Main::m_pUnderlordPortrait");
 static_assert(offsetof(CDAC_UI_Main, m_bCondensedLayout) == 0x100, "CDAC_UI_Main::m_bCondensedLayout");
