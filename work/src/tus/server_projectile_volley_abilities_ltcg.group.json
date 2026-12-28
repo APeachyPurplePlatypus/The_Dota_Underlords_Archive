@@ -1,0 +1,207 @@
+{
+ "src": "work/src/tus/server_projectile_volley_abilities_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "One ability on top of the groups server_area_effect_callers_ltcg and server_tracking_projectile_ltcg (see their notes for the neighbours). 0x107530 matched in form 1 of 5. Links 1 and 2 also held 0x10d190, which does not match; this link is without it. Control link with the same source, the non-matching neighbours only declared: 2 of 20 members match; these stop matching: 0x2f4880, 0x2f6240, 0x2f9620, 0x301d50, 0x307d10, 0x34b850, 0x385dd0, 0x395550, 0x3966e0, 0x26e5c0, 0x2a3a20, 0x15af60, 0x2924e0, 0x306fe0, 0x1152d0, 0x0dc1f0, 0x178360, 0x107530. So the neighbours stay.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x2f4880",
+   "size": 660,
+   "cat": "game",
+   "sym": "?FindBestTarget@CDAC_Ability_VengefulSpirit_WaveOfTerror@@UEAAPEAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2f6240",
+   "size": 282,
+   "cat": "game",
+   "sym": "?CheckCastCondition@CDAC_Ability_DeathProphet_Exorcism@@UEAA_NXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2f9620",
+   "size": 418,
+   "cat": "game",
+   "sym": "?FindBestTarget@CDAC_Ability_SpiritBreaker_ChargeOfDarkness@@UEAAPEAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x301d50",
+   "size": 1137,
+   "cat": "game",
+   "sym": "?FindBestTarget@CDAC_Ability_WraithKing_WraithfireBlast@@UEAAPEAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x307d10",
+   "size": 282,
+   "cat": "game",
+   "sym": "?CheckCastCondition@CDAC_Ability_Pangolier_ShieldCrash@@UEAA_NXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x34b850",
+   "size": 348,
+   "cat": "game",
+   "sym": "?OnIntervalThink@CDAC_Modifier_Synergy_Swordsman@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x385dd0",
+   "size": 316,
+   "cat": "game",
+   "sym": "?CheckCastCondition@CDAC_Ability_Enno_AirBrawl@@UEAA_NXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x395550",
+   "size": 543,
+   "cat": "game",
+   "sym": "?GetModifierPhysicalArmorBonus@CDAC_Modifier_JullPassive@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x3966e0",
+   "size": 414,
+   "cat": "game",
+   "sym": "?CheckCastCondition@CDAC_Ability_Jull_Beeftron@@UEAA_NXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x26e5c0",
+   "size": 750,
+   "cat": "game",
+   "sym": "?OnDeath@CDAC_Modifier_HeartOfTarrasque@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xca640",
+   "size": 1161,
+   "cat": "game",
+   "sym": "?FUN_0ca640@@YAHPEAVCDAC_NPC@@HHHH@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x1f5360",
+   "size": 503,
+   "cat": "game",
+   "sym": "?FUN_1f5360@@YAXAEAV?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@AEBUDACCellRangeFilter_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2a3a20",
+   "size": 371,
+   "cat": "game",
+   "sym": "?AddParticle@CDAC_Modifier@@QEAAXH_N0H00@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x15af60",
+   "size": 1549,
+   "cat": "game",
+   "sym": "?HealTarget@CDAC_Ability_Dazzle_ShadowWave@@QEAAXPEAVCDAC_NPC@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2924e0",
+   "size": 1101,
+   "cat": "game",
+   "sym": "?OnIntervalThink@CDAC_Modifier_RaiseZombiesAura@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x306fe0",
+   "size": 1210,
+   "cat": "game",
+   "sym": "?OnIntervalThink@CDAC_Modifier_Lich_FrostShield@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x1152d0",
+   "size": 1654,
+   "cat": "game",
+   "sym": "?OnDeath@CDAC_Modifier_Treant_LeechSeed@@QEAA?AUCModifierFunctionResult@@AEBVCModifierParams@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0dc1f0",
+   "size": 1976,
+   "cat": "game",
+   "sym": "?OnSpellStart@CDAC_Ability_Viper_ViperStrike@@UEAAXXZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x178360",
+   "size": 1887,
+   "cat": "game",
+   "sym": "?StrikeTarget@CDAC_Ability_Viper_3star@@UEAAXPEAVCDAC_NPC@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x107530",
+   "size": 1305,
+   "cat": "game",
+   "sym": "?OnSpellStart@CDAC_QueenOfPain_ScreamOfPain@@UEAAXXZ"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0xcb2d0",
+   "size": 542,
+   "sym": "?FindUnitsInCellRange@@YA?AV?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@HAEBVVector@@HHHHW4EUnitFindOrder@@@Z",
+   "cause": "FindUnitsInCellRange (542 B, ours 1077 B): complete body. This link expands SortUnitsVectorByFindRules in it, shipped calls it; the same source matches as a plain object (dac_unit_search.cpp)"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xcaba0",
+   "size": 605,
+   "sym": "?SortUnitsVectorByFindRules@@YAXPEAV?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@W4EUnitFindOrder@@VVector@@@Z",
+   "cause": "SortUnitsVectorByFindRules (605 B, ours 598 B): complete body, identical as a plain object. Not recorded because its callee 0x201190 (sort of the standard library) does not match"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2a34a0",
+   "size": 968,
+   "sym": "?CreateModifierParticles@CDAC_Modifier@@QEAAXXZ",
+   "cause": "CreateModifierParticles (968 B, ours 968 B): complete body, one register pair (r9/r10: effect name and entity list) swapped in the first block; it is a real caller of AddParticle and the one that passes a varying priority, status, hero and overhead flag"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x725f60",
+   "size": 2057,
+   "sym": "?SetParticleControlEnt@CGameParticleManager@@QEAA_NVParticleIndex_t@@HPEAVCBaseEntity@@HPEBDVVector@@_NPEAVIRecipientFilter@@@Z",
+   "cause": "SetParticleControlEnt (2057 B, ours 1231 B): complete body. The constructors of CMsgVector, of the particle message and of the recipient filter and the destructor of the message are calls in this link and expanded in the shipped code (inline limit)"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2ef230",
+   "size": 1870,
+   "sym": "?CreateTrackingProjectile@CDAC_ProjectileManager@@QEAAHAEBUDACTrackingProjectileInfo_t@@@Z",
+   "cause": "CDAC_ProjectileManager::CreateTrackingProjectile (1870 B, ours 1851 B): complete body; the shipped code reads g_pEntityList after the entry index in each handle lookup, ours before it"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0cc320",
+   "size": 117,
+   "sym": "?CasterOfAbility@@YAPEAVCDAC_NPC@@PEBVCDAC_Ability@@@Z",
+   "cause": "a leaf of 117 B without unwind data that reads the global entity list: the comparators need unwind data and the check by bytes allows no reference, so there is no proof and no row. Its instructions are those of the shipped function (compared without the address of the global)."
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2a4660",
+   "size": 86,
+   "sym": "?GetParent@CDAC_Modifier@@QEBAPEAVCDAC_NPC@@XZ",
+   "cause": "a leaf of 86 B without unwind data that reads the global entity list: the comparators need unwind data and the check by bytes allows no reference, so there is no proof and no row. Its instructions are those of the shipped function (compared without the address of the global)."
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0f2940",
+   "size": 86,
+   "sym": "?Server_ModifierGetCasterHelper@@YAPEAVCDAC_NPC@@PEAVCDAC_Modifier@@@Z",
+   "cause": "a leaf of 86 B without unwind data that reads the global entity list: the comparators need unwind data and the check by bytes allows no reference, so there is no proof and no row. Its instructions are those of the shipped function (compared without the address of the global)."
+  }
+ ]
+}

@@ -4,6 +4,7 @@
 //      ctor (server.dll:0x3632f0): sets +0x854 = true.
 
 #include "include/dac_modifier_heal.h"
+#include "include/w189_dac_modifier_calls.h"
 
 class CDAC_Modifier_AnessixMartyrsBoon : public CDAC_Modifier {
 public:

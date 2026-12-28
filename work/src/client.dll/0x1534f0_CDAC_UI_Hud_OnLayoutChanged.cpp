@@ -6,7 +6,7 @@
 bool CDAC_UI_Hud::OnLayoutChanged()
 {
     HandleWatchedEvent();
-    UpdateLayoutClasses(this, m_pLayoutPanel);
+    UpdateLayoutClasses(this, m_pHudModeDropDown);
 
     CDACCameraManager* manager = GetDACCameraManager(-1);
     for (int i = 0; i < manager->m_Views.Count(); ++i)

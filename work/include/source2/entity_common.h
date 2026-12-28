@@ -444,6 +444,8 @@ public:
     CUtlVector<CEntityHandle>* FindEntityListByName(const CUtlSymbolLarge& name);
     // src: public Source 2 SDK entity2/entitysystem.h; server.dll:0xb1fe70, client.dll:0xa4df50 (86 B, returned through a hidden pointer)
     CUtlSymbolLarge AllocPooledString(const char* pszString);
+    class CEntityClass* FirstEntityClass(int* pIterator) const; // guess: name; server.dll:0xb298e0, client.dll:0xa57510
+    class CEntityClass* NextEntityClass(int* pIterator) const;  // guess: name; server.dll:0xb297d0, client.dll:0xa57400
     void SetFieldChangeLimitSpew(class IFieldChangeLimitSpew* pSpew); // client.dll:0xa5c260 stores it at +0xe88; guess: name
     CEntityInstance* CreateEntityByName(
         int32_t nForceEdictIndex,

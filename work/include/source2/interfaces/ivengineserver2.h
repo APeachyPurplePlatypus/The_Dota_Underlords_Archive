@@ -89,6 +89,21 @@ public:
     virtual void EngSrvSlot69() = 0;
     virtual void EngSrvSlot70() = 0;
     virtual void AddClientFile(const char* pszPath) = 0;                                                       // slot 71 (+0x238); guess: name; server.dll:0x7fc010
+    virtual void EngSrvSlot72() = 0;
+    virtual void EngSrvSlot73() = 0;
+    virtual void EngSrvSlot74() = 0;
+    virtual void EngSrvSlot75() = 0;
+    virtual void EngSrvSlot76() = 0;
+    virtual void EngSrvSlot77() = 0;
+    virtual void EngSrvSlot78() = 0;
+    virtual void EngSrvSlot79() = 0;
+    virtual void EngSrvSlot80() = 0;
+    virtual void EngSrvSlot81() = 0;
+    virtual void EngSrvSlot82() = 0;
+    virtual void EngSrvSlot83() = 0;
+    virtual void EngSrvSlot84() = 0;
+    // src: guess - slot 85 (+0x2a8), server.dll:0x40bd15 and 0x92b74c.
+    virtual class IPVS* GetPVS(SpawnGroupHandle_t hGroup) = 0;
 };
 
 extern IVEngineServer2* engine; // src: server.dll:0x12b5fb8; CSource2Server::Connect stores "Source2EngineToServer001" there (0x84a0f7), public SDK gameinterface.cpp `engine`

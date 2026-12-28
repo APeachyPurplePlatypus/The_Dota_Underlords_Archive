@@ -55,9 +55,10 @@ public:
     // Handlers registered by 0x165c30; guess: names, from the event names
     bool OnTutorialShowInstruction(const char* pszToken, float flDuration); // src: client.dll:0x166490 event "DACTutorialShowInstruction"
     bool OnTutorialSetHUDClassEnabled(const char* pszClass, const char* pszPanelID, bool bEnabled); // src: client.dll:0x166680 event "DACTutorialSetHUDClassEnabled"
-    bool OnSwitchToGame(); // src: guess - client.dll:0x166ab0 event "DACSwitchToGame"
     bool OnHudUpdate(); // src: client.dll:0x166b40 event "DACHudUpdate"
     bool OnTutorialFinished(); // src: client.dll:0x166110 event "DACTutorialFinished"
+    bool OnMatchStateChanged(const struct DACMatchStateChange_t& change); // src: client.dll:0x166770 event "DACMatchStateChanged"
+    bool OnSwitchToGame(); // src: client.dll:0x166ab0 event "DACSwitchToGame" (0x10a8f84)
     void UpdateState();             // src: client.dll:0x166d20; guess: name
     void SendDelayedEvents();       // src: client.dll:0x167540; guess: name
     void UpdateDebugText();         // src: client.dll:0x167690; guess: name (compares +0x108)

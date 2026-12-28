@@ -27,7 +27,7 @@ bool CDAC_UI_Hud::OnSelectPlayerSlot(PlayerSlot_t slot)
             m_nSelectedPlayerGold = state->gold();
     }
 
-    RefreshSelectedPlayer();
+    UpdateSelectedPlayerData();
     g_pUIEngine->UISoundSystem()->PlaySound("DAC_UI.AvatarSelect", 2, 1.0f, 0.5f, 1.0f);
     return true;
 }

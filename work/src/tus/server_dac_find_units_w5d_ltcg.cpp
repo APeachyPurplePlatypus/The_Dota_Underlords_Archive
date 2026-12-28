@@ -23,6 +23,7 @@
 #include "source2/server_dac_ability_cast.h"
 #include "source2/server_dac_particlemgr.h"
 #include "source2/tier1/utlstringbuilder.h"
+#include "source2/dac_ability_lists.h"
 
 void Server_SceneNodeUpdateWorldSpace(CGameSceneNode* pNode);                                   // src: server.dll:0x0b49a0
 void FUN_2b4580(CDAC_NPC* pUnit, float flMana);                                                 // src: guess - server.dll:0x2b4580
@@ -98,10 +99,6 @@ CDAC_NPC* GetAbilityCasterOutOfLine(const CDAC_Ability* pAbility)
 }
 
 // ---- Shipped callers of FindUnitsInCellRange, recorded from another group: 0x3966e0, 0x2f9620, 0x395550 ----
-class CDAC_Ability_Jull_Beeftron : public CDAC_Ability {
-public:
-    bool CheckCastCondition() override;
-};
 
 bool CDAC_Ability_Jull_Beeftron::CheckCastCondition()
 {
@@ -115,11 +112,6 @@ bool CDAC_Ability_Jull_Beeftron::CheckCastCondition()
         FIND_ANY_ORDER);
     return vecUnits.Count() != 0;
 }
-
-class CDAC_Ability_SpiritBreaker_ChargeOfDarkness : public CDAC_Ability {
-public:
-    void* FindBestTarget() override;
-};
 
 void* CDAC_Ability_SpiritBreaker_ChargeOfDarkness::FindBestTarget()
 {
@@ -263,7 +255,7 @@ void CDAC_Item_ArcaneBoots::OnSpellStart()
             CDAC_Modifier* pExisting = FUN_298c50(pUnit->m_pModifierManager, "modifier_arcane_boots_armor_buff", GetAbilityCasterOutOfLine(this));
             CDAC_NPC* pCaster = GetAbilityCasterOutOfLine(this);
             if (pExisting)
-                pExisting->FUN_2a42d0(&kv, pCaster, this);
+                pExisting->Refresh(&kv, pCaster, this);
             else
                 pUnit->AddNewModifier(pCaster, this, "modifier_arcane_boots_armor_buff", &kv, false);
         }
@@ -275,7 +267,7 @@ void CDAC_Item_ArcaneBoots::OnSpellStart()
             CDAC_Modifier* pExisting = FUN_298c50(pUnit->m_pModifierManager, "modifier_arcane_boots_spell_damage_buff", GetAbilityCasterOutOfLine(this));
             CDAC_NPC* pCaster = GetAbilityCasterOutOfLine(this);
             if (pExisting)
-                pExisting->FUN_2a42d0(&kv, pCaster, this);
+                pExisting->Refresh(&kv, pCaster, this);
             else
                 pUnit->AddNewModifier(pCaster, this, "modifier_arcane_boots_spell_damage_buff", &kv, false);
         }

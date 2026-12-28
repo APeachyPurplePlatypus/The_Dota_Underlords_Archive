@@ -38,7 +38,7 @@ void CSimplePhysicsProp::Use(CBaseEntity* pActivator, CBaseEntity* pCaller, int3
     (void)useType;
     (void)flValue;
     if (pActivator && pActivator->IsPlayer()) {
-        static_cast<CSimplePropPlayer*>(pActivator)->PickupObject(this, true, nullptr);
+        static_cast<CBasePlayer*>(pActivator)->PickupObject(this, true, 0);
     }
 }
 

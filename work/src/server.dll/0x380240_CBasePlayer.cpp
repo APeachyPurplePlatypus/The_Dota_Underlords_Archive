@@ -169,7 +169,7 @@ bool CBasePlayer::CanObserveTarget(CBaseEntity* pTarget) {
     if (!pTarget) {
         return false;
     }
-    OnTargetTriggered(pTarget);
+    IsNetClient(); // open: the shipped code calls slot 106 on this and throws the result away (0x8e4fa0); the reason is not known
     return true;
 }
 
