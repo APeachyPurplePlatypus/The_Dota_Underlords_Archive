@@ -10,7 +10,7 @@
 #include "panorama/panel2d.h"
 #include "tier1/utlhashmap.h"
 #include "tier1/utlhashmaplarge.h"
-#include "particle_effect_reference.h"
+#include "tier1/utlobjectreference.h"
 #include "tier1/utlstring.h"
 #include "tier1/utlvector.h"
 
@@ -83,7 +83,8 @@ public:
     bool m_bUnk1AC;                                       // +0x1ac keeps the line as it is when the event data change (0x9827f)
     bool m_bHasItemInspector;                             // +0x1ad guess: name (0x9b63f)
     panorama::CPanel2D* m_pItemInspectorSnippet;          // +0x1b0 guess: name (0x9b480)
-    CUtlReference<CNewParticleEffect> m_hUnk1B8;          // +0x1b8..+0x1d8 guess: type; the destructor 0x96930 unlinks it from a list at +8 of the object
+    CUtlReference<CNewParticleEffect> m_hUnk1B8;          // +0x1b8..+0x1d0 guess: type; the destructor 0x96930 unlinks it from a list at +8 of the object
+    void* m_pUnk1B8Self;                                  // +0x1d0 the address of the reference itself, as in client_ui_shop.h (stored at 0x9638e)
     panorama::CPanelPtr<panorama::CPanel2D> m_hProgressPanel; // +0x1d8 guess: name (0x973e0)
     bool m_bShowProgressPanel;                            // +0x1e0 guess: name (0x972c0)
 };
