@@ -1,9 +1,18 @@
+// src: public Source SDK game/server/env_player_surface_trigger.cpp (Spawn, OnRestore).
 #include "source2/server_entities.h"
+#include "source2/server_entity_motion.h"
+#include "source2/server_point_entity_spawn.h"
+#include "source2/server_step_simulation.h" // MoveType_t
 
-// src: schema - server.dll CEnvPlayerSurfaceTrigger derives from CPointEntity.
+// src: schema - server.dll CEnvPlayerSurfaceTrigger derives from CPointEntity; first three fields.
 class CEnvPlayerSurfaceTrigger : public CPointEntity {
 public:
+    void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7
     void OnRestore() override;
+
+    int m_iTargetGameMaterial;  // +0x440
+    int m_iCurrentGameMaterial; // +0x444
+    bool m_bDisabled;           // +0x448
 };
 
 using SurfaceHandle = CHandle<CEnvPlayerSurfaceTrigger>;
@@ -24,6 +33,17 @@ static SurfaceHandle SurfaceTriggerHandle(const CEnvPlayerSurfaceTrigger* trigge
     const uint32_t entry = handle == CBaseHandle::INVALID_EHANDLE_INDEX
         ? CBaseHandle::ENT_ENTRY_MASK : (handle & CBaseHandle::ENT_ENTRY_MASK);
     return SurfaceHandle(CEntityHandle((static_cast<uint32_t>(serial) << CBaseHandle::NUM_SERIAL_NUM_SHIFT_BITS) | entry));
+}
+
+// server.dll:0x823a90 (280 B)
+void CEnvPlayerSurfaceTrigger::Spawn(const CEntityKeyValues* pKeyValues) {
+    PointEntity_Spawn(this, pKeyValues);
+    EntitySetMoveType(this, MOVETYPE_NONE, 0);
+
+    m_iCurrentGameMaterial = 0;
+    m_bDisabled = false;
+
+    g_PlayerSurfaceTriggers.AddToTail(SurfaceTriggerHandle(this));
 }
 
 // src: guess - register this surface trigger after the base slot 17 handler.

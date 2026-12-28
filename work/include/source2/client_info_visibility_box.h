@@ -7,6 +7,7 @@
 #include <stdint.h>
 
 #include "client_entities.h"
+#include "fieldtype.h"
 
 extern void InfoVisBox_BaseEntityUpdateOnRemove(C_BaseEntity* pEnt); // src: client.dll:0x7c56c0
 
@@ -28,6 +29,18 @@ inline int FindEntityKeyValue(CEntityKeyValues* pKV, uint32_t nKeyHash) {
 inline const CEntityKeyValues::KeyValueInfo_t& GetEntityKeyValue(CEntityKeyValues* pKV, uint32_t nKeyHash) {
     int nIndex = FindEntityKeyValue(pKV, nKeyHash);
     return (nIndex >= 0) ? pKV->m_Values[nIndex] : g_NullEntityKeyValue;
+}
+
+// src: guess - client.dll:0x600240 accepts nonempty C strings from the spawn keys.
+inline const char* GetNonemptyEntityKeyValueString(CEntityKeyValues* pKV, uint32_t nKeyHash, const char* pszDefault) {
+    const auto& value = GetEntityKeyValue(pKV, nKeyHash);
+    if (value.m_nType == FIELD_CSTRING) {
+        const char* pszValue = static_cast<const char*>(value.m_pValue);
+        if (pszValue && *pszValue) {
+            return pszValue;
+        }
+    }
+    return pszDefault;
 }
 
 inline bool GetEntityKeyValueBool(CEntityKeyValues* pKV, uint32_t nKeyHash, bool bDefault) {

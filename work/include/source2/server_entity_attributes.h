@@ -25,3 +25,6 @@ inline CAttributeDict* EntityAttributes(CEntityIdentity* pIdentity) {
 inline void SetEntityAttribute(CEntityIdentity* pIdentity, AttributeKey_t key, uint32_t nValue) {
     EntityAttributes(pIdentity)->m_List.SetAttribute(key.m_nHash, nValue, nullptr);
 }
+
+// src: guess - server.dll:0x436060 reads an integer from the entity attribute dictionary.
+int EntityGetAttributeIntValue(CEntityInstance* pEntity, CUtlStringToken name, int nDefault);

@@ -15,7 +15,7 @@ bool CDAC_UI_Settings_Panel::OnSetVideoDefaults() {
         SetChildEnabled(pChild ? static_cast<CPanel2D*>(pChild->ClientPtr()) : nullptr, false);
     }
     UpdateVideoPresetControls();
-    UpdateAdvancedVideoControls();
+    SelectDesktopResolution();
     OnApplyResolutionChoice();
     return true;
 }
@@ -36,7 +36,7 @@ bool CDAC_UI_Settings_Panel::OnEnableCustomResolution(int nEnable) {
         SetChildEnabled(pChild ? static_cast<CPanel2D*>(pChild->ClientPtr()) : nullptr, bEnable);
     }
     if (nEnable != 1)
-        UpdateAdvancedVideoControls();
+        SelectDesktopResolution();
     return true;
 }
 

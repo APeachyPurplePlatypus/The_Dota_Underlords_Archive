@@ -13,19 +13,55 @@
 #include "panorama_event.h"
 #include "panorama_panel2d.h"
 
-// guess: type and member names. The function-local static that client.dll:0x2441b0 returns (it registers its own
-// DACAcknowledgeViolator handler 0x244750 when first used): the acknowledged names (count at +0x0, elements at
-// +0x8: a CUtlVector) and a flag at +0x18 that panels test before trusting the list.
+extern panorama::CPanoramaSymbol g_Event_DACAcknowledgeViolator;        // src: client.dll:0x10a96c4 (CUIEvent1<const char*>)
+extern panorama::CPanoramaSymbol g_Event_DACViolatorManagerInitialized; // src: client.dll:0x10a96c8 (CUIEvent0)
+
+struct DACViolatorManagerInitialized {
+    static panorama::CPanoramaSymbol s_symEvent;                             // src: client.dll:0x10a96c8
+    static panorama::IUIEvent* MakeEvent(panorama::IUIPanelClient* pTarget); // src: client.dll:0x243ee0
+};
+
+// src: public SDK tier1/strtools.h
+inline int V_strlen(const char* pszString) { return (int)strlen(pszString); }
+
+static const char* const k_pszAcknowledgedViolatorsKey = "AcknowledgedViolators";
+static const char* const k_pszAcknowledgedViolatorsFile = "scripts/dac_acknowledged_violators.txt";
+
+// guess: class, member and method names (event DACViolatorManagerInitialized). The names of the violators the player has
+// acknowledged, kept in the Steam cloud file "scripts/dac_acknowledged_violators.txt". The manager owns the strings.
 class CDACViolatorManager {
 public:
+    CDACViolatorManager() : m_bLoaded(false) {
+        if (panorama::IUIEngine* pUIEngine = panorama::UIEngine())
+            pUIEngine->RegisterForUnhandledEvent(
+                g_Event_DACAcknowledgeViolator, panorama::UtlMakeDelegate(this, &CDACViolatorManager::OnAcknowledgeViolator));
+    }
+
+    bool OnAcknowledgeViolator(const char* pchName); // src: client.dll:0x244750
+    void LoadAcknowledged();                         // src: client.dll:0x244290
+    void SaveAcknowledged();                         // src: client.dll:0x2448e0
+    bool IsAcknowledged(const char* pchName) const { // expanded in client.dll:0x244750 and in the violator panel
+        for (int i = 0; i < m_vecAcknowledged.Count(); ++i) {
+            if (strcmp(pchName, m_vecAcknowledged[i]) == 0)
+                return true;
+        }
+        return false;
+    }
+    // guess: name. Expanded in client.dll:0x244750 and 0x244290
+    static char* CopyName(const char* pszName) {
+        if (!pszName)
+            return nullptr;
+        size_t nBufferSize = V_strlen(pszName) + 1;
+        char* pszCopy = (char*)g_pMemAlloc->Alloc(nBufferSize);
+        strcpy(pszCopy, pszName);
+        return pszCopy;
+    }
+
     CUtlVector<const char*> m_vecAcknowledged; // +0x00
-    bool m_bLoaded;                            // +0x18
+    bool m_bLoaded;                            // +0x18 panels test it before they trust the list
 };
 static_assert(offsetof(CDACViolatorManager, m_bLoaded) == 0x18, "CDACViolatorManager::m_bLoaded");
 extern CDACViolatorManager* GetDACViolatorManager(); // src: client.dll:0x2441b0; guess: name
-
-extern panorama::CPanoramaSymbol g_Event_DACAcknowledgeViolator;        // src: client.dll:0x10a96c4 (CUIEvent1<const char*>)
-extern panorama::CPanoramaSymbol g_Event_DACViolatorManagerInitialized; // src: client.dll:0x10a96c8 (CUIEvent0)
 
 class CDAC_UI_Violator : public panorama::CPanel2D {
 public:
@@ -44,16 +80,8 @@ public:
     bool OnAcknowledgeViolator(const char* pchName); // src: client.dll:0x244b70
     bool OnViolatorManagerInitialized();             // src: client.dll:0x244bd0
 
-    // True when the manager lists the name as acknowledged (inlined into BSetProperty and the initialized handler).
-    static bool IsAcknowledged(const char* pchName)
-    {
-        CDACViolatorManager* pManager = GetDACViolatorManager();
-        for (int i = 0; i < pManager->m_vecAcknowledged.Count(); ++i) {
-            if (strcmp(pchName, pManager->m_vecAcknowledged[i]) == 0)
-                return true;
-        }
-        return false;
-    }
+    // expanded into BSetProperty and the initialized handler
+    static bool IsAcknowledged(const char* pchName) { return GetDACViolatorManager()->IsAcknowledged(pchName); }
 
     CUtlString m_sName; // +0x20 property "name"
 };

@@ -20,10 +20,10 @@ public:
         STACK_ALLOCATED_MARKER = 0x40000000,
     };
 
-    CBufferString(int nInitialAllocated = 0)
-        : m_nLength(0)
-        , m_nAllocatedSize(static_cast<uint32_t>(nInitialAllocated) | ALLOW_HEAP_ALLOCATION | STACK_ALLOCATED_MARKER) {
+    CBufferString(int nInitialAllocated = 0) {
+        m_nLength = 0;
         m_pString = nullptr;
+        m_nAllocatedSize = static_cast<uint32_t>(nInitialAllocated) | ALLOW_HEAP_ALLOCATION | STACK_ALLOCATED_MARKER;
     }
     ~CBufferString() { Purge(0); }
 

@@ -1,0 +1,31 @@
+{
+ "src": "work/src/tus/server_item_generic_sounds_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x870e20",
+   "size": 598,
+   "cat": "game",
+   "sym": "?OnTriggerHelperStartTouch@CItemGeneric@@QEAAXPEAVCBaseEntity@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x871350",
+   "size": 456,
+   "cat": "game",
+   "sym": "?StartAmbientSound@CItemGeneric@@QEAAXXZ"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x952180",
+   "size": 1369,
+   "sym": "?EmitSound@CSoundEmitterSystem@@QEAA?AUSndOpEventGuid_t@@AEAVIRecipientFilter@@VCEntityIndex@@AEBUEmitSound_t@@@Z",
+   "cause": "1356 B against 1369 B, 5 forms: the shipped code gives each of the three parameter values its own stack slot and keeps the stores of their destructors, ours shares one slot"
+  }
+ ]
+}

@@ -186,6 +186,7 @@ public:
     void StartParticleEffect(); // src: client.dll:0x633430
 
     ~CDACWorldParticleSystem() override;
+    void UpdateOnRemove() override;
     void Precache(CDacWpPrecacheContext* pCtx);
     void OnSpawn(CEntityKeyValues* pKV);
 };

@@ -23,6 +23,8 @@ public:
     virtual void Unk_23() = 0; // slot 23
     virtual void Unk_24() = 0; // slot 24
     virtual KeyValues* GetVideoSettings() = 0; // slot 25 (+0xc8)
+    virtual void Unk_26() = 0;                 // slot 26
+    virtual void SaveVideoSettings() = 0;      // slot 27 (+0xd8)
 };
 
 extern IRenderDeviceMgr* g_pRenderDeviceMgr; // src: client.dll:0x111bc18

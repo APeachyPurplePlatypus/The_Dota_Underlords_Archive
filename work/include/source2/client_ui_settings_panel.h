@@ -11,11 +11,18 @@
 // it stores the previous result) and the tab-activation handler client.dll:0x207070 (per-tab children).
 #include <stddef.h>
 #include <stdint.h>
-#include "panorama_panel2d.h"
+#include "panorama/panel2d.h"
 #include "tier1/utlvector.h"
 #include "tier1/utlstring.h"
 #include "tier1/convar.h"
 #include "client_dac_input.h"
+
+namespace panorama {
+class CDropDown;
+class CLabel;
+class CProgressBar;
+class CSlottedSlider;
+}
 
 // src: RTTI .?AVIVoiceTarget@@ (two slots in the secondary vtable client.dll:0xd50d90)
 class IVoiceTarget {
@@ -67,7 +74,8 @@ static_assert(sizeof(SettingsVideoMode_t) == 0x1c, "SettingsVideoMode_t size");
 struct SettingsSoundDevice_t {
     wchar_t m_wszDeviceID[0x100]; // +0x000
     char m_szFriendlyName[0x100]; // +0x200
-    int m_nFlags;                 // +0x300 guess
+    uint16_t m_nUnk300;           // +0x300
+    uint8_t m_bDefault : 1;       // +0x302 guess: name; taken when the chosen device is not there (client.dll:0x209960)
 };
 static_assert(sizeof(SettingsSoundDevice_t) == 0x304, "SettingsSoundDevice_t size");
 
@@ -85,7 +93,12 @@ public:
     bool OnSetAudioDefaults();                                                       // src: client.dll:0x207bf0 event "DACSetAudioDefaults"
     bool OnSetVideoDefaults();                                                       // src: client.dll:0x207b20 event "DACSetVideoDefaults"
     bool OnApplyResolutionChoice();                                                  // src: client.dll:0x208890 event "DACApplyResolutionChoice"
+    bool OnSetAspectRatio(int nAspect);                                              // src: client.dll:0x208870 event "DACSetAspectRatio"
     bool OnEnableCustomResolution(int nEnable);                                      // src: client.dll:0x207f20 event "DACEnableCustomResolution"
+    bool OnEnableCustomGraphics(int nEnable);                                        // src: client.dll:0x207ff0 event "DACEnableCustomGraphics"
+    bool OnSliderNotchChanged(const panorama::CPanelPtr<panorama::IUIPanel>& hSlider, int nNotch); // src: client.dll:0x2081e0 event symbol 0x104cf4c
+    // Loads cfg/video_defaults_<preset>.txt unless the advanced settings are on. guess: name; the panel is not read.
+    bool ApplyVideoPreset(const panorama::CPanelPtr<panorama::IUIPanel>& hSlider, int nPreset); // src: client.dll:0x2082a0
     void Paint() override; // src: RTTI primary slot 3, client.dll:0x20a590
     bool OnOpenMicSettingChanged(const panorama::CPanelPtr<panorama::IUIPanel>& hPanel); // src: client.dll:0x20b220 event "DACOpenMicSettingChanged"
     bool OnSetGrass();                                                               // src: client.dll:0x209190 event "DACSetGrass"
@@ -96,10 +109,14 @@ public:
     void ResetSettingsIn(panorama::CPanel2D* pContainer);              // src: client.dll:0x20a5e0; guess: name (walks the children of a tab and resets each setting control)
     void SetChildEnabled(panorama::CPanel2D* pChild, bool bEnabled);   // src: client.dll:0x20a7b0; guess: name
     void UpdateVideoPresetControls();                                  // src: client.dll:0x20a860; guess: name
-    void UpdateAdvancedVideoControls();                                // src: client.dll:0x20ab80; guess: name
+    void SelectDesktopResolution();                                    // src: client.dll:0x20ab80; guess: name
     void UpdateVideoToggles();                                         // src: client.dll:0x2067e0; guess: name (vsync, grass, normal maps, focus behavior)
+    void PopulateSoundDeviceDropDown();                                // src: client.dll:0x209720; guess: name
+    void PopulateLanguageDropDown();                                   // src: client.dll:0x206cd0; guess: name
     void UpdateLowViolence();                                          // src: client.dll:0x206960; guess: name
     void UpdateVideoControls(panorama::CPanel2D* pContainer);          // src: client.dll:0x206f40; guess: name
+    // src: client.dll:0x2092f0, its profiler scope; guess: the parameters
+    void PopulateResolutionDropDown(int nAspect, bool bUnk);
     void SaveSettings();                                               // src: client.dll:0x207c10; guess: name (called at the end of every setter)
 
     panorama::CPanel2D* m_pHotkeysTabContent;          // +0x28 src: child id "HotkeysTabContent"
@@ -121,11 +138,9 @@ public:
     panorama::CPanel2D* m_pMobileTabButton;            // +0xa8 src: child id "MobileTabButton"
     panorama::CPanel2D* m_pLanguageTabButton;          // +0xb0 src: child id "LanguageTabButton"
     panorama::CPanel2D* m_pCustomVideoResolution;      // +0xb8 src: child id "CustomVideoResolution"
-    panorama::CPanel2D* m_pResolutionDropDown;         // +0xc0 src: child id "ResolutionDropDown"
-    panorama::CPanel2D* m_p4x3Button;                  // +0xc8 src: child id "4x3Button"
-    panorama::CPanel2D* m_p16x9Button;                 // +0xd0 src: child id "16x9Button"
-    panorama::CPanel2D* m_p16x10Button;                // +0xd8 src: child id "16x10Button"
-    panorama::CPanel2D* m_pDisplayModeDropDown;        // +0xe0 src: child id "DisplayModeDropDown"
+    panorama::CDropDown* m_pResolutionDropDown;        // +0xc0 src: child id "ResolutionDropDown"
+    panorama::CPanel2D* m_pAspectButtons[3];           // +0xc8 src: child ids "4x3Button", "16x9Button", "16x10Button"; indexed in client.dll:0x20ac57
+    panorama::CDropDown* m_pDisplayModeDropDown;       // +0xe0 src: child id "DisplayModeDropDown"
     panorama::CPanel2D* m_pVSyncToggle;                // +0xe8 src: child id "VSyncToggle"
     panorama::CPanel2D* m_pGrassToggle;                // +0xf0 src: child id "GrassToggle"
     panorama::CPanel2D* m_pNormalMapToggle;            // +0xf8 src: child id "NormalMapToggle"
@@ -134,16 +149,16 @@ public:
     panorama::CPanel2D* m_pBasicVideo;                 // +0x110 src: child id "BasicVideo"
     panorama::CPanel2D* m_pAdvancedVideo;              // +0x118 src: child id "AdvancedVideo"
     panorama::CPanel2D* m_pUseBasicVideoButton;        // +0x120 src: child id "UseBasicVideoButton"
-    panorama::CPanel2D* m_pVideoPresetsSlider;         // +0x128 src: child id "VideoPresetsSlider"
+    panorama::CSlottedSlider* m_pVideoPresetsSlider;   // +0x128 src: child id "VideoPresetsSlider"
     panorama::CPanel2D* m_pUseAdvancedVideoButton;     // +0x130 src: child id "UseAdvancedVideoButton"
     panorama::CPanel2D* m_pFullscreenBrightness;       // +0x138 src: child id "FullscreenBrightness"
     panorama::CPanel2D* m_pRenderSystemCurrent;        // +0x140 src: child id "RenderSystemCurrent"
     panorama::CPanel2D* m_pRenderSystemDropDown;       // +0x148 src: child id "RenderSystemDropDown"
     panorama::CPanel2D* m_pFullscreenFocusBehaviorButton; // +0x150 src: child id "FullscreenFocusBehaviorButton"
-    panorama::CPanel2D* m_pLanguageCurrent;            // +0x158 src: child id "LanguageCurrent"
-    panorama::CPanel2D* m_pLanguageDropDown;           // +0x160 src: child id "LanguageDropDown"
+    panorama::CLabel* m_pLanguageCurrent;            // +0x158 src: child id "LanguageCurrent"
+    panorama::CDropDown* m_pLanguageDropDown;           // +0x160 src: child id "LanguageDropDown"
     panorama::CPanel2D* m_pAudioSettings;              // +0x168 src: child id "AudioSettings"
-    panorama::CPanel2D* m_pSoundDeviceDropDown;        // +0x170 src: child id "SoundDeviceDropDown"
+    panorama::CDropDown* m_pSoundDeviceDropDown;        // +0x170 src: child id "SoundDeviceDropDown"
     panorama::CProgressBar* m_pVoiceLevel;            // +0x178 guess: Paint updates the value at +0x28 and invalidates layout
     panorama::CPanel2D* m_pOpenMicButton;              // +0x180 guess: name; one of the two exclusive panels of "DACOpenMicSettingChanged" (client.dll:0x20b220)
     panorama::CPanel2D* m_pPushToTalkButton;           // +0x188 guess: name; the other one

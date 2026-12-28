@@ -81,6 +81,8 @@ static_assert(sizeof(Color) == 4, "Color size");
 namespace kv3_mem {
 int UtlMemory_CalcNewAllocationCount(int nAllocationCount, int nGrowSize, int nNewSize, int nBytesItem);
 void* UtlMemory_Realloc(void* pMemory, bool bWasAllocated, size_t nNewSizeBytes, size_t nOldSizeBytes);
+template <class T> inline T* Construct(T* pMemory) { return ::new (pMemory) T; }
+template <class T> inline void Destruct(T* pMemory) { pMemory->~T(); }
 }
 
 uint32_t MurmurHash2(const char* pszStr, uint32_t nSeed);
@@ -137,36 +139,38 @@ public:
         Purge();
     }
 
+    int NumAllocated() const { return m_nAllocationCount; }
     bool IsExternallyAllocated() const { return (m_nGrowSize & EXTERNAL_FLAGS) != 0; }
+    bool CanGrow() const {
+        return !IsExternallyAllocated() || (m_nGrowSize & EXTERNAL_FLAGS) == EXTERNAL_CONST_BUFFER_MARKER;
+    }
 
-    // The early-out tests EXTERNAL_BUFFER_MARKER on the masked flag pair. One source gives both shipped shapes: a
-    // vector in memory compiles to `bt [m_nGrowSize],30` plus two later re-reads (host.dll:0x1ecaa0); a
-    // scalar-replaced local keeps the masked pair in a register: `and r,0xC0000000; test r,0x7FFFFFFF`, then
-    // `test r,r` twice (server.dll:0xb748e0, 0xb6f510, and 218 inline sites in server.dll game code).
-    // guess: the spelling of the test (shifting the const marker out); a plain `& EXTERNAL_BUFFER_MARKER`, a
-    // `& ~EXTERNAL_CONST_BUFFER_MARKER` mask and the two-compare forms each give only one of the two shapes
-    // (work/notes/utlmemory-grow-form-i8d.md).
+    // src: public SDK tier1/utlmemory.h (matches utlmemory.h CanGrow(): emits `bt [m_nGrowSize],30` for vectors in
+    //      memory and `and r,0xC0000000; test r,0x7FFFFFFF` for scalar-replaced locals; work/notes/utlmemory-grow-form-i8d.md)
     void Grow(int num = 1) {
-        if (((m_nGrowSize & EXTERNAL_FLAGS) << 1) != 0) {
+        if (!CanGrow()) {
             return;
         }
         int nAllocationRequested = m_nAllocationCount + num;
         int nNewAllocationCount = kv3_mem::UtlMemory_CalcNewAllocationCount(
-            m_nAllocationCount, (int)(m_nGrowSize & GROW_MASK), nAllocationRequested, sizeof(T));
+            m_nAllocationCount, m_nGrowSize & GROW_MASK, nAllocationRequested, sizeof(T));
         if (nNewAllocationCount < nAllocationRequested) {
             if (nNewAllocationCount == 0 && (int)(nNewAllocationCount - 1) >= nAllocationRequested) {
                 --nNewAllocationCount;
             } else {
+                if ((int)nAllocationRequested != nAllocationRequested) {
+                    return;
+                }
                 while (nNewAllocationCount < nAllocationRequested) {
-                    nNewAllocationCount = (nNewAllocationCount + nAllocationRequested) / 2;
+                    nNewAllocationCount = (nAllocationRequested + nNewAllocationCount) / 2;
                 }
             }
         }
-        m_pMemory = (T*)kv3_mem::UtlMemory_Realloc(
-            m_pMemory, !IsExternallyAllocated(),
-            (size_t)nNewAllocationCount * sizeof(T),
-            (size_t)m_nAllocationCount * sizeof(T));
-        if (IsExternallyAllocated()) {
+        m_pMemory = static_cast<T*>(kv3_mem::UtlMemory_Realloc(
+            m_pMemory, (m_nGrowSize & EXTERNAL_FLAGS) == 0,
+            static_cast<int64_t>(nNewAllocationCount) * sizeof(T),
+            static_cast<int64_t>(m_nAllocationCount) * sizeof(T)));
+        if (m_nGrowSize & EXTERNAL_FLAGS) {
             m_nGrowSize &= GROW_MASK;
         }
         m_nAllocationCount = nNewAllocationCount;
@@ -274,8 +278,10 @@ public:
     T* end() { return m_Memory.m_pMemory + m_Size; }
     const T* end() const { return m_Memory.m_pMemory + m_Size; }
     void EnsureCapacity(int num) { m_Memory.EnsureCapacity(num); }
-    T& operator[](int i) { return m_Memory.m_pMemory[i]; }
-    const T& operator[](int i) const { return m_Memory.m_pMemory[i]; }
+    T& Element(int i) { return m_Memory.m_pMemory[i]; }
+    const T& Element(int i) const { return m_Memory.m_pMemory[i]; }
+    T& operator[](int i) { return Element(i); }
+    const T& operator[](int i) const { return Element(i); }
 
     int AddToTail() {
         int elem = m_Size;
@@ -295,7 +301,69 @@ public:
         ::new (&m_Memory.m_pMemory[elem]) T(val);
         return elem;
     }
+
+    // src: public SDK tier1/utlvector.h (verified by host.dll:0x1e3600 and 0x27f700 CKV3Table::CopyFrom)
+    void GrowVector(int num = 1);
+    void ShiftElementsRight(int elem, int num = 1);
+    int InsertMultipleBefore(int elem, int num);
+    int AddMultipleToTail(int num);
+    void RemoveMultipleFromTail(int num);
+    void SetCountNonDestructively(int count);
 };
+
+template <class T, class A>
+void CUtlVectorKV3<T, A>::GrowVector(int num) {
+    int nNewSize = m_Size + num;
+    if (nNewSize > m_Memory.NumAllocated()) {
+        // Call base CUtlMemoryKV3<T>::Grow (matching public SDK CUtlMemoryFixedGrowable inheriting CUtlMemory::Grow).
+        m_Memory.CUtlMemoryKV3<T>::Grow(nNewSize - m_Memory.NumAllocated());
+    }
+    m_Size = nNewSize;
+}
+
+template <class T, class A>
+void CUtlVectorKV3<T, A>::ShiftElementsRight(int elem, int num) {
+    int numToMove = m_Size - elem - num;
+    if ((numToMove > 0) && (num > 0)) {
+        memmove(&Element(elem + num), &Element(elem), numToMove * sizeof(T));
+    }
+}
+
+template <class T, class A>
+int CUtlVectorKV3<T, A>::InsertMultipleBefore(int elem, int num) {
+    if (num == 0) {
+        return elem;
+    }
+    GrowVector(num);
+    ShiftElementsRight(elem, num);
+    for (int i = 0; i < num; ++i) {
+        kv3_mem::Construct(&Element(elem + i));
+    }
+    return elem;
+}
+
+template <class T, class A>
+int CUtlVectorKV3<T, A>::AddMultipleToTail(int num) {
+    return InsertMultipleBefore(m_Size, num);
+}
+
+template <class T, class A>
+void CUtlVectorKV3<T, A>::RemoveMultipleFromTail(int num) {
+    for (int i = m_Size - num; i < m_Size; ++i) {
+        kv3_mem::Destruct(&Element(i));
+    }
+    m_Size -= num;
+}
+
+template <class T, class A>
+void CUtlVectorKV3<T, A>::SetCountNonDestructively(int count) {
+    int delta = count - m_Size;
+    if (delta > 0) {
+        AddMultipleToTail(delta);
+    } else if (delta < 0) {
+        RemoveMultipleFromTail(-delta);
+    }
+}
 
 template <class T, int MAX_SIZE>
 class CUtlVectorFixedGrowableKV3 : public CUtlVectorKV3<T, CUtlMemoryFixedGrowableKV3<T, MAX_SIZE>> {
@@ -426,6 +494,9 @@ struct KeyValues3 {
     //      `KeyValues3(1)` on the new element, then CopyFrom(&src))
     KeyValues3(const KeyValues3& other) : KeyValues3(static_cast<uint8_t>(1)) { CopyFrom(&other); }
     ~KeyValues3();
+    void InitType();                         // src: host.dll:0x2827e0
+    void Free(int nMode);                    // src: host.dll:0x2823c0 (3-DLL shared)
+    void DeleteValue(KeyValues3* pVal);      // src: host.dll:0x280660 (3-DLL shared)
     void SetBoolFromString(const char* pszVal);
     void SetIntFromString(const char* pszVal);
     void SetDoubleFromString(const char* pszVal);
@@ -555,20 +626,49 @@ struct CKV3TableHashTable {
     int m_nCount;
     int m_nMinSize;
     uint64_t m_nFlags;
+
+    void RemoveAll() {
+        int nRemaining = m_nCount;
+        if (nRemaining != 0) {
+            CKV3TableHashEntry* pEntries = m_Memory.m_pMemory;
+            for (int i = m_Memory.m_nAllocationCount - 1; i >= 0; --i) {
+                if (pEntries[i].m_nKey >= 0) {
+                    pEntries[i].m_nKey = static_cast<int32_t>(0x80000000u);
+                    if (--nRemaining == 0) {
+                        break;
+                    }
+                }
+            }
+            m_nCount = 0;
+        }
+    }
+    ~CKV3TableHashTable() { RemoveAll(); }
 };
 static_assert(sizeof(CKV3TableHashTable) == 0x20, "CKV3TableHashTable size mismatch");
 
+// 4-byte member name hash token stored in CKV3Table::m_vecKeyHashes (src: host.dll:0x1e3600 / 0x27f700;
+// same layout/default-zero semantics as tier1_containers.h CUtlStringToken without pulling in utlmemory.h).
+struct CKV3MemberNameHash {
+    uint32_t m_nHashCode;
+    CKV3MemberNameHash(uint32_t nHashCode = 0) : m_nHashCode(nHashCode) {}
+};
+static_assert(sizeof(CKV3MemberNameHash) == 0x04, "CKV3MemberNameHash size mismatch");
+
 struct CKV3Table {
-    int m_nClusterIndex;                                    // +0x00
-    CKV3TableHashTable* m_pHashTable;                       // +0x08
-    CUtlVectorFixedGrowableKV3<uint32_t, 8> m_vecKeyHashes; // +0x10
-    CUtlVectorFixedGrowableKV3<KeyValues3*, 8> m_vecValues; // +0x48
-    CUtlVectorFixedGrowableKV3<const char*, 8> m_vecKeyNames; // +0xA0
-    CUtlVectorFixedGrowableKV3<uint8_t, 8> m_vecKeyTypes;   // +0xF8
+    int m_nClusterIndex;                                               // +0x00
+    CKV3TableHashTable* m_pHashTable;                                  // +0x08
+    CUtlVectorFixedGrowableKV3<CKV3MemberNameHash, 8> m_vecKeyHashes;  // +0x10 (src: host.dll:0x1e3600 / 0x27f700)
+    CUtlVectorFixedGrowableKV3<KeyValues3*, 8> m_vecValues;            // +0x48
+    CUtlVectorFixedGrowableKV3<const char*, 8> m_vecKeyNames;          // +0xA0
+    CUtlVectorFixedGrowableKV3<uint8_t, 8> m_vecKeyTypes;              // +0xF8
 
     ~CKV3Table(); // src: server.dll:0xb5c3a0, host.dll:0x27e200 (called from server.dll:0xb5b6b0 and 0xb6029b)
     KeyValues3* GetMember(int i) { return m_vecValues[i]; }
     int FindMemberVal(CKV3MemberName name, int* pOutBucket);
+    void ClearAndReserve(KeyValues3* pParent, int nReserve); // src: host.dll:0x27f3e0
+    void RebuildHashTable();                                 // src: host.dll:0x281be0
+    const char* AllocKeyName(KeyValues3* pParent, const char* pszSrc); // guess: name (shared key intern/copy helper inlined by CopyFrom/AddMember/RenameMember)
+    void CopyFrom(KeyValues3* pParent, const CKV3Table* pSrc); // src: host.dll:0x27f700 (3-DLL shared)
 };
 static_assert(offsetof(CKV3Table, m_vecValues) == 0x48, "CKV3Table::m_vecValues offset mismatch");
 static_assert(sizeof(CKV3Table) == 0x118, "CKV3Table size mismatch");
@@ -763,6 +863,10 @@ struct CKV3BinaryUnserializerV1 {
         , m_bExternalStrings(bExternalStrings) {}
 
     inline bool CheckRemaining(uint32_t nBytes);
+    inline bool CheckRemainingSigned(int nBytes);
+    inline int ReadType(uint16_t* pOutFlags);
+    bool ReadAndUnserializeValue(KeyValues3* pOut); // src: host.dll:0x2899a0 (3-DLL shared)
+    bool UnserializeValue(int nType, KeyValues3* pOut); // src: host.dll:0x28a420
     bool UnserializeRoot(KeyValues3* pKV, const KV3ID_t& srcFmtId, const CKV3FormatInfo& dstFmt); // src: host.dll:0x289ae0
 };
 static_assert(offsetof(CKV3BinaryUnserializerV1, m_bExternalStrings) == 0x24, "CKV3BinaryUnserializerV1 layout mismatch");
@@ -815,6 +919,8 @@ struct CUtlBlockMemory {
         }
         return m_Blocks.m_pMemory[nBlock].m_pData + (nHandle & (uint32_t)m_nMask);
     }
+
+    uint32_t AllocAndCopy(const void* pData, uint32_t nBytes); // src: host.dll:0x2a47d0
 };
 static_assert(offsetof(CUtlBlockMemory, m_Blocks) == 0x18, "CUtlBlockMemory::m_Blocks offset mismatch");
 
@@ -837,6 +943,33 @@ struct CKV3StringPoolHashTable {
     bool m_bSizeLocked;                          // +0x18
     CKV3StringPoolFunctor m_Eq;                  // +0x20
     CKV3StringPoolFunctor m_Hash;                // +0x28
+
+    int DoLookup(int nKey, uint32_t nHash, int* pPrev); // src: host.dll:0x27cd50
+    void DoRealloc(int nNewSize);                       // src: host.dll:0x27ff20
+    void BumpEntry(unsigned int nIdx);                  // src: host.dll:0x27f2c0
+
+    // src: public SDK tier1/utlhashtable.h CUtlHashtable::DoInsertUnchecked (inlined by host.dll:0x27e920)
+    int DoInsertUnchecked(uint32_t nHash, bool bAllowRealloc) {
+        if (bAllowRealloc && !m_bSizeLocked) {
+            if ((m_nCount + 1) * 4 > m_Memory.m_nAllocationCount * 3) {
+                DoRealloc(((m_nCount + 1) * 4) / 3);
+            }
+        }
+        ++m_nCount;
+        unsigned int nMask = static_cast<unsigned int>(m_Memory.m_nAllocationCount - 1);
+        uint32_t nFlagsAndHash = (nHash & 0x3FFFFFFFu) | 0x40000000u;
+        unsigned int nIdx = nHash & nMask;
+        CKV3StringPoolEntry* pEntries = m_Memory.m_pMemory;
+        uint32_t nExisting = static_cast<uint32_t>(pEntries[nIdx].m_nFlagsAndHash);
+        if (((nExisting & nMask) | static_cast<unsigned int>(static_cast<int>(nExisting) >> 31)) == nIdx) {
+            nFlagsAndHash &= ~0x40000000u;
+            BumpEntry(nIdx);
+        } else if (static_cast<int>(nExisting) >= 0) {
+            BumpEntry(nIdx);
+        }
+        pEntries[nIdx].m_nFlagsAndHash = static_cast<int32_t>(nFlagsAndHash);
+        return static_cast<int>(nIdx);
+    }
 };
 static_assert(sizeof(CKV3StringPoolHashTable) == 0x30, "CKV3StringPoolHashTable size mismatch");
 
@@ -852,6 +985,7 @@ struct CKV3StringPool {
     }
 
     const char** FindString(const char** pOut, const char* pszStr, int nLen) const;
+    const char** FindOrAddString(const char** pOut, const char* pszStr, int nLen); // src: host.dll:0x27e920 (3-DLL shared)
 };
 static_assert(offsetof(CKV3StringPool, m_vecStringOffsets) == 0x30, "CKV3StringPool::m_vecStringOffsets offset mismatch");
 static_assert(offsetof(CKV3StringPool, m_pAllocator) == 0x48, "CKV3StringPool::m_pAllocator offset mismatch");

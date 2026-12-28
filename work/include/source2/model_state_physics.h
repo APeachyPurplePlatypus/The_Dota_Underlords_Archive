@@ -35,9 +35,9 @@ public:
     virtual IPhysicsBody* GetPart(int nPart); // slot 14 (+0x70) client.dll:0x7df927
     virtual void PaSlot15(); virtual void PaSlot16(); virtual void PaSlot17(); virtual void PaSlot18(); virtual void PaSlot19(); virtual void PaSlot20();
     virtual void PaSlot21(); virtual void PaSlot22(); virtual void PaSlot23(); virtual void PaSlot24(); virtual void PaSlot25(); virtual void PaSlot26();
-    virtual void PaSlot27(); virtual void PaSlot28(); virtual void PaSlot29(); virtual void PaSlot30(); virtual void PaSlot31();
+    virtual void PaSlot27(); virtual void PaSlot28(); virtual void PaSlot29(); virtual uint32_t SetMotionType(int nMotionType); /* slot 30 (+0xf0) client.dll:0x76ac21, server.dll:0x787ae0, 0x705628; called with 1, 2 and 3 by the ideal motion type. guess: name; the result is tested at client.dll:0x76abcb and server.dll:0x787a8a, the width of the parameter is not proven */ virtual void PaSlot31();
     virtual uint32_t GetFlags(); // slot 32 (+0x100) server.dll:0x7878f6 guess: name
-    virtual void PaSlot33(); virtual void PaSlot34(); virtual void PaSlot35(); virtual void PutToSleep(); /* slot 36 (+0x120) server.dll:0x8048e5, when created asleep; guess: name */ virtual void PaSlot37(); virtual void PaSlot38();
+    virtual void PaSlot33(); virtual void PaSlot34(); virtual void PaSlot35(); virtual void PutToSleep(); /* slot 36 (+0x120) server.dll:0x8048e5, when created asleep; guess: name */ virtual bool IsAsleep(); /* slot 37 (+0x128) server.dll:0x87214e, decides whether slot 36 follows; guess: name */ virtual void PaSlot38();
     virtual void PaSlot39(); virtual void SetTransform(const matrix3x4a_t& transform); /* slot 40 (+0x140) server.dll:0x7da776 guess: name */ virtual void PaSlot41(); virtual void PaSlot42(); virtual void PaSlot43(); virtual void PaSlot44();
     virtual void PaSlot45();
     virtual const PhysicsAggregateData_t* GetAggregateData(); // slot 46 (+0x170) server.dll:0x787941 guess: name
@@ -52,7 +52,9 @@ public:
     virtual uint64_t GetCollisionAttr(RnCollisionAttr_t& attr); // slot 90 (+0x2d0) server.dll:0x803c74 guess: name; returns the layers
 
     CSkeletonInstance* m_pSkeleton; // +0x08 guess: name (server.dll:0x7878f2)
+    bool m_bPositionOnly;           // +0x10 guess: name; the transform is the origin without rotation (server.dll:0x3fcfd2, client.dll:0x2bdd64)
 };
+static_assert(offsetof(IPhysAggregateInstance, m_bPositionOnly) == 0x10, "IPhysAggregateInstance::m_bPositionOnly");
 static_assert(offsetof(IPhysAggregateInstance, m_pSkeleton) == 0x08, "IPhysAggregateInstance::m_pSkeleton");
 
 // guess: name. The other source of the skeleton for CModelState::BuildAnimGraphBoneMaps

@@ -28,14 +28,22 @@ bool EntityClassMatches(CEntityIdentity* pIdentity, const char* pszClassname); /
 
 // The two lookups behind the by-name iterator. guess: that they are written as members; the table's name is the SDK's.
 struct CEntityNameSymbolTable : public CUtlSymbolTableLargeStorage {
+    struct HashEntry_t {
+        int32_t m_nHash;
+        int32_t m_nVal;
+    };
+
     CUtlSymbolLarge Find(const char* pString, int nLength) const; // src: server.dll:0xb26b00
+    // src: public Source 2 SDK public/tier1/utlsymbollarge.h:261; expanded in CEntitySystem::ClearStringPool (server.dll:0xb26fe0)
+    void RemoveAll();
 };
 class CEntitySystemNameLookup : public CEntitySystem {
 public:
     CUtlVector<CEntityHandle>* GetEntityHandlesByName(const CUtlSymbolLarge& iszName); // src: server.dll:0xb26690, guess: name
 
     // The class of that name, or a null pointer; an error text is left in pError. guess: name
-    CEntityClass* FindClassByName(const char* pszClassName, CUtlString* pError); // src: server.dll:0xb25fe0
+    CEntityClass* FindClassByName(const char* pszClassName, CUtlString* pError);    // src: server.dll:0xb25fe0, client.dll:0xa53b50
+    CEntityClass* FindClassByCPPName(const char* pszClassName, CUtlString* pError); // src: server.dll:0xb261a0, client.dll:0xa53d10
 
     CUtlSymbolLarge FindPooledString(const char* pString) const {
         if (pString && pString[0] == '\0') {
@@ -44,6 +52,28 @@ public:
         CUtlSymbolLarge iszFound = static_cast<const CEntityNameSymbolTable&>(m_SymbolTable).Find(pString, pString ? static_cast<int>(strlen(pString)) : 0);
         return iszFound;
     }
+};
+
+// src: str "CEntitySystem::BuildComponentRecursive" (work/src/server.dll/0xb20480_CEntitySystem_BuildComponentRecursive.cpp)
+//      and CEntitySystem::BuildComponentsFromDataMap (server.dll:0xb24010 / client.dll:0xa51b80, 737 B x2).
+struct CEntitySystemBuild : public CEntitySystem {
+    bool BuildComponentRecursive(
+        CEntityClass* pClass,
+        bool* pSeenComponents,
+        const char* pszComponentName,
+        size_t nOffset,
+        int* pHelperCount,
+        CEntityClass::ComponentHelper_t* pHelpers,
+        const bool* pDerivedContained,
+        int nComponentIndex);
+
+    void BuildComponentsFromDataMap(
+        CEntityClass* pClass,
+        bool* pSeenComponents,
+        const datamap_t* pDataMap,
+        size_t nBaseOffset,
+        int* pHelperCount,
+        CEntityClass::ComponentHelper_t* pHelpers);
 };
 
 class EntityInstanceIter_t {
@@ -109,6 +139,29 @@ private:
         }
     }
 
+    // src: public Source 2 SDK entity2/concreteentitylist.h LookupEntity (identity form); expanded in
+    //      EntityInstanceByNameIter_t::First (server.dll:0xb26d30) & Next (server.dll:0xb2a500).
+    static CEntityIdentity* LookupHandleIdentity(const CEntityHandle& hEnt) {
+        uint32_t h = hEnt.m_Index;
+        if (h == 0xFFFFFFFFu || h == 0xFFFFFFFEu) {
+            return nullptr;
+        }
+        int idx = static_cast<int>(h & CBaseHandle::ENT_ENTRY_MASK);
+        int chunk = idx >> 9;
+        if (static_cast<uint32_t>(chunk) >= static_cast<uint32_t>(MAX_ENTITY_LISTS)) {
+            return nullptr;
+        }
+        CEntityIdentity* pChunk = g_pEntityList->m_pChunks[chunk];
+        if (!pChunk) {
+            return nullptr;
+        }
+        CEntityIdentity* p = &pChunk[idx & (MAX_ENTITIES_IN_LIST - 1)];
+        if (p && p->m_EHandle == h) {
+            return p;
+        }
+        return nullptr;
+    }
+
     const char* m_pszEntityName;                 // +0x18 set when the names have to be compared one by one
     CUtlVector<CEntityHandle>* m_pEntityHandles; // +0x20
     int m_nCurEntHandle;                         // +0x28
@@ -122,6 +175,8 @@ class EntityInstanceByClassIter_t : public EntityInstanceIter_t {
 public:
     EntityInstanceByClassIter_t(const char* szClassName, IEntityFindFilter* pFilter = nullptr,
                                 EntityIterType_t eIterType = ENTITY_ITER_OVER_ACTIVE); // src: server.dll:0xb1c920
+    EntityInstanceByClassIter_t(CEntityInstance* pStart, const char* szClassName, IEntityFindFilter* pFilter = nullptr,
+                                EntityIterType_t eIterType = ENTITY_ITER_OVER_ACTIVE); // src: client.dll:0xa4aef0
     CEntityInstance* Next(); // src: server.dll:0xb2a3f0, client.dll:0xa58020
 
 private:

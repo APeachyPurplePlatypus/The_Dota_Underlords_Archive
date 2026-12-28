@@ -60,6 +60,8 @@ inline NavDirType OppositeDirection(NavDirType dir) { return static_cast<NavDirT
 // src: server.dll:0xbb0800 (polygon projection helper called by CNavPoly::ProjectPoint 0xbb43c0)
 extern void NavPolyProjectHelper(int nVertCount, const Vector* pVerts, const void* pIn, int nZero, bool bFlag, void* pOut, void* pExtra);
 
+struct Extent; // nav_extent.h
+
 // src: RTTI CNavPoly (server.dll:0xbb12c0 ctor, 0xbb23a0 IsPointInside, 0xbb2400 ContainsPoly, 0xbb43c0 ProjectPoint)
 class CNavPoly {
 public:
@@ -69,6 +71,13 @@ public:
 
     bool Contains2D(const Vector& pos, float flTol) const; // src: server.dll:0xbb4880
     float GetZ(float x, float y) const;                    // src: server.dll:0xbb3d60
+
+    float GetMaxVertexDistance() const;                    // src: server.dll:0xbb1520 (430 B, 4 chunks); guess: name
+    float GetDistSqrToPoint(const Vector& pos) const;      // src: server.dll:0xbb1a50 (507 B, 3 chunks); guess: name
+    void ComputeCenter();                                  // src: server.dll:0xbb1c50 (840 B, 3 chunks); guess: name
+    int GetClosestCorner2D(const Vector2D& pos) const;     // src: server.dll:0xbb24b0 (572 B, 3 chunks); guess: name
+    float GetMaxCornerDist2DSqr(const Vector& pos) const;  // src: server.dll:0xbb3450 (379 B, 1 chunk); guess: name
+    bool Contains2DWithHullMask(const Vector& pos, const uint8_t* pMask, float flTol) const; // src: server.dll:0xbb49e0 (368 B, 1 chunk); guess: name
 
     bool IsPointInside(const Vector& pos) const;           // src: server.dll:0xbb23a0 (85 B)
     bool ContainsPoly(const CNavPoly* pOther) const;       // src: server.dll:0xbb2400 (161 B)
@@ -124,6 +133,7 @@ class CNavArea : public CNavPoly {
 public:
     CNavArea();                                                           // src: server.dll:0xbb8730 (179 B)
     void Reset();                                                         // src: server.dll:0xbbbbd0
+    bool IsOverlapping(const Extent& extent) const;                       // src: server.dll:0xbb44f0 (910 B); public Source SDK name
     bool OverlapsSphere(const NavVector3& vCenter, float flRadius) const; // src: server.dll:0xbb5100
     void DisconnectLadder(CNavLadder* pLadder);                           // src: server.dll:0xbba0f0
     // SDK names, public Source SDK nav_area.h and nav_area.cpp
@@ -325,28 +335,55 @@ public:
 
 // src: server.dll:0xba6b30 (spatial grid subobject at CNavMesh+0xa0)
 struct NavMeshSpatialGrid_t {
-    void* m_pGridCells;
-    int m_nGridSizeX;
-    int m_nGridSizeY;
-    float m_flCellSize;
-    Vector m_vGridMin;
-    Vector m_vGridMax;
-    int m_nGridFlags;
+    int WorldToGridX(float wx) const { return ClampToGrid(static_cast<int>((wx - m_flMinX) / m_flCellSize), m_nGridSizeX - 1); }
+    int WorldToGridY(float wy) const { return ClampToGrid(static_cast<int>((wy - m_flMinY) / m_flCellSize), m_nGridSizeY - 1); }
+    // The cell of a grid position; positions outside give the nearest cell.
+    const CUtlVector<CNavArea*>& GetCell(int x, int y) const {
+        return m_grid[ClampToGrid(x, m_nGridSizeX - 1) + ClampToGrid(y, m_nGridSizeY - 1) * m_nGridSizeX];
+    }
+
+    CUtlVector<CUtlVector<CNavArea*> > m_grid; // +0x00
+    float m_flCellSize;                        // +0x18
+    int m_nGridSizeX;                          // +0x1c
+    int m_nGridSizeY;                          // +0x20
+    float m_flMinX;                            // +0x24
+    float m_flMinY;                            // +0x28
+
+private:
+    static int ClampToGrid(int n, int nLast) {
+        if (n < 0)
+            return 0;
+        return n > nLast ? nLast : n;
+    }
 };
 static_assert(sizeof(NavMeshSpatialGrid_t) == 0x30, "NavMeshSpatialGrid_t size");
 
-// src: server.dll:0xba6b30, 0xba9360 (area ID hashtable at CNavMesh+0xd0: m_pEntries@0xd0, m_nTableSize@0xd8, m_nUsed@0xe0)
+// src: server.dll:0xba6130 (ctor), 0xba6b30, 0xba9360 (area ID CUtlHashtable at CNavMesh+0xd0..+0xf0, sizeof == 0x20:
+//      m_pEntries@0x00, m_nTableSize@0x08, m_nHashMask@0x0c, m_nUsedCount@0x10, m_nMinSize@0x14=0x20, m_bAllowDupes@0x18)
 struct NavMeshAreaHashTable_t {
     void* m_pEntries;
     int m_nTableSize;
     int m_nHashMask;
     int m_nUsedCount;
-    int m_nFreeHead;
-    void* m_pBucketMemory;
-    int m_nBucketAlloc;
-    int m_nBucketGrow;
+    int m_nMinSize;
+    bool m_bAllowDupes;
 };
-static_assert(sizeof(NavMeshAreaHashTable_t) == 0x28, "NavMeshAreaHashTable_t size");
+static_assert(sizeof(NavMeshAreaHashTable_t) == 0x20, "NavMeshAreaHashTable_t size");
+
+// src: server.dll:0xbbf110 (place name slice passed from CNavMesh+0x80 into PlaceDirectory::Save); guess: name
+struct NavPlaceNames_t {
+    const char** m_ppNames; // +0x00
+    uint32_t m_nCount;      // +0x08
+};
+
+// src: server.dll:0xbbf110 (459 B, 5 chunks); public Source SDK nav_mesh.h PlaceDirectory
+class PlaceDirectory {
+public:
+    void Save(const NavPlaceNames_t* pPlaces, CUtlBuffer& fileBuffer) const;
+
+    CUtlVector<int> m_directory; // +0x00
+    bool m_hasUnnamedAreas;      // +0x18
+};
 
 // A set of areas without duplicates. src: public Source SDK 2013 nav_mesh.h NavAreaVector; guess: class name
 // guess: name. The vector is a member and not the base: with a base the loop of server.dll:0x9dcf80 and 0x9dfda0 has one counter less.
@@ -357,6 +394,33 @@ public:
 
     CUtlVector<CNavArea*> m_areas; // +0x00
 };
+
+// src: str "CNavGenParams"; server.dll:0xbbcad7..0xbbcdc7 reads the quoted keys of the KeyValues "NavSystem" into it
+struct CNavGenParams {
+    int32_t m_nVersion;                         // +0x00
+    float m_flTileSize;                         // +0x04 ("NavTileSize")
+    float m_flCellSize;                         // +0x08 ("NavCellSize")
+    float m_flCellHeight;                       // +0x0c ("NavCellHeight")
+    int32_t m_nMinRegionSize;                   // +0x10 ("NavRegionMinSize")
+    int32_t m_nMergedRegionSize;                // +0x14 ("NavRegionMergeSize")
+    float m_flDetailSampleDistance;             // +0x18 ("NavDetailSampleDistance")
+    float m_flDetailSampleMaxError;             // +0x1c ("NavDetailSampleMaxError")
+    int32_t m_nMaxEdgeLength;                   // +0x20 ("NavEdgeMaxLen")
+    float m_flMaxEdgeError;                     // +0x24 ("NavEdgeMaxError")
+    int32_t m_nVertsPerPoly;                    // +0x28 ("NavVertsPerPoly")
+    float m_flSmallAreaOnEdgeRemovalSize;       // +0x2c ("NavSmallAreaOnEdgeRemovalSize")
+    int32_t m_nHullCount;                       // +0x30 ("NavAgentNumHulls")
+    float m_flHullRadius[3];                    // +0x34 ("NavAgentRadius_%d")
+    float m_flHullHeight[3];                    // +0x40 ("NavAgentHeight_%d")
+    float m_flHullMaxClimb[3];                  // +0x4c ("NavAgentMaxClimb_%d")
+    int32_t m_nHullMaxSlope[3];                 // +0x58 ("NavAgentMaxSlope_%d")
+    float m_flHullMaxJumpDownDist[3];           // +0x64 ("NavAgentMaxJumpDownDist_%d")
+    float m_flHullMaxJumpHorizDistBase[3];      // +0x70 ("NavAgentMaxJumpHorizDistBase_%d")
+    float m_flHullMaxJumpUpDist[3];             // +0x7c ("NavAgentMaxJumpUpDist_%d")
+    int32_t m_nBorderErosion;                   // +0x88 guess: navgen border parameter
+    int32_t m_nOptimizeDynamicObstacles;        // +0x8c guess: navgen dynamic-obstacle flag
+};
+static_assert(sizeof(CNavGenParams) == 0x90, "CNavGenParams size");
 
 // src: RTTI CNavMesh (server.dll:0xbaa2e0, 0xba78b0, 0xba7d30, 0xbbdb00, 0xbbfd10; m_pPlaceProvider@0x40, m_nLadderCount@0xf8)
 class CNavMesh {
@@ -390,6 +454,7 @@ public:
     CNavArea* GetNavAreaByID(uint32_t nID) const;     // src: server.dll:0xba9360 (291 B) guess: name (SDK GetNavAreaByID)
     const char* GetFilename(const char* pszMapName) const; // src: server.dll:0xbbfd10 (217 B, str "maps\\%s.vpk", "GAME")
 
+    CNavGenParams GetGenParams() const { return m_generationParams; } // expanded in server.dll:0x9e2f40, 0x9e2fc0; guess: name
     void RemoveFromSelectedSet(CNavArea* area) { m_selectedSet.m_areas.FindAndRemove(area); } // public Source SDK nav_edit.cpp
 
     CUtlVector<CNavArea*> m_areas;           // +0x08 public Source SDK: the global TheNavAreas
@@ -406,13 +471,26 @@ public:
     uint32_t m_nReserved8c;                  // +0x8c
     uint64_t m_aReserved90[2];               // +0x90..+0xa0
     NavMeshSpatialGrid_t m_SpatialGrid;      // +0xa0..+0xd0
-    NavMeshAreaHashTable_t m_AreaHashTable;  // +0xd0..+0xf8
+    NavMeshAreaHashTable_t m_AreaHashTable;  // +0xd0..+0xf0
+    bool m_isLoaded;                         // +0xf0 SDK name (cleared in CNavMesh ctor/Reset 0xba63b8, 0xbabd05)
+    bool m_isAnalyzed;                       // +0xf1 SDK name (1 in ctor/Reset, cleared by ClearAnalyzed 0xbac1e0, tested in Save 0xbc4a7d)
+    mutable bool m_bNavFileWritable;         // +0xf2 (0 in ctor/Reset, cached to 1 in IsNavFileWritable 0xbc5080); guess: name
+    uint32_t m_nReservedF4;                  // +0xf4 (0 in ctor 0xba6207)
     int m_nLadderCount;                      // +0xf8
     int m_nLadderReserve;                    // +0xfc
     CNavLadder** m_ppLadders;                // +0x100
+    int m_nLadderAlloc;                      // +0x108
+    int m_nLadderGrow;                       // +0x10c
+    CUtlVector<void*> m_AuxEntries;          // +0x110
+    CNavGenParams m_generationParams;        // +0x128
 };
+static_assert(offsetof(CNavMesh, m_generationParams) == 0x128, "CNavMesh::m_generationParams offset");
+static_assert(sizeof(CNavMesh) == 0x1b8, "CNavMesh size");
 static_assert(offsetof(CNavMesh, m_pPlaceProvider) == 0x40, "CNavMesh::m_pPlaceProvider offset");
 static_assert(offsetof(CNavMesh, m_selectedSet) == 0x68, "CNavMesh::m_selectedSet offset");
+static_assert(offsetof(CNavMesh, m_isLoaded) == 0xf0, "CNavMesh::m_isLoaded offset");
+static_assert(offsetof(CNavMesh, m_isAnalyzed) == 0xf1, "CNavMesh::m_isAnalyzed offset");
+static_assert(offsetof(CNavMesh, m_bNavFileWritable) == 0xf2, "CNavMesh::m_bNavFileWritable offset");
 static_assert(offsetof(CNavMesh, m_nLadderCount) == 0xf8, "CNavMesh::m_nLadderCount offset");
 static_assert(offsetof(CNavMesh, m_ppLadders) == 0x100, "CNavMesh::m_ppLadders offset");
 
