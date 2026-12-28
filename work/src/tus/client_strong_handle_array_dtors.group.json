@@ -1,0 +1,30 @@
+{
+  "src": "work/src/tus/client_strong_handle_array_dtors.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /fp:fast /Iwork/include",
+  "members": [
+    {
+      "module": "client.dll",
+      "rva": "0xc77dd0",
+      "size": 166,
+      "cat": "game",
+      "sym": "??__Fg_hStatusEffectTextures@@YAXXZ"
+    },
+    {
+      "module": "client.dll",
+      "rva": "0xc81950",
+      "size": 166,
+      "cat": "game",
+      "sym": "??__Fg_aStrongHandles_11793d8@@YAXXZ"
+    },
+    {
+      "module": "client.dll",
+      "rva": "0xc81d00",
+      "size": 166,
+      "cat": "game",
+      "sym": "??__Fg_aStrongHandles_115ef98@@YAXXZ"
+    }
+  ],
+  "neighbours": []
+}
