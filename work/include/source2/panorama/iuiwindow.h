@@ -37,7 +37,7 @@ public:
     virtual void SetKeyFocusPanel(IUIPanel* pPanel, bool bUnk1, bool bUnk2) = 0; // slot 23 (+0xb8)
     virtual void Unk_24() = 0; // slot 24
     virtual void Unk_25() = 0; // slot 25
-    virtual void Unk_26() = 0; // slot 26
+    virtual IUIPanel* GetMouseCapturePanel() = 0; // slot 26 (+0xd0) guess: name; CHTML::OnMouseMove client.dll:0xb83dcf
     virtual IUIPanel* GetKeyFocusPanel() = 0; // slot 27 (+0xd8) guess: name; client.dll:0xaf7b90
     virtual IUIPanel* GetHoveredPanel() = 0; // slot 28 (+0xe0)
     virtual void Unk_29() = 0; // slot 29
