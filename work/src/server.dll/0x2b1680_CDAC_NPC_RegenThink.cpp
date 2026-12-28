@@ -9,7 +9,6 @@
 #include "include/dac_modifier_events.h"
 #include "source2/entity_handle_parts.h"
 
-int HealUnit(CDAC_NPC* pUnit, float flAmount, CBaseEntity* pInflictor, bool bArg4, bool bArg5, CDAC_NPC* pHealer); // src: server.dll:0x2b6880 guess: name
 void DispatchModifierEvent(modifierfunction eEvent, const CModifierParams& params);                                 // src: server.dll:0x2a5700 guess: name
 void ReduceMana(CDAC_NPC* pUnit, float flMana);                                                                     // src: server.dll:0x2b4780 guess: name
 void GiveMana(CDAC_NPC* pUnit, float flMana);                                                                       // src: server.dll:0x2b4580 guess: name
@@ -26,7 +25,7 @@ void CDAC_NPC::RegenThink()
     m_flHealthRegenCounter += flHealthRegen * 0.1f;
     int nHealthRegen = (int)floorf(m_flHealthRegenCounter);
     if (nHealthRegen != 0) {
-        int nHealed = HealUnit(this, (float)nHealthRegen, nullptr, false, true, this);
+        int nHealed = DAC_HealUnit(this, (float)nHealthRegen, nullptr, false, true, this);
         CModifierParams params;
         SetHandlePartsFromEntity(reinterpret_cast<CEntityHandle&>(params.hunit), this);
         params.fGain = (float)nHealed;

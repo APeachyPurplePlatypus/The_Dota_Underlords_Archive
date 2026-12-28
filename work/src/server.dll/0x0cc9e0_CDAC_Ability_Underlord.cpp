@@ -26,7 +26,7 @@ int32_t CDAC_Ability_Underlord::GetAbilityDamage() {
 }
 
 // server.dll:0x0cca30 (120 B)
-int32_t CDAC_Ability_Underlord::GetAbilityManaCost() {
+int32_t CDAC_Ability_Underlord::GetAbilityManaCost(int /*nLevel: unused, the body reads m_iLevel*/) {
     int32_t nOverride = GetOverrideManaCostValue();
     if (nOverride >= 0) {
         return nOverride;
@@ -42,7 +42,7 @@ float CDAC_Ability_Underlord::GetAbilityCooldown(int /*nLevel: unused, the body 
 }
 
 // server.dll:0x0c9ed0 (123 B)
-int32_t CDAC_Ability_Underlord::GetAbilityCastRange() {
+int32_t CDAC_Ability_Underlord::GetAbilityCastRange(const Vector& /*vecLocation*/, CBaseEntity* /*pTarget*/) {
     if (static_cast<int32_t>(static_cast<uint32_t>(m_iLevel) - 1u) < 0) {
         return 0;
     }

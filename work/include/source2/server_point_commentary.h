@@ -43,6 +43,8 @@ void Server_CommentaryPrecacheModel(CBaseEntity* pSelf, CCommentaryPrecacheConte
 const char* Server_CommentaryGetDebugName(CEntityIdentity* pId); // src: server.dll:0xb155d0
 void Server_CommentaryBasePrecache(CBaseEntity* pSelf, CCommentaryPrecacheContext* pCtx); // src: server.dll:0xb19690
 
+struct inputdata_t;
+
 // ---- CPointCommentaryNode (schema server.dll.json: sizeof 0x880, 26 fields, base CBaseAnimating 0x7a0) ----
 class CPointCommentaryNode : public CBaseAnimating {
 public:
@@ -54,6 +56,9 @@ public:
     void UpdateViewThink();                 // src: server.dll:0x80e690
     void UpdateViewPostThink();             // src: server.dll:0x80f400
     void CleanupPostCommentary();           // src: server.dll:0x80fc70
+    void PlayerActivated();                 // server.dll:0x80dd30
+    void SpinThink();                       // server.dll:0x80db70 (data description 0x809570)
+    void InputStartCommentary(inputdata_t& inputdata); // server.dll:0x810110 (data description 0x809570)
 
     // slot 253 (+0x7e8) GetParticleEffectName is a CBaseAnimating slot (server_entities.h)
 
