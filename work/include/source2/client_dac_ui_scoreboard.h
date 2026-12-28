@@ -11,11 +11,57 @@
 #include "panorama_panel2d.h"
 #include "tier1/utlvector.h"
 
+#ifdef PROTOBUF_dac_5fgamemessages_2eproto__INCLUDED
+#include "dac_definitions.h"
+#include "dac_game_manager.h"
+#include "dac_shareddefs.h"
+
+enum { k_nFirstUnderlordUnitID = 1000 }; // guess: name; underlords are the units from this id on (client.dll:0x1f7291)
+#endif
+
 class CDAC_UI_Scoreboard : public panorama::CPanel2D {
 public:
     bool OnChangeRound(int nDelta); // src: client.dll:0x1f5d70 event "DACChangeScoreboardRound"
 #ifdef PROTOBUF_dac_5fgamemessages_2eproto__INCLUDED
     bool OnPublicPostMatchStats(const CMsgPublicPostMatchStats& stats); // src: client.dll:0x1f5df0; guess: name
+    using PlayerInfo_t = CMsgPublicPostMatchStats_PlayerInfo;
+    using Round_t = CMsgPublicPostMatchStats_PlayerPerRoundInfo;
+
+    // guess: name. The panel of a player in a section, made when the section has none yet.
+    panorama::CPanel2D* FindOrCreatePlayerPanel(panorama::CPanel2D* pContainer, const char* pszName, const PlayerInfo_t& player); // src: client.dll:0x1fa910
+    void UpdateAlliances(const PlayerInfo_t& player); // src: client.dll:0x1f76e0 str "Alliances"; guess: name, after UpdatePoster
+    void UpdatePoster(const PlayerInfo_t& player); // src: client.dll:0x1f70d0 str "CDAC_UI_Scoreboard::UpdatePoster"
+
+    // guess: name. The given round of a player, or the last one of a player who was out before it.
+    // src: expanded in client.dll:0x1f712b and 0x1f7d7f
+    const Round_t* FindRound(const PlayerInfo_t& player, int nSelectedRound, bool* pbOldRound) const {
+        const Round_t* pSelected = nullptr;
+        *pbOldRound = true;
+        int nRound = 0;
+        for (const Round_t& round : player.rounds()) {
+            pSelected = &round;
+            if (nRound == nSelectedRound) {
+                *pbOldRound = false;
+                break;
+            }
+            ++nRound;
+        }
+        return pSelected;
+    }
+
+    // guess: name. The underlord among the units of a round. src: expanded in client.dll:0x1f71a9 and 0x1f7e70;
+    // a function of its own in the Linux build (0x8db950).
+    UnderlordID_t GetUnderlord(const Round_t& round) const {
+        for (const CMsgUnit& unit : round.units()) {
+            const DACUnitDef* pUnitDef = g_pDACGameManager->FindUnitDefinition(unit.unit_id());
+            if (pUnitDef && pUnitDef->m_bIsUnderlord) {
+                UnderlordID_t underlordID;
+                underlordID.m_Value = unit.unit_id() - k_nFirstUnderlordUnitID;
+                return underlordID;
+            }
+        }
+        return UnderlordID_t();
+    }
 #endif
     bool OnUpdateLeaderboard();     // src: client.dll:0x1f5eb0 event "DACUpdateLeaderboard" (refreshes every section)
 
