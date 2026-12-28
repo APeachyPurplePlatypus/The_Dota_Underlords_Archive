@@ -55,7 +55,7 @@ void CDAC_Item_Dagon::OnSpellStart()
             }
         }
         if (pWeakest) {
-            FUN_2b6880(pWeakest, nDamage, this, false, true, GetAbilityCaster(this));
+            DAC_HealUnit(pWeakest, nDamage, this, false, true, GetAbilityCaster(this));
 
             CDAC_NPC* pHealer = GetAbilityCaster(this);
             const char* pszHealParticle = strHealParticle.Get();

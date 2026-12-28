@@ -26,5 +26,5 @@ void CDAC_Modifier_LycanShift::OnCreated(KeyValues* pKV)
     float flMaxHealth = GetParentUnit(this)->GetMaxHealth();
     float flBonus = m_nHpPercent * 0.01f;
     float flHeal = (flBonus * flMaxHealth - flBonus * flHealth) / (1.0f + flBonus);
-    FUN_2b6880(GetParentUnit(this), flHeal, GetSourceAbility(this), false, true, GetParentUnit(this));
+    DAC_HealUnit(GetParentUnit(this), flHeal, GetSourceAbility(this), false, true, GetParentUnit(this));
 }

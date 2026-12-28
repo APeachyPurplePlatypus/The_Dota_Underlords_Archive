@@ -16,7 +16,7 @@ CModifierFunctionResult CDAC_Modifier_Naga_Skin::OnTakeDamage(const CModifierPar
         kv.SetInt("dot_damage", m_nDotDamage);
         CDAC_Modifier* pDebuff = ToDACNPC(EntityFromHandle(params.hattacker))->m_pModifierManager->FindModifierByName("modifier_naga_skin_debuff", nullptr);
         if (pDebuff)
-            pDebuff->FUN_2a42d0(&kv, GetModifierParent(this), GetModifierAbility(this));
+            pDebuff->Refresh(&kv, GetModifierParent(this), GetModifierAbility(this));
         else
             ToDACNPC(EntityFromHandle(params.hattacker))->AddNewModifier(GetModifierParent(this), nullptr, "modifier_naga_skin_debuff", &kv, false);
         return 0.0f;

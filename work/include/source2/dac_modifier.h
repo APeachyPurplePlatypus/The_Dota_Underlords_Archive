@@ -193,8 +193,8 @@ public:
     void UpdateAura();
     // src: server.dll:0x2a42d0; call sites 0x249acf / 0x249ae7 (CDAC_Modifier_BlightStone ON_ATTACK_LANDED:
     //      `mov rcx,<FindModifierByName result>; lea rdx,[kv]; mov r8,<caster or null>; mov r9,<ability>`).
-    // guess: re-applies an existing modifier with new KeyValues (h4 REQUEST 2026-11-29); name not known yet.
-    void FUN_2a42d0(KeyValues* pKV, CDAC_NPC* pCaster, CDAC_Ability* pAbility);
+    // guess: re-applies an existing modifier with new KeyValues; name after the str "modifier_refresh" in its body.
+    void Refresh(KeyValues* pKV, CDAC_NPC* pCaster, CDAC_Ability* pAbility);
 
     CModifierLinkState m_nLinkState;        // +0x008 guess: name/type; 8 bytes zeroed by the constructor, no reader found
     IModifierFactory* m_pFactory;           // +0x010 guess: name; the creating factory, stored last by the constructor, compared by CModifierFactory<T>::IsModifier

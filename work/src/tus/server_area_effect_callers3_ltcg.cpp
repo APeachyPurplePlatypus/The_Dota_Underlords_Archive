@@ -13,7 +13,7 @@ void CDAC_Ability_Omniknight_Purification::OnSpellStart()
         return;
     int32_t nHeal = GetLevelSpecialValue(m_vecHeal, m_iLevel);
     int32_t nRadius = GetLevelSpecialValue(m_vecRadius, m_iLevel);
-    FUN_2b6880(pTarget, (float)nHeal, this, false, true, GetAbilityCaster(this));
+    DAC_HealUnit(pTarget, (float)nHeal, this, false, true, GetAbilityCaster(this));
 
     ParticleIndex_t nFXIndex = GameParticleManager()->CreateParticle("particles/units/heroes/hero_omniknight/omniknight_purification.vpcf", 2, GetAbilityCaster(this));
     GameParticleManager()->SetParticleControlEnt(nFXIndex, 0, pTarget, 1, nullptr, vec3_invalid);
