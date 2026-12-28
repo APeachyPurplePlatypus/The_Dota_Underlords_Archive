@@ -29033,6 +29033,13 @@
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x1476f0_DACGameActivate_MakeEvent.cpp"
   ],
+  "20b6b34bfd49b18f": [
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_tslist_g13.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/src/tus/tier1_win32_file.cpp"
+  ],
   "20c092c0c7b8f4dd": [
     "work/include/source2/client_entities.h",
     "work/include/source2/client_game_rules.h",
@@ -52192,6 +52199,19 @@
     "work/include/source2/mathlib_types.h",
     "work/include/source2/particles_raytrace_p18.h",
     "work/src/tus/particles_raytrace_p18.cpp"
+  ],
+  "39bbd75cd54ab96b": [
+    "work/include/source2/interfaces/ithreadpool.h",
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier0_tslist_g13.h",
+    "work/include/source2/tier0_tsqueue.h",
+    "work/include/source2/tier1/callqueue.h",
+    "work/include/source2/tier1/functors.h",
+    "work/include/source2/tier1/soacontainer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/src/tus/tier1_soacontainer_gamma.cpp"
   ],
   "39c7a4b2dfd631e1": [
     "work/include/source2/entity_common.h",
@@ -145341,6 +145361,18 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
   ],
+  "a0ffa5cb2475f1db": [
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier0_tslist_g13.h",
+    "work/include/source2/tier0_tsqueue.h",
+    "work/include/source2/tier1/callqueue.h",
+    "work/include/source2/tier1/functors.h",
+    "work/include/source2/tier1/soacontainer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/src/tus/tier1_soacontainer.cpp"
+  ],
   "a11c23ad24f5119d": [
     "work/include/source2/client_entities.h",
     "work/include/source2/entity_common.h",
@@ -210867,6 +210899,16 @@
   ],
   "e6076fcdb9c88f3d": [
     "work/src/server.dll/0xb20c80_CEntitySystem_ScopedVCall.cpp"
+  ],
+  "e60860c911244de5": [
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier0_tslist_g13.h",
+    "work/include/source2/tier0_tsqueue.h",
+    "work/include/source2/tier1/functors.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/src/tus/tier0_tslist_ops.cpp"
   ],
   "e60bb5c3ae0af819": [
     "work/src/server.dll/0x96b7b0_CTeam.cpp"
