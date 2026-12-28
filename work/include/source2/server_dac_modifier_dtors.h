@@ -80,6 +80,8 @@ public:
     CModifierFunctionResult OnAttackLanded(const CModifierParams& params);     // server.dll:0x33a060 (221 B)
     // src: schema enum modifierfunction MODIFIER_EVENT_ON_ATTACK_RECORD; registered at +0x550 by FUN_339700 (DeclareFunctions)
     CModifierFunctionResult OnAttackRecord(const CModifierParams& params);     // server.dll:0x339d60 (761 B)
+    // src: schema enum modifierfunction MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE
+    CModifierFunctionResult GetModifierTotalDamageOutgoing_Percentage(const CModifierParams& params); // server.dll:0x33a2f0 (741 B)
 };
 static_assert(offsetof(CDAC_Modifier_Synergy_DemonHunter, m_bCritAttack) == 0x880, "Synergy_DemonHunter::m_bCritAttack");
 static_assert(offsetof(CDAC_Modifier_Synergy_DemonHunter, m_vecSpecial0) == 0x850, "Synergy_DemonHunter::m_vecSpecial0");
