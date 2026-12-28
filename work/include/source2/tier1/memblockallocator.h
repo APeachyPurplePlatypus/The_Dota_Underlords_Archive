@@ -13,6 +13,7 @@ typedef uint32_t MemBlockHandle_t;
 class CUtlMemoryBlockAllocator {
 public:
     CUtlMemoryBlockAllocator(int nInitPages, unsigned int nPageSize); // server.dll:0xbecd50, client.dll:0xc06500
+    MemBlockHandle_t Alloc(uint32_t nSize);                           // src: public/tier1/memblockallocator.h, server.dll:0xbed380, client.dll:0xc06b30
 
     void* GetBlock(MemBlockHandle_t handle) const {
         int nPageIndex = handle >> m_nPageIndexShift;
