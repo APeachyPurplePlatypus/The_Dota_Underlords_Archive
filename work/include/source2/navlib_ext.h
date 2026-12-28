@@ -20,15 +20,20 @@ struct NavAttributeEntry_t {
 };
 static_assert(sizeof(NavAttributeEntry_t) == 16, "NavAttributeEntry_t size");
 
-struct NavAttributeVector_t {
-    int32_t m_Size;
-    NavAttributeEntry_t* m_pMemory;
+extern CUtlVector<NavAttributeEntry_t> g_NavAttributes; // src: server.dll:0x125a148
 
-    int Count() const { return m_Size; }
-    const NavAttributeEntry_t& operator[](int i) const { return m_pMemory[i]; }
-};
+// src: server.dll:0xbb7a30 (2,189 B, 3 chunks; str "CROUCH".."CLIFF"); guess: name
+void InitNavAttributeTable();
 
-extern NavAttributeVector_t g_NavAttributes; // src: server.dll:0x125a148
+// src: server.dll:0x8914a0 (N = 256; called by server.dll:0xbbcab0 InitNavGenParams)
+template <int N>
+void FormatToBuffer(char* pDest, const char* pFormat, ...);
+
+class KeyValues;
+extern CNavGenParams g_DefaultNavGenParams; // src: server.dll:0x11360d0; guess: name
+extern bool g_bNavGenParamsDirty;           // src: server.dll:0x1136158; guess: name
+extern bool g_bNavGenParamsInitialized;     // src: server.dll:0x125a1dc; guess: name
+void InitNavGenParams(KeyValues* pGameInfo); // src: server.dll:0xbbcab0 (814 B, 5 chunks); guess: name
 
 // src: server.dll:0xbb8460 (8-byte nav attribute mask wrapper returned via hidden sret pointer)
 struct NavAttributeMask_t {

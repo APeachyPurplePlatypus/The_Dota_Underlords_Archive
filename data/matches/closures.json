@@ -24175,6 +24175,17 @@
     "work/include/source2/tier0_memalloc_iface.h",
     "work/src/client.dll/0x6ed3e0_CEntity2SaveRestore_DispatchAsyncSave.cpp"
   ],
+  "1c2a1822c844978c": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xbbdc90_CNavLadder_Save.cpp"
+  ],
   "1c2c67a5838af2b2": [
     "work/src/server.dll/0x3803c0_CBasePlayer_Apply.cpp"
   ],
@@ -77262,6 +77273,17 @@
     "work/include/source2/tier1/utlmemory.h",
     "work/src/host.dll/0x27d700_CKeyValues3Context_Ctor.cpp"
   ],
+  "55b193dc5b52089d": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utllinkedlist.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstablehashtable.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xba9360_CNavMesh_GetNavAreaByID.cpp"
+  ],
   "55b8136c63ceeefa": [
     "work/src/server.dll/0x3676e0_CModifierFactory_CreateNewModifier_Siblings.cpp"
   ],
@@ -87704,6 +87726,16 @@
     "work/include/source2/variant.h",
     "work/src/server.dll/0x09e740_CPointClientUIWorldPanel.cpp"
   ],
+  "62f510931fcc5cf0": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/nav_extent.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xba6810_CNavSpatialGrid_AddNavArea.cpp"
+  ],
   "62fbec94cdef837c": [
     "work/include/source2/panorama/iuiengine.h",
     "work/include/source2/panorama/iuipanel.h",
@@ -95906,6 +95938,15 @@
     "work/include/source2/tier1_containers.h",
     "work/src/tus/asset_modifiers_g10.cpp"
   ],
+  "6c375c2b33aa8748": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xbadcd0_CNavVolumeSphericalShell_IntersectsBox.cpp"
+  ],
   "6c443949026c5ce0": [
     "work/include/source2/econ_item_definition_index.h",
     "work/include/source2/econ_item_schema.h",
@@ -97269,6 +97310,16 @@
   ],
   "6ddb80cb1c11a58b": [
     "work/src/client.dll/dota_modifier_debug_instances.cpp"
+  ],
+  "6de04e71e4bac1bf": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_ext.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xbb7a30_InitNavAttributeTable.cpp"
   ],
   "6de339be8146191c": [
     "work/include/source2/client_entities.h",
@@ -143420,6 +143471,19 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
   ],
+  "9f49d21be0b1cf59": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_ext.h",
+    "work/include/source2/navlib_p12.h",
+    "work/include/source2/navlib_p13.h",
+    "work/include/source2/navlib_p15.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xbb0510_CNavVolumeVector_PreFilter.cpp"
+  ],
   "9f4a372d178ace79": [
     "work/include/source2/client_command_args.h",
     "work/include/source2/client_dac_concommands.h",
@@ -155637,6 +155701,16 @@
   ],
   "ab32c3e03eecd1f1": [
     "work/src/server.dll/0x99adf0_CPlayerInventory_HasRoomFor.cpp"
+  ],
+  "ab3707afd448e9ec": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xbc33f0_NavLoadLegacyEncounterPaths.cpp"
   ],
   "ab38e9ff5b6bd3d8": [
     "work/include/source2/ambient_cube.h",
@@ -204305,6 +204379,10 @@
   "ddf91e1761ed9e67": [
     "work/src/host.dll/0x1c0870_CDACGameManager_GetCachedObj10.cpp"
   ],
+  "de10eeb3193c769d": [
+    "work/include/source2/mathlib/vector.h",
+    "work/src/server.dll/0xbb5be0_SplitConvexPolyByPlane.cpp"
+  ],
   "de167bb3a7b03ea5": [
     "work/include/source2/client_entities.h",
     "work/include/source2/dac_modifier.h",
@@ -214919,6 +214997,17 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/unknown_field_set.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
+  ],
+  "e980d83d635c01b2": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/keyvalues.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xbbcab0_InitNavGenParams.cpp"
   ],
   "e9986158e46c8e2d": [
     "work/include/source2/client_dac_ui_underlord_scene_panel.h",
