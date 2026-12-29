@@ -1,0 +1,24 @@
+{
+ "src": "work/src/tus/host_dac_puzzle_active_rules_vec.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "protobuf_obj": "dac_gamemessages",
+ "note": "CUtlVector<CMsgGameModeState_Puzzle_ActiveRule>::AddToTail (0x1bc470, 328 B) and InsertMultipleBefore (0x1e39e0, 503 B) require /GL + dac_gamemessages.pb.obj so the protobuf message default constructor inlines cleanly into the vector element placement-new loops.",
+ "members": [
+  {
+   "module": "host.dll",
+   "rva": "0x1bc470",
+   "size": 328,
+   "cat": "game",
+   "sym": "?AddToTail@?$CUtlVector@VCMsgGameModeState_Puzzle_ActiveRule@@V?$CUtlMemory@VCMsgGameModeState_Puzzle_ActiveRule@@H@@@@QEAAHXZ"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1e39e0",
+   "size": 503,
+   "cat": "game",
+   "sym": "?InsertMultipleBefore@?$CUtlVector@VCMsgGameModeState_Puzzle_ActiveRule@@V?$CUtlMemory@VCMsgGameModeState_Puzzle_ActiveRule@@H@@@@QEAAHHH@Z"
+  }
+ ]
+}

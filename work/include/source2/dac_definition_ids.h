@@ -6,6 +6,7 @@
 
 #include "client_dac_streetfight_id.h"
 #include "dac_shareddefs.h"
+#include "panorama_event_arglist_types.h"
 
 class DACSynergyID_t {
 public:
@@ -27,8 +28,9 @@ public:
 
 class DACUnderlordBuildID_t {
 public:
-    DACUnderlordBuildID_t() : m_Value(0) {}
-    uint64_t m_Value;
+    DACUnderlordBuildID_t() : m_nLow(0), m_nHigh(0) {}
+    uint32_t m_nLow;
+    int32_t m_nHigh;
 };
 
 class DACBotID_t {

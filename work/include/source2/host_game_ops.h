@@ -97,6 +97,39 @@ public:
     static uint16_t InvalidIndex() { return 0xFFFFu; }
     uint16_t LeftChild(uint16_t i) const { return (i != InvalidIndex()) ? m_pMemory[i].m_Left : InvalidIndex(); }
     uint16_t RightChild(uint16_t i) const { return (i != InvalidIndex()) ? m_pMemory[i].m_Right : InvalidIndex(); }
+    uint16_t Parent(uint16_t i) const { return (i != InvalidIndex()) ? m_pMemory[i].m_Parent : InvalidIndex(); }
+    bool IsRightChild(uint16_t i) const { return RightChild(Parent(i)) == i; }
+    bool IsValidIndex(uint16_t i) const {
+        if (static_cast<int64_t>(i) >= m_nAllocationCount)
+            return false;
+        if (i > m_LastAlloc)
+            return false;
+        return m_pMemory[i].m_Left != i;
+    }
+    uint16_t FirstInorder() const {
+        uint16_t i = m_Root;
+        while (LeftChild(i) != InvalidIndex())
+            i = LeftChild(i);
+        return i;
+    }
+    uint16_t NextInorder(uint16_t i) const {
+        if (!IsValidIndex(i))
+            return InvalidIndex();
+        if (RightChild(i) != InvalidIndex()) {
+            i = RightChild(i);
+            while (LeftChild(i) != InvalidIndex())
+                i = LeftChild(i);
+            return i;
+        }
+        uint16_t parent = Parent(i);
+        while (IsRightChild(i)) {
+            i = parent;
+            if (i == InvalidIndex())
+                break;
+            parent = Parent(i);
+        }
+        return parent;
+    }
     void*& Element(uint16_t i) { return m_pMemory[i].m_Data; }
 
     void LinkToParent(uint16_t i, uint16_t parent, bool isLeft) {
@@ -186,10 +219,42 @@ class DACBotDifficultyID_t;
 class DACBotPersonalityID_t;
 template <class T, class TKey>
 class CDACBalanceCollection; // dac_balance_collection.h
+template <class T>
+class CWeakHandle; // resource_strong_handle.h
 
 template <class T, class TKey>
 struct CDACResourceBinding {
     CDACBalanceCollection<T, TKey>* m_pData;
+};
+
+// Cached active-definition pointer table (13 pointers = 0x68 B); dtor host.dll:0x1bdf70; guess: name
+struct DACGameDefsCache_t {
+    CUtlVector<const DAC_AbilityData_t*>* m_pAbilities;
+    CUtlVector<const DACItemDef*>* m_pItems;
+    CUtlVector<const DAC_ModifierData_t*>* m_pModifiers;
+    CUtlVector<const DACPuzzleDef*>* m_pPuzzles;
+    CUtlVector<const DAC_SynergyData_t*>* m_pSynergies;
+    CUtlVector<const DACTutorialDef_State*>* m_pTutorialStates;
+    CUtlVector<const DAC_WaveData_t*>* m_pWaves;
+    CUtlVector<const DACUnitDef*>* m_pUnits;
+    CUtlVector<const CDACStreetfightDef*>* m_pStreetfights;
+    CUtlVector<const UnderlordBuild_t*>* m_pUnderlordBuilds;
+    CUtlVector<const DAC_BotData_t*>* m_pBots;
+    CUtlVector<const DAC_BotDifficulty_t*>* m_pBotDifficulties;
+    CUtlVector<const DAC_BotPersonality_t*>* m_pBotPersonalities;
+
+    DACGameDefsCache_t()
+        : m_pAbilities(nullptr), m_pItems(nullptr), m_pModifiers(nullptr), m_pPuzzles(nullptr),
+          m_pSynergies(nullptr), m_pTutorialStates(nullptr), m_pWaves(nullptr), m_pUnits(nullptr),
+          m_pStreetfights(nullptr), m_pUnderlordBuilds(nullptr), m_pBots(nullptr),
+          m_pBotDifficulties(nullptr), m_pBotPersonalities(nullptr) {}
+    ~DACGameDefsCache_t(); // src: host.dll:0x1bdf70
+};
+static_assert(sizeof(DACGameDefsCache_t) == 0x68, "DACGameDefsCache_t size");
+
+// Handler notified when a definition set becomes active (stored in CDACGameManager::m_BuildTree); guess: name
+struct IDACDefChangeHandler {
+    virtual void OnDefinitionSetActivated(const int32_t& eDefSet) = 0;
 };
 
 class CDACGameManager : public IDACGameManager {
@@ -200,6 +265,7 @@ public:
     int32_t m_nServerDefinitionSet;           // +0x50
     int32_t m_nClientDefinitionSet;           // +0x54
     bool m_bServerActive;                     // +0x58
+    bool m_bHasActiveDefinitionSet;           // +0x59 (src: host.dll:0x1c4ac2; guess: name)
     void* m_pResourceTypeManager;             // +0x60
     void* m_pCachedLists;                     // +0x68
     CDACResourceBinding<DAC_AbilityData_t, DACAbilityID_t>* m_hAbilities; // +0x70
@@ -232,7 +298,10 @@ public:
 
     void AddChangeHandler(void* pHandler);   // src: host.dll:0x1c3800 (243B, 5 chunks)
     void RemoveUnderlordBuild(void* pBuild); // src: host.dll:0x1c3900 (192B, 3 chunks)
+    void ActivateDefinitionSet(const int32_t* pDefSet, const char* pszReason); // src: host.dll:0x1c39c0; guess: name
+    void HandleReload(const CWeakHandle<void>& hResource, void* pNewData);     // src: host.dll:0x1c49e0 (1,519 B)
 };
 static_assert(offsetof(CDACGameManager, m_BuildTree) == 0x28, "CDACGameManager::m_BuildTree");
+static_assert(offsetof(CDACGameManager, m_bHasActiveDefinitionSet) == 0x59, "CDACGameManager::m_bHasActiveDefinitionSet");
 static_assert(offsetof(CDACGameManager, m_hAbilities) == 0x70, "CDACGameManager::m_hAbilities");
 static_assert(offsetof(CDACGameManager, m_hBotPersonalities) == 0xd0, "CDACGameManager::m_hBotPersonalities");
