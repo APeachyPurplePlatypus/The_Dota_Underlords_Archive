@@ -47933,6 +47933,21 @@
     "work/include/source2/tier1/keyvalues.h",
     "work/src/tus/gameeventmanager_locked.cpp"
   ],
+  "324e1552271bf3da": [
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/transition_properties.h",
+    "work/include/source2/panorama_style_border.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0xb4eec0_CStylePropertyTransitionProperties_ParseTimingFunctions.cpp",
+    "work/src/client.dll/include/w162_fmtstr.h",
+    "work/src/client.dll/include/w162_panorama_border.h",
+    "work/src/client.dll/include/w162_panorama_style_strings.h",
+    "work/src/client.dll/include/w168_panorama_transition.h"
+  ],
   "3261e69ae69c25d9": [
     "work/include/source2/client_particle_modifier.h",
     "work/include/source2/client_portrait_bg_particle_modifier.h",
@@ -132826,6 +132841,20 @@
     "work/include/source2/tier1_containers.h",
     "work/include/source2/variant.h",
     "work/src/client.dll/0x074880_C_BaseClientUIEntity_OnSpawn.cpp"
+  ],
+  "8c76c7ee94b6343f": [
+    "work/include/source2/panorama_style_border.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/utlmap.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlsymbol.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0xbad490_ParseStylePropertyName.cpp"
   ],
   "8c7d1952591d20fe": [
     "work/include/source2/appframework/iappsystem.h",
