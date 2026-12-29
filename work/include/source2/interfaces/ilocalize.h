@@ -52,7 +52,7 @@ public:
     virtual void LocSlot37() = 0;
     virtual void LocSlot38() = 0;
     virtual void ConstructStringUTF8(char* pOut, int nOutBytes, const char* pszToken, void* pVars) = 0;            // slot 39 (+0x138) // src: guess - "[unknown string]"
-    virtual void LocSlot40() = 0;
+    virtual void FormatDate(CBufferString& strOut, int nFlags, uint64_t nTime, bool bLocalTime) = 0;               // slot 40 (+0x140) // src: server.dll:0x3f148e, client.dll:0x2b186e; guess: name
     virtual void LocSlot41() = 0;
     virtual void LocSlot42() = 0;
     virtual void LocSlot43() = 0;

@@ -59,7 +59,9 @@ public:
     class CDynamicRecipeComponentSpecificItem;
     class CDynamicRecipeComponentSpecificItemFromLootList;
 
+    ~CEconTool_ItemDynamicRecipe() override;                                          // src: server.dll:0x9c4310 / client.dll:0x91c6f0
     bool BInitFromKV(KeyValues* pKVDef, CUtlVector<CUtlString>* pVecErrors) override; // src: server.dll:0x9c4580
+    bool IsValid() const override;                                                    // src: server.dll:0x9c28b0 / client.dll:0x91ac90 (slot 5 / client slot 7)
     bool BItemMatches(const IEconItemInterface* pItem, void* pArg) const;
 
     bool m_bStaticRecipe;                           // +0x48 guess: name; str "static_recipe"
@@ -68,10 +70,14 @@ public:
     CUtlSymbolLarge m_pszContextMenuConfirm;        // +0x58 guess: name; str "context_menu_confirm"
     CUtlSymbolLarge m_pszContextMenuConfirmTitle;   // +0x60 guess: name; str "context_menu_confirm_title"
     CUtlVector<CBaseRecipeComponent*> m_vecComponents; // +0x68 guess: name; str "components"
+    mutable CUtlVector<CUtlString> m_vecErrors;        // +0x80 guess: name; validation errors populated in IsValid() (server.dll:0x9c28cb, dtor 0x9c4405)
+    CUtlVector<void*> m_vecCachedComponents;           // +0x98 guess: name; freed in dtor server.dll:0x9c4393, sizeof 0xb0 in 0x9c2889
 };
 static_assert(offsetof(CEconTool_ItemDynamicRecipe, m_bDisableDelete) == 0x49, "CEconTool_ItemDynamicRecipe::m_bDisableDelete");
 static_assert(offsetof(CEconTool_ItemDynamicRecipe, m_pszContextMenuPrompt) == 0x50, "CEconTool_ItemDynamicRecipe::m_pszContextMenuPrompt");
 static_assert(offsetof(CEconTool_ItemDynamicRecipe, m_vecComponents) == 0x68, "CEconTool_ItemDynamicRecipe::m_vecComponents");
+static_assert(offsetof(CEconTool_ItemDynamicRecipe, m_vecErrors) == 0x80, "CEconTool_ItemDynamicRecipe::m_vecErrors");
+static_assert(sizeof(CEconTool_ItemDynamicRecipe) == 0xb0, "CEconTool_ItemDynamicRecipe size");
 
 class CAttribute_ItemDynamicRecipeComponent; // econ_gcmessages.pb.h
 
@@ -79,7 +85,7 @@ class CAttribute_ItemDynamicRecipeComponent; // econ_gcmessages.pb.h
 class CEconTool_ItemDynamicRecipe::CBaseRecipeComponent {
 public:
     virtual ~CBaseRecipeComponent();
-    virtual bool BInitFromKV(KeyValues* pKVComponent, void* pScope, CUtlVector<CUtlString>* pVecErrors); // slot 1
+    virtual bool BInitFromKV(KeyValues* pKVComponent, CUtlVector<CUtlString>* pVecErrors, CEconTool_ItemDynamicRecipe* pTool); // slot 1
     virtual bool BFinalizeInit(CUtlVector<CUtlString>* pVecErrors);                                     // slot 2
     virtual void v03();
     virtual const char* GetTypeName() const;                                                             // slot 4 ("recipe component")
@@ -99,6 +105,7 @@ static_assert(sizeof(CEconTool_ItemDynamicRecipe::CBaseRecipeComponent) == 0x68,
 class CEconTool_ItemDynamicRecipe::CDynamicRecipeComponentLootList : public CEconTool_ItemDynamicRecipe::CBaseRecipeComponent {
 public:
     CDynamicRecipeComponentLootList();
+    bool BInitFromKV(KeyValues* pKVComponent, CUtlVector<CUtlString>* pVecErrors, CEconTool_ItemDynamicRecipe* pTool) override; // server.dll:0x9c3c90 / client.dll:0x91c070
     bool BFinalizeInit(CUtlVector<CUtlString>* pVecErrors) override;                              // server.dll:0x9c3e80 / client.dll:0x91c260
     bool BWriteToAttribute(CAttribute_ItemDynamicRecipeComponent* pAttribute) const override; // server.dll:0x9c40c0 / client.dll:0x91c4a0
 
@@ -111,8 +118,10 @@ static_assert(sizeof(CEconTool_ItemDynamicRecipe::CDynamicRecipeComponentLootLis
 class CEconTool_ItemDynamicRecipe::CDynamicRecipeComponentSpecificItem : public CEconTool_ItemDynamicRecipe::CBaseRecipeComponent {
 public:
     CDynamicRecipeComponentSpecificItem();
+    bool BInitFromKV(KeyValues* pKVComponent, CUtlVector<CUtlString>* pVecErrors, CEconTool_ItemDynamicRecipe* pTool) override; // server.dll:0x9c3240 / client.dll:0x91b620
 
-    uint64_t m_aOwn[2]; // +0x68
+    CUtlSymbolLarge m_sItemName; // +0x68 guess: name; str "item"
+    uint64_t m_nItemDetail;      // +0x70 guess: name; extent from sized delete 0x78 (server.dll:0x99d940)
 };
 static_assert(sizeof(CEconTool_ItemDynamicRecipe::CDynamicRecipeComponentSpecificItem) == 0x78, "CDynamicRecipeComponentSpecificItem size");
 

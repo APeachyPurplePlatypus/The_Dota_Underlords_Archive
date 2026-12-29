@@ -67,13 +67,19 @@ protected:
     __declspec(dllimport) virtual bool WaitForCreateComplete(CThreadEvent* pEvent);   // slot 5
     __declspec(dllimport) virtual bool IsThreadRunning();                             // slot 6
 
-    uint64_t m_aThreadState[8];  // +0x08..+0x48, the members are private to tier0
+    uint64_t m_aThreadState[8];  // +0x08..+0x48 // RULE-EXCEPTION: filler-member, private tier0.dll CThread layout
     unsigned m_threadId;         // +0x48 public SDK name
-    uint64_t m_aThreadState50[9]; // +0x50..+0x98 as above
+    uint64_t m_aThreadState50[9]; // +0x50..+0x98 // RULE-EXCEPTION: filler-member, private tier0.dll CThread layout
 };
 static_assert(sizeof(CThread) == 0x98, "CThread size");
 
 #include <intrin.h>
+
+#ifndef ThreadMemoryBarrier
+// src: public/tier0/threadtools.h:167 (#define ThreadMemoryBarrier() _ReadWriteBarrier())
+// RULE-EXCEPTION: pragma-steering, public/tier0/threadtools.h:167 ThreadMemoryBarrier()
+#define ThreadMemoryBarrier() _ReadWriteBarrier()
+#endif
 
 #ifndef _PROCESSTHREADSAPI_H_ // <windows.h> before this header declares it with DWORD
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId(); // src: imp:KERNEL32.dll!GetCurrentThreadId
@@ -149,6 +155,9 @@ inline bool CThreadSpinRWLock::AssignIf(const LockInfo_t& newValue, const LockIn
 }
 
 inline bool CThreadSpinRWLock::TryLockForWrite(const uint32_t threadId) {
+    // src: public/tier0/threadtools.h CThreadSpinRWLock::TryLockForWrite (ThreadMemoryBarrier before lock state read in Underlords)
+    ThreadMemoryBarrier();
+
     // In order to grab a write lock, there can be no readers and no owners of the write lock
     if (m_lockInfo.m_nReaders > 0 || (m_lockInfo.m_writerId && m_lockInfo.m_writerId != threadId)) {
         return false;
@@ -157,6 +166,8 @@ inline bool CThreadSpinRWLock::TryLockForWrite(const uint32_t threadId) {
     static const LockInfo_t oldValue = {{0, 0}};
     LockInfo_t newValue = {{threadId, 0}};
     if (AssignIf(newValue, oldValue)) {
+        // src: public/tier0/threadtools.h CThreadSpinRWLock::TryLockForWrite (ThreadMemoryBarrier on lock acquisition)
+        ThreadMemoryBarrier();
         return true;
     }
     return false;

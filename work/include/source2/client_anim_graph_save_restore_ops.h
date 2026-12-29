@@ -9,6 +9,59 @@
 struct CTransform; // mathlib/transform_simd.h
 class Vector;
 
+// src: server.dll:0x3f1430..0x3f15bf, client.dll:0x2b1810..0x2b199f (save_animgraph_recording);
+//      ref-counted recorder object returned by IAnimGraphSavePrimary slot 41 (+0x148).
+//      guess: class and uncalled slot names.
+class IAnimGraphRecorder {
+public:
+    virtual ~IAnimGraphRecorder() {}           // slot 0 (+0x00): deleting destructor on Release() == 0
+    virtual void StartRecording() = 0;         // slot 1 (+0x08): guess: uncalled vtable slot before IsRecording
+    virtual void StopRecording() = 0;          // slot 2 (+0x10): guess: uncalled vtable slot before IsRecording
+    virtual void ResetRecording() = 0;         // slot 3 (+0x18): guess: uncalled vtable slot before IsRecording
+    virtual bool IsRecording() const = 0;      // slot 4 (+0x20): src: server.dll:0x3f1447, client.dll:0x2b1827
+
+    // volatile: atomic reference count modified via _InterlockedIncrement / _InterlockedExchangeAdd
+    volatile long m_nRefCount;                 // +0x08
+
+    void AddRef() { _InterlockedIncrement(&m_nRefCount); }
+    int Release() {
+        int nRefs = _InterlockedDecrement(&m_nRefCount);
+        if (nRefs == 0)
+            delete this;
+        return nRefs;
+    }
+};
+static_assert(offsetof(IAnimGraphRecorder, m_nRefCount) == 0x08, "IAnimGraphRecorder::m_nRefCount");
+
+// src: server.dll:0x3f1510..0x3f15bf, client.dll:0x2b18f0..0x2b199f (public SDK CRefPtr<T> copy/assign semantics).
+//      guess: class name.
+class CAnimGraphRecorderRef {
+public:
+    CAnimGraphRecorderRef() : m_pRecorder(nullptr) {}
+    CAnimGraphRecorderRef(const CAnimGraphRecorderRef& other) : m_pRecorder(nullptr) {
+        *this = other.m_pRecorder;
+    }
+    ~CAnimGraphRecorderRef() {
+        if (m_pRecorder)
+            m_pRecorder->Release();
+    }
+    CAnimGraphRecorderRef& operator=(IAnimGraphRecorder* pRecorder) {
+        if (pRecorder) {
+            pRecorder->AddRef();
+            if (m_pRecorder)
+                m_pRecorder->Release();
+            m_pRecorder = pRecorder;
+        }
+        return *this;
+    }
+    IAnimGraphRecorder* operator->() const { return m_pRecorder; }
+    IAnimGraphRecorder* Get() const { return m_pRecorder; }
+    explicit operator bool() const { return m_pRecorder != nullptr; }
+
+private:
+    IAnimGraphRecorder* m_pRecorder;
+};
+
 // What a graph is told about its entity. guess: names
 class IAnimGraphEntityState {
 public:
@@ -39,7 +92,9 @@ public:
    
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v40();
+    virtual CAnimGraphRecorderRef GetRecorder(); // slot 41 (+0x148) src: server.dll:0x3f1430, client.dll:0x2b1810; guess: name
+    virtual void v42(); virtual void v43();
     virtual void v44();
     virtual void RestoreGraph(void* pRestore); // slot 45 (+0x168)
 };

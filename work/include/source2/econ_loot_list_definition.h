@@ -82,6 +82,7 @@ public:
     uint32_t m_nListValue2; // +0xc0
 
     void Reset(); // src: server.dll:0x9a38e0, client.dll:0x8fbf50
+    bool BInitFromKV(KeyValues* pKVLootList, class CEconItemSchema& schema, CUtlVector<CUtlString>* pVecErrors, bool bAllowUnknown); // src: server.dll:0x9a0340, client.dll:0x8f89d0
 };
 static_assert(offsetof(CEconLootListDefinition, m_pszName) == 0x40, "CEconLootListDefinition::m_pszName offset");
 static_assert(offsetof(CEconLootListDefinition, m_vecItems) == 0x60, "CEconLootListDefinition::m_vecItems offset");

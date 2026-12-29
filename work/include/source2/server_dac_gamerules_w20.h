@@ -118,6 +118,11 @@ public:
     void Internal_PauseGame(); // server.dll:0x1ab420 (247 B) src: mac552 __PRETTY_FUNCTION__ "void CDACGameRules::Internal_PauseGame()"
     void ApplyTeamSynergies(int nTeam); // server.dll:0x1bfb70 (1,443 B) guess: name; clamps/records active team synergies and picks random target units
     void ReturnUnitsToPool(int nUnitID, int nCount); // server.dll:0x1bc900 (321 B) guess: name; appends nCount copies of the unit id to its draft tier's pool vector (callers: unit sold / removed, 0x34d7d0, 0x32d820, 0x328ab3)
+    void LevelInitPostEntity(); // server.dll:0x1a6170 (368 B) guess: name
+    void LoadSaveGameFile(const char* pszFilename); // server.dll:0x1cedb0 guess: name
+    void StartDefaultTestMatch(); // server.dll:0x1cc9f0 guess: name
+    void UpdatePublicPostMatchStats(const CDACPlayerState* pPlayer); // server.dll:0x1c2430 (528 B, 3 chunks) guess: name
+    void SelectItemChoiceReward(PlayerSlot_t slot, int32_t nRewardID, int32_t nChoiceIndex); // server.dll:0x1c58d0 (459 B, 6 chunks) guess: name
 
     uint8_t m_OpaqueRuleStateC8[0x60];                 // +0x0c8..+0x128 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_vecItemAssignments (+0x128)
     CUtlVector<DACItemAssignment_t> m_vecItemAssignments; // +0x128 guess: name; filled per round, each item gets a random player (server.dll:0x1b5d30)
@@ -139,15 +144,20 @@ public:
     CUtlMap<uint32_t, PlayerSlot_t, int, CDefLess<uint32_t>> m_mapAccountIDToSpectatorSlot; // +0x270..+0x2a0 guess: name; maps spectator account ID to assigned PlayerSlot_t (server.dll:0x1aaaa0)
     CUtlVector<uint32_t> m_vecSpectatorAccountIDs;     // +0x2a0..+0x2b8 guess: name; active spectator account IDs (server.dll:0x1aaaa0)
     CUtlVector<PlayerSlot_t> m_vecFreeSpectatorSlots;  // +0x2b8..+0x2d0 guess: name; pool of free spectator slots (server.dll:0x1aaaa0)
-    uint8_t m_OpaqueRuleState2D0[0x28];                // +0x2d0..+0x2f8 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_pRoundCombat (+0x2f8)
+    uint8_t m_OpaqueRuleState2D0[0x18];                // +0x2d0..+0x2e8 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_nActionSequence (+0x2e8)
+    int32_t m_nActionSequence;                         // +0x2e8 guess: name; initialized to -1 in ctor 0x1a47f6, incremented in SelectItemChoiceReward (0x1c58d0)
+    uint8_t m_OpaqueRuleState2EC[0x0c];                // +0x2ec..+0x2f8 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_pRoundCombat (+0x2f8)
     CMsgRoundCombat* m_pRoundCombat;                   // +0x2f8 guess: name; the protobuf record of the combat being simulated: the combat-log family 0x1b1750..0x1b4100 prints round_number (+0x78) / player_player_slot (+0x8c) / the opponent oneof (+0x94, case +0x98 == 9) from it and appends CMsgCombatEvent entries to its `events` field (+0x30, RepeatedPtrFieldBase::Add 0x20dca0)
     uint8_t m_OpaqueRuleState300[0x18];                // +0x300..+0x318 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_vecPlayerSlots (+0x318)
     CUtlVector<CDACPlayerSlotEntry*> m_vecPlayerSlots; // +0x318
     uint8_t m_OpaqueRuleState330[0x78];                // +0x330..+0x3a8 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_vecPlayerStates (+0x3a8)
     CUtlVector<CDACPlayerState*> m_vecPlayerStates;    // +0x3a8 guess: name; one CDACPlayerState per player slot: the game modes search it by m_unPlayerSlot (0x217900, 0x219460, 0x2177d4: count at +0x3a8, elements at +0x3b0)
-    uint8_t m_OpaqueRuleState3C0[0x98]; // RULE-EXCEPTION: filler-member, opaque game rules state before particle update map
+    uint8_t m_OpaqueRuleState3C0[0x58];                // +0x3c0..+0x418 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_OpaquePublicPostMatchStats (+0x418)
+    alignas(8) uint8_t m_OpaquePublicPostMatchStats[0x40]; // +0x418..+0x458 // RULE-EXCEPTION: filler-member, CMsgPublicPostMatchStats value (ctor 0x1a4912; dac_gamemessages.pb.h omitted here to avoid clashing with server_dac_combat_gesture.h)
     CUtlHashMap<CMsgCombatEvent*, bool> m_mapParticleUpdates; // src: guess - 0x2ccc25 inserts (event, false) on particle updates
-    uint8_t m_OpaqueRuleState4B0[0x618];               // +0x4b0..+0xac8 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_pMatchSubSystem (+0xac8)
+    uint8_t m_OpaqueRuleState4B0[0x38];                // +0x4b0..+0x4e8 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_bPendingUpdate (+0x4e8)
+    bool m_bPendingUpdate;                             // +0x4e8 guess: name; zeroed in ctor 0x1a4a39, set in SelectItemChoiceReward (0x1c58d0)
+    uint8_t m_OpaqueRuleState4E9[0x5df];               // +0x4e9..+0xac8 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_pMatchSubSystem (+0xac8)
     IDACSubSystemReset* m_pMatchSubSystem;             // +0xac8
     uint8_t m_OpaqueRuleStateAD0[0x70];                // +0xad0..+0xb40 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_nCombatStartTick (+0xb40); ctor 0x1a4540 leaves +0xad0..+0xb38 uninitialised and zeroes a pointer-sized member at +0xb38; no reader or writer found through g_pDACGameRules or in the class-tagged methods
     int32_t m_nCombatStartTick;                        // +0xb40 guess: name; 9 readers compare it with gpGlobals->tickcount (`tickcount >= m_nCombatStartTick`, e.g. 0xce582, 0x2bd346); ctor zeroes it as a dword
@@ -159,7 +169,8 @@ public:
     uint8_t m_OpaqueRuleStateB60[0x08];                // +0xb60..+0xb68 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state after m_pGameMode, not read by the functions seen so far
     bool m_bEndWhenHumanPlayerDies;                    // +0xb68 guess: name; DoesGameMeetEndCriteria 0x1ab598 tests it for "single human player dead"
     bool m_bIsTestMode;                                // +0xb69 name as in server_gamemodes.h CDACGameRulesGMView; "local human player disconnected", no round limit
-    uint8_t m_OpaqueRuleStateB6A[0x86];                // +0xb6a..+0xbf0 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_vecTeamKeywords (+0xbf0)
+    uint8_t m_OpaqueRuleStateB6A[0x2e];                // +0xb6a..+0xb98 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_OpaqueInitData (+0xb98)
+    alignas(8) uint8_t m_OpaqueInitData[0x58];         // +0xb98..+0xbf0 // RULE-EXCEPTION: filler-member, CMsgClientToServerInitData value (ctor 0x1a4a6c; dac_gamemessages.pb.h omitted here to avoid clashing with server_dac_combat_gesture.h)
     CUtlVector<DACTeamKeywordState_t> m_vecTeamKeywords[2]; // +0xbf0 guess: name; [0] team 2, [1] team 3 (0x1b5111 fills +0xbf0 with 2 and +0xc08 with 3; 0x14aa50 reads them)
     CUtlVector<CDAC_NPC*> m_vecTeamUnits[2];           // +0xc20 guess: name; [0] team 2, [1] every other team (chosen at server.dll:0x1c014a)
     uint8_t m_OpaqueRuleStateC50[0x830];               // +0xc50..+0x1480 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_vecCombatAssignments (+0x1480)
@@ -192,3 +203,7 @@ static_assert(offsetof(CDACGameRules, m_vecTeamKeywords) == 0xbf0, "CDACGameRule
 
 extern CDACGameRules* g_pDACGameRules; // src: server.dll:0x12b5fc0 (the gamerules singleton; other headers keep their own views of it)
 static_assert(offsetof(CDACGameRules, m_bSuppressAttacks) == 0x185, "CDACGameRules::m_bSuppressAttacks");
+static_assert(offsetof(CDACGameRules, m_nActionSequence) == 0x2e8, "CDACGameRules::m_nActionSequence");
+static_assert(offsetof(CDACGameRules, m_OpaquePublicPostMatchStats) == 0x418, "CDACGameRules::m_OpaquePublicPostMatchStats");
+static_assert(offsetof(CDACGameRules, m_bPendingUpdate) == 0x4e8, "CDACGameRules::m_bPendingUpdate");
+static_assert(offsetof(CDACGameRules, m_OpaqueInitData) == 0xb98, "CDACGameRules::m_OpaqueInitData");

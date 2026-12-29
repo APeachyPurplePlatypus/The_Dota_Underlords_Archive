@@ -285,6 +285,7 @@ public:
     void Shutdown();                                                                   // src: server.dll:0x72f1e0 (185B, 3 chunks)
     void StartNewRestore();                                                            // src: str "%s:  StartNewRestore\n" server.dll:0x7318f0 (175B, 3 chunks)
     CUtlStringSave BuildSaveFileName(const char* pszSaveName);                         // src: server.dll:0x72c130, client.dll:0x6efbd0 (318B)
+    void DirectoryCopy(const char* pPath, const char* pDestFileName);                  // src: str CEntity2SaveRestore::DirectoryCopy; server.dll:0x72c270, client.dll:0x6efd10 (701B)
     CSaveRestoreData* AllocSaveData(int nDataSize, int nSymbolCount, float flCurTime, int nTick); // src: server.dll:0x728680 (383B)
 
     void FreeSaveData(CSaveRestoreData* pData); // guess: name (counterpart of AllocSaveData). src: server.dll:0x728810, client.dll:0x6ecf70

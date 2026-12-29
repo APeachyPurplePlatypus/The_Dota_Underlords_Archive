@@ -26,9 +26,12 @@ public:
     virtual void FsSlot18() = 0;
     virtual void FsSlot19() = 0;
     virtual void FsSlot20() = 0;
-    virtual void FsSlot21() = 0;
+    // MSVC reverses overloaded virtuals of the same name in the vtable: declaring CBufferString& before char*
+    // places the char* overload at slot 21 (+0xa8) and the CBufferString& overload at slot 22 (+0xb0).
     // slot 22 (+0xb0): the CBufferString form of the SDK function. src: server.dll:0xbff2f6. guess: the filter and type, both 0 there
     virtual const char* RelativePathToFullPath(const char* pFileName, const char* pPathID, CBufferString& fullPath, int nPathFilter = 0, int* pPathType = nullptr) = 0;
+    // slot 21 (+0xa8): public Source 2 SDK filesystem.h char-buffer overload. src: server.dll:0x3f12fa, client.dll:0x2b16da
+    virtual const char* RelativePathToFullPath(const char* pFileName, const char* pPathID, char* pLocalPath, int localPathBufferSize, int pathFilter = 0, int* pPathType = nullptr) = 0;
     virtual void FsSlot23() = 0;
     virtual void FsSlot24() = 0; // macOS: RemoveFile
     virtual void FsSlot25() = 0; // macOS: RenameFile
@@ -39,7 +42,8 @@ public:
     virtual void FsSlot29() = 0; // macOS: CreateDirHierarchyForFile
     // slot 30 (+0xf0) src: client.dll:0x64d295
     virtual void CreateDirHierarchy(const char* path, const char* pathID = nullptr) = 0;
-    virtual void FsSlot31() = 0; // macOS: IsDirectory
+    // slot 31 (+0xf8): public Source 2 SDK filesystem.h. src: server.dll:0x3f129e, client.dll:0x2b167e
+    virtual bool IsDirectory(const char* pFileName, const char* pathID = nullptr) = 0;
     virtual void FsSlot32() = 0; // macOS: FileTimeToString
     virtual void FsSlot33() = 0; // macOS: SetBufferSize
     virtual void FsSlot34() = 0; // macOS: IsOk

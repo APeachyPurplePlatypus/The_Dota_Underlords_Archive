@@ -96,9 +96,13 @@ public:
     virtual int Read(void* pOutput, int nSize, void* hFile) = 0;                                       // slot 2: server.dll:0x736f30
     virtual int Write(const void* pInput, int nSize, void* hFile) = 0;                                 // slot 3: server.dll:0x736f50
     virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7();
-    virtual void Slot8(); virtual void Slot9(); virtual void Slot10(); virtual void Slot11();
+    virtual void Slot8(); virtual void Slot9(); virtual void Slot10();
+    virtual void AsyncFinishAllWrites();                                                               // slot 11 (+0x58): server.dll:0x736ec0
     virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15();
-    virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19();
+    virtual void Slot16();
+    virtual void DirectoryCopy(const char* pPath, const char* pDestFileName, const char* pPathID = nullptr); // slot 17 (+0x88): server.dll:0x737170
+    virtual void Slot18();
+    virtual int DirectoryCount(const char* pPath);                                                     // slot 19 (+0x98): server.dll:0x737940
     virtual void DirectoryClear(const char* pWildcard, const char* pReason) = 0; // client.dll:0xe51d80 slot 20
 };
 
