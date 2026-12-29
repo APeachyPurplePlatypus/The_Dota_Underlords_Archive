@@ -163150,6 +163150,28 @@
     "work/include/source2/vscript/hscript.h",
     "work/src/server.dll/0x913840_CPointAngularVelocitySensor_InputTest.cpp"
   ],
+  "abc4288ecf2de8ed": [
+    "work/include/source2/client_command_args.h",
+    "work/include/source2/convar_bitbuf_p21.h",
+    "work/include/source2/interpolated_var.h",
+    "work/include/source2/interpolated_var_evaluate.h",
+    "work/include/source2/interpolated_var_history.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/keyvalues.h",
+    "work/include/source2/tier1/tier1_keyvalues_ops.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlsymbol.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/include/source2/tier1_kv_bitbuf_p22.h",
+    "work/include/source2/tier1_paired_p18.h",
+    "work/src/client.dll/0x615a60_CInterpolatedVar_EvaluateInterpolation.cpp"
+  ],
   "abcbc14d9936251e": [
     "work/include/source2/host_footsteps.h",
     "work/src/host.dll/0x1e6400_CFootstepSoundsTable.cpp"
