@@ -45,18 +45,8 @@ static_assert(offsetof(CParticleCallbackList, m_Callbacks) == 0x98, "CParticleCa
 
 // ---- 2) CParticleColorSet::ApplyColor (client.dll:0xbc6900, 48 B, exact-refs) ----
 
-// src: public/particles/particles.h (CParticleCollection slots 49..56 extending IParticleCollectionBounds)
-class IParticleCollectionColor : public IParticleCollectionBounds {
-public:
-    virtual void SetControlPointRadius(int nPoint, float flRadius) = 0;            // slot 49 (+0x188)
-    virtual void SetControlPointVelocity(int nPoint, const float* pVel) = 0;       // slot 50 (+0x190)
-    virtual void SetControlPointTime(int nPoint, float flTime) = 0;                // slot 51 (+0x198)
-    virtual void SetControlPointFallback(int nPoint, int nFallback) = 0;           // slot 52 (+0x1a0)
-    virtual void SetControlPointAlpha(int nPoint, float flAlpha) = 0;              // slot 53 (+0x1a8)
-    virtual void SetControlPointScale(int nPoint, float flScale) = 0;              // slot 54 (+0x1b0)
-    virtual void SetControlPointTint(int nPoint, const float* pTint) = 0;          // slot 55 (+0x1b8)
-    virtual void SetColor(uint8_t r, uint8_t g, uint8_t b, uint8_t a) = 0;         // slot 56 (+0x1c0)
-};
+// src: public/particles/particles.h (CParticleCollection slots 49..56 now directly on IParticleCollection)
+class IParticleCollectionColor : public IParticleCollectionBounds {};
 
 // src: client.dll:0xbc6900 (48 B, exact-refs; color apply functor/command invoking IParticleCollectionColor::SetColor)
 class CParticleColorSet {

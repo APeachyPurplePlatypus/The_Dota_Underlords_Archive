@@ -26,8 +26,7 @@ void CParticlePropertyOffset::SetControlPointOffset(
 void CParticleMgrDiagnostics::DumpParticleEffectSystems() {
     Msg("Particle Effect Systems:\n");
     int idx = 0;
-    for (IParticleEffect* p = m_pEffectList; p != nullptr; p = p->m_pNext) {
-        CNewParticleEffect* pEffect = static_cast<CNewParticleEffect*>(p);
+    for (CNewParticleEffect* pEffect = m_pEffectList; pEffect != nullptr; pEffect = pEffect->m_pNext) {
         char szName[260];
         const char* pszName = "unknown";
         if (pEffect->m_pCollection) {

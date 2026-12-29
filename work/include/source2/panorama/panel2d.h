@@ -248,6 +248,7 @@ public:
     bool EventScrollDown();                                         // src: client.dll:0xaf85c0 "ScrollDown", "ScrollPanelDown"
     bool EventScrollLeft();                                         // src: client.dll:0xaf8620 "ScrollLeft", "ScrollPanelLeft"
     bool EventScrollRight();                                        // src: client.dll:0xaf86a0 "ScrollRight", "ScrollPanelRight"
+    bool EventPageUp();                                             // src: client.dll:0xaf7b20 "PageUp", "PagePanelUp"
     bool EventPageDown();                                           // src: client.dll:0xaf79d0 "PageDown", "PagePanelDown"
     bool EventPageRight();                                          // src: client.dll:0xaf7ab0 "PageRight", "PagePanelRight"
     bool EventScrollToTop(const CPanelPtr<IUIPanel>& pPanel);       // src: client.dll:0xaf87a0 "ScrollToTop"

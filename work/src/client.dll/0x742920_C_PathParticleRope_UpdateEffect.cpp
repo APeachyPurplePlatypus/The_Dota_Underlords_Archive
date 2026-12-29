@@ -2,19 +2,8 @@
 //      game/client/particle_property.h (CParticleProperty::StopEmission)
 #include "include/c_path_particle_rope.h"
 
-// The rest of the collection interface up to the freeze switch. guess: names of the class and of slot 73
-class IParticleCollectionFreeze : public IParticleCollection {
-public:
-    virtual void Unk035() = 0; virtual void Unk036() = 0; virtual void Unk037() = 0; virtual void Unk038() = 0; virtual void Unk039() = 0;
-    virtual void Unk040() = 0; virtual void Unk041() = 0; virtual void Unk042() = 0; virtual void Unk043() = 0; virtual void Unk044() = 0;
-    virtual void Unk045() = 0; virtual void Unk046() = 0; virtual void Unk047() = 0; virtual void Unk048() = 0; virtual void Unk049() = 0;
-    virtual void Unk050() = 0; virtual void Unk051() = 0; virtual void Unk052() = 0; virtual void Unk053() = 0; virtual void Unk054() = 0;
-    virtual void Unk055() = 0; virtual void Unk056() = 0; virtual void Unk057() = 0; virtual void Unk058() = 0; virtual void Unk059() = 0;
-    virtual void Unk060() = 0; virtual void Unk061() = 0; virtual void Unk062() = 0; virtual void Unk063() = 0; virtual void Unk064() = 0;
-    virtual void Unk065() = 0; virtual void Unk066() = 0; virtual void Unk067() = 0; virtual void Unk068() = 0; virtual void Unk069() = 0;
-    virtual void Unk070() = 0; virtual void Unk071() = 0; virtual void Unk072() = 0;
-    virtual void SetFreeze(bool bFrozen) = 0; // slot 73 (+0x248)
-};
+// Slot 73 (SetFreeze) is now directly on IParticleCollection in particleslib.h.
+class IParticleCollectionFreeze : public IParticleCollection {};
 
 // The entity's particle property (C_BaseEntity::m_Particles). guess: the parameter names, from the public SDK
 class CRopeParticleProperty {
