@@ -40,6 +40,7 @@ public:
     virtual void RegisterModule(SchemaModuleDescriptor_t* pModuleDesc) = 0;   // +0x00 (slot 0)
     virtual void UnregisterModule(SchemaModuleDescriptor_t* pModuleDesc) = 0; // +0x08 (slot 1)
     virtual void RegisterType(SchemaSystemTypeRegistration_t* pReg) = 0;      // +0x10 (slot 2)
+    virtual void UnregisterType(SchemaSystemTypeRegistration_t* pReg) = 0;    // +0x18 (slot 3, host.dll:0x2a7f48)
 };
 
 extern ISchemaSystemRegistry* g_pSchemaRegistry;    // src: host.dll:0x3a7db0
@@ -55,4 +56,5 @@ void DisconnectSchemaModule();                                                  
 bool ReconnectSchemaSystemInterface(const char* pInterfaceName, ISchemaSystem* pIface);// src: host.dll:0x2a7e10
 void RegisterPendingSchemaTypes();                                                     // src: host.dll:0x2a7e60
 void UnregisterPendingSchemaTypes();                                                   // src: host.dll:0x2a7eb0
+void UnregisterSchemaTypes(SchemaSystemTypeRegistration_t** ppRegs, int nCount);       // src: host.dll:0x2a7f10, client.dll:0xc22a80, server.dll:0xbfe480
 void ConnectSchemaSystemInternal(ISchemaSystem* pSchema);                              // src: host.dll:0x2a7be0

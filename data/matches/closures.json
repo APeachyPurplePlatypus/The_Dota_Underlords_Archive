@@ -247145,5 +247145,53 @@
     "work/include/source2/variant.h",
     "work/include/source2/world_group_id.h",
     "work/src/server.dll/0x75a2e0_CGameSceneNode_InvalidateRecursive.cpp"
+  ],
+  "c5a483e7506bcb58": [
+    "work/include/source2/tier1/schemaregistration.h",
+    "work/src/host.dll/0x2a7f10_UnregisterSchemaTypes.cpp"
+  ],
+  "e0dbbf4c205a4f1c": [
+    "work/include/source2/client_ui_popup.h",
+    "work/include/source2/client_ui_popup_heropedia_synergy.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuiimagemanager.h",
+    "work/include/source2/panorama/iuiinputengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama/scroll_bar.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_panel2d.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x1c0db0_CDAC_UI_Popup_Heropedia_Synergy_OnSetPrevious.cpp"
+  ],
+  "dfe52ba66dbad33a": [
+    "work/include/source2/client_ui_popup.h",
+    "work/include/source2/client_ui_popup_heropedia_synergy.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuiimagemanager.h",
+    "work/include/source2/panorama/iuiinputengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama/scroll_bar.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_panel2d.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x1c0dd0_CDAC_UI_Popup_Heropedia_Synergy_OnSetNext.cpp"
   ]
 }
