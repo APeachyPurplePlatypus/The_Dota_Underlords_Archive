@@ -122,6 +122,7 @@ public:
 
     void OnNewModel(WearableModelArg_t a, WearableModelArg_t b); // src: client.dll:0x7eea40
     uint32_t ShadowCastType() override;                          // slot 98, src: client.dll:0x7eea90
+    void ImpactTrace(class CGameTrace* pTrace, int iDamageType, const char* pCustomImpactName); // slot 114, src: client.dll:0x7eeaf0 (public Source SDK C_ClientRagdoll::ImpactTrace)
     void FadeOut();                                              // src: client.dll:0x7eeca0
     void SetupWeights(const void* pBoneToWorld, int32_t nFlexWeightCount, float* pFlexWeights, float* pFlexDelayedWeights); // src: client.dll:0x7ef020
     void UpdateOnRemove();                                       // src: client.dll:0x7ef0c0

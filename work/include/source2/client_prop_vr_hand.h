@@ -10,10 +10,19 @@
 
 #include "client_entities.h"
 
+struct VRMatrix3x4_t;
+extern void VRConcatTransforms(const VRMatrix3x4_t& in1, const VRMatrix3x4_t& in2, VRMatrix3x4_t& out); // src: client.dll:0xad80a0
+
 struct VRMatrix3x4_t {
     float m00, m01, m02, m03;
     float m10, m11, m12, m13;
     float m20, m21, m22, m23;
+
+    VRMatrix3x4_t operator*(const VRMatrix3x4_t& rhs) const {
+        VRMatrix3x4_t out;
+        VRConcatTransforms(*this, rhs, out);
+        return out;
+    }
 };
 static_assert(sizeof(VRMatrix3x4_t) == 0x30, "VRMatrix3x4_t size");
 
@@ -178,8 +187,8 @@ extern CVREntityList* g_pVREntityList; // src: client.dll:0x1131258
 extern int32_t g_nVRRenderComponentIdx;// src: client.dll:0x10a9940
 
 extern bool VRAnimating_GetAttachmentLocalMatrix(C_BaseAnimating* pEnt, uint8_t nAttach, VRMatrix3x4_t* pOut); // src: client.dll:0x5e8060
-extern void VRConcatTransforms(const VRMatrix3x4_t& in1, const VRMatrix3x4_t& in2, VRMatrix3x4_t& out);        // src: client.dll:0xad80a0
 extern void VRMatrixAngles(const VRMatrix3x4_t& mat, QAngle& angOut);                                          // src: client.dll:0xad9950
+extern void VRAngleMatrix(const QAngle& angles, const Vector& position, VRMatrix3x4_t& matrix);                // src: client.dll:0xad5770
 
 class C_PropVRTrackedObject : public C_BaseAnimating,
                               public IVRTrackedObjectInterfaceA,
@@ -246,6 +255,9 @@ public:
     virtual bool IsInputHeld(int nInput, int nArg);
     virtual Vector GetUseForwardVector(); // slot 278 (+0x8b0) client.dll:0x889c90
     virtual Vector GetUseOrigin();       // slot 279 (+0x8b8) client.dll:0x889d80 guess: name; the last column of m_matUseTransform
+    virtual QAngle GetUseAngles();       // slot 280 (+0x8c0) client.dll:0x889e60 guess: name
+    virtual VRMatrix3x4_t GetHoldTransform(bool bUseTrackedTransform); // slot 281 (+0x8c8) client.dll:0x889f20 guess: name; str "vr_controller_hold"
+    virtual VRMatrix3x4_t GetHoverTransform(); // slot 282 (+0x8d0) client.dll:0x88a090 guess: name; str "vr_controller_gg_hold"
 
     void* m_pHandSkeletonState;                  // +0x998
     int32_t m_nHandSkeletonFlags;                // +0x9a0
