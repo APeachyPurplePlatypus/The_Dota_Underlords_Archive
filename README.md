@@ -41,3 +41,8 @@ The confirmed records are 28,497 matches with fully resolved references and 70,8
 The initial snapshot combined local revisions `f900adf8` and `31d13d1a`. Some records refer to external dependencies, local toolchains or generated groups. The archive excludes reference binaries, build outputs, private logs and vendored libraries.
 
 To refresh the graphic after updating the match records, run `python tools/progress.py PATH_TO_LOCAL_INVENTORY` from the repository root.
+
+## Shoutouts
+
+- **[The Open Decompilation Library (ODL)](https://odl.hashemlabs.com)** — community-maintained, compiler-verified codegen knowledge base and A/B probe library for matching decompilation. ODL's documented MSVC codegen rules and cross-project findings directly support matching functions in this archive.
+- **[ByteMatch](https://bytematch.dev)** ([project dashboard](https://bytematch.dev/APeachyPurplePlatypus/The_Dota_Underlords_Archive)) — open-source (GPL-3.0) matching decompilation progress tracker, unit explorer, source viewer, and live badge service powered by `objdiff` reports.
