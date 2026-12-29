@@ -1,5 +1,8 @@
 # The Dota Underlords Archive
 
+[![ByteMatch Code](https://bytematch.dev/APeachyPurplePlatypus/The_Dota_Underlords_Archive.svg?label=Code&measure=matched_code_percent)](https://bytematch.dev/APeachyPurplePlatypus/The_Dota_Underlords_Archive)
+[![ByteMatch Functions](https://bytematch.dev/APeachyPurplePlatypus/The_Dota_Underlords_Archive.svg?label=Functions&measure=matched_functions)](https://bytematch.dev/APeachyPurplePlatypus/The_Dota_Underlords_Archive)
+
 **99,301 of 147,704 functions confirmed** across the Windows x64 client, server and host in build 552. They cover **55.29% of inventoried code bytes**.
 
 Not counted in these figures: 6,730 records without a build recipe and 7,165 records of generated protobuf code that match only beside a helper file of the project. 34,508 functions have no record yet.
