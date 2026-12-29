@@ -15,6 +15,7 @@
 
 extern template class CUtlOrderedSet<UtlOrderedMapPair_t<const char*, void*>, uint16_t>;
 
+struct Vector;
 template <class T>
 class CWeakHandle;
 struct InfoForResourceTypeIParticleSystemDefinition;
@@ -155,6 +156,7 @@ public:
     void StopEmission(bool bInfiniteOnly, bool bRemoveAllParticles, bool bWakeOnStop, bool bPlayEndCap); // src: client.dll:0xbc6750 (used by 0xbc48e0, 0xbc4a90)
     void MarkDestroyImmediately();                                                                       // src: client.dll:0xbc6700 (used by 0xbc4a90)
     void DecrementRefCount(); // src: client.dll:0xbc61b0 (51 B, exact-refs)
+    void SetControlPoint(int nControlPoint, const Vector& vecValue); // src: client.dll:0xbc64f0 (public SDK CNewParticleEffect::SetControlPoint)
 
     IParticleCollection* m_pCollection;                          // +0x20
     void* m_pParticleSystemDef;                                  // +0x28

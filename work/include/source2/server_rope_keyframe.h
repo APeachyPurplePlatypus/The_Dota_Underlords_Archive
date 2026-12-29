@@ -16,7 +16,7 @@ struct CRopeCheckTransmitInfo {
 static_assert(offsetof(CRopeCheckTransmitInfo, m_pTransmitBits) == 0x08, "CRopeCheckTransmitInfo::m_pTransmitBits");
 
 struct CRopeEntityChunkSystem {
-    uint64_t m_aHeader[3];          // +0x00..+0x18
+    uint64_t m_aHeader[3];          // +0x00..+0x18 // RULE-EXCEPTION: filler-member, pre-existing opaque CConcreteEntityList prefix before m_pChunks (+0x18)
     CEntityIdentity* m_pChunks[64]; // +0x18
 };
 static_assert(offsetof(CRopeEntityChunkSystem, m_pChunks) == 0x18, "CRopeEntityChunkSystem::m_pChunks");
@@ -49,10 +49,14 @@ void Server_BaseEntitySetTransmit(CBaseEntity* pSelf, CRopeCheckTransmitInfo* pI
 class CRopeKeyframe : public CBaseModelEntity {
 public:
     CRopeKeyframe(); // server.dll:0x930ff0
+    void Activate(int nActivateType) override; // slot 9 (+0x48): server.dll:0x931ba0 (579 B)
+    virtual void EndpointsChanged(); // slot 215 (+0x6b8): server.dll:0x931710 (1166 B); Source SDK rope.cpp
+    void SetAttachmentPoint(CBaseHandle& hPoint, int16_t& iAttachment, CBaseEntity* pTarget); // server.dll:0x9315e0 (303 B)
+    void UpdatePositionWatchers(); // server.dll:0x931df0 (311 B)
     void SetTransmit(CRopeCheckTransmitInfo* pInfo, bool bAlways); // server.dll:0x9320f0 (335 B)
 
     uint64_t m_nRopeBasePad;           // +0x638
-    uint64_t m_RopeFlags;              // +0x640
+    uint16_t m_RopeFlags;              // +0x640
     CUtlSymbolLarge m_iNextLinkName;   // +0x648
     int32_t m_Slack;                   // +0x650
     float m_Width;                     // +0x654

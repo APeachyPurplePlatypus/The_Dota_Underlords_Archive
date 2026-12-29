@@ -88,7 +88,7 @@ public:
     int OnSceneObjectCreated(class CSceneObject* pSceneObj) override; // slot 133: client.dll:0x7a41d0
     // Slots 260..265 follow C_BaseAnimating (ends at slot 259).
     virtual bool ShouldRenderHand(); // slot 260 (+0x820): client.dll:0x074430 (true); C_VRHandModelOverride overrides slot 260
-    virtual void OnOtherAttachmentDetached(C_BaseVRHandAttachment* pOther); // slot 261 (+0x828): client.dll:0x074100; guess: name
+    virtual void OnPostAvatarUpdate(); // slot 261 (+0x828): client.dll:0x074100; called 0-arg by C_PropHMDAvatar::Simulate (client.dll:0x886d60); guess: name
     virtual bool ShouldPreventHandHide(); // slot 262 (+0x830): client.dll:0x074440 (false); guess: name
     virtual void UpdateTransformFromHand(const Vector& vecOrigin, const QAngle& angles, float flScale); // slot 263 (+0x838): client.dll:0x7a42c0; guess: name
     virtual void OnTransformUpdated(); // slot 264 (+0x840): client.dll:0x074100; guess: name

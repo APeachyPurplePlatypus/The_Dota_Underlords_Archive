@@ -48,6 +48,7 @@ public:
     void OnPhysGunPickup(CBasePlayer* pPhysGunUser, int reason) override; // server.dll:0x8d1030 (489 B)
     void OnPhysGunDrop(CBasePlayer* pPhysGunUser, int reason) override;   // server.dll:0x8d1220 (263 B)
     bool ShouldIgnoreDamage(const CTakeDamageInfo& info) override; // server.dll:0x8d1940 (87 B)
+    void OnPostTakeDamage(const CTakeDamageInfo& info) override;   // slot 31 (+0xf8), server.dll:0x8d19a0 (602 B)
 
     int32_t m_damageType;                   // +0x710
     float m_massScale;                      // +0x714

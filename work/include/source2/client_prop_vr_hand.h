@@ -188,6 +188,7 @@ extern int32_t g_nVRRenderComponentIdx;// src: client.dll:0x10a9940
 
 extern bool VRAnimating_GetAttachmentLocalMatrix(C_BaseAnimating* pEnt, uint8_t nAttach, VRMatrix3x4_t* pOut); // src: client.dll:0x5e8060
 extern void VRMatrixAngles(const VRMatrix3x4_t& mat, QAngle& angOut);                                          // src: client.dll:0xad9950
+extern bool operator!=(const QAngle& a, const QAngle& b);                                                      // src: client.dll:0x090880
 extern void VRAngleMatrix(const QAngle& angles, const Vector& position, VRMatrix3x4_t& matrix);                // src: client.dll:0xad5770
 
 class C_PropVRTrackedObject : public C_BaseAnimating,
@@ -250,7 +251,8 @@ public:
     void UpdateHandAttachments() override; // slot 271 (+0x878): client.dll:0x88a4f0
     void UpdateHandAttachments(const Vector& vecOrigin, const QAngle& angles, float flScale);
     VRMatrix3x4_t GetOriginTransform();
-    virtual void v274(); virtual void v275(); virtual void v276();
+    virtual void StorePhysicallyConstrainedTransform(); // slot 274 (+0x890), client.dll:0x88a310; guess: name (client counterpart of server.dll:0x91ceb0)
+    virtual void v275(); virtual void v276();
     // slot 277 (+0x8a8) client.dll:0x074440 (false); guess: name and arguments. The value remapper asks with (1, 0) whether the hand
     // uses it (client.dll:0x8795f4)
     virtual bool IsInputHeld(int nInput, int nArg);

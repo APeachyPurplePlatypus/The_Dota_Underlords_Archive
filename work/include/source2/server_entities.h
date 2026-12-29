@@ -447,7 +447,7 @@ public:
     virtual void EntSlot21(); virtual void LogEntityMessage(const char* pszFunction, const char* pszMessage); /* slot 22 (+0xb0): 0x3ae340 logs "%d:%s::%s %s"; guess: names */ virtual void EntSlot23(); virtual void EntSlot24();
     virtual datamap_t* GetDataDescMap(); /* slot 25, server.dll:0x95a22d */ virtual void EntSlot26();
     virtual CCollisionProperty* GetCollisionProp(); // slot 27 (+0xd8)
-    virtual void EntSlot28(); virtual bool ShouldIgnoreDamage(const CTakeDamageInfo& info); /* src: guess - slot 29, CPushable 0x843310 */ virtual void ApplyDamageScales(CTakeDamageInfo& info); /* slot 30 (+0xf0): 0x7d1050 scales by slots 185 and 186; guess: name */ virtual void EntSlot31(); virtual void EntSlot32();
+    virtual void EntSlot28(); virtual bool ShouldIgnoreDamage(const CTakeDamageInfo& info); /* src: guess - slot 29, CPushable 0x843310 */ virtual void ApplyDamageScales(CTakeDamageInfo& info); /* slot 30 (+0xf0): 0x7d1050 scales by slots 185 and 186; guess: name */ virtual void OnPostTakeDamage(const CTakeDamageInfo& info); /* src: guess - slot 31 (+0xf8): CBaseEntity 0x7d1100, CBreakable 0x8433b0, CPhysBox 0x8d19a0 */ virtual void EntSlot32();
     // Declaration order (mac552 / linux552 CBaseEntity vtables, 211 slots): MSVC slots 32..38 are Itanium 33..37 plus
     // two functions whose Itanium slots sit in 202..210 among never-overridden `return 0` stubs. So two of these seven
     // are overloads DECLARED about 170 virtuals later, which MSVC pulls up in front of their first-declared sibling:
