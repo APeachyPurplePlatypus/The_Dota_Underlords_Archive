@@ -39503,6 +39503,23 @@
     "work/include/source2/vscript_binding_g15.h",
     "work/src/tus/script_variant_assign_g16.cpp"
   ],
+  "29ca5b6bd46dfba9": [
+    "work/include/source2/mathlib/camera.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector4d.h",
+    "work/include/source2/mathlib/view_projection.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/mathlib_vmatrix.h",
+    "work/include/source2/render_attributes.h",
+    "work/include/source2/render_view_stack.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstack.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/view_setup.h",
+    "work/src/client.dll/0x2c4d10_ComputeRenderViewMatrices.cpp"
+  ],
   "29cb7d917edb722f": [
     "work/include/source2/panorama/iuiengine.h",
     "work/include/source2/panorama/iuipanel.h",
