@@ -87,13 +87,7 @@ public:
     }
 
     // src: public SDK
-    IndexType_t Insert(const KeyType_t& key, const ElemType_t& insert)
-    {
-        Node_t node;
-        node.key = key;
-        node.elem = insert;
-        return m_Tree.Insert(node);
-    }
+    IndexType_t Insert(const KeyType_t& key, const ElemType_t& insert);
     // src: guess - key-only insertion (server.dll 0x9d0520).
     IndexType_t Insert(const KeyType_t& key);
 
@@ -144,6 +138,7 @@ public:
     struct Node_t {
         Node_t() {}
         explicit Node_t(const KeyType_t& k) : key(k), elem() {} // the element is set to zero (server.dll:0x3c0055)
+        Node_t(const KeyType_t& k, const ElemType_t& e) : key(k), elem(e) {} // copy-constructs key then elem (server.dll:0x9ca140, client.dll:0x920460)
         KeyType_t key;
         ElemType_t elem;
     };
@@ -161,3 +156,13 @@ public:
 protected:
     CTree m_Tree;
 };
+
+template <typename K, typename T, typename I, typename LessFunc_t>
+inline typename CUtlMap<K, T, I, LessFunc_t>::IndexType_t
+CUtlMap<K, T, I, LessFunc_t>::Insert(const KeyType_t& key, const ElemType_t& insert)
+{
+    Node_t node;
+    node.key = key;
+    node.elem = insert;
+    return m_Tree.Insert(node);
+}

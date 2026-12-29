@@ -6,11 +6,24 @@
 #include <xmmintrin.h>
 
 // src: RTTI Vector2D (public/mathlib/vector2d.h)
+// Define SOURCE2_MATHLIB_SDK_VECTOR2D_CTORS before first inclusion to opt into the public SDK constructors
+// (changes MSVC x64 free-function return ABI to hidden return pointer, matching public/mathlib/vector2d.h).
 struct Vector2D {
     float x, y;
-#ifdef SOURCE2_MATHLIB_SDK_VECTOR_CTORS
-    Vector2D() = default;
+
+#ifdef SOURCE2_MATHLIB_SDK_VECTOR2D_CTORS
+    Vector2D() {}
     Vector2D(float X, float Y) : x(X), y(Y) {}
+
+    Vector2D& operator+=(const Vector2D& v) {
+        x += v.x;
+        y += v.y;
+        return *this;
+    }
+
+    Vector2D operator*(float fl) const {
+        return Vector2D(x * fl, y * fl);
+    }
 #endif
 };
 
