@@ -52,6 +52,13 @@
    "size": 174,
    "cat": "game",
    "sym": "?InputSetGlowRange@C_DynamicProp@@QEAAXAEAUinputdata_t@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x88a140",
+   "size": 186,
+   "cat": "game",
+   "sym": "?OnModelChanged@C_PropVRHand@@UEAAXXZ"
   }
  ],
  "note": "MarkChanged (0x2d3040) is in the source as the real callee; it is a vector growth instance and has no row, but has to match in this link (size 297)."
