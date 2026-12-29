@@ -224991,6 +224991,14 @@
     "work/include/source2/tier1/utlvector.h",
     "work/src/tus/kv3_transfer_save_board_positions.cpp"
   ],
+  "e774afef48cb8fb4": [
+    "work/include/source2/mathlib/joint_rotation.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector_inlines.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/phys_revolute_joint.h",
+    "work/src/client.dll/0x5d7ee0_PhysRevoluteJointDesc_SetAxis.cpp"
+  ],
   "e789861ba2fb3500": [
     "work/src/client.dll/0xbbf220_CallVirtual.cpp"
   ],
