@@ -185258,6 +185258,31 @@
     "work/include/source2/variant.h",
     "work/src/tus/entity_class_info/client_C_BaseToggle.cpp"
   ],
+  "bcc139a2ff20b210": [
+    "work/include/source2/panorama/event_registry.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event0.h",
+    "work/include/source2/panorama_event_arglist.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/utlmap.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlsymbol.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0xaf5860_RegisterUIEvents.cpp"
+  ],
   "bcc7f2d34a205fef": [
     "work/include/source2/network_serializer_build_filter.h",
     "work/src/tus/network_serializer_build_filter.cpp"
