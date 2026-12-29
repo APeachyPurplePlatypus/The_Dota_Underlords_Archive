@@ -1,4 +1,5 @@
 #pragma once
+#define SOURCE2_GAME_SESSION_CONFIGURATION_H
 // src: RTTI .?AUGameSessionConfiguration_t@@ (CBaseCmdKeyValues<CSVCMsg_GameSessionConfiguration>);
 //      server.dll:0x3d6730, 0x3d6e70, 0x3da3d0; client.dll:0x292850, 0x292f90, 0x2967b0.
 #include <stddef.h>
@@ -13,6 +14,22 @@ struct GameSessionConfiguration_t : public CSVCMsg_GameSessionConfiguration {
 
     // src: server.dll:0x3da3d0, client.dll:0x2967b0 (CBaseCmdKeyValues<CSVCMsg_GameSessionConfiguration>::SetKeyValues)
     void SetKeyValues(KeyValues* pKV);
+
+    void ClearKeyValues() {
+        if (m_pKeyValues) {
+            m_pKeyValues->deleteThis();
+            m_pKeyValues = nullptr;
+        }
+        mutable_data()->clear();
+    }
+
+    void CopyKeyValuesFrom(const GameSessionConfiguration_t& other) {
+        if (other.m_pKeyValues) {
+            SetKeyValues(other.m_pKeyValues->MakeCopy());
+        } else {
+            ClearKeyValues();
+        }
+    }
 
     KeyValues* GetKeyValues() {
         if (!m_pKeyValues) {

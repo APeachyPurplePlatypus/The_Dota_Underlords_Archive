@@ -261,6 +261,8 @@ static_assert(sizeof(CSkeletonAnimationController) == 0x10, "CSkeletonAnimationC
 class ISkeletonAnimationController : public CSkeletonAnimationController {
 public:
     void OnOwnerSpawned(); // src: client.dll:0x5f4c90
+    void UnregisterInterpolatedVars(); // src: client.dll:0x5f4e10
+    void OnClientSideAnimationChanged(); // src: client.dll:0x5f4f40
 
     void* m_pAnimGraphListenerVtable;           // +0x0010
     // The base layer (0x40 B, schema m_baseLayer), a CNetworkedSequenceOperation (client.dll:0x7621a0): the sequence, then the cycle
@@ -1462,7 +1464,8 @@ public:
     int ScriptGetRenderAlpha(); // client.dll:0x303190
 
     // Slots 205..211 (vtable client.dll:0xe1f1c8, 212 entries).
-    virtual void v205(); virtual void v206();
+    virtual void OnModelIndexChanged(const CWeakHandle<struct InfoForResourceTypeCModel>& hOldModel, const CWeakHandle<struct InfoForResourceTypeCModel>& hNewModel); // slot 205 (+0x668) guess: name; called with null handles in C_Sprite::OnDataChanged (client.dll:0x89dbc0)
+    virtual void v206();
     virtual float GetFadeScaleVal(); // slot 207 (+0x678)
     virtual void v208(); virtual void OnModelChanged(); /* slot 209 (+0x688) guess: name; SetModel ends with it, client.dll:0x60021f */ virtual void v210();
     virtual void SetViewOffset(const Vector& v); // slot 211 (+0x698)
@@ -1538,6 +1541,7 @@ public:
     uint16_t GetSoundToken() override; // slot 63, client.dll:0x5ef830
     void GetRenderBounds(Vector& mins, Vector& maxs) override; // slot 195, client.dll:0x5efdf0
     bool ShouldAnimate() override; // slot 104, client.dll:0x5e83f0
+    void SetPredictable(bool bPredictable) override; // slot 112 (+0x380), client.dll:0x5e6ba0
     void SpawnFromKeyValues(CEntityKeyValues* pKV) override; // slot 7, client.dll:0x5e5800
     void InputSetBodyGroup(CEntityInstance* pActivator, CEntityInstance* pCaller, CEntityInstance* pOther, const CVariantBase<CVariantDefaultAllocator>& value); // client.dll:0x5e7da0 (str "C_BaseAnimating::InputSetBodyGroup")
     const char* ApplyAnimationKeyValues(CEntityKeyValues* pKV); // src: guess - client.dll:0x600240 applies a string key and returns its value
@@ -1564,7 +1568,9 @@ public:
     virtual bool IsVisibleForMuzzleA(); // slot 253 (+0x7e8)
     virtual void v254();
     virtual bool IsVisibleForMuzzleB(); // slot 255 (+0x7f8)
-    virtual void v256(); virtual void v257(); virtual void v258(); virtual void v259();
+    virtual void v256();
+    virtual bool ShouldInterpolateAnimVars(); // slot 257 (+0x808) guess: name; checked by C_BaseAnimating::SetPredictable (client.dll:0x5e6ba0)
+    virtual void v258(); virtual void v259();
 
     bool IsSequenceFinished(); // src: client.dll:0x7a97a0
     void* GetModel();          // src: client.dll:0x5e6a50
@@ -1574,6 +1580,7 @@ public:
     float GetSequenceSpeedPlus50();
     void ClearSequenceFinished();
     float GetSequenceGroundSpeed();
+    float GetSequenceGroundSpeed(HSequence hSequence); // client.dll:0x5e9400 (219 B); public Source SDK c_baseanimating.h
     bool GetAttachmentMatrix(uint8_t nAttachment, void* pOut);
     float GetFadeScale();
     void ResetAnimationController();
@@ -2377,7 +2384,10 @@ struct ClientViewTransform_t;
 struct CSplitScreenSlot; // tier1/convar.h
 
 struct ClientMapEntry_t;
+struct GameSessionConfiguration_t;
 struct ScreenFade_t;
+class IPrerequisiteRegistry;
+class IWorldSession;
 
 // src: RTTI .?AVISource2Client@@ and .?AVIFieldChangeLimitSpew@@, the two bases of CSource2Client. Only the first five slots.
 class ISource2Client {
@@ -2408,7 +2418,9 @@ public:
     virtual void v20(); virtual void v21(); virtual void v22();
     virtual bool GetClientMapEntry(unsigned int nKey, ClientMapEntry_t* pOut); // slot 23 (+0xb8): client.dll:0x81e6e0 guess: name
     virtual void v24();
-    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v25(); virtual void v26(); virtual void v27();
+    virtual IWorldSession* ReceivedServerInfo(const GameSessionConfiguration_t& config, IPrerequisiteRegistry* pRegistry); // slot 28 (+0xe0): client.dll:0x81b460
+    virtual void v29();
     virtual int HudVidInit(); /* slot 30 (+0xf0) client.dll:0x81b920 */ virtual void HudUpdate(bool bActive); /* slot 31 (+0xf8) client.dll:0x81b940 */ virtual void HudReset(); /* slot 32 (+0x100) client.dll:0x81bb10; public SDK names (IBaseClientDLL) */ virtual void v33(); virtual void v34();
     virtual bool IN_IsKeyDown(int nSlot, const char* name, bool& isdown); // slot 35 (+0x118): client.dll:0x81bc20 (Source SDK name)
     virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
@@ -2469,10 +2481,22 @@ public:
     void* m_pDisconnectCtx;      // +0x18
     void* m_pSessionState;       // +0x20
     int32_t m_nActiveScopeDepth; // +0x28
+    void* m_pStreamEntitiesVtable;   // +0x30 (IStreamEntitiesFromFileCompletion base vtable, RTTI +0x30)
+    void* m_pStreamEntitiesHead;     // +0x38 (zeroed in g_Source2Client init 0x046c00)
+    void* m_pStreamEntitiesTail;     // +0x40 (zeroed in 0x046c00)
+    void* m_pStreamEntitiesCurrent;  // +0x48 (zeroed in 0x046c00)
+    void* m_pStreamEntitiesUserData; // +0x50
+    void* m_pStreamEntitiesCallback; // +0x58 (zeroed in 0x046c00)
+#ifdef SOURCE2_GAME_SESSION_CONFIGURATION_H
+    GameSessionConfiguration_t m_GameSessionConfig; // +0x60 (client.dll:0x81b460, 0x046c00)
+#endif
 };
 static_assert(offsetof(CSource2Client, m_nDisconnectId) == 0x10, "CSource2Client::m_nDisconnectId offset");
 static_assert(offsetof(CSource2Client, m_pDisconnectCtx) == 0x18, "CSource2Client::m_pDisconnectCtx offset");
 static_assert(offsetof(CSource2Client, m_nActiveScopeDepth) == 0x28, "CSource2Client::m_nActiveScopeDepth offset");
+#ifdef SOURCE2_GAME_SESSION_CONFIGURATION_H
+static_assert(offsetof(CSource2Client, m_GameSessionConfig) == 0x60, "CSource2Client::m_GameSessionConfig offset");
+#endif
 
 class C_EconWearable : public C_EconEntity {
 public:

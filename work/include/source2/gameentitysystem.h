@@ -19,44 +19,10 @@ public:
 };
 
 // ---- Heap-freeing CUtlVector<IEntityListener*> for CGameEntitySystem::m_EntityListeners (+0x20a0) ----
-// src: server.dll:0x74123d..0x7412b2 (~CGameEntitySystem inlined purge of m_EntityListeners)
+// src: server.dll:0x74123d..0x7412b2 (~CGameEntitySystem inlined purge of m_EntityListeners),
+//      0x743e70..0x744051 (SpawnLoadingGroup inlined Find/AddToTail/FindAndRemove)
 template <typename T>
-class CUtlMemoryEntityListeners {
-public:
-    enum { EXTERNAL_FLAGS = 0xC0000000 };
-
-    ~CUtlMemoryEntityListeners() { Purge(); }
-
-    void Purge() {
-        if ((m_nGrowSize & EXTERNAL_FLAGS) == 0) {
-            if (m_pMemory) {
-                g_pMemAlloc->Free(m_pMemory);
-                m_pMemory = nullptr;
-            }
-            m_nAllocationCount = 0;
-        }
-    }
-
-    T* m_pMemory;           // +0x00
-    int m_nAllocationCount; // +0x08
-    int m_nGrowSize;        // +0x0c
-};
-static_assert(sizeof(CUtlMemoryEntityListeners<IEntityListener*>) == 0x10, "CUtlMemoryEntityListeners size");
-
-template <typename T>
-class CUtlVectorEntityListeners {
-public:
-    ~CUtlVectorEntityListeners() {
-        m_Size = 0;
-        m_Memory.Purge();
-    }
-
-    int Count() const { return m_Size; }
-    T& operator[](int i) { return m_Memory.m_pMemory[i]; }
-
-    int m_Size;                           // +0x00
-    CUtlMemoryEntityListeners<T> m_Memory;// +0x08
-};
+using CUtlVectorEntityListeners = CUtlVector<T>;
 static_assert(sizeof(CUtlVectorEntityListeners<IEntityListener*>) == 0x18, "CUtlVectorEntityListeners size");
 
 // ---- CGameEntitySystemMap (embedded RB-tree at CGameEntitySystem + 0x2070, sizeof == 0x30) ----
@@ -79,13 +45,13 @@ static_assert(sizeof(CGameEntitySystemMap) == 0x30, "CGameEntitySystemMap size")
 
 extern bool m_bAllowPrecache; // src: server.dll:0x12a7d4c, client.dll:0x1182390; static member of CBaseEntity, name from its schema static table (server 0x11f4cb0, client 0x10ac960)
 extern void NotifyEntitySystemV20Sink(int a, void* b, bool bFlag); // src: server.dll:0x3e8b40 callee
+class CLoadingSpawnGroup;
 
 // ---- CGameEntitySystem (sizeof == 0x20c0) ----
 // src: RTTI (??_7CGameEntitySystem@@6B@), server.dll:0x740f60/0x741220, client.dll:0x7003f0
 class CGameEntitySystem : public CEntitySystem {
 public:
     ~CGameEntitySystem() override;                                                             // src: server.dll:0x741220, client.dll:0x7003f0 (204B)
-    void BuildResourceManifestForGroup(const char* pszManifestName, const void* pContext, IEntityResourceManifest* pResourceManifest) override; // slot 1 src: client.dll:0x7004c0, server.dll:0x7412f0 (333B)
     void VFunc4(void* a, void* b, void* c, void* d, void* e, void* f) override;                // src: server.dll:0x741440, client.dll:0x700610 (70B)
     void VFunc20(int a, void* b, bool bFlag) override;                                         // src: server.dll:0x747120, client.dll:0x705f40 (100B, LTCG)
     void OnEntityParentChanged(CEntityInstance* pEntity, CEntityInstance* pNewParent) override; // slot 13 src: server.dll:0x745df0, client.dll:0x704dc0 (98B)
@@ -101,6 +67,15 @@ public:
     int ComputeSpawnHierarchyDepth_r(const CEntityKeyValues* pKeyValues, int nEntities, const EntitySpawnInfo_t* pInfo);
     void SortSpawnListByHierarchy(int nEntities, EntitySpawnInfo_t* pInfo, int* pDepthCount, int* pEntitiesPerDepth);
     int GetEntityCount();                                                                      // src: server.dll:0x85f1e0 callee (CGameEntitySystem)
+    void AddListenerEntity(IEntityListener* pListener) {
+        if (m_Listeners.Find(pListener) < 0)
+            m_Listeners.AddToTail(pListener);
+    }
+    void RemoveListenerEntity(IEntityListener* pListener) {
+        m_Listeners.FindAndRemove(pListener);
+    }
+    // src: guess - registers CLoadingEntityListener around CLoadingSpawnGroup::SpawnEntities (server.dll:0x743e70, client.dll:0x703060)
+    void SpawnLoadingGroup(CLoadingSpawnGroup* pGroup, CUtlVector<CEntityHandle>* pSpawnedEntities);
 
 private:
     // noinline: server.dll:0x3e8b40 / client.dll:0x2ab820 is an out-of-line LTCG dead-this callee of VFunc20
