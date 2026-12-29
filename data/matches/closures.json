@@ -245556,6 +245556,17 @@
     "work/include/source2/tier1/utlstring.h",
     "work/src/tus/utlvector_fg_pair_dtor_6ea950.cpp"
   ],
+  "fc8e7ccbea7a0160": [
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlmemory_conservative.h",
+    "work/include/source2/tier1/utlsymbol.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xbd26b0_ResponseRules_AppendSimpleCriterion.cpp"
+  ],
   "fc96828e6b683413": [
     "work/src/tus/client_r46_reward_preview_dtor.cpp"
   ],
