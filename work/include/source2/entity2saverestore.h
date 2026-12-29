@@ -266,6 +266,7 @@ extern ISaveRestoreHost* g_pSaveRestoreHost;    // src: server.dll:0x12b3868
 // ---- CEntity2SaveRestore (sizeof == 0x150 on server.dll, 0xf8 on client.dll) ----
 // src: RTTI (??_7CEntity2SaveRestore@@6B@), server.dll ctor 0x7486be..0x7487f6
 class CCallQueue; // tier1/callqueue.h
+struct EntitySpawnInfo_t; // entity_spawner.h
 
 class CEntity2SaveRestore {
 public:
@@ -276,7 +277,8 @@ public:
     virtual void Unk_12();
     virtual void Unk_13(); virtual void Unk_14(); virtual void Unk_15(); virtual void Unk_16(); virtual void Unk_17(); virtual void Unk_18();
     virtual void Unk_19(); virtual void Unk_20(); virtual void Unk_21(); virtual void Unk_22(); virtual void Unk_23(); virtual void Unk_24();
-    virtual void Unk_25(); virtual void Unk_26(); virtual void Unk_27(); virtual void Unk_28(); virtual void Unk_29(); virtual void Unk_30();
+    virtual void SaveEntitySpawnKeyValues(int nCount, const EntitySpawnInfo_t* pEntities); // src: guess - slot 25 (+0xc8), server.dll:0x7309a0, client.dll:0x6f3320
+    virtual void Unk_26(); virtual void Unk_27(); virtual void Unk_28(); virtual void Unk_29(); virtual void Unk_30();
     virtual void Unk_31(); virtual void Unk_32();
     virtual CUtlString LocalizeTokens(const CUtlString& strInput); // slot 33 (+0x108) src: guess - splits on space and localizes '#' tokens via g_pLocalize->Find (server.dll:0x731680, client.dll:0x6f38b0)
     virtual void Unk_34(); virtual void Unk_35();

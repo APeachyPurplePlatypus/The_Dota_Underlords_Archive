@@ -13,8 +13,13 @@
 // src: public Source SDK soundent.h
 #define SOUNDLIST_EMPTY -1
 #define SOUND_NEVER_EXPIRE 0
-enum { SOUND_DANGER = 0x0008 };
+enum {
+    SOUND_PLAYER = 0x0004,
+    SOUND_DANGER = 0x0008,
+};
 enum { SOUNDENT_CHANNEL_UNSPECIFIED = 0 };
+
+extern "C" __declspec(dllimport) void Msg(const char* pMsg, ...); // src: imp:tier0.dll!Msg
 
 class CSound {
 public:

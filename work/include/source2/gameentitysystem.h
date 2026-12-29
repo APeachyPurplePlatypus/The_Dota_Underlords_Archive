@@ -85,6 +85,7 @@ extern void NotifyEntitySystemV20Sink(int a, void* b, bool bFlag); // src: serve
 class CGameEntitySystem : public CEntitySystem {
 public:
     ~CGameEntitySystem() override;                                                             // src: server.dll:0x741220, client.dll:0x7003f0 (204B)
+    void BuildResourceManifestForGroup(const char* pszManifestName, const void* pContext, IEntityResourceManifest* pResourceManifest) override; // slot 1 src: client.dll:0x7004c0, server.dll:0x7412f0 (333B)
     void VFunc4(void* a, void* b, void* c, void* d, void* e, void* f) override;                // src: server.dll:0x741440, client.dll:0x700610 (70B)
     void VFunc20(int a, void* b, bool bFlag) override;                                         // src: server.dll:0x747120, client.dll:0x705f40 (100B, LTCG)
     void OnEntityParentChanged(CEntityInstance* pEntity, CEntityInstance* pNewParent) override; // slot 13 src: server.dll:0x745df0, client.dll:0x704dc0 (98B)

@@ -132,7 +132,8 @@ public:
     virtual void GetAllActivities(CUtlVector<CUtlString>& vecActivities); // slot 39 (+0x138): server.dll:0x84c280 guess: name
     virtual void GetAnimEventList(CUtlVector<CUtlString>& outList);      // slot 40 (+0x140): server.dll:0x84c3f0; guess: name (enumerates animation event names via g_pAnimationSystem)
     virtual void Unk_41(); virtual void Unk_42(); virtual void Unk_43();
-    virtual void Unk_44(); virtual void Unk_45(); virtual void Unk_46(); virtual void Unk_47(); virtual void Unk_48(); virtual void Unk_49();
+    virtual void NotifyHostnameChanged(const char* pszHostname); // slot 44 (+0x160): server.dll:0x84d640 (327 B), guess: name
+    virtual void Unk_45(); virtual void Unk_46(); virtual void Unk_47(); virtual void Unk_48(); virtual void Unk_49();
     virtual void Unk_50(); virtual void Unk_51(); virtual void Unk_52(); virtual void Unk_53(); virtual void Unk_54(); virtual void Unk_55();
     virtual void Unk_56(); virtual void Unk_57(); virtual void Unk_58(); virtual void Unk_59(); virtual void Unk_60(); virtual void Unk_61();
     virtual void Unk_62();

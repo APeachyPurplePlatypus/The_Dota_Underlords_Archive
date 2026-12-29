@@ -1,0 +1,21 @@
+{
+ "src": "work/src/tus/econ_asset_modifier_lookup.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/GL /Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x905db0",
+   "size": 359,
+   "sym": "?GetReplacementEntityModel@CEconItemDefinition@@UEBAPEBDPEBD@Z",
+   "cat": "game"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x8da210",
+   "size": 110,
+   "sym": "?GetType@CEntityModelModifier@@UEAAHXZ"
+  }
+ ]
+}

@@ -47,6 +47,9 @@ extern int32_t g_nFlexCyclerRenderCompIdx;               // src: client.dll:0x10
 extern uint32_t FlexCyclerModelGetFlags(void* pModel);                         // src: client.dll:0xaef220
 extern int32_t FlexCyclerLookupBone(void* pSkeleton, const char* pszBoneName); // src: client.dll:0xaebc70
 
+struct CEntityPrecacheContext;
+void Client_EntityInstanceBasePrecache(CEntityInstance* pSelf, CEntityPrecacheContext* pContext); // src: client.dll:0xa68790
+
 struct datamap_t;
 class C_FlexCycler : public C_BaseFlex {
 public:
@@ -97,6 +100,7 @@ static_assert(sizeof(C_GenericFlexCycler) == 0x2ad8, "C_GenericFlexCycler size")
 
 class C_GenericFlexCyclerAlias_cycler : public C_GenericFlexCycler {
 public:
+    void Precache(CEntityPrecacheContext* pContext); // client.dll:0x84c320 (332 B, slot 5)
     void UpdateOnRemove();
     void OnDataChanged(uint32_t nUpdateType);
 };

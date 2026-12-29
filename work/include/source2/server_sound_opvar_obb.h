@@ -77,6 +77,13 @@ static_assert(sizeof(CSoundOpvarSetPointEntity) == 0x530, "CSoundOpvarSetPointEn
 // ---- CSoundOpvarSetAABBEntity (schema server.dll.json: sizeof 0x598, 9 fields, base CSoundOpvarSetPointEntity 0x530) ----
 class CSoundOpvarSetAABBEntity : public CSoundOpvarSetPointEntity {
 public:
+    void Spawn(const CEntityKeyValues* pKeyValues); // slot 7, server.dll:0x950bf0
+    virtual bool TestPointInAABB(const Vector& vPoint, const Vector& vMins, const Vector& vMaxs);                                   // slot 211 (+0x698), server.dll:0x950d90; guess: name
+    virtual Vector CalcClosestPointOnAABB(const Vector& vPoint, const Vector& vMins, const Vector& vMaxs);                          // slot 212 (+0x6a0), server.dll:0x950db0; guess: name
+    virtual float CalcDistanceFromAABBEdge(const Vector& vPoint, const Vector& vMins, const Vector& vMaxs);                         // slot 213 (+0x6a8), server.dll:0x950de0; guess: name
+    virtual void ComputeWorldSpaceBox(const Vector& vLocalMins, const Vector& vLocalMaxs, Vector& vWorldMins, Vector& vWorldMaxs);  // slot 214 (+0x6b0), server.dll:0x87c370; guess: name
+    virtual QAngle GetBoxAngles();                                                                                                  // slot 215 (+0x6b8), server.dll:0x437d90; guess: name
+
     Vector m_vDistanceInnerMins; // +0x530
     Vector m_vDistanceInnerMaxs; // +0x53c
     Vector m_vDistanceOuterMins; // +0x548
