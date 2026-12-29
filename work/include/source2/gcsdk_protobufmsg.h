@@ -40,6 +40,7 @@ template <typename PB_OBJECT_TYPE>
 class CProtoBufMsg : public CProtoBufMsgBase {
 public:
     CProtoBufMsg() : CProtoBufMsgBase(), m_pBody(nullptr) {}
+    explicit CProtoBufMsg(uint32_t eMsg); // gcsdk_protobufmsg_ctor.h
 
     virtual ~CProtoBufMsg() override {
         if (m_pBody) {

@@ -12,6 +12,7 @@ namespace GCSDK {
 struct CSOID;                     // gcsdk_shared_object_cache.h
 class CGCClientSharedObjectCache; // gcsdk_shared_object_cache.h
 class ISharedObjectListener;      // gcsdk_shared_object_listener.h
+class CProtoBufMsgBase;           // gcsdk_protobufmsg.h
 }
 
 class IMobileEventListener {
@@ -35,6 +36,7 @@ struct CGCClientCore {
     void SetClientVersion(uint32_t unVersion, bool bForce);                        // src: server.dll:0xb4c2a0
     bool AddSOCacheListener(GCSDK::ISharedObjectListener* pListener);              // src: server.dll:0xb43bc0
     GCSDK::CGCClientSharedObjectCache* FindSOCache(GCSDK::CSOID owner);            // src: server.dll:0xb46680
+    bool BSendMessage(GCSDK::CProtoBufMsgBase& msg);                               // src: client.dll:0xa8c4c0, server.dll:0xb44350
 };
 
 class CGCClientSystemBase {
@@ -77,3 +79,5 @@ public:
 };
 static_assert(offsetof(CGCClientSystem, m_bGCInitialized) == 0x28, "m_bGCInitialized offset");
 static_assert(offsetof(CGCClientSystem, m_GCClient) == 0x30, "m_GCClient offset");
+
+extern CGCClientSystem* g_pGCClientSystem; // src: client.dll:0x118fd00, server.dll:0x12bdac8

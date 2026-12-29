@@ -35,15 +35,30 @@ struct NavGenSeedRegion_t {
 static_assert(sizeof(NavGenSeedRegion_t) == 0x4c, "NavGenSeedRegion_t size");
 static_assert(offsetof(NavGenSeedRegion_t, m_nFlags) == 0x48, "NavGenSeedRegion_t::m_nFlags");
 
+// src: server.dll:0xa15220, 0xa17060 (4 corner CNavNode pointers per CNavArea in CNavGeneratorAAQuad); guess: name
+struct NavQuadNodes_t {
+    CNavNode* m_pCorner[4];
+};
+static_assert(sizeof(NavQuadNodes_t) == 0x20, "NavQuadNodes_t size");
+
 class CNavGenerator {
 public:
     virtual void NavGenSlot0(); virtual void NavGenSlot1(); virtual void NavGenSlot2();
     virtual void BeginGeneration(bool bFlag); // server.dll:0xa0c720 (62 B, slot 3)
-    virtual void NavGenSlot4(); virtual void NavGenSlot5(); virtual void NavGenSlot6(); virtual void NavGenSlot7();
+    virtual void NavGenSlot4();
+    virtual void OnAreaSplit(CNavArea* pOrigArea, CNavArea* pNewArea, NavDirType dir); // slot 5 (+0x28): CNavGeneratorAAQuad 0xa17060; guess: name
+    virtual void NavGenSlot6(); virtual void NavGenSlot7();
     virtual void ClearDerivedData();          // slot 8 (+0x40)
     virtual void AddWalkableSeedSpot(const Vector& vPos, const Vector& vNormal); // slot 9 (+0x48); guess: name
     virtual void NavGenSlot10();
     virtual void Reset();                     // server.dll:0xa0b050 (74 B, slot 11)
+    virtual void UpdateGenerationState();     // slot 12 (+0x60): 0xa10130; guess: name
+    virtual void SampleWalkableSpace();       // slot 13 (+0x68): 0xa0dd80, str "Sampling walkable space..."; guess: name
+    virtual void OnPreBuildAreas();           // slot 14 (+0x70): 0x95180; guess: name
+    virtual void OnPostBuildAreas();          // slot 15 (+0x78): 0x95180; guess: name
+    virtual void CollectPlayerStartSeeds();   // slot 16 (+0x80): 0xa0cfb0; guess: name
+    virtual void BuildNavAreas();             // slot 17 (+0x88): 0xa103e0; guess: name
+    virtual void MergeNavAreas();             // slot 18 (+0x90): 0xa14320; guess: name
 
     void RemoveJumpAreas();     // server.dll:0xa0b0a0 (499 B); public Source SDK nav_generate.cpp CNavMesh::RemoveJumpAreas
     // server.dll:0xa0cdb0 (499 B, 3 chunks); guess: name
@@ -81,10 +96,13 @@ static_assert(offsetof(CNavGenerator, m_pGridData) == 0x70, "CNavGenerator::m_pG
 static_assert(offsetof(CNavGenerator, m_flStartTime) == 0x78, "CNavGenerator::m_flStartTime");
 static_assert(offsetof(CNavGenerator, m_pWorkBuffer) == 0x98, "CNavGenerator::m_pWorkBuffer");
 
-// src: RTTI (.?AVCNavGeneratorAAQuad@@ in server.dll:0x9ddb40, 0x9ddd10)
+// src: RTTI (.?AVCNavGeneratorAAQuad@@ in server.dll:0x9ddb40, 0x9ddd10, 0xa15220, 0xa17060)
 class CNavGeneratorAAQuad : public CNavGenerator {
 public:
-    void AddWalkableSeed(const Vector& vPos, const Vector& vNormal); // server.dll:0x9ddb40 (434 B, 5 chunks)
+    void OnAreaSplit(CNavArea* pOrigArea, CNavArea* pNewArea, NavDirType dir) override; // slot 5, server.dll:0xa17060 (668 B, 3 chunks); guess: name
+    virtual NavQuadNodes_t* GetAreaQuad(const CNavArea* pArea);                         // slot 19 (+0x98), server.dll:0xa15220; guess: name
+    bool HasAreaQuad(const CNavArea* pArea) const;                                      // server.dll:0xa15350; guess: name
+    void AddWalkableSeed(const Vector& vPos, const Vector& vNormal);                    // server.dll:0x9ddb40 (434 B, 5 chunks)
 };
 
 extern float GenerationStepSize; // src: server.dll:0x1136160 (25.0f; public Source SDK nav.h)

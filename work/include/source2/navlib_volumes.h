@@ -89,6 +89,7 @@ class CNavPoly {
 public:
     CNavPoly();
     void UpdateBounds(); // src: guess - recompute polygon geometry, server.dll:0xbb26f0
+    void Build(const Vector& vNW, const Vector& vNE, const Vector& vSE, const Vector& vSW); // src: server.dll:0xbb5710; guess: name (sets m_nVertCount = 4 and m_aVerts[0..3])
     virtual void OnDestroy();                                       // slot 0 (+0x00): server.dll:0xbba260 on CNavArea
     virtual ~CNavPoly();                                            // slot 1 (+0x08): server.dll:0xbb87f0 on CNavArea
     virtual void RemapPlace(const CUtlVector<int>& placeMap);       // slot 2 (+0x10): server.dll:0xbbabe0; guess: name

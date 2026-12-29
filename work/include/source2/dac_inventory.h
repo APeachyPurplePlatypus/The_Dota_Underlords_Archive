@@ -138,7 +138,7 @@ public:
 };
 struct InvSubMember70 {
     CPersonaNameMap m_mapPersonaNamesCache; // +0x00 (+0x70 of CInventoryManager) public SDK name
-    uint8_t m_OpaqueGap30[0x08];            // +0x30 // RULE-EXCEPTION: filler-member, no known access
+    bool m_bSortInProgress;                 // +0x30 (+0xa0 of CInventoryManager); set in SortBackpackBy (0x8f2ec0), cleared in CGBackpackSortFinished (0x8f3190)
     ~InvSubMember70();                      // src: client.dll:0x6af2e0
 };
 static_assert(sizeof(InvSubMember70) == 0x38, "InvSubMember70 size");
@@ -212,7 +212,7 @@ public:
     virtual void SwapItemIntoLoadoutSlot(CEconItemView* pItem, int32_t nSlot); // 0x8f2e20
     virtual int32_t SetItemLoadoutSlot(CEconItemView* pItem, int32_t nSlot,
                                        bool bForce, bool bAllowOverflow); // 0x8f2a90
-    virtual void v51();
+    virtual void SortBackpackBy(uint32_t iSortType); // slot 51 (+0x198): client.dll:0x8f2ec0; public SDK econ_item_inventory.h name
     virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
     virtual void v56();
     virtual int32_t GetLoadoutSlotForPosition(uint32_t unPos); // slot 57 (+0x1c8)
