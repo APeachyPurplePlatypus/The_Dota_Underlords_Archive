@@ -43,7 +43,7 @@ public:
     virtual void Unk_09();
     virtual void Unk_10();
     virtual void Unk_11();
-    virtual void Unk_12();  // slot 12 (+0x60) signature not established: called at client.dll:0x5e0bf8, 0x890ee7 (bool result)
+    virtual bool IsSnap() const;  // slot 12 (+0x60) guess: name (SDK STUDIO_SNAP): called at client.dll:0x5e0bf8, 0x890ee7 (bool result)
     virtual void Unk_13();
     virtual void Unk_14();
     virtual void Unk_15();
@@ -67,7 +67,7 @@ public:
     virtual bool IsFlagSet(int nFlag) const;  // slot 33 (+0x108) guess: called with 0x1000 / 0x2000 (SDK STUDIO_ACTIVITY / STUDIO_EVENT) before the lazy setup, client.dll:0xaf0736, 0xaf11cc
     virtual void SetFlag(int nFlag);  // slot 34 (+0x110) guess: client.dll:0xaf1967 passes 0x1000 (SDK `seqdesc.flags |= STUDIO_ACTIVITY`)
     virtual void Unk_35();
-    virtual void Unk_36();
+    virtual float GetFadeInTime() const;  // slot 36 (+0x120) guess: name (SDK seqdesc.fadeintime): server.dll:0x6edef9 / client.dll:0x5e0c39
     virtual float GetFadeOutTime() const;  // slot 37 (+0x128) guess: name (SDK seqdesc.fadeouttime): server.dll:0x6fd570 multiplies it by the cycle rate, as the SDK's GetLastVisibleCycle does
     virtual void Unk_38();
     virtual int GetNodeFlags() const;  // slot 39 (+0x138) guess: name (SDK seqdesc.nodeflags): server.dll:0xba0c50 (SDK FindTransitionSequence) tests it before the reverse search; 0 in CEmptySequence

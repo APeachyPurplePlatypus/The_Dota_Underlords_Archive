@@ -89,6 +89,8 @@ public:
     int InsertMultipleBefore(int elem, int num, const T* pToInsert);
     int InsertMultipleAfter(int elem, int num);
     int AddVectorToTail(const CUtlVector& src);
+    template <class OtherA>
+    int AddVectorToTail(const CUtlVector<T, OtherA>& src);
     void SetCount(int count);
     void SetSize(int size) { SetCount(size); }
     void SetCountNonDestructively(int count);
@@ -306,6 +308,19 @@ int CUtlVector<T, A>::InsertMultipleAfter(int elem, int num) { return InsertMult
 
 template <class T, class A>
 int CUtlVector<T, A>::AddVectorToTail(const CUtlVector& src) {
+    int base = Count();
+    int nSrcCount = src.Count();
+    if (nSrcCount != 0) {
+        GrowVector(nSrcCount);
+        for (int i = 0; i < nSrcCount; i++)
+            CopyConstruct(&Element(base + i), src[i]);
+    }
+    return base;
+}
+
+template <class T, class A>
+template <class OtherA>
+int CUtlVector<T, A>::AddVectorToTail(const CUtlVector<T, OtherA>& src) {
     int base = Count();
     int nSrcCount = src.Count();
     if (nSrcCount != 0) {
