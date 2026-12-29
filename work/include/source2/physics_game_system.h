@@ -46,12 +46,24 @@ public:
     virtual void OnWorldFlagChanged(IPhysicsSpawnGroupWorld* pWorld, bool bFlag) = 0; // slot 0: server.dll:0x3fde10, guess: name
 };
 
-// guess: names. Which collision groups of a world collide.
+struct RnQueryAttr_t;
+struct RnCollisionAttr_t;
+
+// guess: names. Which collision groups of a world collide (intersection controller).
 class IPhysicsCollisionGroups {
 public:
     virtual void GroupsSlot0() = 0; virtual void GroupsSlot1() = 0;
     // slot 2 (+0x10): flags of the pair, bit 0 = the groups collide (client.dll:0x70dcb0)
     virtual uint32_t GetPairFlags(int nCollisionGroup0, int nCollisionGroup1) = 0;
+    virtual void SetCollisionGroupFlags(int nCollisionGroup, uint32_t nFlags) = 0;         // slot 3 (+0x18) // src: guess
+    virtual uint32_t GetCollisionGroupFlags(int nCollisionGroup) = 0;                      // slot 4 (+0x20) // src: guess
+    virtual void RegisterCollisionLayer(const char* pszLayerName, uint64_t nMask) = 0;     // slot 5 (+0x28) // src: guess
+    virtual uint64_t FindCollisionLayer(const char* pszLayerName) = 0;                     // slot 6 (+0x30) // src: guess
+    virtual void SetLayerInteraction(uint64_t nLayer0, uint64_t nLayer1, bool bAllow) = 0; // slot 7 (+0x38) // src: guess
+    virtual bool GetLayerInteraction(uint64_t nLayer0, uint64_t nLayer1) = 0;              // slot 8 (+0x40) // src: guess
+    virtual void ResetCollisionRules() = 0;                                                // slot 9 (+0x48) // src: guess - CPhysicsGameSystem::GameWorldInit (server.dll:0x3f6b78)
+    virtual void DumpStatus() = 0;                                                         // slot 10 (+0x50) // src: str "phys_dump_intersection_controller" (server.dll:0x3ff68c)
+    virtual uint16_t ShouldCollide(const RnQueryAttr_t& queryAttr, const RnCollisionAttr_t& collisionAttr) = 0; // slot 11 (+0x58) // src: guess - server.dll:0x74fc06, client.dll:0x70da76
 };
 
 class IPhysicsSpawnGroupWorld {

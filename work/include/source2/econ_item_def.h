@@ -59,21 +59,37 @@ class KeyValues;
 class CUtlString;
 class CEconItemSchema;
 
+// src: server.dll:0x9bd12e..0x9bd767 ("player_card" KV block, sizeof 0xd8); guess: struct name
+struct EconPlayerCardInfo_t {
+    char m_szCardText[0x80];       // +0x00..+0x80
+    CUtlSymbolLarge m_sName;       // +0x80 "name"
+    CUtlSymbolLarge m_sPlayerImg;  // +0x88 "playerimage"
+    int32_t m_nAge;                // +0x90 "age"
+    CUtlSymbolLarge m_sCountry;    // +0x98 "country_code"
+    CUtlSymbolLarge m_sRole;       // +0xa0 "role"
+    CUtlSymbolLarge m_sTeamName;   // +0xa8 "team_name"
+    CUtlSymbolLarge m_sTeamImage;  // +0xb0 "team_image"
+    CUtlSymbolLarge m_sHeroes[3];  // +0xb8 "hero_%d"
+    CUtlSymbolLarge m_sTagline;    // +0xd0 "tagline"
+};
+static_assert(sizeof(EconPlayerCardInfo_t) == 0xd8, "EconPlayerCardInfo_t size");
+
 struct CEconItemVisuals {
     CAssetModifierContainer m_AssetModifiers; // +0x00..+0x28; searched by type number, client.dll:0x1ff400; guess: name
-    void* m_pField28;                    // +0x28
+    CUtlVector<CUtlSymbolLarge>* m_pAnimationModifiers; // +0x28 "animation_modifiers" (server.dll:0x9bcea3..0x9bcfc4)
     int32_t m_iSkin;                  // +0x30 public TF2 name iSkin (server.dll:0x9c7e00 returns it without styles)
-    uint16_t m_nField34;                 // +0x34
-    bool m_bHideStylesFromUI;            // +0x36 public TF2 name bHideStylesFromUI; no style lines when set, client.dll:0x8e9a10
-    void* m_pField38;                    // +0x38
+    uint16_t m_nField34;              // +0x34 (low byte = "skip_model_combine" server.dll:0x9bd062)
+    bool m_bHideStylesFromUI;         // +0x36 public TF2 name bHideStylesFromUI; no style lines when set, client.dll:0x8e9a10
+    bool m_bOnlyDisplayOnHeroModelChange; // +0x37 "only_display_on_hero_model_change" (server.dll:0x9bd08e; left uninitialized by ctor)
+    CUtlMap<CUtlSymbolLarge, uint64_t, int, CDefLess<CUtlSymbolLarge> >* m_pCustomVisualsMap; // +0x38 sizeof 0x30, dtor server.dll:0x2817e0 / client.dll:0x123b40; guess: name
     CUtlVector<CEconStyleInfo*>* m_pStyles; // +0x40 public TF2 name m_Styles (server.dll:0x9c7e00: count, then an indexed CEconStyleInfo*)
-    void* m_pField48;                    // +0x48
+    EconPlayerCardInfo_t* m_pPlayerCardInfo; // +0x48 "player_card" (server.dll:0x9bd0ee, sizeof 0xd8)
 
     CEconItemVisuals() {
-        m_pField38 = nullptr;
-        m_pField48 = nullptr;
+        m_pCustomVisualsMap = nullptr;
+        m_pPlayerCardInfo = nullptr;
         m_pStyles = nullptr;
-        m_pField28 = nullptr;
+        m_pAnimationModifiers = nullptr;
         m_iSkin = 0;
         m_nField34 = 0;
         m_bHideStylesFromUI = false;

@@ -14,6 +14,8 @@
 
 #include <stdint.h>
 
+struct mstudioevent_t;
+
 // src: schema type name "HSequence"; 4 bytes, passed and returned BY VALUE as a class (hidden return
 //      pointer in client.dll:0xaf1690 / 0x625900 / 0x5e81f0; register choice in the GetSequence* family).
 // guess: member name m_Value.
@@ -49,7 +51,7 @@ public:
     virtual void Unk_15();
     virtual void Unk_16();  // slot 16 (+0x80) signature not established: called at server.dll:0x7e7d2f region; CEmptySequence returns the pointer at +8
     virtual int GetNumEvents() const;  // slot 17 (+0x88) guess: client.dll:0xaf0020 (animation-event walk) returns when it is 0, then tests flag 0x2000 (SDK STUDIO_EVENT) = SDK `seqdesc.numevents == 0`
-    virtual void Unk_18();
+    virtual mstudioevent_t* GetEvent(int i) const;  // slot 18 (+0x90) src: server.dll:0xba0fc3, 0xba2a08; client.dll:0xaf00d3 (returns mstudioevent_t* for event index i)
     virtual void Unk_19();
     virtual void Unk_20();
     virtual void Unk_21();
@@ -96,3 +98,5 @@ class IVSSequence : public ISequence {
 public:
     virtual void Unk_59();
 };
+
+void SetEventIndexForSequence(ISequence* pSeq); // src: server.dll:0xba29a0, client.dll:0xaf1ab0; SDK name

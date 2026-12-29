@@ -81,3 +81,40 @@ struct AssetModifier_t {
     CUtlVector<CAssetModifier*> m_vecModifiers; // +0x18 guess: name
 };
 static_assert(sizeof(AssetModifier_t) == 0x30, "AssetModifier_t size");
+
+// CEconItemSchema +0x360 (stored name "CUtlMap<int,struct attachedparticlesystem_t,int,class CDefLess<int> >", server.dll:0x9d3493).
+// src: node size 0x38 (0x20-byte value) from NewNode server.dll:0x9d353c..0x9d3580; public TF2 econ_item_schema.h name.
+struct attachedparticlesystem_t {
+    attachedparticlesystem_t() : pszSystemName(nullptr), nSystemID(0) {}
+
+    const char* pszSystemName; // +0x00
+    int32_t iCustomType;       // +0x08
+    int32_t nSystemID;         // +0x0c
+    int32_t nAttachmentType;   // +0x10 // src: guess
+    int32_t nFlags;            // +0x14 // src: guess
+    int32_t nPriority;         // +0x18 // src: guess
+    int32_t nParticleReserved; // +0x1c // src: guess
+};
+static_assert(sizeof(attachedparticlesystem_t) == 0x20, "attachedparticlesystem_t size");
+
+// CEconItemSchema +0x458 (stored name "CUtlMap<int,class CEconSoundMaterialDefinition,...>", server.dll:0x9d3973).
+// src: NewNode server.dll:0x9d3800, client.dll:0x92a8e0 (copies members one by one, 0x28 bytes); moved from econ_item_schema_sound_materials.cpp.
+class CEconSoundMaterialDefinition {
+public:
+    const char* GetName() const { return m_pszName ? m_pszName : "unknown"; }
+
+    int32_t m_nID;               // +0x00
+    const char* m_pszName;       // +0x08
+    const char* m_pszStartSound; // +0x10
+    const char* m_pszStopSound;  // +0x18
+    void* m_pSoundMeta;          // +0x20
+};
+static_assert(sizeof(CEconSoundMaterialDefinition) == 0x28, "CEconSoundMaterialDefinition size");
+
+// CEconItemSchema +0x390 (CUtlVector<CEconEquipRegion>; trivially destructible in ~CEconItemSchema server.dll:0x2981c0).
+// src: public TF2 econ_item_schema.h CEconEquipRegion; guess: member layout
+class CEconEquipRegion {
+public:
+    CUtlSymbolLarge m_sName; // +0x00
+    uint64_t m_unMask;       // +0x08
+};

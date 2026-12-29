@@ -291,7 +291,9 @@ public:
     virtual int LookupHeroByName(const char* pszHeroName) const;
     virtual CEconItemDefinition* CreateItemDefinition(); // guess: slot 63, client.dll:0x666ee0, server.dll:0x2972c0
     virtual void DeleteItemDefinition(CEconItemDefinition* pItem); // guess: slot 64, server 0x2972f0
-    virtual void v65(); virtual void v66(); virtual void v67();
+    virtual class CEconStyleInfo* CreateStyleInfo();                // slot 65 (+0x208) // src: guess
+    virtual void DeleteStyleInfo(class CEconStyleInfo* pStyleInfo); // slot 66 (+0x210) // src: guess - server.dll:0x9bcc01, client.dll:0x9152e1
+    virtual void v67();
     // slots 68 to 71 are empty here. guess: name (slot 68 is told the index of each created test item, client.dll:0x9122f8)
     virtual void OnTestItemCreated(item_definition_index_t unDefIndex);
     virtual void OnTestItemDeleted(item_definition_index_t unDefIndex); // client.dll:0x9123c3
