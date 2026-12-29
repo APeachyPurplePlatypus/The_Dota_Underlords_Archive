@@ -29,6 +29,7 @@ static_assert(sizeof(JobType_t) == 0x18, "JobType_t size mismatch");
 class CJobMgr {
 public:
     void SetThreadPoolSize(uint32_t cThreads, bool bStartImmediately); // server.dll:0xb56cc0, public SDK name; guess: second parameter
+    void Uninit(); // server.dll:0xb56cd0 / client.dll:0xaa4260 (stops and unregisters the work thread pool)
 
     void* m_pJobsHead;
     int32_t m_nJobCount;
@@ -93,6 +94,7 @@ public:
 
     // Connects to the Steam interfaces of the process and registers the four callbacks below.
     bool BInit(uint32_t unAppID, ISteamClient* pSteamClient, HSteamUser hSteamUser, HSteamPipe hSteamPipe); // server.dll:0xb44000, public SDK name
+    void Uninit(); // server.dll:0xb4c4a0 / client.dll:0xa94cd0, public SDK name
     void UpdateSteamLogonState(); // server.dll:0xb4c700 / client.dll:0xa95150 guess: name
     void SendHelloIfDue();        // server.dll:0xb4c3e0 guess: name
     void OnGCMessageAvailable(GCMessageAvailable_t* pCallback);               // server.dll:0xb483c0 / client.dll:0xa907b0, public SDK name
