@@ -1,0 +1,100 @@
+{
+ "src": "work/src/tus/host_dac_balance_merge_from.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2",
+ "note": "All 13 CDACBalanceCollection<T, TKey>::MergeFrom instantiations (8x 505 B + 5x 521 B = 6,645 B) called by CDACGameManager::HandleReload (host.dll:0x1c49e0), linked with /GL alongside authentic CDACBalanceCollection<T, TKey>::MergeSet so LTCG dead-argument elimination drops the unused 5th stack argument while preserving the 0x30 frame.",
+ "members": [
+  {
+   "module": "host.dll",
+   "rva": "0x1c5a70",
+   "size": 521,
+   "cat": "game",
+   "sym": "?MergeFrom@?$CDACBalanceCollection@UDAC_AbilityData_t@@VDACAbilityID_t@@@@QEAA_NPEAV1@VDACAbilityID_t@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c5c80",
+   "size": 521,
+   "cat": "game",
+   "sym": "?MergeFrom@?$CDACBalanceCollection@UDACItemDef@@VDACAbilityID_t@@@@QEAA_NPEAV1@VDACAbilityID_t@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c5e90",
+   "size": 505,
+   "cat": "game",
+   "sym": "?MergeFrom@?$CDACBalanceCollection@UDAC_ModifierData_t@@VDACNoID_t@@@@QEAA_NPEAV1@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c6090",
+   "size": 521,
+   "cat": "game",
+   "sym": "?MergeFrom@?$CDACBalanceCollection@UDACPuzzleDef@@VDACPuzzleID_t@@@@QEAA_NPEAV1@VDACPuzzleID_t@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c62a0",
+   "size": 505,
+   "cat": "game",
+   "sym": "?MergeFrom@?$CDACBalanceCollection@UDAC_SynergyData_t@@VDACSynergyID_t@@@@QEAA_NPEAV1@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c64a0",
+   "size": 505,
+   "cat": "game",
+   "sym": "?MergeFrom@?$CDACBalanceCollection@UDACTutorialDef_State@@VDACNoID_t@@@@QEAA_NPEAV1@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c66a0",
+   "size": 505,
+   "cat": "game",
+   "sym": "?MergeFrom@?$CDACBalanceCollection@UDAC_WaveData_t@@VDACWaveID_t@@@@QEAA_NPEAV1@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c68a0",
+   "size": 505,
+   "cat": "game",
+   "sym": "?MergeFrom@?$CDACBalanceCollection@UDACUnitDef@@VDACUnitID_t@@@@QEAA_NPEAV1@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c6aa0",
+   "size": 521,
+   "cat": "game",
+   "sym": "?MergeFrom@?$CDACBalanceCollection@UCDACStreetfightDef@@VDACStreetfightID_t@@@@QEAA_NPEAV1@VDACStreetfightID_t@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c6cb0",
+   "size": 521,
+   "cat": "game",
+   "sym": "?MergeFrom@?$CDACBalanceCollection@UUnderlordBuild_t@@VDACUnderlordBuildID_t@@@@QEAA_NPEAV1@VDACUnderlordBuildID_t@@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c6ec0",
+   "size": 505,
+   "cat": "game",
+   "sym": "?MergeFrom@?$CDACBalanceCollection@UDAC_BotData_t@@VDACBotID_t@@@@QEAA_NPEAV1@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c70c0",
+   "size": 505,
+   "cat": "game",
+   "sym": "?MergeFrom@?$CDACBalanceCollection@UDAC_BotDifficulty_t@@VDACBotDifficultyID_t@@@@QEAA_NPEAV1@@Z"
+  },
+  {
+   "module": "host.dll",
+   "rva": "0x1c72c0",
+   "size": 505,
+   "cat": "game",
+   "sym": "?MergeFrom@?$CDACBalanceCollection@UDAC_BotPersonality_t@@VDACBotPersonalityID_t@@@@QEAA_NPEAV1@@Z"
+  }
+ ]
+}
