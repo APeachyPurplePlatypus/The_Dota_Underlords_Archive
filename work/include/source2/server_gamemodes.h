@@ -925,7 +925,7 @@ public:
     virtual bool GetGameModeForceRewards(); // slot 25 (+0xc8) guess: name; returns m_bGameModeForceRewards (schema +0x0c)
     virtual void Unk_26(); // slot 26 (+0xd0)
     virtual void Unk_27(); // slot 27 (+0xd8)
-    virtual void Unk_28(); // slot 28 (+0xe0)
+    virtual bool ShouldRecordPublicPostMatchStats(); // slot 28 (+0xe0) guess: name; called by CDACGameRules::UpdatePublicPostMatchStats (server.dll:0x1c2430)
     virtual const char* GetAutosaveFileName(); // slot 29 (+0xe8) guess: name; returns "saves/autosave.kv3" (3 overrides)
     virtual void OnSaveGameLoaded(); // slot 30 (+0xf0) str "CDAC_GM_Sandbox::OnSaveGameLoaded"; empty in the base (0x95180); Sandbox 0x216bc0, Tutorial 0x21f840, Puzzle 0x213990, Duos 0x1d86e0 re-resolve their player-state pointers from the saved slots
     virtual void Unk_31(); // slot 31 (+0xf8)

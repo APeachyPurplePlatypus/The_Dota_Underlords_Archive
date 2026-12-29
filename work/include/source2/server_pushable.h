@@ -44,6 +44,7 @@ void Server_PushableSetSolid(CCollisionProperty* pCol, int32_t nSolidType, int32
 class CPushable : public CBreakable {
 public:
     typedef CBreakable BaseClass;
+    uint32_t GetHierarchyTransmitFlags() override;                              // slot 18 (+0x90), server.dll:0x844640 (112 B)
     bool ShouldIgnoreDamage(const CTakeDamageInfo& info) override;              // server.dll:0x843310 (70 B)
     void ApplyDamageScales(CTakeDamageInfo& info) override;                     // slot 30, server.dll:0x843360 (68 B)
     bool CreateVPhysics() override;                                                      // server.dll:0x8447d0 (125 B)

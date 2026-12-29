@@ -227,7 +227,7 @@ public:
     // The virtual list in vtable order. Names: public SDK 2013 where the body is the SDK's, `guess:` otherwise,
     // numbered placeholders for the slots whose bodies have not been read yet (addresses in the table at the top).
     virtual bool BInit(const char* fileName, const char* pathID, CUtlVector<CUtlString>* pVecErrors = nullptr); // slot 0: server.dll:0x9af8c0
-    virtual bool BInsertLootlist(const char* pListName, KeyValues* pKVLootList, CUtlVector<CUtlString>* pVecErrors); // slot 1: server.dll:0x9b5a10 ("Duplicate lootlist name (%s) found!")
+    virtual bool BInitLootLists(KeyValues* pKVLootLists, CUtlVector<CUtlString>* pVecErrors = nullptr, bool bAllowUnknown = false); // slot 1: server.dll:0x9b5a10, client.dll:0x90e230 ("Duplicate lootlist name (%s) found!")
     virtual int GetItemDefinitionCount() const { return m_mapItems.Count(); } // slot 2: guess: name; server.dll:0x296eb0
     virtual CEconItemDefinition* GetItemDefinitionByMapIndex(int iMapIndex); // slot 3: guess: name; server.dll:0x296ec0
     virtual CEconItemDefinition* GetItemDefinition(int iItemIndex); // slot 4: server.dll:0x296ef0

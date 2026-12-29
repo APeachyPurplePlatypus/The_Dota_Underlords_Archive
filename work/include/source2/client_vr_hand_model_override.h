@@ -88,6 +88,7 @@ public:
     int OnSceneObjectCreated(class CSceneObject* pSceneObj) override; // slot 133: client.dll:0x7a41d0
     void AttachToHand(C_PropVRHand* pOldHand, C_PropVRHand* pHand, bool bSetParent); // slot 274: client.dll:0x7a4920 guess: names
     void DetachFromHand(C_PropVRHand* pHand);                                        // slot 275: client.dll:0x7a4af0 guess: names
+    bool IsActiveHandOverride() const;                                               // slot 265 (+0x848): client.dll:0x7a39c0 (144 B)
 
     CBaseHandle m_hOldAttachedHand;            // +0x0898 (2200)
     uint32_t m_nAlign89C;                      // +0x089c

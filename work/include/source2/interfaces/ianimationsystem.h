@@ -6,6 +6,9 @@
 
 #include <stdint.h>
 #include "iapp_system.h"
+#include "../client_anim_graph_save_restore_ops.h"
+
+class CUtlString;
 
 class IAnimationSystem : public IAppSystem {
 public:
@@ -46,7 +49,7 @@ public:
     virtual void AnimSlot44() = 0;
     virtual void* GetAnimationEventTable(void* pOut) = 0;                                                            // slot 45 (+0x168) // src: guess - client.dll:0x2b10d6
     virtual void AnimSlot46() = 0;
-    virtual void QueryAnimEventList(void* pArg1, void* pOut) = 0;                                                    // slot 47 (+0x178) // src: guess - client.dll:0x2b1944
+    virtual void SaveAnimGraphRecording(CAnimGraphRecorderRef pRecorder, const CUtlString& strFileName) = 0;        // slot 47 (+0x178) // src: server.dll:0x3f1564, client.dll:0x2b1944; guess: name
     virtual void AnimSlot48() = 0;
     virtual void AnimSlot49() = 0;
     virtual void AnimSlot50() = 0;

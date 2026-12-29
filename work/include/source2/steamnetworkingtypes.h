@@ -121,7 +121,9 @@ public:
 	virtual void Slot12() = 0; virtual void Slot13() = 0;
 	virtual void Slot14() = 0; virtual void Slot15() = 0; virtual void Slot16() = 0; virtual void Slot17() = 0;
 	virtual void Slot18() = 0; virtual void Slot19() = 0; virtual void Slot20() = 0; virtual void Slot21() = 0;
-	virtual void Slot22() = 0; virtual void Slot23() = 0; virtual void Slot24() = 0; virtual void Slot25() = 0;
+	virtual void Slot22() = 0; virtual void Slot23() = 0;
+	virtual HSteamNetPollGroup CreatePollGroup() = 0; // slot 24 (+0xc0, server.dll:0x1a6170; Steamworks public SDK)
+	virtual void Slot25() = 0;
 	virtual void Slot26() = 0;
 	virtual int ReceiveMessagesOnPollGroup( HSteamNetPollGroup group, SteamNetworkingMessage_t **messages, int maxMessages ) = 0;
 	virtual void Slot28() = 0; virtual void Slot29() = 0;
