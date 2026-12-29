@@ -245109,5 +245109,26 @@
     "work/src/client.dll/include/panorama_debug_layout.h",
     "work/src/client.dll/include/panorama_debugger.h",
     "work/src/client.dll/include/panorama_dispatch_event.h"
+  ],
+  "16ba59c45447183b": [
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/kv3.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/src/host.dll/0x295af0_ConvertParticleFloatEmitters.cpp"
+  ],
+  "2274e063961f3313": [
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/kv3.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/src/host.dll/0x295330_ConvertParticleRepeatedTriggerChildGroup.cpp"
+  ],
+  "6d03aaf2f663650f": [
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/kv3.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/src/host.dll/0x294d00_ConvertParticleAttractToControlPoint.cpp"
   ]
 }
