@@ -120,7 +120,7 @@ static_assert(sizeof(DACLinearProjectileInfo_t) == 0x68, "DACLinearProjectileInf
 
 struct DACLinearProjectile {
     DACLinearProjectile()
-        : m_nParticle(-1),
+        : m_nParticle(),
           m_hSource(CEntityHandle::INVALID_EHANDLE_INDEX),
           m_hUnused64(CEntityHandle::INVALID_EHANDLE_INDEX),
           m_hAbility(CEntityHandle::INVALID_EHANDLE_INDEX) {}
@@ -136,7 +136,7 @@ struct DACLinearProjectile {
     int32_t m_nTargetType;                   // +0x40
     int32_t m_nTargetFlags;                  // +0x44
     int32_t m_nID;                           // +0x48
-    int32_t m_nParticle;                     // +0x4c
+    ParticleIndex_t m_nParticle;             // +0x4c src: server.dll:0x1c3993 compares in memory and reloads by value as ParticleIndex_t
     bool m_bHit : 1;                         // +0x50 bit 0
     bool m_bHasFrontalCone : 1;              // +0x50 bit 1
     bool m_bReplaceExisting : 1;             // +0x50 bit 2
