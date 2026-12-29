@@ -100,6 +100,8 @@ public:
         void* pOwnerOverride); // src: client.dll:0xbc38d0 (675 B)
     void ReplaceParticleEffectAttachment(void* pEntity, int nOldAttachment, int nNewAttachment);
     void SetControlPointOffset(CNewParticleEffect* pEffect, int nControlPoint, const Vector& vOffset);
+    bool IsValidEffect(const CNewParticleEffect* pEffect); // src: client.dll:0xbc3cc0 (public SDK CParticleProperty::IsValidEffect)
+    void RemoveControlPoint(CNewParticleEffect* pEffect, int nControlPoint); // src: client.dll:0xbc3f40 (public SDK)
     void StopEmission(CNewParticleEffect* pEffect = nullptr, bool bWakeOnStop = false, bool bDestroyAsleep = false,
                       bool bForceRemoveInstantly = false, bool bPlayEndCap = false); // src: client.dll:0xbc48e0 (422 B, 5ch)
     void StopEmissionAndDestroyImmediately(CNewParticleEffect* pEffect = nullptr);   // src: client.dll:0xbc4a90 (462 B, 5ch)

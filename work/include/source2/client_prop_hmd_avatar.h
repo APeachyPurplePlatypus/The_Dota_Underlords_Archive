@@ -7,6 +7,10 @@
 #include <stdint.h>
 
 #include "client_prop_vr_hand.h"
+#include "tier1/convar.h"
+
+extern ConVar vr_panel_view_focus_max_distance; // src: client.dll:0x11762e0 (init 0x052d20 str "vr_panel_view_focus_max_distance")
+extern void UpdateVRPanelViewFocus(Vector vecOrigin, const QAngle& qAngles, float flMaxDistance, float flFOV); // src: client.dll:0x07b4b0; guess: name
 
 struct CHMDAvatarThinkList {
     void SetNextClientThink(CBaseHandle hEnt, int32_t nContext, void (*pfnThink)(), float flNextThink); // src: client.dll:0x823c30
@@ -42,6 +46,7 @@ public:
     }
 
     void OnPostData(int32_t nUpdateType); // src: client.dll:0x886d00
+    bool Simulate(); // vtable slot 84 (+0x2a0), src: client.dll:0x886d60; guess: name
     void OnDataChanged(int32_t nUpdateType);
     void GetTransformedClientOrigin(Vector* pOut) const;
 };

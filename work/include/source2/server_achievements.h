@@ -65,7 +65,7 @@ public:
     CUtlVector<CBaseAchievement*> m_vecMapEventListeners;  // +0x58 SDK name; server.dll:0x099120
     CUtlVector<CBaseAchievement*> m_vecComponentListeners; // +0x70 SDK name; server.dll:0x099120
     CUtlVector<CBaseAchievement*> m_vecAchievementInOrder; // +0x88 server.dll:0x0995f0
-    CUtlVector<void*> m_vecUnknowna0;                      // +0xa0 guess: element type; cleared in 0x0961d0
+    CUtlVector<CBaseAchievement*> m_vecHurtEventListeners; // +0xa0 server.dll:0x098ea0; guess: name
     int m_nUnknownb8;                                      // +0xb8 guess: use not known; 0 in the constructor
     bool m_bDirty;                                         // +0xbc server.dll:0x099cb0
     CUtlVector<int> m_AchievementsAwarded;                 // +0xc0 SDK name; OnUserStatsStored drops the first one
@@ -166,7 +166,8 @@ public:
     virtual void MgrSlot39();                             // 0x095180, empty
     // The caller 0x0997c0 tests the 32-bit result for "no valid PlayerID".
     virtual int32_t GetPlayerID(CBasePlayer* pPlayer);    // slot 40 (+0x140): server.dll:0x099790 (44 B)
-    virtual void MgrSlot41(); virtual void MgrSlot42();
+    virtual void OnKillEvent(CBaseEntity* pVictim, CBaseEntity* pAttacker, CBaseEntity* pInflictor, IGameEvent* event); // slot 41 (+0x148): server.dll:0x098c30 (615 B); SDK name
+    virtual void OnHurtEvent(CBaseEntity* pVictim, CBaseEntity* pAttacker, CBaseEntity* pInflictor, IGameEvent* event); // slot 42 (+0x150): server.dll:0x098ea0 (631 B); guess: name
     virtual bool MgrSlot43();                             // slot 43 (+0x158): 0x0951f0 returns true
     virtual void FrameUpdatePostEntityThink();            // server.dll:0x097ab0 (56 B)
     virtual void LevelInitPreEntity();                    // server.dll:0x097af0 (67 B)

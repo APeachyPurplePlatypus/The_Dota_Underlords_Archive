@@ -68,13 +68,15 @@ public:
 extern IAchievementGameRules* g_pAchievementGameRules; // src: server.dll:0x12b5fc0
 
 // ---- CBaseAchievement (schema server.dll.json: sizeof 0xc0, 28 fields) ----
+class CBaseEntity;
 class CBaseAchievement
     : public CGameEventListener
     , public IAchievementInterface {
 public:
     void FireGameEvent(IGameEvent* event) override;        // slot 1 (0x95350, 177 B)
     virtual void AchSlot2();  virtual void AchSlot3();  virtual void AchSlot4();
-    virtual void AchSlot5();  virtual void AchSlot6();
+    virtual void Event_EntityKilled(CBaseEntity* pVictim, CBaseEntity* pAttacker, CBaseEntity* pInflictor, IGameEvent* event); // slot 5 (+0x28) SDK name
+    virtual void Event_EntityHurt(CBaseEntity* pVictim, CBaseEntity* pAttacker, CBaseEntity* pInflictor, IGameEvent* event);   // slot 6 (+0x30) guess: name
     virtual bool ShouldShowProgressNotification();         // slot 7 (+0x38) SDK name
     virtual void AchSlot8();
     virtual void PreRestoreSavedGame();                    // slot 9 (+0x48) SDK name

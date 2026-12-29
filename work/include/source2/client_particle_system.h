@@ -50,6 +50,8 @@ public:
 extern IParticleTimeManager* g_pParticleTimeManager; // src: client.dll:0x118e828
 
 extern bool Particle_UpdateDataChangeEvent(C_BaseEntity* pEnt, int32_t nUpdateType, uint64_t* pEventRef); // src: client.dll:0x81c820
+extern void ParticleSystem_BasePostDataUpdate(C_BaseEntity* pEnt, DataUpdateType_t updateType); // src: client.dll:0x7c6d60
+extern void ParticleSystem_ClientThinkThunk(); // src: client.dll:0x08fbfc (calls C_BaseEntity slot 126, ClientThink)
 
 struct CEntityPrecacheContext; // work/src/server.dll/include/EntityPrecacheContext.h
 
@@ -77,6 +79,7 @@ public:
 
     C_ParticleSystem();
     void PreDataUpdate(int32_t nUpdateType); // src: client.dll:0x73f0c0
+    void PostDataUpdate(DataUpdateType_t updateType); // vtable slot 8 (+0x40), src: client.dll:0x73f140
     void Precache(CEntityPrecacheContext* pContext); // vtable slot 5 (+0x28), client.dll:0x73e2f0
 
     // src: str "InputStop" / "InputStopEndCap" / "InputDestroy" (class data description client.dll:0x73ffbb names the
