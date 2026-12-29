@@ -11,7 +11,9 @@ public:
     virtual void EngGcSlot4(); virtual void EngGcSlot5(); virtual void EngGcSlot6(); virtual void EngGcSlot7();
     virtual void EngGcSlot8(); virtual void EngGcSlot9(); virtual void EngGcSlot10(); virtual void EngGcSlot11();
     virtual void EngGcSlot12(); virtual void EngGcSlot13(); virtual void EngGcSlot14(); virtual void EngGcSlot15();
-    virtual void EngGcSlot16(); virtual void EngGcSlot17(); virtual void EngGcSlot18(); virtual void EngGcSlot19();
+    virtual void EngGcSlot16();
+    virtual EUniverse GetSteamUniverse(); // slot 17 (+0x88); src: server.dll:0x1ada51, 0x1c8cd3, 0x31b21e (compares with k_EUniversePublic)
+    virtual void EngGcSlot18(); virtual void EngGcSlot19();
     virtual void EngGcSlot20(); virtual void EngGcSlot21(); virtual void EngGcSlot22(); virtual void EngGcSlot23();
     virtual void EngGcSlot24(); virtual void EngGcSlot25(); virtual void EngGcSlot26(); virtual void EngGcSlot27();
     virtual void EngGcSlot28(); virtual void EngGcSlot29(); virtual void EngGcSlot30(); virtual void EngGcSlot31();

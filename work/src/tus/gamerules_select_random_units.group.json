@@ -6,11 +6,18 @@
  "members": [
   {
    "module": "server.dll",
+   "rva": "0x1bfb70",
+   "size": 1443,
+   "cat": "game",
+   "sym": "?ApplyTeamSynergies@CDACGameRules@@QEAAXH@Z"
+  },
+  {
+   "module": "server.dll",
    "rva": "0x1c0120",
    "size": 1088,
    "cat": "game",
    "sym": "?SelectRandomUnits@CDACGameRules@@QEAAXAEAV?$CUtlVector@HV?$CUtlMemory@HH@@@@HHAEBV?$CUtlVector@W4EUnitKeyword@@V?$CUtlMemory@W4EUnitKeyword@@H@@@@@Z"
   }
  ],
- "note": "One member. The object build of the same source drops the last two stores of the local vector's destructor (size and pointer); the shipped code keeps them, and so does the link. Nothing is inlined from another shipped function."
+ "note": "Two adjacent CDACGameRules members (0x1bfb70 ApplyTeamSynergies calls 0x1c0120 SelectRandomUnits at 0x1c0027/0x1c0083/0x1c00c7). Having SelectRandomUnits in the same TU proves vecKeywords is read-only for ApplyTeamSynergies, and the LTCG link preserves the trailing two stores of SelectRandomUnits' local vector destructor."
 }

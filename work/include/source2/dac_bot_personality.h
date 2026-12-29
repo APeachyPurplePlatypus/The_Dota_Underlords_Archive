@@ -40,6 +40,8 @@ struct DAC_BotPersonality_t : public IDACGameDefinition {
           m_nMaxLevelToBuy(-1),
           m_nMaxTierForLevel3(3),
           m_pKVData(nullptr) {}
+
+    void RebindReferences(); // src: host.dll:0x1bab50 (called by CDACGameManager::ActivateDefinitionSet host.dll:0x1c39c0); guess: name
 };
 static_assert(offsetof(DAC_BotPersonality_t, m_nMaxLevelToBuy) == 0x3c, "DAC_BotPersonality_t::m_nMaxLevelToBuy");
 static_assert(offsetof(DAC_BotPersonality_t, m_vecUnits) == 0x48, "DAC_BotPersonality_t::m_vecUnits");
