@@ -10,9 +10,9 @@ void C_ServerPeerGroup::OnPeerVoice(const CP2P_Voice& msg, const CPeerToPeerAddr
         return;
     if ((*pHandlerFlags & CP2P_Voice::Played_Audio) || from.m_nUserType != 0)
         return;
-    if (!g_VoiceStatus || g_VoiceStatus->m_BanMgr.GetPlayerBan(from.m_steamID))
+    if (!g_VoiceStatus || g_VoiceStatus->m_BanMgr.GetPlayerBan(from.m_steamID.ConvertToUint64()))
         return;
-    uint64_t steamID = from.m_steamID;
+    uint64_t steamID = from.m_steamID.ConvertToUint64();
     if (!steamID)
         return;
 

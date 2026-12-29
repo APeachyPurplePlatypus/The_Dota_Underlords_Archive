@@ -1,0 +1,74 @@
+{
+ "src": "work/src/tus/server_summon_golem_position_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/include/source2 /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "note": "FindUnits does not read its unit type filter; with its body in the link the caller does not pass it. The members and neighbours of server_find_units_callers_ltcg.cpp stand beside the new caller, because its source is included.",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x0ca640",
+   "size": 1161,
+   "cat": "game",
+   "sym": "?FUN_0ca640@@YAHPEAVCDAC_NPC@@HHHH@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x1f5360",
+   "size": 503,
+   "cat": "game",
+   "sym": "?FUN_1f5360@@YAXAEAV?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@AEBUDACCellRangeFilter_t@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0xe39b0",
+   "size": 1432,
+   "sym": "?GetCastTargetPosition@CDAC_Ability_Tiny_Toss@@UEAA?AVVector@@XZ",
+   "cat": "game"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x118a80",
+   "size": 939,
+   "sym": "?FindBestTarget@CDAC_Ability_Omniknight_Purification@@UEAAPEAXXZ",
+   "cat": "game"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x2c10c0",
+   "size": 840,
+   "sym": "?OnCreated@CDAC_Modifier_UnderlordExtraHype@@UEAAXPEAVKeyValues@@@Z",
+   "cat": "game"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x360a00",
+   "size": 1021,
+   "cat": "game",
+   "sym": "?GetCastTargetPosition@CDAC_Ability_Anessix_SummonGolem@@UEAA?AVVector@@XZ"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "server.dll",
+   "rva": "0x0cae00",
+   "size": 478,
+   "sym": "?FindUnits@@YA?AV?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@HHHHVVector@@W4EUnitFindOrder@@@Z",
+   "cause": "FindUnits (478 B, ours 1023 B): complete body. This link expands SortUnitsVectorByFindRules in it, shipped calls it; the same source matches in server_unit_search_ltcg.group.json"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0cb4f0",
+   "size": 533,
+   "sym": "?FindUnitsInRadius@@YA?AV?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@HAEBVVector@@H@Z",
+   "cause": "FindUnitsInRadius (533 B, ours 898 B): complete body. This link expands SortUnitsVectorByFindRules in it, shipped calls it; the same source matches in server_unit_search_ltcg.group.json"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x0caba0",
+   "size": 605,
+   "sym": "?SortUnitsVectorByFindRules@@YAXPEAV?$CUtlVector@PEAVCDAC_NPC@@V?$CUtlMemory@PEAVCDAC_NPC@@H@@@@W4EUnitFindOrder@@VVector@@@Z",
+   "cause": "SortUnitsVectorByFindRules (605 B, ours 598 B): complete body, identical as a plain object. Not recorded because its callee 0x201190 (sort of the standard library) does not match"
+  }
+ ]
+}
