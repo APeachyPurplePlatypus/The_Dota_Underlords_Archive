@@ -1,0 +1,35 @@
+{
+ "src": "work/src/tus/client_game_instructor_lessons.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x7fa6e0",
+   "size": 437,
+   "sym": "?UpdateActiveLesson@C_GameInstructor@@QEAA_NPEAVCBaseLesson@@PEBV2@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x7fa8a0",
+   "size": 272,
+   "sym": "?UpdateInactiveLesson@C_GameInstructor@@QEAAXPEAVCBaseLesson@@@Z"
+  },
+  {
+   "module": "client.dll",
+   "rva": "0x7fa9b0",
+   "size": 787,
+   "sym": "?CloseOpportunity@C_GameInstructor@@QEAAXPEAVCBaseLesson@@@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "client.dll",
+   "rva": "0x7f8df0",
+   "size": 1476,
+   "sym": "?Update@C_GameInstructor@@QEAAXAEBUEventClientUpdate_t@@@Z",
+   "cause": "at most 1,456 of 1,476 B: ours calls the small loop CloseAllOpenOpportunities, shipped expands it; needs /LTCG:incremental. Without this second caller UpdateInactiveLesson is expanded into CloseOpportunity"
+  }
+ ]
+}

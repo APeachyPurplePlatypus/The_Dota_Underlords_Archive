@@ -1,0 +1,14 @@
+{
+ "src": "work/src/tus/client_game_instructor_shutdown.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x7f8c90",
+   "size": 349,
+   "sym": "?Shutdown@C_GameInstructor@@QEAAXXZ"
+  }
+ ]
+}
