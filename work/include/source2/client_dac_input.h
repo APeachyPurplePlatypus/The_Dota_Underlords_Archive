@@ -6,6 +6,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include "steam_context_init.h"
 #include "tier1/utlvector.h"
 
 struct DACTutorialDef_State; // RTTI .?AUDACTutorialDef_State@@
@@ -22,11 +23,11 @@ struct CDacSteamInputCtx {
     IDacSteamInput* m_pInput;
 };
 
-extern "C" __declspec(dllimport) CDacSteamInputCtx* SteamInternal_ContextInit(void* pContextInitData);
 extern uint8_t g_DacSteamInputContextInit; // src: client.dll:0x107f430
 
 inline IDacSteamInput* DacSteamInput() {
-    return SteamInternal_ContextInit(&g_DacSteamInputContextInit)->m_pInput;
+    auto* context = static_cast<CDacSteamInputCtx*>(SteamInternal_ContextInit(&g_DacSteamInputContextInit));
+    return context->m_pInput;
 }
 
 class IInputHandler {

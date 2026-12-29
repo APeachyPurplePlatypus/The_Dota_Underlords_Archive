@@ -4,13 +4,12 @@
 //      Layout from the static construction in client.dll:0x314810 and the methods 0x314a10, 0x314bb0, 0x3150b0, 0x3148f0.
 //      Member and method names are guesses unless noted.
 #include "steam_callback.h"
+#include "steam_context_init.h"
 #include "client_steam_api_context.h"
 #include "steamclientpublic.h"
 #include "tier1/utlhashmaplarge.h"
 #include "tier1/utlstring.h"
 #include "tier1/utlvector.h"
-
-extern "C" __declspec(dllimport) void* SteamInternal_ContextInit(void* pContextInitData);
 
 // ---- steam/isteamuserstats.h ----
 typedef uint64_t SteamLeaderboard_t;
@@ -100,8 +99,8 @@ private:
     void OnScoresDownloaded(LeaderboardScoresDownloaded_t* pResult, bool bIOFailure);  // client.dll:0x314bb0
 
     CUtlVector<FindCallResult_t*> m_vecFindCalls;                // +0x00
-    bool m_bGlobal;                                              // +0x18
-    bool m_bAroundUser;                                          // +0x19 only read together with m_bGlobal
+    bool m_bGlobal = false;                                      // +0x18
+    bool m_bAroundUser = false;                                  // +0x19 only read together with m_bGlobal
     CUtlHashMapLarge<const char*, Leaderboard_t*> m_mapLeaderboards; // +0x20
 };
 CLeaderboardsController& LeaderboardsController(); // client.dll:0x314810
