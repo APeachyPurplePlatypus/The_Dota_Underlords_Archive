@@ -33325,6 +33325,21 @@
     "work/include/source2/world_group_id.h",
     "work/src/client.dll/0x8794e0_C_PointValueRemapper_GetHandTestPoint.cpp"
   ],
+  "22f4f4c9bf69d962": [
+    "work/include/source2/appframework/iappsystem.h",
+    "work/include/source2/appsysteminfo.h",
+    "work/include/source2/interfaces/iapp_system.h",
+    "work/include/source2/interfaces/iscenesystem.h",
+    "work/include/source2/mathlib/camera.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector4d.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/mathlib_vmatrix.h",
+    "work/include/source2/scene_layer.h",
+    "work/include/source2/scene_view.h",
+    "work/include/source2/simd_token_map.h",
+    "work/src/client.dll/0x748f30_CSceneLayer_ConfigureLayerDependencies.cpp"
+  ],
   "22f8ed0548451bc8": [
     "work/src/server.dll/0x06d0b0_CFilterMassGreater_DataDesc.cpp",
     "work/src/server.dll/include/w160_datadesc.h"
@@ -43974,6 +43989,27 @@
   "2e9041ba465d07a8": [
     "work/include/source2/tier1/utlstring.h",
     "work/src/server.dll/0x8613a0_CBaseGameStats_Driver_PossibleMapChange.cpp"
+  ],
+  "2e9b6fa4e21e4c5a": [
+    "work/include/source2/appframework/iappsystem.h",
+    "work/include/source2/appsysteminfo.h",
+    "work/include/source2/interfaces/iapp_system.h",
+    "work/include/source2/interfaces/iscenesystem.h",
+    "work/include/source2/mathlib/camera.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector4d.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/mathlib_vmatrix.h",
+    "work/include/source2/scene_layer.h",
+    "work/include/source2/scene_view.h",
+    "work/include/source2/simd_token_map.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/convar.h",
+    "work/include/source2/tier1/splitscreenslot.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0x760d00_CreateWorldSceneLayer.cpp"
   ],
   "2ea0c1c0bb17e7bd": [
     "work/include/source2/tier0_memalloc_iface.h",
@@ -104748,6 +104784,28 @@
     "work/include/source2/variant.h",
     "work/include/source2/vscript/hscript.h",
     "work/src/server.dll/0x707580_CDynamicProp_GlowInputs.cpp"
+  ],
+  "7086f6b70bf92735": [
+    "work/include/source2/appframework/iappsystem.h",
+    "work/include/source2/appsysteminfo.h",
+    "work/include/source2/interfaces/iapp_system.h",
+    "work/include/source2/interfaces/iscenesystem.h",
+    "work/include/source2/interfaces/iworldrenderermgr.h",
+    "work/include/source2/mathlib/camera.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector4d.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/mathlib_vmatrix.h",
+    "work/include/source2/scene_layer.h",
+    "work/include/source2/scene_view.h",
+    "work/include/source2/simd_token_map.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/convar.h",
+    "work/include/source2/tier1/splitscreenslot.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0x75e120_ApplySceneLayerPostSetup.cpp"
   ],
   "709c2822f0994ac0": [
     "work/protos/gen/network_connection.pb.h",

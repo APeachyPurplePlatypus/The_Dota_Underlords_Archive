@@ -33,10 +33,14 @@ struct SceneDefaultHandle_t {
 };
 static_assert(sizeof(SceneDefaultHandle_t) == 8, "SceneDefaultHandle_t size");
 
-// The two functions of a view factory (client.dll:0x75c960). src: guess - members
+class ISceneView;
+struct CRenderAttributes;
+using SceneViewFactoryFn = void (*)(ISceneView*, CRenderAttributes*);
+
+// src: guess - client.dll:0x75c960 installs a callback and a thunk that forwards both arguments at 0x778920.
 struct SceneViewFactoryCallbacks_t {
-    void* (*m_pfnCreate)();      // +0x00
-    void (*m_pfnDestroy)(void*); // +0x08
+    SceneViewFactoryFn m_pfnCreate;
+    void (*m_pfnInvoke)(SceneViewFactoryFn, ISceneView*, CRenderAttributes*);
 };
 static_assert(sizeof(SceneViewFactoryCallbacks_t) == 0x10, "SceneViewFactoryCallbacks_t size");
 typedef const SceneViewFactoryCallbacks_t* SceneTemplateViewFactoryDelegate_t;
