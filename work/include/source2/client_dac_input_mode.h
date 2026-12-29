@@ -4,7 +4,10 @@
 
 #include "client_dac_map_prop.h"
 #include "client_dac_npc.h"
+#include "mathlib_types.h"
 #include "../../src/client.dll/include/utlblockmemory.h"
+
+extern float GetBenchScale(); // src: client.dll:0x6c9410; guess: name
 
 // guess: name; the effect handles of a set of effects that end together
 struct CDacWpParticleLinkVector : public CUtlVector<CDacWpParticleLink, CUtlBlockMemory<CDacWpParticleLink, int> > {
@@ -14,7 +17,9 @@ static_assert(sizeof(CDacWpParticleLinkVector) == 0x18, "CDacWpParticleLinkVecto
 
 class CDACInputMode_Default {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v00();
+    virtual void StartUnitDrag(C_DAC_NPC* pUnit); // slot 1, client.dll:0x657c60
+    virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
 
     // guess: names
@@ -23,7 +28,19 @@ public:
     void StopRangeEffects(); // src: client.dll:0x658490
 
     bool m_bActive;                         // +0x08 guess: name
-    uint8_t m_Opaque09[0x2f];               // +0x09..+0x38 // RULE-EXCEPTION: filler-member, not read by the recorded functions
+    int32_t m_nDragStartMouseX;             // +0x0c guess: name
+    int32_t m_nDragStartMouseY;             // +0x10 guess: name
+    int32_t m_nUnk14;                       // +0x14
+    int32_t m_nDragStartCellX;              // +0x18 guess: name
+    int32_t m_nDragStartCellY;              // +0x1c guess: name
+    bool m_bDragMoved;                      // +0x20 guess: name
+    bool m_bUnk21;                          // +0x21
+    bool m_bDragFromShop;                   // +0x22 guess: name
+    bool m_bDraggingUnit;                   // +0x23 guess: name
+    int32_t m_nDraggedUnitServerEntIndex;   // +0x24 guess: name
+    CBaseHandle m_hDraggedUnit;             // +0x28 guess: name
+    Vector2D m_vecDragOffset;               // +0x2c guess: name
+    int32_t m_nUnk34;                       // +0x34
     C_DAC_NPC* m_pDraggedUnit;              // +0x38 guess: name
     CDacWpParticleLink m_hEffect40;         // +0x40
     CDacWpParticleLink m_hEffect60;         // +0x60

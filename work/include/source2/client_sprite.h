@@ -23,6 +23,9 @@ struct CSpriteEngineData {
     int32_t m_nWidth;         // +0x04 (+0x774)
     int32_t m_nHeight;        // +0x08 (+0x778)
     uint8_t m_Opaque0C[0x94]; // +0x0c..+0xa0 // RULE-EXCEPTION: filler-member, opaque m_engineSprite tail (schema span 160 B)
+
+    void Shutdown();                 // src: client.dll:0x89f540; guess: name
+    void Init(const char* pszName);  // src: client.dll:0x89f040; guess: name
 };
 static_assert(sizeof(CSpriteEngineData) == 0xa0, "CSpriteEngineData size");
 
@@ -72,6 +75,7 @@ public:
             m_flBrightnessDuration = flDuration;
     }
     void AnimateThink(); // src: client.dll:0x89d550 (guess - advances m_flFrame and reschedules think)
+    void OnDataChanged(DataUpdateType_t nUpdateType) override; // slot 86 (+0x2b0): client.dll:0x89dbc0 (public SDK C_Sprite::OnDataChanged)
 };
 static_assert(offsetof(C_Sprite, m_hSpriteMaterial) == 1792, "C_Sprite::m_hSpriteMaterial");
 static_assert(offsetof(C_Sprite, m_flSpriteScale) == 1840, "C_Sprite::m_flSpriteScale");

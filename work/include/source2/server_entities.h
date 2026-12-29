@@ -1491,6 +1491,7 @@ public:
 
     float GetIdealSpeedWithBonus();                                        // server.dll:0x6f69a0 (26 B)
     float GetGroundSpeed();                                                // server.dll:0x6f6960 (49 B)
+    float GetSequenceGroundSpeed(HSequence hSequence);                     // server.dll:0x6f69c0 (219 B); public Source SDK baseanimating.h
     void InputSetBodyGroup(CBaseEntity* pActivator, CBaseEntity* pCaller, int nOutputID, const CVariant& value); // src: server.dll:0x6f4170 (str "CBaseAnimating::InputSetBodyGroup")
     void InputSetSequence(CBaseEntity* pActivator, CBaseEntity* pCaller, int nOutputID, const CVariant& value);  // server.dll:0x6f4050 (281 B)
     int LookupAttachment(const char* pszAttachmentName);                    // server.dll:0x6f43c0 (242 B); public Source SDK baseanimating.h
