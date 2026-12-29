@@ -1,0 +1,27 @@
+{
+  "src": "work/src/tus/client_decal_saverestore_ltcg.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+  "exports": [
+    "?Save@CDecalSaveRestoreBlockHandler@@UEAAXPEAVISaveFull@@@Z",
+    "?GatherDecalsToSave@CDecalSaveRestoreBlockHandler@@QEAAXAEAV?$CUtlVector@PEAVCDecalInfo@@V?$CUtlMemory@PEAVCDecalInfo@@H@@@@@Z"
+  ],
+  "members": [
+    {
+      "module": "client.dll",
+      "rva": "0x8444a0",
+      "size": 259,
+      "cat": "game",
+      "sym": "?Save@CDecalSaveRestoreBlockHandler@@UEAAXPEAVISaveFull@@@Z"
+    },
+    {
+      "module": "client.dll",
+      "rva": "0x842c40",
+      "size": 1057,
+      "cat": "game",
+      "sym": "?GatherDecalsToSave@CDecalSaveRestoreBlockHandler@@QEAAXAEAV?$CUtlVector@PEAVCDecalInfo@@V?$CUtlMemory@PEAVCDecalInfo@@H@@@@@Z"
+    }
+  ],
+  "note": "Authentic single-TU /GL link of CDecalSaveRestoreBlockHandler::Save (0x8444a0) and its same-TU callee GatherDecalsToSave (0x842c40)."
+}

@@ -7,9 +7,6 @@
 #include "server_flex_expresser.h"
 #include "studio_sequence.h"
 
-struct CEntityPrecacheContext;
-void Server_EntityInstanceBasePrecache(CEntityInstance* pSelf, CEntityPrecacheContext* pContext); // src: server.dll:0xb19690
-
 // guess: names of the enumerators' prefix; the names themselves are the strings of the table server.dll:0xf1ba00
 enum FlexCyclerTestMode_t {
     TESTMODE_OSCILLATE_POSE_PARAMETERS = 1,
@@ -24,9 +21,9 @@ enum FlexCyclerTestMode_t {
 
 class CGenericFlexCycler : public CFlexCycler, public IBoneTransformOverride {
 public:
-    void Precache(CEntityPrecacheContext* pContext); // server.dll:0x83d200 (332 B, slot 5)
     uint32_t GetHierarchyTransmitFlagsImpl(); // server.dll:0x43ba50 (112 B)
-    void OnBoneTransformOverride() override;  // server.dll:0x83ec80, slot 0 of the second base (server_entities.h)
+    int OnBoneTransformOverride(CSkeletonInstance* pSkeleton, int nBoneIndex, const matrix3x4_t& matBoneToWorld,
+                                void* pTransform, bool* pbFlag, const matrix3x4_t* pParentToWorld, matrix3x4_t& matOut) override; // server.dll:0x83ec80, slot 0 of the second base (client_entities.h)
 
     // The think functions of the test modes; the spawn function (server.dll:0x83d8b7) sets the one of m_nTestMode. guess: names
     void ShowTestModeThink();             // server.dll:0x83dde0
