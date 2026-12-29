@@ -18,10 +18,10 @@ extern bool g_bSuppressNavAreaUpdateBlocked; // src: server.dll:0x125a161 (.data
 
 // ---- 1) CNavMeshAreaDestroy::DestroyArea (server.dll:0xba7b90, CNavMesh vtable slot 4 +0x20, 239 B, 5ch) ----
 
-// src: server.dll:0xba7b90 (derives from navlib_p13.h CNavAreaMeshOps : CNavArea; Destroy at vtable slot 1 +0x08)
+// src: server.dll:0xba7b90 (derives from navlib_p13.h CNavAreaMeshOps : CNavArea; deleting destructor at vtable slot 1 +0x08)
 class CNavAreaDestroyOps : public CNavAreaMeshOps {
 public:
-    virtual void Destroy(int nFlags); // slot 1 (+0x08)
+    void Destroy(int nFlags) { (void)nFlags; delete this; } // dispatches virtual ~CNavPoly() at slot 1 (+0x08)
 };
 static_assert(offsetof(CNavAreaDestroyOps, m_nBlockFlags) == 0x78, "CNavAreaDestroyOps::m_nBlockFlags");
 static_assert(offsetof(CNavAreaDestroyOps, m_nAreaState84) == 0x84, "CNavAreaDestroyOps::m_nAreaState84");

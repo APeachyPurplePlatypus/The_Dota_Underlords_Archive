@@ -60,8 +60,9 @@ public:
 // src: server.dll:0xba7d90 (114 B, 3ch), 0xbab9e0 (161 B, 3ch), 0xbac150 (134 B, 3ch)
 class CNavMeshAreaBatch : public CNavMesh {
 public:
-    virtual void OnMeshSlot29();
-    virtual void OnAreasUpdated(int nCount, CNavAreaMeshOps** ppAreas); // slot 30 (+0xf0)
+    void OnAreasUpdated(int nCount, CNavAreaMeshOps** ppAreas) {
+        NotifyAreasRemoved(nCount, reinterpret_cast<CNavArea**>(ppAreas));
+    }
 
     void UpdateBlockedAreas(int nCount, CNavAreaMeshOps** ppAreas); // src: server.dll:0xba7d90 (114 B, 3ch)
     void RemoveNavArea(CNavAreaMeshOps* pArea);                     // src: server.dll:0xbab9e0 (161 B, 3ch)

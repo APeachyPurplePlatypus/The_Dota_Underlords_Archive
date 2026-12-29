@@ -101,6 +101,7 @@ public:
     // guess: names. server.dll:0x1c8c90 (1,076 B): "kill_all_bots", "kill_random_bot" or "kill_self" (the account's own player),
     // sent as the command of a chat wheel message (0x1c9338); not on the public Steam universe unless it is a test app
     void RunChatWheelCheat(uint32_t unAccountID, const char* pszCommand);
+    void SendBotChatLine(PlayerSlot_t slot, const char* pszCategory); // server.dll:0x1c9bf0 (303 B) guess: name; picks a random bot chat wheel line for category and sends it
     // server.dll:0x1b4380 (491 B + chunks): builds and sends the sound-event message for pszSoundName on pUnit; -1
     // when no combat is being recorded (m_pRoundCombat null). pOrigin is optional. guess: name and parameter names
     // (signature of the recorded callers, e.g. work/src/server.dll/0x167970_CDAC_Ability_CasterSound.cpp).
