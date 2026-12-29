@@ -1,6 +1,7 @@
-// src: host.dll:0x27f700 (CKV3Table::CopyFrom, 1084 B 5-chunk, 3-DLL shared)
+// src: host.dll:0x27e460 (CKV3Table::AddMember, 1216 B, 3-DLL shared)
+//      host.dll:0x27f700 (CKV3Table::CopyFrom, 1084 B 5-chunk, 3-DLL shared)
 //      host.dll:0x2823c0 (KeyValues3::Free, 999 B 6-chunk, 3-DLL shared)
-// Source 2 Tier1 kv3lib table deep copy and value cleanup.
+// Source 2 Tier1 kv3lib table member insertion, deep copy, and value cleanup.
 
 #include "source2/tier1/kv3.h"
 #include "source2/tier1/kv3_context.h"
@@ -86,6 +87,61 @@ CKeyValues3Context* KeyValues3::GetContext() {
         }
     }
     return nullptr;
+}
+
+static inline char* KV3_StrDup(const char* pName) {
+    if (!pName) {
+        return nullptr;
+    }
+    int nLength = static_cast<int>(strlen(pName));
+    size_t nAllocationSize = static_cast<size_t>(nLength) + 1;
+    char* pCopy = static_cast<char*>(g_pMemAlloc->Alloc(nAllocationSize));
+    strcpy(pCopy, pName);
+    return pCopy;
+}
+
+int CKV3Table::AddMember(KeyValues3* pParent, const CKV3MemberName& name, bool bStaticString) {
+    if (m_vecKeyHashes.Count() >= 128 && !m_pHashTable) {
+        RebuildHashTable();
+    }
+
+    uint8_t nKeyFlags = 0;
+    int nIndex = m_vecKeyHashes.AppendToTail(reinterpret_cast<const CKV3MemberNameHash&>(name.m_nHash));
+
+    if (bStaticString) {
+        m_vecKeyNames.AppendToTail(name.m_pszName);
+        nKeyFlags = 1;
+    } else {
+        const char* pszSrc = name.m_pszName;
+        CKeyValues3Context* pCtx = pParent->GetContext();
+        const char* pszKeyName;
+        if (pCtx) {
+            int nLen = pszSrc ? static_cast<int>(strlen(pszSrc)) : 0;
+            const char* pszPooled;
+            pCtx->m_StringPool.FindOrAddString(&pszPooled, pszSrc, nLen);
+            pszKeyName = pszPooled ? pszPooled : "";
+        } else {
+            pszKeyName = KV3_StrDup(pszSrc);
+        }
+        m_vecKeyNames.AppendToTail(pszKeyName);
+    }
+
+    CKeyValues3Context* pCtx = pParent->GetContext();
+    KeyValues3* pVal;
+    if (pCtx) {
+        uint8_t eDefault = 1;
+        pVal = pCtx->AllocValueFromPool(
+            &pCtx->m_pActiveCluster, &pCtx->m_vecClusters, &eDefault);
+    } else {
+        pVal = new KeyValues3(1);
+    }
+    m_vecValues.AppendToTail(pVal);
+    m_vecKeyTypes.AppendToTail(nKeyFlags);
+
+    if (m_pHashTable) {
+        m_pHashTable->DoInsert(name.m_nHash, nIndex, name.m_nHash, nullptr);
+    }
+    return nIndex;
 }
 
 void KeyValues3::Free(int nMode) {

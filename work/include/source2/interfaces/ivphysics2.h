@@ -43,12 +43,12 @@ public:
     virtual void VpSlot32() = 0;
     virtual void VpSlot33() = 0;
     virtual void VpSlot34() = 0;
-    virtual void ComputePhysicsBounds(void* pTarget, void* pArg2 = nullptr) = 0;                                    // slot 35 (+0x118) // src: guess - server.dll:0x78d385
+    virtual void DestroyPhysicsHull(void* pHull) = 0;                                                               // slot 35 (+0x118) // src: guess - server.dll:0xbcbb65, 0x78d385
     virtual void BindPhysicsHull(void* pHull, void* pArg2 = nullptr) = 0;                                           // slot 36 (+0x120) // src: guess - server.dll:0xbccceb
     virtual void VpSlot37() = 0;
     virtual void VpSlot38() = 0;
     virtual void VpSlot39() = 0;
-    virtual void ReleasePhysicsBody(void* pBody, void* pArg2 = nullptr, float flArg = 0.0f) = 0;                    // slot 40 (+0x140) // src: guess - server.dll:0xbcbba5
+    virtual void DestroyPhysicsMesh(void* pMesh) = 0;                                                               // slot 40 (+0x140) // src: guess - server.dll:0xbcbba5
     virtual void BindPhysicsMesh(void* pMesh, void* pArg2 = nullptr) = 0;                                           // slot 41 (+0x148) // src: guess - server.dll:0xbcceab
     virtual void VpSlot42() = 0;
     virtual void VpSlot43() = 0;

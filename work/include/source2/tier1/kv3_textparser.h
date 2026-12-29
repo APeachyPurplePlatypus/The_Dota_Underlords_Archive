@@ -6,6 +6,7 @@
 #include <stdint.h>
 
 #include "utlbuffer.h"
+#include "utlvector.h"
 #include "kv3.h"
 
 #include "../tier0/bufferstring.h" // canonical tier0 CBufferString (i8c)
@@ -90,23 +91,23 @@ struct CUtlBufferRawLayout {
     int m_nByteswapFlags;
     int m_nBufferFlags;
 
-    CUtlBufferRawLayout(int growSize, int initSize, int nFlags);
+    CUtlBufferRawLayout(int growSize = 0, int initSize = 0, int nFlags = 0);
 };
 static_assert(sizeof(CUtlBufferRawLayout) == 0x40, "CUtlBufferRawLayout size mismatch");
 
 struct CUtlTextParser {
     uint8_t m_CharDelimiters[256]; // +0x000 256-byte ASCII delimiter lookup table
     CUtlBuffer* m_pBuffer;         // +0x100
-    CUtlVectorFixedGrowableKV3<CParserToken, 8> m_vecPeekTokens; // +0x108
+    CUtlVectorFixedGrowable<CParserToken, 8> m_vecPeekTokens; // +0x108
     CParserToken m_LastToken;      // +0x260
     int m_nCurrentLine;            // +0x288
     CUtlStringKV3 m_sDebugName;    // +0x290
-    CUtlVectorKV3<CParserContextFrame> m_vecContextStack; // +0x298
+    CUtlVector<CParserContextFrame> m_vecContextStack; // +0x298
     bool m_bSkipComments;          // +0x2B0
     bool m_bAllowStrings;          // +0x2B1
     bool m_bAllowEscape;           // +0x2B2
     bool m_bTrackLines;            // +0x2B3
-    CUtlBufferRawLayout m_ScratchBuffer; // +0x2B8
+    CUtlBuffer m_ScratchBuffer; // +0x2B8
 
     CUtlTextParser(CUtlBuffer* pBuf, const char* pszName); // src: host.dll:0x2a5020
     ~CUtlTextParser();                                     // src: host.dll:0x285a80

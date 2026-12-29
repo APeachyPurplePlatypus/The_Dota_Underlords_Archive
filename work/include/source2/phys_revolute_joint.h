@@ -11,15 +11,15 @@ extern const Quaternion quat_identity; // src: client.dll:0x104a850, server.dll:
 
 class IPhysicsJointBody { // guess: name; the body with only the slots that the three functions use
 public:
-    virtual void BodySlot0(); virtual void BodySlot1(); virtual void BodySlot2(); virtual void BodySlot3(); virtual void BodySlot4();
+    virtual void BodySlot0(); virtual void BodySlot1(); virtual void BodySlot2(); virtual void SetMotionType(int nMotionType); /* slot 3 (+0x18) */ virtual void BodySlot4();
     virtual void BodySlot5(); virtual void BodySlot6(); virtual void BodySlot7(); virtual void BodySlot8(); virtual void BodySlot9();
     virtual void BodySlot10(); virtual void BodySlot11(); virtual void BodySlot12(); virtual void BodySlot13(); virtual void BodySlot14(); virtual void BodySlot15();
     virtual void BodySlot16(); virtual void BodySlot17(); virtual void BodySlot18(); virtual void BodySlot19(); virtual void BodySlot20(); virtual void BodySlot21();
     virtual void BodySlot22(); virtual void BodySlot23(); virtual void BodySlot24(); virtual void BodySlot25(); virtual void BodySlot26(); virtual void BodySlot27();
     virtual void BodySlot28(); virtual void BodySlot29(); virtual void BodySlot30(); virtual void BodySlot31(); virtual void BodySlot32(); virtual void BodySlot33();
-    virtual void BodySlot34(); virtual void BodySlot35(); virtual void BodySlot36(); virtual void BodySlot37(); virtual void BodySlot38(); virtual void BodySlot39();
+    virtual void BodySlot34(); virtual void BodySlot35(); virtual void BodySlot36(); virtual void SetSleepThreshold(float flThreshold); /* slot 37 (+0x128) */ virtual void BodySlot38(); virtual void BodySlot39();
     virtual void BodySlot40(); virtual void BodySlot41(); virtual void BodySlot42(); virtual void BodySlot43(); virtual void BodySlot44(); virtual void BodySlot45();
-    virtual void BodySlot46(); virtual void BodySlot47(); virtual void BodySlot48(); virtual void BodySlot49(); virtual void BodySlot50(); virtual void BodySlot51();
+    virtual void BodySlot46(); virtual void BodySlot47(); virtual void SetTargetPosition(const Vector& vecPos); /* slot 48 (+0x180) */ virtual void BodySlot49(); virtual void BodySlot50(); virtual void BodySlot51();
     virtual void BodySlot52(); virtual void BodySlot53(); virtual void BodySlot54(); virtual void BodySlot55(); virtual void BodySlot56(); virtual void BodySlot57();
     virtual void BodySlot58(); virtual void BodySlot59(); virtual void BodySlot60(); virtual void BodySlot61(); virtual void BodySlot62(); virtual void BodySlot63();
     virtual void BodySlot64(); virtual void BodySlot65(); virtual void BodySlot66(); virtual void BodySlot67(); virtual void BodySlot68(); virtual void BodySlot69();
@@ -83,6 +83,40 @@ static_assert(offsetof(PhysRevoluteJointDesc_t, m_bUnknown50) == 0x50, "PhysRevo
 static_assert(offsetof(PhysRevoluteJointDesc_t, m_nMotorMode) == 0x74, "PhysRevoluteJointDesc_t::m_nMotorMode");
 static_assert(sizeof(PhysRevoluteJointDesc_t) == 0x98, "PhysRevoluteJointDesc_t size");
 
+struct PhysSphericalJointDesc_t {
+    enum { TYPE_SPHERICAL = 6 };
+
+    PhysSphericalJointDesc_t(IPhysicsJointBody* pBody0, IPhysicsJointBody* pBody1, const Vector& vecAnchor)
+        : m_nType(TYPE_SPHERICAL), m_pBodies{ pBody0, pBody1 }, m_bUnknown50(true), m_bUnknown51(false), m_flFriction(0.0f),
+          m_flUnknown58(0.0f), m_flUnknown5C(0.0f), m_pUserData0(nullptr), m_pUserData1(nullptr), m_bUnknown70(false),
+          m_flLinearFreq(0.0f), m_flLinearDamping(0.0f), m_flAngularFreq(0.0f), m_flAngularDamping(0.0f),
+          m_flMaxForce(0.0f), m_flMaxTorque(0.0f) {
+        m_Frames[0].m_vecOrigin = m_pBodies[0]->WorldToLocalPoint(vecAnchor);
+        m_Frames[1].m_vecOrigin = m_pBodies[1]->WorldToLocalPoint(vecAnchor);
+    }
+
+    int32_t m_nType;                 // +0x00
+    IPhysicsJointBody* m_pBodies[2]; // +0x08
+    PhysJointFrame_t m_Frames[2];    // +0x18
+    bool m_bUnknown50;               // +0x50
+    bool m_bUnknown51;               // +0x51
+    float m_flFriction;              // +0x54
+    float m_flUnknown58;             // +0x58
+    float m_flUnknown5C;             // +0x5c
+    void* m_pUserData0;              // +0x60
+    void* m_pUserData1;              // +0x68
+    bool m_bUnknown70;               // +0x70
+    float m_flLinearFreq;            // +0x74
+    float m_flLinearDamping;         // +0x78
+    float m_flAngularFreq;           // +0x7c
+    float m_flAngularDamping;        // +0x80
+    float m_flMaxForce;              // +0x84
+    float m_flMaxTorque;             // +0x88
+};
+static_assert(offsetof(PhysSphericalJointDesc_t, m_bUnknown50) == 0x50, "PhysSphericalJointDesc_t::m_bUnknown50");
+static_assert(offsetof(PhysSphericalJointDesc_t, m_flLinearFreq) == 0x74, "PhysSphericalJointDesc_t::m_flLinearFreq");
+static_assert(sizeof(PhysSphericalJointDesc_t) == 0x90, "PhysSphericalJointDesc_t size");
+
 class IPhysicsJointWorld { // guess: name; the world with only the slot that the three functions use
 public:
     virtual void WorldSlot0(); virtual void WorldSlot1(); virtual void WorldSlot2(); virtual void WorldSlot3(); virtual void WorldSlot4(); virtual void WorldSlot5();
@@ -100,9 +134,12 @@ public:
     virtual void WorldSlot72(); virtual void WorldSlot73(); virtual void WorldSlot74(); virtual void WorldSlot75(); virtual void WorldSlot76(); virtual void WorldSlot77();
     virtual void WorldSlot78(); virtual void WorldSlot79(); virtual void WorldSlot80(); virtual void WorldSlot81(); virtual void WorldSlot82(); virtual void WorldSlot83();
     virtual void WorldSlot84(); virtual void WorldSlot85(); virtual void WorldSlot86(); virtual void WorldSlot87(); virtual void WorldSlot88(); virtual void WorldSlot89();
-    virtual void WorldSlot90(); virtual void WorldSlot91(); virtual void WorldSlot92(); virtual void WorldSlot93(); virtual void WorldSlot94(); virtual void WorldSlot95();
+    virtual void WorldSlot90(); virtual IPhysicsJointBody* CreateBody(); /* slot 91 (+0x2d8) */ virtual void WorldSlot92(); virtual void WorldSlot93(); virtual void WorldSlot94(); virtual void WorldSlot95();
     virtual void WorldSlot96(); virtual void WorldSlot97(); virtual void WorldSlot98(); virtual void WorldSlot99(); virtual void WorldSlot100(); virtual void WorldSlot101();
     virtual void WorldSlot102(); virtual void WorldSlot103(); virtual void WorldSlot104(); virtual void WorldSlot105(); virtual void WorldSlot106(); virtual void WorldSlot107();
     virtual void WorldSlot108();
     virtual void* AddRevoluteJoint(const PhysRevoluteJointDesc_t& desc); // slot 109 (+0x368) guess: name; returns the joint (server.dll:0x8a77ae)
+    virtual void* AddPrismaticJoint(const void* pDesc);                  // slot 110 (+0x370) guess: name
+    virtual void* AddMotorJoint(const void* pDesc);                      // slot 111 (+0x378) guess: name
+    virtual void* AddSphericalJoint(const PhysSphericalJointDesc_t& desc); // slot 112 (+0x380) guess: name; returns the joint (server.dll:0x3ee90d, client.dll:0x2aea7d)
 };
