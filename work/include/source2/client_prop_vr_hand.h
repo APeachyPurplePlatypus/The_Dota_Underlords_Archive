@@ -237,6 +237,7 @@ public:
 class C_PropVRHand : public C_PropVRTrackedObject, public IVRHandSkeletonProxy {
 public:
     void ClientThink() override; // slot 126: client.dll:0x889a00
+    void OnModelChanged() override; // slot 209 (+0x688): client.dll:0x88a140
     void UpdateHandAttachments() override; // slot 271 (+0x878): client.dll:0x88a4f0
     void UpdateHandAttachments(const Vector& vecOrigin, const QAngle& angles, float flScale);
     VRMatrix3x4_t GetOriginTransform();
