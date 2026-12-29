@@ -57,7 +57,7 @@ public:
     int32_t DrawDebugTextOverlays(uint64_t nOverlayBits, int32_t nFlags); // slot 84, server.dll:0x91d2c0 (841 B)
     uint8_t GetRootAttachment() override; // slot 261, server.dll:0x91cde0
     void Unk_212() override; // server.dll:0x91c7f0, resets use and hold attachment indices // RULE-EXCEPTION: advisory-placeholder, inherited from CPropVRTrackedObject
-    void Unk_269(matrix3x4_t transform) override; // server.dll:0x919630 // RULE-EXCEPTION: advisory-placeholder, inherited from CPropVRTrackedObject
+    void CreateWeldJoint(matrix3x4_t transform) override; // slot 269, server.dll:0x919630
     // Own and inherited virtual slots 270..276 (vtable server.dll:0xf6e3c8).
     virtual CBaseEntity* GetPlayerOwner();                  // slot 270 (+0x870), server.dll:0x91c890; guess: name
     virtual bool IsClientAuthoritativeForTransform();       // slot 271 (+0x878), server.dll:0x9218c0; guess: name

@@ -106,6 +106,7 @@ static_assert(sizeof(CSource2GameEntities) == 0x30, "CSource2GameEntities size")
 enum InitReturnVal_t : int;
 enum AppSystemTier_t : int;
 enum BuildType_t : int;
+class CUtlString;
 
 class CSource2Server {
 public:
@@ -136,11 +137,12 @@ public:
     virtual void Unk_45(); virtual void Unk_46(); virtual void Unk_47(); virtual void Unk_48(); virtual void Unk_49();
     virtual void Unk_50(); virtual void Unk_51(); virtual void Unk_52(); virtual void Unk_53(); virtual void Unk_54(); virtual void Unk_55();
     virtual void Unk_56(); virtual void Unk_57(); virtual void Unk_58(); virtual void Unk_59(); virtual void Unk_60(); virtual void Unk_61();
-    virtual void Unk_62();
+    virtual bool GetSaveFilePath(const char* pszSaveName, CUtlString* pOutPath); // slot 62 (+0x1f0): server.dll:0x84bd60; guess: name
     virtual bool QueryEntityKeyValues(void* pArg1, void* pArg2);         // slot 63 (+0x1f8): server.dll:0x84be00 (110 B)
     virtual void Unk_64(); virtual void Unk_65(); virtual void Unk_66(); virtual void Unk_67(); virtual void Unk_68(); virtual void Unk_69();
 };
 
+extern CSource2Server* g_pServerGameDLL;                           // src: server.dll:0x11a4580
 extern void* g_pNetworkStringTableEngine;                          // src: server.dll:0x12b62f0
 extern void* g_pNetworkStringTableS1;                              // src: server.dll:0x1253da0
 extern INetworkStringTableInitHelper g_NetworkStringTableHelper;   // src: server.dll:0x11f6d58

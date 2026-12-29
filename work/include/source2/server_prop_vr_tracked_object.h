@@ -48,6 +48,7 @@ class CPropVRTrackedObject : public CBaseAnimating, public IVRFlyListener, publi
 public:
     typedef CPropVRTrackedObject ThisClass;
 
+    void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7 (+0x38), server.dll:0x9200f0 (678 B)
     void OnVRFlyStarted() override; // server.dll:0x91fb20 (196 B)
     void OnVRFlyStopped() override; // server.dll:0x91fbf0 (179 B)
     void OnFakeVRMoveStarted() override; // server.dll:0x91fcb0 (179 B)
@@ -55,22 +56,23 @@ public:
     void UpdatePhysicalConstraint(); // server.dll:0x91ffc0 (299 B); guess: name
     void UpdateWeldSoftness(); // slot 273 (+0x888), server.dll:0x9218d0 (442 B); guess: name
     void StorePhysicallyConstrainedTransform(); // vtable slot 272 (+0x880): server.dll:0x91fe80 (307 B); guess: name
-    void Unk_212() override; // src: server.dll primary vtable 0xf6d468, slot 212 -> 0x920940
+    void OnModelChanged(); // slot 212 (+0x6a0), server.dll:0x920940 (601 B); guess: name
+    void Unk_212() override; // RULE-EXCEPTION: advisory-placeholder, overrides CBaseModelEntity::Unk_212 in server_entities.h (primary vtable 0xf6d468 slot 212 -> 0x920940)
     // src: primary vtable following CBaseAnimating slots 0..259.
-    virtual void Unk_260();
+    virtual void TrackedObjSlot260();
     virtual uint8_t GetRootAttachment(); // slot 261 (+0x828): 0x95290 returns 0, CPropVRHand looks up "vr_controller_root"; guess: name
-    virtual void Unk_262();
-    virtual void Unk_263();
-    virtual void Unk_264();
-    virtual void Unk_265();
-    virtual void Unk_266();
-    virtual void Unk_267();
-    virtual void Unk_268();
-    virtual void Unk_269(matrix3x4_t transform); // server.dll:0x9203a0, guess: transform type from 48-byte by-value copy
+    virtual void TrackedObjSlot262();
+    virtual void TrackedObjSlot263();
+    virtual void TrackedObjSlot264();
+    virtual const char* GetDefaultModelName(); // slot 265 (+0x848): 0x2099e0 returns ""; guess: name
+    virtual Vector GetDefaultBoundsMins(); // slot 266 (+0x850): 0x936460 returns (-4, -4, -4); guess: name
+    virtual Vector GetDefaultBoundsMaxs(); // slot 267 (+0x858): 0x936440 returns (4, 4, 4); guess: name
+    virtual void OnFoundInitialSafeLocation(); // slot 268 (+0x860): 0x920da0; guess: name
+    virtual void CreateWeldJoint(matrix3x4_t transform); // slot 269 (+0x868): server.dll:0x9203a0 ("Weld Joint: %s -> %s"); guess: name
 
     static datamap_t m_DataMap; // src: server.dll:0x11d6050 (the map the recorded data description of CPropVRTrackedObject fills; named by its entity class info)
     CPropVRTrackedObject(); // server.dll:0x91f730 (called by the inline CPropHMDAvatar constructor, schema class ops 0x916d10)
-    class IPhysicsObjectBody* m_pWeldBody;     // +0x7b0 guess: name and type; destroyed with the joint by the destructor 0x91f980
+    class IPhysicsBody* m_pWeldBody;           // +0x7b0 guess: name; created by Spawn (0x9200f0) and destroyed with the joint by the destructor 0x91f980
     class IPhysicsHierarchyJoint* m_pWeldJoint; // +0x7b8 guess: name; server.dll:0x9218d0
     bool m_bShouldBePhysicallyConstrained;     // +0x7c0
     bool m_bFoundInitialSafeLocation;          // +0x7c1
@@ -82,8 +84,8 @@ public:
     QAngle m_qTrackedAngles;                   // +0x7f0
     CNetworkVector(m_vPhysicallyConstrainedPosition); // +0x7fc
     CNetworkQAngle(m_qPhysicallyConstrainedAngles);   // +0x808
-    Vector m_vWeldTransformPosition;           // +0x814
-    QAngle m_qWeldTransformAngles;             // +0x820
+    CNetworkVector(m_vWeldTransformPosition);         // +0x814
+    CNetworkQAngle(m_qWeldTransformAngles);           // +0x820
     bool m_bClientIsAuthoritativeForTransform; // +0x82c
     bool m_bIsInContact;                       // +0x82d
     bool m_bIsInContactTeleportClip;           // +0x82e

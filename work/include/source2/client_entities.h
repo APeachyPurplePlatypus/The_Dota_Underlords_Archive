@@ -2385,7 +2385,7 @@ public:
     virtual bool GetClientMapEntry(unsigned int nKey, ClientMapEntry_t* pOut); // slot 23 (+0xb8): client.dll:0x81e6e0 guess: name
     virtual void v24();
     virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
-    virtual int HudVidInit(); /* slot 30 (+0xf0) client.dll:0x81b920 */ virtual void v31(); virtual void HudReset(); /* slot 32 (+0x100) client.dll:0x81bb10; both public SDK names (IBaseClientDLL) */ virtual void v33(); virtual void v34();
+    virtual int HudVidInit(); /* slot 30 (+0xf0) client.dll:0x81b920 */ virtual void HudUpdate(bool bActive); /* slot 31 (+0xf8) client.dll:0x81b940 */ virtual void HudReset(); /* slot 32 (+0x100) client.dll:0x81bb10; public SDK names (IBaseClientDLL) */ virtual void v33(); virtual void v34();
     virtual bool IN_IsKeyDown(int nSlot, const char* name, bool& isdown); // slot 35 (+0x118): client.dll:0x81bc20 (Source SDK name)
     virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
     virtual void View_Fade(ScreenFade_t* pSF); // slot 40 (+0x140): client.dll:0x81c390 (Source SDK name)
@@ -2432,6 +2432,7 @@ public:
     virtual CHLTVViewSetup* GetPlayerViewSetup(CSplitScreenSlot nSlot); // slot 91 (+0x2d8) guess: name
 
     bool GetPlayerViewTransform(void* pUnused, CSplitScreenSlot nSlot, ClientViewTransform_t* pOut); // vtable slot 79: client.dll:0x81ed60 guess: name
+    void OnClientDisconnect(int nReasonCode);                                                        // vtable slot 114: client.dll:0x81d5f0
 
     CSceneLightObject* CreateOrUpdateSceneObject(void* pOwner, void* pDesc, CSceneLightObject** ppObj);
     bool CheckInterval();

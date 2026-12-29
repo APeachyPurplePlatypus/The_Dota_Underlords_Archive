@@ -86,25 +86,38 @@ static_assert(sizeof(RnQueryAttr_t) == 0x28, "RnQueryAttr_t size");
 class IPhysicsBody;
 class IPhysicsFrictionSnapshot {
 public:
-    virtual void Unk_00();
+    virtual void FsSlot0();
     virtual bool IsValid();                    // slot 1 (+0x08) server.dll:0x926dc4
     virtual IPhysicsBody* GetObject(int nIndex); // slot 2 (+0x10) server.dll:0x926ddb
-    virtual void Unk_03(); virtual void Unk_04(); virtual void Unk_05(); virtual void Unk_06();
-    virtual void Unk_07(); virtual void Unk_08(); virtual void Unk_09(); virtual void Unk_10();
+    virtual void FsSlot3(); virtual void FsSlot4(); virtual void FsSlot5(); virtual void FsSlot6();
+    virtual void FsSlot7(); virtual void FsSlot8(); virtual void FsSlot9(); virtual void FsSlot10();
     virtual void NextFrictionData();           // slot 11 (+0x58) server.dll:0x926e5d
 };
 
+class IPhysicsShape;
+class Quaternion;
+
+struct RnShapeMaterial_t { // guess: name and field names; 24-byte shape material modified by server.dll:0x920940
+    float m_flDensity;           // +0x00
+    float m_flFriction;          // +0x04 (set to 0.1f in server.dll:0x920b22)
+    float m_flRestitution;       // +0x08 (set to 0.0f in server.dll:0x920b22)
+    float m_flRollingResistance; // +0x0c
+    float m_flThickness;         // +0x10
+    float m_flDampening;         // +0x14
+};
+static_assert(sizeof(RnShapeMaterial_t) == 0x18, "RnShapeMaterial_t size");
+
 class IPhysicsBody {
 public:
-    virtual void PbSlot0(); virtual void PbSlot1(); virtual void PbSlot2(); virtual void PbSlot3(); virtual void PbSlot4(); virtual void PbSlot5();
-    virtual void PbSlot6(); virtual void PbSlot7(); virtual void PbSlot8(); virtual void PbSlot9(); virtual void PbSlot10(); virtual void PbSlot11();
+    virtual void PbSlot0(); virtual void PbSlot1(); virtual void PbSlot2(); virtual void SetMotionType(int nMotionType); /* slot 3 (+0x18) server.dll:0x9201eb; guess: name */ virtual void PbSlot4(); virtual int GetShapeCount(); /* slot 5 (+0x28) server.dll:0x920ae7; guess: name */
+    virtual void PbSlot6(); virtual IPhysicsShape* GetShape(int nIndex); /* slot 7 (+0x38) server.dll:0x920af8; guess: name */ virtual void PbSlot8(); virtual void PbSlot9(); virtual void PbSlot10(); virtual void PbSlot11();
     virtual void PbSlot12(); virtual void PbSlot13(); virtual void PbSlot14(); virtual void PbSlot15(); virtual void PbSlot16(); virtual void PbSlot17();
-    virtual void PbSlot18(); virtual void PbSlot19(); virtual void PbSlot20(); virtual void PbSlot21(); virtual void PbSlot22(); virtual void PbSlot23();
+    virtual void PbSlot18(); virtual void PbSlot19(); virtual void PbSlot20(); virtual void PbSlot21(); virtual void PbSlot22(); virtual void EnableGravity(bool bEnable); /* slot 23 (+0xb8) server.dll:0x920adb; public Source SDK IPhysicsObject name */
     virtual void PbSlot24(); virtual void PbSlot25(); virtual void PbSlot26(); virtual float GetMass(); /* slot 27 (+0xd8) server.dll:0x7bcbb7; public Source SDK IPhysicsObject name */ virtual void PbSlot28(); virtual void PbSlot29();
     virtual void PbSlot30(); virtual void PbSlot31(); virtual void PbSlot32(); virtual void PbSlot33(); virtual void PbSlot34(); virtual void PbSlot35();
     virtual void PbSlot36(); virtual void PbSlot37(); virtual void PbSlot38(); virtual void PbSlot39(); virtual void PbSlot40(); virtual void PbSlot41();
     virtual void PbSlot42(); virtual void PbSlot43(); virtual void PbSlot44(); virtual void PbSlot45(); virtual void PbSlot46(); virtual void PbSlot47();
-    virtual void PbSlot48(); virtual void PbSlot49(); virtual void PbSlot50(); virtual void PbSlot51(); virtual void PbSlot52(); virtual void PbSlot53();
+    virtual void SetPosition(const Vector& vPos); /* slot 48 (+0x180) server.dll:0x92020f; guess: name */ virtual void PbSlot49(); virtual void SetOrientation(const Quaternion& qOrient); /* slot 50 (+0x190) server.dll:0x920280; guess: name */ virtual void PbSlot51(); virtual void PbSlot52(); virtual void PbSlot53();
     virtual void PbSlot54(); virtual void PbSlot55(); virtual void PbSlot56(); virtual void PbSlot57(); virtual void PbSlot58(); virtual void PbSlot59();
     virtual void PbSlot60(); virtual void PbSlot61(); virtual void PbSlot62(); virtual void PbSlot63(); virtual void PbSlot64(); virtual void PbSlot65();
     virtual void PbSlot66(); virtual void PbSlot67(); virtual void PbSlot68(); virtual void PbSlot69(); virtual void PbSlot70(); virtual void PbSlot71();
@@ -112,7 +125,7 @@ public:
     virtual void PbSlot78(); virtual void PbSlot79(); virtual void PbSlot80(); virtual void PbSlot81(); virtual void PbSlot82(); virtual void PbSlot83();
     virtual void PbSlot84(); virtual void PbSlot85(); virtual void PbSlot86(); virtual void PbSlot87(); virtual void PbSlot88(); virtual void PbSlot89();
     virtual void PbSlot90(); virtual void PbSlot91(); virtual void PbSlot92(); virtual void PbSlot93(); virtual void PbSlot94(); virtual void PbSlot95();
-    virtual void PbSlot96(); virtual void PbSlot97(); virtual void PbSlot98(); virtual void PbSlot99(); virtual void PbSlot100(); virtual void PbSlot101();
+    virtual void PbSlot96(); virtual void PbSlot97(); virtual void PbSlot98(); virtual void DisableCollisions(); /* slot 99 (+0x318) server.dll:0x920290; guess: name */ virtual void PbSlot100(); virtual void PbSlot101();
     virtual void PbSlot102(); virtual void PbSlot103(); virtual void PbSlot104(); virtual void PbSlot105(); virtual void PbSlot106(); virtual void PbSlot107();
     virtual void PbSlot108(); virtual void PbSlot109(); virtual void PbSlot110(); virtual void PbSlot111(); virtual void PbSlot112(); virtual void PbSlot113();
     virtual void PbSlot114(); virtual void PbSlot115(); virtual void PbSlot116(); virtual void PbSlot117(); virtual void PbSlot118(); virtual void PbSlot119();
@@ -123,7 +136,7 @@ public:
     virtual uint32_t GetEntityHandle(); // slot 140 (+0x460) client.dll:0x711ddf
     virtual void PbSlot141(); virtual void PbSlot142(); virtual void PbSlot143(); virtual void PbSlot144(); virtual void PbSlot145(); virtual void PbSlot146();
     virtual void PbSlot147(); virtual void PbSlot148(); virtual void PbSlot149(); virtual void PbSlot150(); virtual void PbSlot151(); virtual void PbSlot152();
-    virtual void PbSlot153(); virtual void PbSlot154(); virtual void PbSlot155(); virtual void PbSlot156(); virtual void PbSlot157(); virtual void PbSlot158();
+    virtual void SetDebugName(const char* pszName); /* slot 153 (+0x4c8) server.dll:0x9202bf; guess: name */ virtual void PbSlot154(); virtual void PbSlot155(); virtual void PbSlot156(); virtual void PbSlot157(); virtual void PbSlot158();
     virtual bool IsAsleep(); /* slot 159 (+0x4f8) server.dll:0x805c95; public Source SDK IPhysicsObject name */ virtual void PbSlot160(); virtual void PbSlot161(); virtual void PbSlot162(); virtual void PbSlot163(); virtual void PbSlot164();
     virtual void PbSlot165(); virtual void PbSlot166(); virtual void PbSlot167(); virtual void PbSlot168(); virtual void PbSlot169(); virtual void PbSlot170();
     virtual void PbSlot171(); virtual void PbSlot172(); virtual void PbSlot173(); virtual void PbSlot174(); virtual void PbSlot175(); virtual void PbSlot176();
@@ -141,7 +154,9 @@ public:
 class IPhysicsShape {
 public:
     virtual void PsSlot0(); virtual void PsSlot1(); virtual void PsSlot2(); virtual void PsSlot3(); virtual void PsSlot4(); virtual void PsSlot5();
-    virtual void PsSlot6(); virtual void PsSlot7(); virtual void PsSlot8(); virtual void PsSlot9(); virtual void PsSlot10(); virtual void PsSlot11();
+    virtual void PsSlot6(); virtual void PsSlot7(); virtual void PsSlot8(); virtual void PsSlot9();
+    virtual void SetMaterial(const RnShapeMaterial_t& material); // slot 10 (+0x50) server.dll:0x920b2e; guess: name
+    virtual const RnShapeMaterial_t* GetMaterial();              // slot 11 (+0x58) server.dll:0x920b04; guess: name
     virtual void PsSlot12(); virtual void PsSlot13(); virtual void PsSlot14(); virtual void PsSlot15();
     virtual const RnCollisionAttr_t* GetCollisionAttr(); // slot 16 (+0x80) client.dll:0x711def
 };

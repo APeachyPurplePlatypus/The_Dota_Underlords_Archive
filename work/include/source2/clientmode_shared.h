@@ -169,7 +169,9 @@ public:
     virtual int HudElementKeyInput(int nDown, int nKeyNum, const char* pszBinding); // slot 44 (+0x160): called by client.dll:0x82fab1 (Source SDK name)
     virtual void v045();
     virtual SplitScreenSlot_t GetSplitScreenPlayerSlot(); // slot 46 (+0x170)
-    virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056();
+    virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051();
+    virtual void UpdateClientMode(); // slot 52 (+0x1a0) public Source SDK IClientMode::Update (distinct name preserves non-virtual ClientModeShared::Update mangling)
+    virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056();
     virtual void v057();
     virtual void OnScreenSizeChanged(int nArg); // slot 58 (+0x1d0)
     virtual int HandleSpectatorKeyInput(int nDown, int nKeyNum, const char* pszBinding); // slot 59 (+0x1d8): called by client.dll:0x82fb0e (Source SDK name)

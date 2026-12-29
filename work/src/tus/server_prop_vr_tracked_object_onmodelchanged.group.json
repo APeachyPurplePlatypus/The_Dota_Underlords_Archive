@@ -1,0 +1,30 @@
+{
+  "src": "work/src/tus/server_prop_vr_tracked_object_onmodelchanged.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "note": "0x0b4970 (Vector/QAngle::operator!=) is compiled without /fp:fast (emits jp in shipped server.dll), letting LTCG keep vec3_origin/vec3_angle in xmm6..xmm8 across operator!=.",
+  "units": [
+    {
+      "src": "work/src/tus/mathlib_vec_compare_precise.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /Iwork/include",
+      "area": "game"
+    }
+  ],
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x920940",
+      "size": 601,
+      "cat": "game",
+      "sym": "?OnModelChanged@CPropVRTrackedObject@@QEAAXXZ"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x0b4970",
+      "size": 43,
+      "sym": "??9@YA_NAEBVQAngle@@0@Z",
+      "bytes_only": true
+    }
+  ]
+}
