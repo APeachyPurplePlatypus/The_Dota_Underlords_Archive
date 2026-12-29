@@ -52112,6 +52112,18 @@
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x810990_C_TintController.cpp"
   ],
+  "37c01a45cf256a37": [
+    "work/include/source2/econ_item.h",
+    "work/include/source2/econ_style_index.h",
+    "work/include/source2/gcsdk_shared_object_cache.h",
+    "work/include/source2/gcsdk_shared_object_type_cache.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0xa95e50_CSharedObjectCache.cpp"
+  ],
   "37cfd52b496fe6be": [
     "work/include/source2/anim_tag_listener.h",
     "work/include/source2/anim_tag_listener_helper.h",
