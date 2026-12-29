@@ -4,16 +4,10 @@
 //      str "CGameMessageDelegateHook::Dispatch called for user message, but message was never hooked!".
 #include <stdint.h>
 
+#include "source2/net_message_pb.h"
 #include "source2/tier1/callqueue.h"
 #include "source2/tier1/utldelegate.h"
 #include "source2/tier1_containers.h"
-
-// guess: names of the parameters after the message type
-template <int MsgId, typename PB_OBJECT_TYPE, int nGroup, bool bReliable, bool bUnk5>
-class CNetMessagePB : public PB_OBJECT_TYPE {
-public:
-    ~CNetMessagePB() override {}
-};
 
 template <int MsgId, typename PB_OBJECT_TYPE, bool bReliable>
 class CUserMessagePB : public CNetMessagePB<MsgId, PB_OBJECT_TYPE, 13, bReliable, true> {
