@@ -469,6 +469,7 @@ struct CModelState {
     void DoSetupPhysics(class CSkeletonInstance* pOwner);          // server.dll:0x78a6d0 guess: name; makes the aggregate of the model
     void DestroyCloth(class CSkeletonInstance* pOwner);            // client.dll:0x770590 guess: name
     void RemoveFromPhysicsUpdate(class CSkeletonInstance* pOwner); // client.dll:0x76ad40 guess: name
+    void GetMeshBounds(Vector& mins, Vector& maxs) const;          // server.dll:0x787f10, client.dll:0x76b020 guess: name
 
     // Change callbacks; the names are the strings registered with them. guess: parameter names
     void skeletonModelChanged(C_BaseEntity* pEntity, const void* pNewValue);             // src: client.dll:0x770710 (registered at 0x3114c8)
@@ -532,6 +533,8 @@ public:
 static_assert(offsetof(CSkeletonInstance, m_modelState) == 0x170, "CSkeletonInstance::m_modelState offset");
 static_assert(offsetof(CSkeletonInstance, m_pAnimationController) == 0x3c0, "CSkeletonInstance::m_pAnimationController offset");
 static_assert(sizeof(CSkeletonInstance) == 0x4c0, "CSkeletonInstance size");
+
+void ExpandBoundsForParentSkeleton(CGameSceneNode* node, Vector& mins, Vector& maxs); // server.dll:0x78c6c0, client.dll:0x771ca0 guess: name
 
 // src: RTTI .?AUVPhysicsCollisionAttribute_t@@; schema VPhysicsCollisionAttribute_t (sizeof 0x28, both modules).
 // Vtable client.dll:0xd727e8 / server.dll:0xe27d78, four slots: the binding getter and three empty stubs; the server

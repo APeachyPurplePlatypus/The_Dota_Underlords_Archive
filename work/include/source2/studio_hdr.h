@@ -113,10 +113,13 @@ public:
 
 // public SDK name of the model behind a model handle; its accessors are those of CStudioHdr here (server.dll:0x7877c0, 0x3fe120)
 class Vector;
+struct CRenderMesh;
 class CModel : public CStudioHdr {
 public:
     void GetPhysicsBounds(Vector* pMins, Vector* pMaxs) const; // server.dll:0xb9ecb0 guess: name; the box around the physics parts, inverted when there are none
     void GetBounds(Vector* pMins, Vector* pMaxs) const;        // server.dll:0xb9ea30, host.dll:0x29b300 (tier1_resource_helpers.cpp)
+    int GetNumMeshes() const;                                  // server.dll:0x095230, client.dll:0xaeda90 (count at +0x70)
+    const CRenderMesh* GetMesh(int nMesh) const;               // server.dll:0xb9ea10, client.dll:0xaed830 (array at +0x78)
 };
 static_assert(sizeof(CStudioHdr::Bodygroup_t) == 0x38, "Bodygroup_t size");
 static_assert(offsetof(CStudioHdr, m_Bodygroups) == 0x260, "m_Bodygroups offset");
