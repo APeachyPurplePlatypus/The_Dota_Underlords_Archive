@@ -53,6 +53,11 @@ static_assert(sizeof(ConsoleTableCell_t) == 0x38, "ConsoleTableCell_t size");
 class CConsoleTableRow : public CUtlVector<ConsoleTableCell_t> {
 public:
     ConsoleTableCell_t* AddCell(); // server.dll:0xb4e1d0, client.dll:0xa9db20
+    void Clear() {
+        for (int i = m_Size; --i >= 0;)
+            Destruct(&Element(i));
+        m_Size = 0;
+    }
 };
 
 class CConsoleTable {
@@ -68,13 +73,14 @@ public:
     bool AddFloatCell(double flValue, const char* pszSuffix);          // server.dll:0xb4f050
 
     int FindColumn(const char* pszName) const;                         // server.dll:0xb4efd0, client.dll:0xa9e890
+    bool EndRow();                                                     // server.dll:0xb4e890, client.dll:0xa9e150
 
 private:
     ConsoleTableColumn_t* AddColumn(const char* pszName, int eValue, int nWidth); // server.dll:0xb4e370
     bool IsNextCellOfType(int eValue) const { return m_Row.Count() < m_vecColumns.Count() && m_vecColumns[m_Row.Count()].m_eValue == eValue; }
 
     CUtlVector<ConsoleTableColumn_t> m_vecColumns; // +0x00
-    CUtlVector<CConsoleTableRow> m_vecRows;        // +0x18
+    CUtlVector<CConsoleTableRow*> m_vecRows;       // +0x18
     CConsoleTableRow m_Row;                        // +0x30 the row that gets cells
 };
 

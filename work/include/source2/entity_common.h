@@ -388,11 +388,45 @@ struct CEntitySpawnGroupRegistry { // src: server.dll:0xb1c509 (ctor 0xb8e9b0, s
 };
 static_assert(sizeof(CEntitySpawnGroupRegistry) == 0x30, "CEntitySpawnGroupRegistry size mismatch");
 
-// src: guess - server.dll:0xb25af0 and 0xb25b32 mark update phases even for an empty queue.
+class INetworkFieldScratchData;
+class IFieldChangeLimitSpew;
+
+// src: guess - per-priority callback bucket in CEntityUpdateContext (0x38 B, server.dll:0xb1c540 / 0xb28d90).
+struct EntityUpdateOrderList_t {
+    EntityUpdateOrderList_t() : m_nReserved18(0), m_nReserved20(0), m_nReserved28(0), m_nReserved30(0) {}
+
+    CUtlVector<int> m_vecEntries; // +0x00
+    uint64_t m_nReserved18;       // +0x18
+    uint64_t m_nReserved20;       // +0x20
+    uint64_t m_nReserved28;       // +0x28
+    uint64_t m_nReserved30;       // +0x30
+};
+static_assert(sizeof(EntityUpdateOrderList_t) == 0x38, "EntityUpdateOrderList_t size mismatch");
+
+// src: guess - server.dll:0xb1c540 (ctor, 586 B), 0xb292e0 (BeginPhase), 0xb2ec24 (dtor, sizeof 0xe8);
+//      marks update phases and tracks field-change callback orders.
 class CEntityUpdateContext {
 public:
+    CEntityUpdateContext(INetworkFieldScratchData* pScratchData, IFieldChangeLimitSpew* pLimitSpew);
     void BeginPhase(uint32_t flags, float time); // server.dll:0xb292e0
+
+    CUtlVector<EntityUpdateOrderList_t> m_vecOrderLists; // +0x00..+0x18
+    CUtlVectorFixedGrowable<int, 32> m_vecPriorities;    // +0x18..+0xb0
+    CUtlString m_sNameA;                                 // +0xb0
+    CUtlString m_sNameB;                                 // +0xb8
+    INetworkFieldScratchData* m_pScratchData;            // +0xc0
+    IFieldChangeLimitSpew* m_pLimitSpew;                 // +0xc8
+    int32_t m_nCurrentOrder;                             // +0xd0
+    bool m_bActive;                                      // +0xd4
+    bool m_bDeferred;                                    // +0xd5
+    bool m_bDirty;                                       // +0xd6
+    void* m_pFieldD8;                                    // +0xd8
+    void* m_pFieldE0;                                    // +0xe0
 };
+static_assert(offsetof(CEntityUpdateContext, m_vecPriorities) == 0x18, "CEntityUpdateContext::m_vecPriorities offset");
+static_assert(offsetof(CEntityUpdateContext, m_pScratchData) == 0xc0, "CEntityUpdateContext::m_pScratchData offset");
+static_assert(offsetof(CEntityUpdateContext, m_nCurrentOrder) == 0xd0, "CEntityUpdateContext::m_nCurrentOrder offset");
+static_assert(sizeof(CEntityUpdateContext) == 0xe8, "CEntityUpdateContext size mismatch");
 
 #include "entity_event.h"
 
