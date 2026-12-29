@@ -54,6 +54,16 @@ struct CFlexTrackCurveData {
     void Clear();                      // src: server.dll:0xb105f0, client.dll
     void Resort(); // public SDK name. src: server.dll:0xb106a0
     void SetEdgeInfo(bool bLeftEdge, int nCurveType, float flZeroPos, bool bActive); // src: server.dll:0xb10a10
+    int GetCount() const; // public SDK name. src: server.dll:0x742bb0, client.dll:0x144140
+    CFlexTrackCurveEdge* GetEdgeInfo(int nEdge); // src: server.dll:0xb10120, client.dll:0xa448f0
+    float GetEdgeZeroValue(bool bLeft) const; // public SDK name. src: server.dll:0xb10130, client.dll:0xa44900
+    float GetIntensity(float flTime) const; // public SDK name. src: server.dll:0xb10160, client.dll:0xa44930
+    bool IsEdgeActive(bool bLeft) { return GetEdgeInfo(bLeft ? 0 : 1)->m_bActive; } // public SDK name
+    float GetZeroValue(bool bLeft) { // public SDK name
+        if (!IsEdgeActive(bLeft))
+            return 0.0f;
+        return GetEdgeInfo(bLeft ? 0 : 1)->m_vecZeroPos.y;
+    }
     ~CFlexTrackCurveData() {
         Clear();
     }
@@ -83,6 +93,9 @@ public:
     bool m_bServerSide : 1;
 
     void Resort(); // public SDK name
+    float GetFracIntensity(float time, int type); // public SDK name
+    float GetMainIntensity(float time); // src: guess - evaluates primary curve intensity and rescales to [m_flMin, m_flMax]
+    float GetIntensityInternal(float time, int side); // public SDK name. src: server.dll:0xb04110, client.dll:0xa38df0
     explicit CFlexAnimationTrack(CChoreoEventController* pEvent); // expanded in CChoreoEvent::AddTrack (server.dll:0xb037f0)
     CFlexAnimationTrack();
 };
