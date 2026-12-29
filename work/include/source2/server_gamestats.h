@@ -72,7 +72,7 @@ public:
     virtual void GsVSlot11(); virtual void GsVSlot12(); virtual void GsVSlot13(); virtual void GsVSlot14();
     virtual void GsVSlot15(); virtual void GsVSlot16(); virtual void GsVSlot17();
     virtual bool UserPlayedAllTheMaps();                   // slot 18 (+0x90): SDK name, tested by Event_Credits (server.dll:0x860070)
-    virtual void GsVSlot19();
+    virtual void Event_PlayerKilled(CBasePlayer* pPlayer, const CTakeDamageInfo& info); // slot 19 server.dll:0x85ff70 (172 B)
     virtual void Event_PlayerConnected(CBasePlayer* pBasePlayer);    // slot 20 server.dll:0x8606a0 (44 B)
     virtual void Event_PlayerDisconnected(CBasePlayer* pBasePlayer); // slot 21 server.dll:0x8606d0 (44 B)
     virtual void GsVSlot22();

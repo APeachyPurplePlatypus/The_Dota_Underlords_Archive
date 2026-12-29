@@ -1134,7 +1134,7 @@ public:
     virtual void v058();
     virtual Vector WorldSpaceCenterV(); // slot 59 (+0x1d8)
     virtual void ComputeWorldSpaceSurroundingBox(Vector* pVecWorldMins, Vector* pVecWorldMaxs); // slot 60 (+0x1e0) public SDK name; client.dll:0x834555
-    virtual void v061(); virtual void v062();
+    virtual void v061(); virtual void OnNewEntityCreated(); /* slot 62 (+0x1f0) guess: name; called on DATA_UPDATE_CREATED in client.dll:0x7ca338 */
     virtual uint16_t GetSoundToken(); // slot 63 (+0x1f8)
     virtual bool GetSoundSpatialization(struct SpatializationInfo_t& info); // slot 64 (+0x200) client.dll:0x7c6a10, public SDK name
     virtual uint8_t LookupAttachment(const char* pszName); // slot 65 (+0x208)
@@ -1142,7 +1142,7 @@ public:
     bool GetAttachment(uint8_t nAttachment, Vector& origin, QAngle& angles); // non-virtual, client.dll:0x7c6b50 (218 B): matrix form + MatrixAngles, abs origin/angles on failure (Source SDK overload)
     virtual void v067(); virtual void v068();
     virtual void ChangeTeam(uint8_t nTeam); // slot 69 (+0x228) guess: name (Source SDK); client.dll:0x935dda passes the owner's m_iTeamNum
-    virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076();
+    virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual bool ShouldRegisterForPostDataList(); /* slot 75 (+0x258) guess: name; tested on DATA_UPDATE_CREATED in client.dll:0x7ca344 */ virtual void v076();
     virtual void v077(); virtual void v078(); virtual void v079();
     virtual bool ShouldCountNonNetworkedEntity(); // slot 80 (+0x280), src: guess - OnAddEntity tests AL before incrementing the non-networked count (client.dll:0x704e7f)
     virtual void OnShadowEffectChanged(); // slot 81 (+0x288)
@@ -1161,11 +1161,11 @@ public:
     virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108();
     virtual C_BasePlayer* GetOwnerPlayer(); // slot 109 (+0x368), inferred from C_BaseViewModel
     virtual bool GetPredictionElementName(const struct PredictionFieldDesc_t* pField, CUtlString* pName); // slot 110 (+0x370) guess: name; bound at client.dll:0x7cb41a
-    virtual void v111();
+    virtual void InitPredictable(C_BasePlayer* pOwner); // slot 111 (+0x378) public Source SDK c_baseentity.h; called at client.dll:0x7ca323
     virtual void SetPredictable(bool bPredictable); // slot 112 (+0x380): client.dll:0x7cb230, called through the table at 0x87fc32
     virtual void DecalTrace(class CGameTrace* pTrace, const char* decalName); // slot 113 (+0x388): client.dll:0x25b650; public Source SDK c_baseentity.h
     virtual void v114();
-    virtual bool v115(); /* +0x398, client.dll:0x7cc8b9 tests the result */ virtual bool v116(int slot); virtual void v117(); virtual void v118(); virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124();
+    virtual bool IsPredictionEligible(); /* slot 115 (+0x398) guess: name; tested at client.dll:0x7ca2c7, 0x7cc8b9 */ virtual bool v116(int slot); virtual void v117(); virtual void v118(); virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124();
     virtual void v125();
     virtual void ClientThink(); // slot 126 (+0x3f0)
     virtual void PhysicsSimulate(); // slot 127 (+0x3f8)
@@ -1205,6 +1205,7 @@ public:
 
     void BaseUpdateOnRemove();              // src: client.dll:0x5e6330
     void BaseOnDataChanged();               // src: client.dll:0x5f1e90
+    void OnDataChanged(DataUpdateType_t updateType); // src: client.dll:0x7ca2b0; public Source SDK c_baseentity.h
     void BaseEntitySpawned();               // src: client.dll:0x7c4690
     void BasePostAnimUpdate();              // src: client.dll:0x7c6d60
     void AddToEntityList(int listId, int nValue); // client.dll:0x7cdb40; public SDK c_baseentity.cpp, second parameter: guess
@@ -2396,7 +2397,9 @@ public:
     virtual void v52();
     virtual int32_t IN_KeyEvent(CSplitScreenSlot nSlot, int32_t nDown, int32_t nKeyNum, const char* pszBinding); // slot 53 (+0x1a8): client.dll:0x81bdc0 (Source SDK name)
     virtual void v54();
-    virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+    virtual void v55(); virtual void v56();
+    virtual void NotifyClientSignon(int nState); // slot 57 (+0x1c8): client.dll:0x81d4f0 guess: name
+    virtual void v58(); virtual void v59();
     virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
     virtual void OnDemoHook(void* pArg, void** ppOut); // slot 65 (+0x208)
 

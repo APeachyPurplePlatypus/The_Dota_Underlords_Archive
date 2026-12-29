@@ -80,7 +80,7 @@ struct CEconItemVisuals {
     }
 
     // public TF2 perteamvisuals / GetNumStyles, GetStyleInfo forms (econ_item_view_styles.h)
-    int GetNumStyles() const { return m_pStyles ? m_pStyles->Count() : 0; }
+    uint8_t GetNumStyles() const; // server.dll:0x9da120, client.dll:0x8db780
     const CEconStyleInfo* GetStyleInfo(style_index_t unStyle) const {
         if (m_pStyles && unStyle < m_pStyles->Count()) {
             return m_pStyles->Element(unStyle);
@@ -104,28 +104,39 @@ public:
     virtual item_definition_index_t GetDefinitionIndex() const; // slot 0: server.dll:0x20e6c0 (+0x18), returned through a pointer
     virtual const char* GetItemClass() const; // slot 1 ("dynamic_recipe", server.dll:0x99ab4a)
     virtual const char* GetItemBaseName() const; // slot 2: client.dll:0x92e30 (+0x48) public TF2 name
-    virtual void Id3(); virtual void Id4();
+    virtual const char* GetItemTypeName() const;        // slot 3; guess: public TF2 IEconItemDefinition order
+    virtual const char* GetItemDesc() const;            // slot 4; guess: public TF2 IEconItemDefinition order
     virtual const char* GetInventoryImage() const; // slot 5 (+0x28): public TF2 name; "image_inventory" (+0x78), server.dll:0x9a9730
-    virtual void Id6();
+    virtual const char* GetBasePlayerDisplayModel() const; // slot 6; guess: public TF2 IEconItemDefinition order
     virtual const char* GetPlayerDisplayModel(int iClass) const; // slot 7: server.dll:0x296ab0 (public TF2 name, guess: slot)
-    virtual void Id8(); virtual void Id9();
+    virtual const char* GetWorldDisplayModel() const;   // slot 8; guess: public TF2 IEconItemDefinition order
+    virtual const char* GetExtraWearableModel() const;  // slot 9; guess: public TF2 IEconItemDefinition order
     virtual uint8_t GetRarity() const;                           // slot 10: passed to GetRarityName, server.dll:0x99ac4e
-    virtual void Id11(); virtual void Id12(); virtual void Id13();
+    virtual int GetLoadoutSlot() const;                 // slot 11; guess: public TF2 IEconItemDefinition order
+    virtual const char* GetIconURLSmall() const;        // slot 12; guess: name
+    virtual const char* GetIconURLLarge() const;        // slot 13; guess: name
     virtual bool IsDefaultItem() const;                          // slot 14: guess: name; such an item cannot be deleted
 };
 
 class CEconItemDefinition : public IEconItemDefinition {
 public:
-    virtual void Cd15();
+    virtual bool IsBaseItemDef() const; // slot 15; guess: name
     virtual bool IsBundle() const; // slot 16 (+0x80): public TF2 name; server.dll:0x9b798a, 0x9b9a00
-    virtual void Cd17(); virtual void Cd18(); virtual void Cd19();
+    virtual bool IsPackBundle() const; // slot 17; guess: public TF2 CEconItemDefinition order
+    virtual bool IsPackItem() const;   // slot 18; guess: public TF2 CEconItemDefinition order
+    virtual const char* GetAttachToModel() const; // slot 19; guess: name
     // The model that replaces pszModelName when the item is equipped, or null. guess: name; slot 20: server.dll:0x9ad6b0, client.dll:0x905db0
     virtual const char* GetReplacementEntityModel(const char* pszModelName) const;
-    virtual void Cd21(); virtual void Cd22();
+    virtual bool HasVisuals() const; // slot 21; guess: name
+    virtual void CopyFrom(const CEconItemDefinition& other); // slot 22; guess: name
     virtual ~CEconItemDefinition(); // slot 23: client.dll:0x8fdeb0, server.dll:0x9a5840
     virtual bool BInitFromKV(KeyValues* pKVItem, CEconItemSchema& schema, CUtlVector<CUtlString>* pVecErrors); // slot 24: server.dll:0x9a7f80
-    virtual void Cd25();
-    virtual void Precache(struct CEntityPrecacheContext* pContext) const; // slot 26: client.dll:0x8ff6a0 guess: name; takes the context of an entity Precache (client.dll:0x93586e)
+    virtual bool BInitFromTestItemKVs(int iNewDefIndex, KeyValues* pKVItem, CUtlVector<CUtlString>* pVecErrors); // slot 25: server.dll:0x9a5c50; guess: public TF2 name
+    virtual void Precache(struct CEntityPrecacheContext* pContext) const; // slot 26: server.dll:0x9a7030 (242 B), client.dll:0x8ff6a0 guess: name; takes the context of an entity Precache (client.dll:0x93586e)
+    virtual bool HasCustomAnimation() const; // slot 27: server.dll:0x95270 stub; guess: name
+    virtual bool HasCustomSound() const;     // slot 28: server.dll:0x95270 stub; guess: name
+    virtual bool HasCustomParticles() const; // slot 29: server.dll:0x951f0 stub; guess: name
+    virtual const char* GetParticleFolder() const; // slot 30 (+0xf0): server.dll:0x2969f0, returns +0xf8 (KV "particle_folder"); guess: name
     // Merges the prefab of the item into its keys, then calls BInitFromKV. guess: name; server.dll:0x9a7e10
     bool BInitFromKVWithPrefab(const KeyValues* pKVItem, CEconItemSchema& schema, CUtlVector<CUtlString>* pVecErrors);
 
