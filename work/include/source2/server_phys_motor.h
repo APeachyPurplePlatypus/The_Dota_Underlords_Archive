@@ -52,10 +52,23 @@ void Server_PhysMotorBaseUpdateOnRemove(CBaseEntity* pSelf);                    
 
 struct CEntityInputData;
 
+// ---- CMotorController (schema server.dll.json: sizeof 0x20, 4 fields) ----
+class CMotorController {
+public:
+    virtual ~CMotorController(); // slot 0 (+0x00)
+    float m_speed;               // +0x08
+    float m_maxTorque;           // +0x0c
+    Vector m_axis;               // +0x10
+    float m_inertiaFactor;       // +0x1c
+};
+static_assert(offsetof(CMotorController, m_speed) == 0x08, "CMotorController::m_speed");
+static_assert(sizeof(CMotorController) == 0x20, "CMotorController size");
+
 // ---- CPhysMotor (schema server.dll.json: sizeof 0x490, 7 fields, base CLogicalEntity) ----
 class CPhysMotor : public CLogicalEntity {
 public:
     void UpdateOnRemove(); // server.dll:0x8a0490 (116 B)
+    void Think() override; // src: server.dll:0x8a0e70 (422 B; public Source SDK CPhysMotor::Think)
     void CalculateAcceleration();
     void InputTurnOn(const CEntityInputData& inputdata); // src: str InputTurnOn, server.dll:0x8a0151
     void InputSetTargetSpeed(const CEntityInputData& inputdata); // src: str "InputSetTargetSpeed" (datadesc, server.dll:0x8a0340)
@@ -69,7 +82,7 @@ public:
     uint32_t m_nAlign45c;            // +0x45c
     void* m_pController;             // +0x460 (in m_lastTime schema span 24)
     void* m_pConstraint;             // +0x468 (in m_lastTime schema span 24)
-    uint8_t m_motor[32];             // +0x470..+0x490 // RULE-EXCEPTION: filler-member, opaque CMotorController embedded member (32 B)
+    CMotorController m_motor;        // +0x470..+0x490
 };
 static_assert(offsetof(CPhysMotor, m_nameAttach) == 0x440, "CPhysMotor::m_nameAttach");
 static_assert(offsetof(CPhysMotor, m_hAttachedObject) == 0x448, "CPhysMotor::m_hAttachedObject");

@@ -40,7 +40,7 @@ public:
     virtual bool IsServerLocalOnly() = 0;                                                                     // slot 22 (+0xb0)
     virtual int PrecacheDecal(const char* pszName, bool bPreload = false) = 0;                                // slot 23 (+0xb8)
     virtual bool IsDecalPrecached(const char* pszName) const = 0;                                             // slot 24 (+0xc0)
-    virtual void EngSrvSlot25() = 0;
+    virtual int GetDecalIndexForName(const char* pszName) = 0;                                                // slot 25 (+0xc8); guess: name; server.dll:0x794b1f CDecal::Spawn
     virtual int PrecacheGeneric(const char* pszName, bool bPreload = false) = 0;                              // slot 26 (+0xd0)
     virtual bool IsGenericPrecached(const char* pszName) const = 0;                                           // slot 27 (+0xd8)
     virtual int GetPlayerUserId(CPlayerSlot nSlot) = 0;                                                       // slot 28 (+0xe0)

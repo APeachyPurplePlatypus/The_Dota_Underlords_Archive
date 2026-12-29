@@ -5,12 +5,14 @@
 #include <stdint.h>
 #include "iapp_system.h"
 
+class IVConCommDataReceived;
+
 class IVConComm : public IAppSystem {
 public:
     virtual void VConCommSlot11() = 0;
     virtual void VConCommSlot12() = 0;
     virtual void VConCommSlot13() = 0;
-    virtual void VConCommSlot14() = 0;
+    virtual void RegisterDataReceived(uint32_t nTag, int nVersion, IVConCommDataReceived* pCallback) = 0; // slot 14 (+0x70) // guess: name
     virtual void VConCommSlot15() = 0;
     virtual void SendData(uint32_t nTag, int nVersion, int nSize, const void* pData) = 0; // slot 16 (+0x80) // guess: name
 };

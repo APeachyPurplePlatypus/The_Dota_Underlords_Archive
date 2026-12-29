@@ -1,0 +1,16 @@
+{
+ "src": "work/src/tus/server_sound_stack_save_restore.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x959fb0",
+   "size": 571,
+   "cat": "game",
+   "sym": "?Restore@CSoundStackSave@@QEAAHAEAVIRestoreDataReader@@@Z"
+  }
+ ],
+ "note": "CUtlBuffer is a local of the expanded ReadKV3FromBlock; a plain object drops ~CUtlMemory::Purge() stores on the success path (568 of 571 B), the link keeps them: work/notes/link-keeps-stores-of-expanded-locals.md."
+}

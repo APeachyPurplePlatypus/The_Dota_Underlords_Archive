@@ -51,12 +51,18 @@ public:
     virtual float GetBlendOutDuration(); // slot 5 (+0x28) guess: name
 };
 
-class IClothSettingsAnimTag {
+class IClothSettingsAnimTag : public IAnimTag {
 public:
     static const unsigned int MyTypeID() {
         static const unsigned int s_nID = AnimTagHashFuncSig(__FUNCSIG__);
         return s_nID;
     }
+
+    virtual const char* GetTagName() const = 0; // slot 2 (+0x10) guess: name
+    virtual float GetTargetValue() = 0;         // slot 3 (+0x18) guess: name; client.dll:0x5e8c00, server.dll:0x6f5880
+    virtual float GetFadeInTime() = 0;          // slot 4 (+0x20) guess: name
+    virtual float GetFadeOutTime() = 0;         // slot 5 (+0x28) guess: name
+    virtual uint32_t GetSettingToken() = 0;     // slot 6 (+0x30) guess: name
 };
 
 class IParticleAnimTag {

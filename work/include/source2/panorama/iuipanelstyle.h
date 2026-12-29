@@ -70,7 +70,9 @@ public:
     virtual void Slot73() = 0; virtual void Slot74() = 0; virtual void Slot75() = 0; virtual void Slot76() = 0;
     virtual void Slot77() = 0; virtual void Slot78() = 0; virtual void Slot79() = 0; virtual void Slot80() = 0;
     virtual void Slot81() = 0; virtual void Slot82() = 0; virtual void Slot83() = 0; virtual void Slot84() = 0;
-    virtual void Slot85() = 0; virtual void Slot86() = 0; virtual void Slot87() = 0; virtual void Slot88() = 0;
+    virtual void Slot85() = 0;
+    virtual void GetFlowChildren(uint8_t* peFlow) = 0;     // slot 86 (+0x2b0) client.dll:0xb1b6d5 guess: name
+    virtual void Slot87() = 0; virtual void Slot88() = 0;
     virtual void GetTextWrap(bool* pbWrap) = 0;            // slot 89 (+0x2c8)
     virtual void GetTextOverflow(uint8_t* peOverflow) = 0; // slot 90 (+0x2d0)
     virtual void GetPaddingAndBorder(float flWidth, float flHeight, bool bIncludeMargin, float* pflLeft, float* pflTop, float* pflRight,
