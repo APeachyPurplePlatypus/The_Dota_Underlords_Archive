@@ -6,6 +6,7 @@
 #include "source2/client_env_deferred_light.h"
 #include "source2/client_env_sky.h"
 #include "source2/client_props.h"
+#include "source2/client_prop_vr_hand.h"
 #include "source2/client_render_callbacks.h"
 
 void CRenderCallbackManager::MarkChanged(RenderCallbackEntry_t* pEntry) {
@@ -126,4 +127,15 @@ void C_EnvDeferredLight::IntensityLerpThink(C_EnvDeferredLight* pLight) {
     if (flFraction < 1.0f)
         EntityThinkSet(pLight, reinterpret_cast<void*>(&C_EnvDeferredLight::IntensityLerpThink), ReadClientCurTime() + g_pClientGlobalVars->m_flTickInterval,
                        INTENSITY_LERP_THINK_CONTEXT, nullptr);
+}
+
+// client.dll:0x88a140 (186 B, 6 chunks), slot 209: updates light group on render callbacks and resets hand attachment indices
+void C_PropVRHand::OnModelChanged() {
+    CRenderComponent* pRender = m_pRenderComponent;
+    if (pRender) {
+        CUtlStringToken nLightGroup = m_LightGroup;
+        SetRenderCallbacksLightGroup(pRender, nLightGroup);
+    }
+    m_nAttachUseIndex = 0;
+    m_nAttachHoldIndex = 0;
 }
