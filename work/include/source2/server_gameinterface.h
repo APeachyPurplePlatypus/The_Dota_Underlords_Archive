@@ -128,7 +128,8 @@ public:
     virtual void GetGameTag(char* buffer, size_t capacity);              // slot 25 (+0xc8): 0x84bf90
     virtual void Unk_26(); virtual void Unk_27(); virtual void Unk_28(); virtual void Unk_29(); virtual void Unk_30(); virtual void Unk_31();
     virtual void Unk_32(); virtual void Unk_33(); virtual void Unk_34(); virtual void Unk_35(); virtual void Unk_36(); virtual void Unk_37();
-    virtual void Unk_38(); virtual void Unk_39();
+    virtual void Unk_38();
+    virtual void GetAllActivities(CUtlVector<CUtlString>& vecActivities); // slot 39 (+0x138): server.dll:0x84c280 guess: name
     virtual void GetAnimEventList(CUtlVector<CUtlString>& outList);      // slot 40 (+0x140): server.dll:0x84c3f0; guess: name (enumerates animation event names via g_pAnimationSystem)
     virtual void Unk_41(); virtual void Unk_42(); virtual void Unk_43();
     virtual void Unk_44(); virtual void Unk_45(); virtual void Unk_46(); virtual void Unk_47(); virtual void Unk_48(); virtual void Unk_49();

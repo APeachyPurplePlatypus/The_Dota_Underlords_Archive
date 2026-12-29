@@ -51,7 +51,7 @@ public:
     // src: guess - client.dll:0x22d0b9, slot 36 (+0x120)
     virtual int LookupActivity(const char* pszName) = 0;
     virtual const char* GetActivityName(int nActivity) = 0; // slot 37 (+0x128) guess: name; the name printed for an activity (server.dll:0xba2430)
-    virtual void ResetActivityRegistry() = 0;                                                                        // slot 38 (+0x130) // src: guess - libanimationsystem.dylib
+    virtual int GetHighestActivityIndex() = 0;                                                                       // slot 38 (+0x130) // src: guess - server.dll:0x84c280 loops 0..GetHighestActivityIndex() calling GetActivityName(i)
     virtual void AnimSlot39() = 0;
     virtual void AnimSlot40() = 0;
     virtual void AnimSlot41() = 0;

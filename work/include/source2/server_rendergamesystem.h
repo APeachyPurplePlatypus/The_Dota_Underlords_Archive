@@ -116,6 +116,7 @@ public:
     void UnregisterRecordingListener();
     void Push2DView(const CViewSetup& view, uint32_t nFlags); // server.dll:0x402340, client.dll:0x2c5280 (200 B)
     void Push3DView(const CViewSetup& view, uint32_t nFlags); // server.dll:0x4021b0, client.dll:0x2c50f0 (389 B)
+    void PopView();                                           // server.dll:0x402410, client.dll:0x2c5350 (364 B)
 
     // guess: names. The constructor (server.dll:0x401270) clears +0x13a..+0x13e
     bool m_bRendering;     // +0x138

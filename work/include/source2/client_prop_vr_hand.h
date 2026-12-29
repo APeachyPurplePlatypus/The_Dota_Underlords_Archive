@@ -179,6 +179,7 @@ extern int32_t g_nVRRenderComponentIdx;// src: client.dll:0x10a9940
 
 extern bool VRAnimating_GetAttachmentLocalMatrix(C_BaseAnimating* pEnt, uint8_t nAttach, VRMatrix3x4_t* pOut); // src: client.dll:0x5e8060
 extern void VRConcatTransforms(const VRMatrix3x4_t& in1, const VRMatrix3x4_t& in2, VRMatrix3x4_t& out);        // src: client.dll:0xad80a0
+extern void VRMatrixAngles(const VRMatrix3x4_t& mat, QAngle& angOut);                                          // src: client.dll:0xad9950
 
 class C_PropVRTrackedObject : public C_BaseAnimating,
                               public IVRTrackedObjectInterfaceA,
@@ -196,7 +197,7 @@ public:
     virtual Vector GetTrackedOrigin();                    // slot 268 (+0x860)
     virtual QAngle GetTrackedAngles();                    // slot 269 (+0x868)
     virtual void v270();
-    virtual void v271();
+    virtual void UpdateHandAttachments();                 // slot 271 (+0x878) client.dll:0x88a4f0; guess: name (twin of server CPropVRHand::UpdateHandAttachments)
     virtual CVRHMDAvatar* GetHMDAvatar();                 // slot 272 (+0x880)
     virtual bool IsUsingLocalTracking();                  // slot 273 (+0x888)
 
@@ -236,6 +237,9 @@ public:
 class C_PropVRHand : public C_PropVRTrackedObject, public IVRHandSkeletonProxy {
 public:
     void ClientThink() override; // slot 126: client.dll:0x889a00
+    void UpdateHandAttachments() override; // slot 271 (+0x878): client.dll:0x88a4f0
+    void UpdateHandAttachments(const Vector& vecOrigin, const QAngle& angles, float flScale);
+    VRMatrix3x4_t GetOriginTransform();
     virtual void v274(); virtual void v275(); virtual void v276();
     // slot 277 (+0x8a8) client.dll:0x074440 (false); guess: name and arguments. The value remapper asks with (1, 0) whether the hand
     // uses it (client.dll:0x8795f4)
