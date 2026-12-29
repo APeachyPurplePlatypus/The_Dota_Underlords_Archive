@@ -3,11 +3,9 @@
 //      str "Lessons", "lessonname" (client.dll:0xe6c948, 0xe6c938)
 #include <string.h>
 
-#include "source2/client_instructor_caption_concommands.h"
+#include "source2/client_game_instructor.h"
 #include "source2/crestore_empty_fields.h"
 #include "source2/csave_block_ops.h"
-
-extern bool g_bInstructorSavesLessons; // src: client.dll:0x10b96ba; guess: name, both functions do nothing without it
 
 // src: RTTI .?AVCGameInstructorSaveRestoreBlockHandler@@
 class CGameInstructorSaveRestoreBlockHandler {
@@ -26,26 +24,26 @@ public:
 
 // client.dll:0x7fb230
 void CGameInstructorSaveRestoreBlockHandler::Save(ISaveFull* pSave) {
-    if (!g_bInstructorSavesLessons)
+    if (!GetGameInstructor().m_bSavesLessons)
         return;
 
-    const int nLessons = g_InstructorLessons.Count();
+    const int nLessons = GetGameInstructor().m_Lessons.Count();
     int nLessonsToSave = 0;
     for (int i = 0; i < nLessons; ++i) {
-        const CInstructorLessonMeta* pLesson = g_InstructorLessons[i];
-        if (pLesson->m_nDisplayCount != 0 || pLesson->m_nSuccessCount != 0)
+        const CBaseLesson* pLesson = GetGameInstructor().m_Lessons[i];
+        if (pLesson->m_iDisplayCount != 0 || pLesson->m_iSuccessCount != 0)
             ++nLessonsToSave;
     }
     pSave->WriteIntData(&nLessonsToSave, 1);
 
     pSave->StartBlock("Lessons");
     for (int i = 0; i < nLessons; ++i) {
-        const CInstructorLessonMeta* pLesson = g_InstructorLessons[i];
-        int nDisplayCount = pLesson->m_nDisplayCount;
-        int nSuccessCount = pLesson->m_nSuccessCount;
+        const CBaseLesson* pLesson = GetGameInstructor().m_Lessons[i];
+        int nDisplayCount = pLesson->m_iDisplayCount;
+        int nSuccessCount = pLesson->m_iSuccessCount;
         if (nDisplayCount == 0 && nSuccessCount == 0)
             continue;
-        const char* pszLessonName = LookupInstructorLessonName(&g_InstructorSymbolTable, CInstructorLessonSymbol{pLesson->m_nNameSymbol});
+        const char* pszLessonName = pLesson->GetName();
         pSave->WriteString("lessonname", pszLessonName);
         pSave->WriteIntData(&nDisplayCount, 1);
         pSave->WriteIntData(&nSuccessCount, 1);
@@ -54,21 +52,9 @@ void CGameInstructorSaveRestoreBlockHandler::Save(ISaveFull* pSave) {
     pSave->EndBlock();
 }
 
-// src: public SDK C_GameInstructor::GetLesson; expanded in client.dll:0x7fb3c0. The members of the instructor are separate
-// globals in client_instructor_caption_concommands.h, so it is a plain function here.
-static CInstructorLessonMeta* GetLesson(const char* pchLessonName) {
-    for (int i = 0; i < g_InstructorLessons.Count(); ++i) {
-        CInstructorLessonMeta* pLesson = g_InstructorLessons[i];
-        const char* pszName = LookupInstructorLessonName(&g_InstructorSymbolTable, CInstructorLessonSymbol{pLesson->m_nNameSymbol});
-        if (strcmp(pszName, pchLessonName) == 0)
-            return pLesson;
-    }
-    return nullptr;
-}
-
 // client.dll:0x7fb3c0
 void CGameInstructorSaveRestoreBlockHandler::Restore(IRestoreEmptyFields* pRestore, int nSpawnGroup, bool createPlayers) {
-    if (!g_bInstructorSavesLessons || !m_bDoLoad)
+    if (!GetGameInstructor().m_bSavesLessons || !m_bDoLoad)
         return;
 
     const int nSavedLessons = pRestore->ReadInt();
@@ -80,10 +66,10 @@ void CGameInstructorSaveRestoreBlockHandler::Restore(IRestoreEmptyFields* pResto
         pRestore->ReadString(szName, sizeof(szName), nNameSize);
         int nDisplayCount = pRestore->ReadInt();
         int nSuccessCount = pRestore->ReadInt();
-        CInstructorLessonMeta* pLesson = GetLesson(szName);
+        CBaseLesson* pLesson = GetGameInstructor().GetLesson_Internal(szName);
         if (pLesson) {
-            pLesson->m_nDisplayCount = nDisplayCount;
-            pLesson->m_nSuccessCount = nSuccessCount;
+            pLesson->m_iDisplayCount = nDisplayCount;
+            pLesson->m_iSuccessCount = nSuccessCount;
         }
     }
     pRestore->EndBlock();

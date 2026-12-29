@@ -9,10 +9,11 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "gameentitysystem.h"
+#include "ientity2_save_restore.h"
+
 extern "C" {
 __declspec(dllimport) int32_t V_snprintf(char* pDest, int32_t nDestLen, const char* pFormat, ...);
-__declspec(dllimport) bool LoggingSystem_IsChannelEnabled(int32_t nChannelID, int32_t nSeverity);
-__declspec(dllimport) int32_t LoggingSystem_Log(int32_t nChannelID, int32_t nSeverity, const char* pMessageFormat, ...);
 __declspec(dllimport) void Msg(const char* pMsg, ...);
 }
 
@@ -84,27 +85,6 @@ inline CSrFileFindHandle::~CSrFileFindHandle() {
     m_nHandle = 0;
 }
 
-class ISrWorldSession {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual CSrFsUtlString GetSessionName(); // slot 36 (+0x120)
-};
-
-struct CSrSaveRestoreOwner {
-    uint8_t m_Opaque00[0x20b8];       // +0x0000..+0x20b8 // RULE-EXCEPTION: filler-member, opaque save-restore owner prefix before m_pSession (+0x20b8)
-    ISrWorldSession* m_pWorldSession; // +0x20b8
-};
-static_assert(offsetof(CSrSaveRestoreOwner, m_pWorldSession) == 0x20b8, "CSrSaveRestoreOwner::m_pWorldSession");
-
-extern CSrSaveRestoreOwner* g_pSrSaveRestoreOwner; // src: client.dll:0x118d6b0
 extern ISrFileSystem* g_pSrFullFileSystem;         // src: client.dll:0x111bc20
 extern int32_t g_nSrLogChannel;                    // src: client.dll:0x1153a7c
 

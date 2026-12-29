@@ -3,7 +3,7 @@
 //            CMLBotManager, CGCClientJobGetGCStatus, CTimeOfDayStaticKeyValues [2-DLL], CPathCostRecorder,
 //            CNavSearchHexLattice, CNavBreadthFirstSearchLattice, CTEPhysicsProp [2-DLL], CTensorFlowSession,
 //            CDACDialogVariableHandlers, CDACCameraManager, CDACCameraParamsBlenderKillerAndVictim,
-//            CDynamicFaceOcclusionRendererObject, C_GameInstructor);
+//            CDynamicFaceOcclusionRendererObject);
 //      disasm 8 server.dll + 7 client.dll 52 B scalar deleting dtors (15 rows = 780 B), exact sizeof from mov edx, imm32.
 // Canonical non-schema utility/engine scalar deleting destructor header (zero frozen-header edits, zero ODR).
 
@@ -84,4 +84,3 @@ public:
 };
 static_assert(sizeof(CDynamicFaceOcclusionRendererObject) == 0x460, "CDynamicFaceOcclusionRendererObject size");
 
-#include "client_game_instructor.h"
