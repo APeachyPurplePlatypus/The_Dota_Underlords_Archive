@@ -15,5 +15,5 @@ void CInventoryManager::SortBackpackBy(uint32_t iSortType) {
     GCSDK::CProtoBufMsg<CMsgSortItems> msg(k_EMsgGCSortItems);
     msg.m_pBody->set_sort_type(iSortType);
     g_pGCClientSystem->m_GCClient.BSendMessage(msg);
-    m_Sub70.m_bSortInProgress = true;
+    m_bSortInProgress = true;
 }
