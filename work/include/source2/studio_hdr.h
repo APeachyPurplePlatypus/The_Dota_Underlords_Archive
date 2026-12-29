@@ -89,6 +89,7 @@ public:
     int GetTransition(int nFrom, int nTo) const;             // SDK name. src: server.dll:0xb9ec10
     const char* pszNodeName(int nNode) const;                // SDK name. src: server.dll:0xba0440
     bool IsSequenceLooping(HSequence hSequence) const;       // src: server.dll:0xb9f1a0 guess: name
+    void GetSequenceBounds(HSequence hSequence, class Vector& mins, class Vector& maxs) const; // src: server.dll:0xb9ef40, client.dll:0xaedd30 guess: name
 
     // The first member is the hash of the name (CUtlStringToken). guess: struct and member names
     struct Bodygroup_t {

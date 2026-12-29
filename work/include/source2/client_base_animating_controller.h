@@ -35,6 +35,13 @@ public:
     void OnClientSideAnimCycleReset(void* pField, const int32_t& nSequenceParity); // client.dll:0x5f6dc0
     void ClientSideAnimCycleReset();                                               // src: client.dll:0x5f69e0 guess: name
     void ChangeSequence(HSequence hSequence);                                      // src: client.dll:0x5f72d0 guess: name
+    void ExtractBbox(Vector& mins, Vector& maxs) override;                         // src: client.dll:0x5f8e90; public SDK name
+    class CAnimGraphSaveableInstance* GetAnimGraphInstance() const {
+        return *reinterpret_cast<class CAnimGraphSaveableInstance* const*>(m_SequenceTransitioner + 0x238);
+    }
+    HSequence GetBaseLayerSequence() const {
+        return *reinterpret_cast<const HSequence*>(m_baseLayer + 0x08);
+    }
 
     // The slots behind the common base, as in server_animating_controller.h. The two names are not known.
     virtual void NetworkStateChanged(uint32_t nOffset, int32_t nArrayIdx, ChangeAccessorFieldPathIndex_t nChainIdx); // slot 26 (+0xd0) guess: as on the server

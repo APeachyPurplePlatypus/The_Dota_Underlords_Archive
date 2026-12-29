@@ -6,8 +6,20 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "studio_sequence.h"
+#include "tier1/utlvector.h"
+
 struct CTransform; // mathlib/transform_simd.h
 class Vector;
+
+// guess: name; 0x10-byte active-sequence record returned by IAnimGraphSavePrimary::GetActiveSequences (+0xc8)
+struct CAnimGraphActiveSequence {
+    HSequence m_hSequence; // +0x00 (passed to CStudioHdr::GetSequenceBounds)
+    float m_flCycle;       // +0x04 guess: name
+    float m_flPrevCycle;   // +0x08 guess: name
+    float m_flWeight;      // +0x0c guess: name
+};
+static_assert(sizeof(CAnimGraphActiveSequence) == 0x10, "CAnimGraphActiveSequence size");
 
 // src: server.dll:0x3f1430..0x3f15bf, client.dll:0x2b1810..0x2b199f (save_animgraph_recording);
 //      ref-counted recorder object returned by IAnimGraphSavePrimary slot 41 (+0x148).
@@ -84,7 +96,9 @@ public:
     virtual void Refresh(int nUnknown1, int nUnknown2, uint8_t nUnknown3); // slot 17 (+0x88) guess: name; server.dll:0x7b608b passes 0, 0, 255
     virtual void v18(); virtual void v19();
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v24();
+    virtual const CUtlVector<CAnimGraphActiveSequence>& GetActiveSequences() const; // slot 25 (+0xc8) guess: name; server.dll:0x6fe142, client.dll:0x5f8ef2
+    virtual void v26(); virtual void v27();
     virtual void v28();
     virtual class IAnimTagManager* GetTagManager(); // slot 29 (+0xe8) guess: name; server.dll:0x6fef73, 0x78a9e1
     virtual void v30();

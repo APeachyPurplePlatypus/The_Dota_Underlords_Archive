@@ -247,6 +247,6 @@ void CGameSceneNode::ClearParentHandle() {
     // Keep the place in the world
     UpdateWorldSpace();
     SetNodeToParent(this, NodeToWorld(this));
-    v16(nullptr);
-    v17(nullptr);
+    PreParentChanged(false);
+    PostParentChanged(false);
 }

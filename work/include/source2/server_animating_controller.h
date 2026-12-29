@@ -168,7 +168,10 @@ public:
     void OnModelChanged(class C_BaseEntity* pOwner, int32_t nUpdateType) override; // server.dll:0x6fb1c0 (123 B); reads neither parameter
     void UpdateAnimationInterval(CAnimSequenceArg a, CAnimSequenceArg b) override; // src: server.dll:0x6ff0e0
     float SequenceDuration(HSequence hSequence) override;                          // src: str, server.dll:0x722070
+    void ExtractBbox(Vector& mins, Vector& maxs) override;                         // src: server.dll:0x6fe0e0; public SDK name
     float LastVisibleCycle(class CStudioHdr* pStudioHdr, HSequence hSequence);     // src: str, server.dll:0x6fd570
+    class CAnimGraphSaveableInstance* GetAnimGraphInstance() const { return m_pAnimGraphInstance; }
+    HSequence GetBaseLayerSequence() const { return HSequence(m_baseLayer.m_hSequence); }
     // RTTI vtable of CBaseAnimatingController (server.dll:0xee0e58) has 31 slots; slot 26 (+0xd0) is NetworkStateChanged
     virtual void NetworkStateChanged(uint32_t nOffset, int32_t nArrayIdx, ChangeAccessorFieldPathIndex_t nChainIdx); // slot 26 (+0xd0)
     virtual void ControllerSlot27(); // empty (server.dll:0x95180)

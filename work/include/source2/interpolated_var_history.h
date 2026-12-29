@@ -170,41 +170,30 @@ struct CHistoryRingBuffer {
         m_flInterpolationAmount = 0;
         m_nLastChangedTick = 0;
     }
-    // The shipped destructor ends the values too, as Purge does. That needs their complete type, and twelve sources only declare it.
-    ~CHistoryRingBuffer() {
-        m_nCapacity = 0;
-        if (m_pData) {
-            void** pAligned = reinterpret_cast<void**>(reinterpret_cast<uintptr_t>(m_pData) & ~static_cast<uintptr_t>(7));
-            static_cast<IMemAllocRegion*>(g_pMemAlloc)->FreeRegion(0x37, pAligned[-1]);
-        }
-        m_pData = nullptr;
-        Clear();
-    }
-
-    // Gives the entries to another ring and leaves this one empty. guess: name; src: client.dll:0x77ff10
-    void MoveTo(CHistoryRingBuffer& other) {
-        other.Purge();
-        other.m_pData = m_pData;
-        other.m_nHeadIdx = m_nHeadIdx;
-        other.m_nStride = m_nStride;
-        other.m_bPlainCopy = m_bPlainCopy;
-        other.m_nCount = m_nCount;
-        other.m_nCapacity = m_nCapacity;
-        other.m_nGrowSize = m_nGrowSize;
-        other.m_nFreeSlots = m_nFreeSlots;
-        m_pData = nullptr;
-        m_nCapacity = 0;
-        Clear();
-    }
-
-    // Ends the values and gives the memory back. guess: name; src: expanded in client.dll:0x77f270 and 0x77f150
-    void Purge() {
+    template <typename U>
+    auto DestroyValues(int) -> decltype(static_cast<void>(sizeof(U))) {
         uint32_t nValues = m_nCapacity * m_nStride;
-        T* pValue = reinterpret_cast<T*>(Entries() + m_nCapacity);
+        U* pValue = reinterpret_cast<U*>(Entries() + m_nCapacity);
         for (uint32_t i = 0; i != nValues; ++i) {
-            pValue->~T();
+            pValue->~U();
             ++pValue;
         }
+    }
+
+    template <typename U>
+    void DestroyValues(...) {}
+
+    // The shipped destructor ends the values too, as Purge does. For forward-declared T (twelve existing sources),
+    // DestroyValues<T> falls back to the empty overload while complete T runs the element destructor loop.
+    ~CHistoryRingBuffer();
+
+    // Gives the entries to another ring and leaves this one empty. guess: name; src: client.dll:0x77ff10
+    void MoveTo(CHistoryRingBuffer& other);
+
+    // Ends the values and gives the memory back. guess: name; src: expanded in client.dll:0x77f270, 0x77f150 and 0x77ff10
+    // forceinline: approved exception (AGENTS.md 2026-12-27): expanded in client.dll:0x77f270, 0x77f150 and 0x77ff10
+    __forceinline void Purge() {
+        DestroyValues<T>(0);
         m_nCapacity = 0;
         MemAlloc_FreeAligned(m_pData);
         m_pData = nullptr;
@@ -212,15 +201,39 @@ struct CHistoryRingBuffer {
     }
 
     // The number of values of one entry; another number empties the ring. guess: name
-    void SetStride(int nStride) { // src: client.dll:0x77f150
-        nStride = INTERP_MAX_INT(1, nStride);
-        if (nStride == static_cast<int>(m_nStride))
-            return;
-        Purge();
-        m_nStride = nStride;
-    }
+    void SetStride(int nStride); // src: client.dll:0x77f150
 };
 static_assert(sizeof(CHistoryRingBuffer<int>) == 0x20, "CHistoryRingBuffer size");
+
+template <typename T>
+CHistoryRingBuffer<T>::~CHistoryRingBuffer() {
+    Purge();
+}
+
+template <typename T>
+void CHistoryRingBuffer<T>::MoveTo(CHistoryRingBuffer<T>& other) {
+    other.Purge();
+    other.m_pData = m_pData;
+    other.m_nHeadIdx = m_nHeadIdx;
+    other.m_nStride = m_nStride;
+    other.m_bPlainCopy = m_bPlainCopy;
+    other.m_nCount = m_nCount;
+    other.m_nCapacity = m_nCapacity;
+    other.m_nGrowSize = m_nGrowSize;
+    other.m_nFreeSlots = m_nFreeSlots;
+    m_pData = nullptr;
+    m_nCapacity = 0;
+    Clear();
+}
+
+template <typename T>
+void CHistoryRingBuffer<T>::SetStride(int nStride) {
+    nStride = INTERP_MAX_INT(1, nStride);
+    if (nStride == static_cast<int>(m_nStride))
+        return;
+    Purge();
+    m_nStride = nStride;
+}
 
 template <typename T>
 void CHistoryRingBuffer<T>::EnsureCapacity(int nMinCapacity) {

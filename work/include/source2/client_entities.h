@@ -326,23 +326,36 @@ public:
 };
 static_assert(sizeof(CNetworkOriginCellCoordQuantizedVector) == 0x68, "CNetworkOriginCellCoordQuantizedVector size");
 
+class CEntityInstance;
 class CSkeletonInstance;
+struct matrix3x4_t;
+void SetIdentityMatrix(matrix3x4_t& matrix); // src: public/mathlib/mathlib.h; server.dll:0xb8e9b0, client.dll:0xb57de0
+void AngleMatrix(const QAngle& angles, const Vector& vecPosition, float flScale, matrix3x4_t& matrix); // src: server.dll:0xb889f0, client.dll:0xb519d0; guess: scale overload
 
 class CGameSceneNode {
 public:
     virtual void v0(); virtual ~CGameSceneNode(); // slot 1, server.dll:0x0afa30
-    virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v2();
+    virtual void Init(const char* pszName, CEntityInstance* pOwner); // slot 3 (+0x18), server.dll:0x756e90, client.dll:0x714750; guess: name
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void OnDormantStateChanged(CEntityInstance* pEntity, int nOldState, int nNewState); // slot 7 (+0x38), server.dll:0x757ea0, client.dll:0x716f80; guess: name
     virtual CSkeletonInstance* GetSkeletonInstance(); // slot 8 (+0x40)
     virtual void* GetSkeletonForAnim();               // slot 9 (+0x48)
     virtual void InvalidateRecursive(int nChangeFlags); // slot 10 (+0x50) server.dll:0x75a2e0, client.dll:0x71a410 guess: name; takes a set of change bits
     virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
     virtual void OnInvalidate(int nChangeFlags); // slot 15 (+0x78) server.dll:0x75a520, client.dll:0x71a650 guess: name; processes pending change bits
-    virtual void v16(void* pUnknown); // slot 16 (+0x80) server.dll:0x75b4a7 passes null
-    virtual void v17(void* pUnknown); // slot 17 (+0x88) server.dll:0x75b4ba passes null
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
+    virtual void PreParentChanged(bool bIsFromNetwork);  // slot 16 (+0x80), server.dll:0x75aa70, client.dll:0x71ae20; guess: name
+    virtual void PostParentChanged(bool bIsFromNetwork); // slot 17 (+0x88), server.dll:0x75aa80, client.dll:0x71ae30; guess: name
+    virtual void ReapplyParent(); // slot 18 (+0x90), server.dll:0x757960, client.dll:0x7150e0; guess: name
+    virtual void v19();
+    virtual void PostDataUpdate(int nUpdateType); // slot 20 (+0xa0), server.dll:0x757d50, client.dll:0x715480; public SDK name
+    virtual void v21(); virtual void v22();
     virtual void v23();
     virtual void NetworkStateChanged(uint32_t nOffset, int32_t nArrayIndex, ChangeAccessorFieldPathIndex_t nPathIndex); // slot 24 (+0xc0): server.dll:0x7598b0
+
+    void DetachFromCurrentParent(); // src: server.dll:0x758980, client.dll:0x718670; guess: name
+    void SetParent(CGameSceneNode* pParent, CUtlStringToken nAttachName, const matrix3x4_t* pOffset); // src: server.dll:0x75ad90; guess: name
+    void NotifyParentChanged(CGameSceneNode* pOldParent); // src: server.dll:0x75aac0; guess: name
 
     void UpdateWorldSpace(); // src: client.dll:0x259a60
     void UpdateWorldTransform(); // src: client.dll:0x719170
@@ -481,6 +494,11 @@ static_assert(offsetof(CModelState, m_MeshGroupMask) == 0x188, "CModelState::m_M
 static_assert(offsetof(CModelState, m_vecPhysicsToModelBone) == 0x1d8, "CModelState::m_vecPhysicsToModelBone offset");
 static_assert(offsetof(CModelState, m_nIdealMotionType) == 0x22a, "CModelState::m_nIdealMotionType offset");
 static_assert(sizeof(CModelState) == 0x240, "CModelState size");
+
+// volatile: approved exception (AGENTS.md, owner 2026-12-27) — inferred from client.dll:0x716f80 / server.dll:0x757ea0 / client.dll:0x715390 / server.dll:0x757c60 / client.dll:0x768c70 / server.dll:0x786180
+inline void RemoveBoneFlags(volatile uint32_t& nFlags, uint32_t nMask) {
+    nFlags &= ~nMask;
+}
 
 template <class T> class CWeakHandle; // resource_strong_handle.h
 class CSkeletonInstance : public CGameSceneNode {
