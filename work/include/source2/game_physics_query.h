@@ -104,13 +104,13 @@ class IPhysicsShape;
 class Quaternion;
 
 struct RnShapeMaterial_t { // guess: name and field names; 24-byte shape material modified by server.dll:0x920940
-    float m_flDensity;           // +0x00
-    float m_flFriction;          // +0x04 (set to 0.1f in server.dll:0x920b22)
-    float m_flRestitution;       // +0x08 (set to 0.0f in server.dll:0x920b22)
-    float m_flRollingResistance; // +0x0c
-    float m_flThickness;         // +0x10
-    float m_flDampening;         // +0x14
+    float m_flDensity;                                  // +0x00
+    float m_flFriction;                                 // +0x04 (set to 0.1f in server.dll:0x920b22)
+    float m_flRestitution;                              // +0x08 (set to 0.0f in server.dll:0x920b22)
+    float m_flRollingResistance;                        // +0x0c
+    const CPhysSurfaceProperties* m_pSurfaceProperties; // +0x10 (server.dll:0x74f6e8, client.dll:0x70d558)
 };
+static_assert(offsetof(RnShapeMaterial_t, m_pSurfaceProperties) == 0x10, "RnShapeMaterial_t::m_pSurfaceProperties");
 static_assert(sizeof(RnShapeMaterial_t) == 0x18, "RnShapeMaterial_t size");
 
 class IPhysicsBody {
@@ -166,6 +166,17 @@ public:
     virtual void PsSlot12(); virtual void PsSlot13(); virtual void PsSlot14(); virtual void PsSlot15();
     virtual const RnCollisionAttr_t* GetCollisionAttr(); // slot 16 (+0x80) client.dll:0x711def
 };
+
+// Shape-cast hit result initialized by server.dll:0x750ca0 and converted to CGameTrace by server.dll:0x74f5f0 / client.dll:0x70d460. // guess: struct and member names
+struct PhysicsShapeCastResult_t {
+    IPhysicsBody* m_pHitBody;   // +0x00
+    IPhysicsShape* m_pHitShape; // +0x08
+    float m_flFraction;         // +0x10
+    int32_t m_nTriangle;        // +0x14
+    Vector m_vHitPoint;         // +0x18
+    Vector m_vHitNormal;        // +0x24
+};
+static_assert(sizeof(PhysicsShapeCastResult_t) == 0x30, "PhysicsShapeCastResult_t size");
 
 // One hit of a physics-world query. // guess: member names
 struct PhysicsTrace_t {
