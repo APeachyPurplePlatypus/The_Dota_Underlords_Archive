@@ -42,6 +42,8 @@ public:
     bool OnScrollToRewardContainerIndex(int nGroup);      // src: client.dll:0x981a0 event "DACBattlePassScrollToRewardContainerIndex"
 
     bool OnEventDataUpdated(EventID_t nEventID);          // src: client.dll:0x98230 event "DACEventDataUpdated"
+    void UpdateDailyChallenges();                         // src: client.dll:0x9acf0; guess: name
+    void AddDailyChallenge(int nSlot);                    // guess: name. src: expanded in client.dll:0x9ae4e and 0x9aecf
     void UpdateRewards();                                 // src: client.dll:0x98d40; guess: name
     bool OnRewardLineItemDestroyed(const panorama::CPanelPtr<panorama::CPanel2D>& hItem); // src: client.dll:0x973e0 event "DACRewardLineItemDestroyed"
 
@@ -53,14 +55,14 @@ public:
     void AnimateToXp(int nXp);                            // expanded in client.dll:0xe1240; guess: name
     int FindGroupOfItem(item_definition_index_t nItemDefIndex); // src: client.dll:0x9a3d0
     void SetSelectedPanel(int nGroup, int nItem);         // src: client.dll:0x99d10
-    void ShowSelectedItem(uint32_t nItemDefIndex, int nLevel); // src: client.dll:0x9b480, called by SetSelectedPanel; guess: name
+    void ShowSelectedItem(item_definition_index_t nItemDef, int nLevel); // src: client.dll:0x9b480, called by SetSelectedPanel; guess: name
 
     // Selects the item in the group, or the group's first item. src: inline in client.dll:0x97b40, 0x97c80 and 0x98060
     void SelectItem(int nGroup, uint32_t nItemDefIndex);
 
     uint64_t m_ulUnk20;                                   // +0x20 constructor 0
     panorama::CMagnifingScrollList* m_pScrollList;        // +0x28
-    uint64_t m_ulUnk30;                                   // +0x30 constructor 0
+    panorama::CPanel2D* m_pQuestItemContainer;            // +0x30 child "QuestItemContainer" (0x967c8)
     CUtlVector<BattlePassRewardGroup_t> m_vecGroups;      // +0x38
     CUtlHashMap<item_definition_index_t, int> m_mapUnk50;       // +0x50 not read yet; same constructor stores as the next one
     CUtlHashMap<item_definition_index_t, int> m_mapItemToGroup; // +0xa8 guess: name
@@ -81,8 +83,8 @@ public:
     bool m_bUnk1AC;                                       // +0x1ac keeps the line as it is when the event data change (0x9827f)
     bool m_bHasItemInspector;                             // +0x1ad guess: name (0x9b63f)
     panorama::CPanel2D* m_pItemInspectorSnippet;          // +0x1b0 guess: name (0x9b480)
-    CUtlReference<CNewParticleEffect> m_hUnk1B8;          // +0x1b8 guess: type; the destructor 0x96930 unlinks it from a list at +8 of the object
-    uint64_t m_ulUnk1D0;                                  // +0x1d0 not read yet
+    CUtlReference<CNewParticleEffect> m_hUnk1B8;          // +0x1b8..+0x1d0 guess: type; the destructor 0x96930 unlinks it from a list at +8 of the object
+    void* m_pUnk1B8Self;                                  // +0x1d0 the address of the reference itself, as in client_ui_shop.h (stored at 0x9638e)
     panorama::CPanelPtr<panorama::CPanel2D> m_hProgressPanel; // +0x1d8 guess: name (0x973e0)
     bool m_bShowProgressPanel;                            // +0x1e0 guess: name (0x972c0)
 };

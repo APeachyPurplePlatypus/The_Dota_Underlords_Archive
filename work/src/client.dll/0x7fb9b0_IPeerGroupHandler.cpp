@@ -1,7 +1,5 @@
-// src: RTTI (.?AVIPeerGroupHandler@@ in client.dll:0x7fb9b0)
-// Reconstructed IPeerGroupHandler::~IPeerGroupHandler.
+// src: RTTI .?AVIPeerGroupHandler@@ (client.dll:0x7fb9b0)
+#define SOURCE2_NO_GLOBAL_DELETE // the object is freed by the global sized delete (client.dll:0x7fba16)
+#include "source2/client_peer2peer.h"
 
-#include "../../include/source2/client_peer_group_handler.h"
-
-IPeerGroupHandler::~IPeerGroupHandler() {
-}
+IPeerGroupHandler::~IPeerGroupHandler() {}
