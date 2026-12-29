@@ -95100,6 +95100,20 @@
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x94a030_CUI_PageManager_PageMap_Purge.cpp"
   ],
+  "6562276167307cba": [
+    "work/include/source2/client_reward_popup_queue.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x6c5310_CDACRewardPopupQueue_dtor.cpp"
+  ],
   "656348caafddff68": [
     "work/include/source2/anim_tag_listener.h",
     "work/include/source2/anim_tag_listener_helper.h",
