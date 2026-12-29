@@ -52,6 +52,8 @@ struct CRenderAttrBucket {
     T m_aValues[N];
     void* m_pOverflowTail;
     void* m_pOverflowHead;
+
+    ~CRenderAttrBucket();
 };
 
 struct CRenderMatrixAttrBucket {
@@ -59,6 +61,8 @@ struct CRenderMatrixAttrBucket {
     VMatrix m_aValues[1];
     void* m_pOverflowTail;
     void* m_pOverflowHead;
+
+    ~CRenderMatrixAttrBucket();
 };
 
 struct CRenderStringAttrBucket {
@@ -66,6 +70,8 @@ struct CRenderStringAttrBucket {
     CUtlString m_aStrings[2];
     void* m_pOverflowTail;
     void* m_pOverflowHead;
+
+    ~CRenderStringAttrBucket(); // src: server.dll:0x423840, client.dll:0x090190
 };
 
 // guess: name and members, from the constructor, destructor and implicit assignment; 8 typed attribute buckets + allocator (sizeof 0x390)
