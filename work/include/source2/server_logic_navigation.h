@@ -32,6 +32,7 @@ inline void RemoveListenerEntity(CGameEntitySystem* pSystem, IEntityListener* pL
 class CLogicNavigation : public CLogicalEntity, public IEntityListener {
 public:
     void TurnOff();
+    void UpdateOnRemove(); // vtable slot 10: server.dll:0x879a60
     void UpdateNavProperties();                // server.dll:0x879ba0; guess: name (public Source SDK UpdateProperty)
     void InputTurnOff(inputdata_t& inputdata); // server.dll:0x879380 (data description 0x879540)
 
