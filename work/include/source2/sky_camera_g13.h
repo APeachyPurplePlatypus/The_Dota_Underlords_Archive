@@ -95,6 +95,7 @@ class CSkyCamera : public CSkyCameraBase {
 public:
     CSkyCamera(); // server.dll:0x94c1d0
     ~CSkyCamera() override; // src: server.dll:0x94c360 (??_G, 125 B)
+    void Spawn(const CEntityKeyValues* pKeyValues) override; // src: server.dll:0x94c3e0 (415 B)
 
     sky3dparams_t m_skyboxData;  // +0x440..+0x4c8
     uint32_t m_skyboxSlotToken;  // +0x4c8

@@ -8,7 +8,7 @@
 
 // server.dll:0x748e00 (69 B)
 void CSource2ServerSerializers::GetSerializerName(int32_t nIndex, char* pBuf, int32_t nBufLen, ServerSerializerDescPayload_t* pOutPayload) {
-    ServerSerializerEntry_t* pEntry = m_ppList[nIndex];
+    ServerSerializerEntry_t* pEntry = m_vecSerializers[nIndex];
     _V_strncpy(pBuf, pEntry->m_pszName, nBufLen);
     *pOutPayload = pEntry->m_Payload;
 }

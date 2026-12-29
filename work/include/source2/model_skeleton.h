@@ -27,6 +27,7 @@ struct ModelSkeletonData_t {
     int NumBones() const; // server.dll:0xb9f600, the same number out of line. guess: name
 
     // guess: names. The parent-relative pose of the first bones, as stored and with scaled positions.
+    void GetBoneBindPoseMatrix(int nBone, matrix3x4_t& matOut) const;                 // server.dll:0xb9d960
     void GetBindPose(int nBones, CTransform* pTransforms) const;                      // server.dll:0xb9d990
     void GetScaledBindPose(float flScale, int nBones, CTransform* pTransforms) const; // server.dll:0xb9db10
     // guess: name. The same pose as matrices in the space of a base transform

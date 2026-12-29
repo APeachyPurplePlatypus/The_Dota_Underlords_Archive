@@ -1036,7 +1036,9 @@ static_assert(sizeof(IAttachmentOverride) == 0x08, "IAttachmentOverride size");
 
 class IBoneTransformOverride {
 public:
-    virtual void OnBoneTransformOverride();
+    // src: server.dll:0x78e896 caller (slot 0), server.dll:0x83ec80 (CGenericFlexCycler override). guess: name/param names
+    virtual int OnBoneTransformOverride(CSkeletonInstance* pSkeleton, int nBoneIndex, const matrix3x4_t& matBoneToWorld,
+                                        void* pTransform, bool* pbFlag, const matrix3x4_t* pParentToWorld, matrix3x4_t& matOut);
 };
 static_assert(sizeof(IBoneTransformOverride) == 0x08, "IBoneTransformOverride size");
 

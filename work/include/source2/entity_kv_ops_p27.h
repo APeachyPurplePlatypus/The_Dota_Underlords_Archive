@@ -71,6 +71,7 @@ struct CEntityTargetMatcher {
     void* m_pResolvedSpecial;           // +0x30
 
     CEntityTargetMatcher(CEntityInstance* pSource, const char* pszTarget, void* pCaller, void* pActivator, void* pExtra, void* pContext, uint32_t nFlags); // 1ch 152 B x2
+    CEntityInstance* Next(); // src: client.dll:0xa58130; guess: name (iterates matching entities)
 };
 static_assert(sizeof(CEntityTargetMatcher) == 0x38, "CEntityTargetMatcher size");
 

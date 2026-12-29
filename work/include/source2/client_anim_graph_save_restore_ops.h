@@ -111,6 +111,14 @@ public:
     virtual void v42(); virtual void v43();
     virtual void v44();
     virtual void RestoreGraph(void* pRestore); // slot 45 (+0x168)
+    virtual void v46(); virtual void v47();
+    virtual void RestoreForPrediction(int nFlags, bool b); // slot 48 (+0x180) guess: name; client.dll:0x7cc8d5
+    virtual void SaveForPrediction(int nFlags);            // slot 49 (+0x188) guess: name; client.dll:0x7cc058
+    virtual void ResetForPrediction();                     // slot 50 (+0x190) guess: name; client.dll:0x7cc6e9
+    virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+    virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58();
+    virtual void v59(); virtual void v60();
+    virtual class IChoreoAnimNodeInstance* FindNodeByTypeID(unsigned int nTypeID); // slot 61 (+0x1e8) guess: name; server.dll:0x7e7390, 0x7e748c
 };
 
 class IAnimGraphRefCounted {

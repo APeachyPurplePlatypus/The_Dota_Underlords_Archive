@@ -626,6 +626,7 @@ public:
     void InputSetParentAttachment(inputdata_t& inputdata);               // server.dll:0x7da210 (str "SetParentAttachment")
     void InputSetParentAttachmentMaintainOffset(inputdata_t& inputdata); // server.dll:0x7da280 (str "SetParentAttachmentMaintainOffset")
     void InputSetDamageFilter(inputdata_t& inputdata);                   // server.dll:0x7d9950 (data description name)
+    void UpdateWaterTouch(int32_t nAction, uint64_t nContents);          // server.dll:0x7d97d0; guess: name (updates m_nWaterTouch/m_nSlimeTouch and syncs m_nWaterLevel/m_nWaterType for MOVETYPE_VPHYSICS)
     void SetParentAttachment(const char* szInputName, const char* szAttachment, bool bMaintainOffset); // server.dll:0x7d9fb0 (Source SDK name and signature)
     void SetAbsVelocity(const Vector& vecVel);                                          // server.dll:0x3acbb0
     void SetLocalVelocity(const Vector& vecVelocity);                                   // server.dll:0x3aceb0
@@ -719,7 +720,7 @@ public:
     float m_flFriction; // +0x328
     float m_flElasticity; // +0x32c
     uint8_t m_Gender; // +0x330
-    uint8_t m_nWaterLevel; // +0x331
+    CNetworkVar(uint8_t, m_nWaterLevel); // +0x331
     bool m_bSimulatedEveryTick; // +0x332
     bool m_bAnimatedEveryTick; // +0x333
     uint8_t m_nMinCPULevel; // +0x334
@@ -1395,6 +1396,7 @@ public:
     void ScriptSetMeshGroupMask(uint64_t nMeshGroupMask);      // src: server.dll:0x434ee0
     uint64_t ScriptGetMeshGroupMask();                         // src: server.dll:0x434e80
     bool TraceAttack(const CTakeDamageInfo& info, const Vector& vecDir, class CGameTrace* ptr) override; // slot 142, server.dll:0x7040e0
+    void OnRestore() override; // slot 17, server.dll:0x703fa0; public Source SDK baseentity.h
     static datamap_t m_DataMap; // src: server.dll:0x117cac0 (the map the recorded data description of CBaseModelEntity fills; named by its entity class info)
     // src: server.dll:0x704fb0 (1,220 B), bound as the "SetRenderAttribute" input by the class getter server.dll:0x4354c0
     // (handler form of server.dll:0x3c67e0: caller, context, activator, value). guess: name (Input + the input name).
@@ -1568,6 +1570,7 @@ class CBaseFlex : public CBaseAnimatingOverlay {
 public:
     typedef CBaseFlex ThisClass;
     CBaseFlex(); // server.dll:0x7e6de0 (schema class ops 0x43bc40, 0x44e870, 0x44e950)
+    void OnRestore() override; // slot 17, server.dll:0x7e73d0; public Source SDK baseflex.h
     // own slots 261..274 (RTTI vtable of CBaseFlex has 275 slots; 232..259 are CBaseAnimating's, 260 CBaseAnimatingOverlay's).
     // The CBaseFlex class description builder server.dll:0x42e380 binds &CBaseFlex::ScriptPlayScene /
     // ScriptGetOldestScene / ScriptGetSceneByIndex as vcall thunks server.dll:0x43486c (+0x860), 0x434878 (+0x870),
