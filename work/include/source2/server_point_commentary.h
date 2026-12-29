@@ -63,6 +63,7 @@ public:
     // slot 253 (+0x7e8) GetParticleEffectName is a CBaseAnimating slot (server_entities.h)
 
     void Precache(CCommentaryPrecacheContext* pCtx); // server.dll:0x80da70 (248 B)
+    void Activate(int nActivateType) override;       // slot 9, server.dll:0x80d720 (845 B); public Source SDK commentarysystem.cpp
 
     CUtlSymbolLarge m_iszPreCommands;        // +0x7a0
     CUtlSymbolLarge m_iszPostCommands;       // +0x7a8
