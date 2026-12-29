@@ -143246,6 +143246,20 @@
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x17bf10_CDAC_UI_Main_OnSettingsChanged.cpp"
   ],
+  "95d6a009c815ed9c": [
+    "work/include/source2/client_leaderboards.h",
+    "work/include/source2/client_steam_api_context.h",
+    "work/include/source2/steam_callback.h",
+    "work/include/source2/steam_context_init.h",
+    "work/include/source2/steamclientpublic.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/utlhashmaplarge.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0x314810_LeaderboardsController.cpp"
+  ],
   "95dd33bddc6b60d3": [
     "work/include/source2/client_entities.h",
     "work/include/source2/dac_modifier.h",
