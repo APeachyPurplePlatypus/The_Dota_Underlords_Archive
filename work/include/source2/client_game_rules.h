@@ -142,7 +142,7 @@ public:
     virtual int Damage_GetShowOnHud() = 0;
     virtual int Damage_GetNoPhysicsForce() = 0;
     virtual int Damage_GetShouldNotBleed() = 0;
-    virtual bool Unk_35();    // slot 35: 0x74440
+    virtual bool SwitchToNextBestWeapon(class C_BaseCombatCharacter* pPlayer, class C_BaseCombatWeapon* pCurrentWeapon); // slot 35 (+0x118): 0x74440 base, C_MultiplayRules override; public Source SDK gamerules.h
     virtual int Unk_36();     // slot 36: 0x742a0
     virtual void Unk_37();    // slot 37: 0x74100
     virtual float Unk_38();   // slot 38: 0x6673c0

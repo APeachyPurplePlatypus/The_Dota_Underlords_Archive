@@ -138,7 +138,7 @@ public:
     virtual void EcSlot132() = 0;
     virtual uint32_t LoadSpawnGroup(const struct CSpawnGroupDesc& desc) = 0;                             // slot 133 (+0x428) // src: client.dll:0x673b1e passes a spawn group description and keeps the handle; guess: name (server form in ivengineserver2.h)
     virtual void EcSlot134() = 0;
-    virtual void RecordDemoPacket(int nType, void* pData) = 0;                                           // slot 135 (+0x438) // src: guess - client.dll:0x1b7122
+    virtual void SetSpawnGroupDescription(uint32_t hGroup, const char* pszDesc) = 0;                      // slot 135 (+0x438) // src: client.dll:0x1b7122 (twin of IVEngineServer2::SetSpawnGroupDescription)
     virtual void EcSlot136() = 0;
     virtual void EcSlot137() = 0;
     virtual void EcSlot138() = 0;

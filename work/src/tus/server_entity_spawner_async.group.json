@@ -1,0 +1,29 @@
+{
+ "src": "work/src/tus/server_entity_spawner_async.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /fp:fast /Iwork/include /Iwork/src/tus",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x418870",
+   "size": 482,
+   "cat": "game",
+   "sym": "?SpawnAsync@?$CEntitySpawnerAsync@VCBaseEntity@@@@QEAAIPEAVCEntityInstance@@AEBV?$CUtlDelegate@$$A6AXPEAVCBaseEntity@@PEAVCEntityKeyValues@@@Z@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x742330",
+   "size": 519,
+   "cat": "engine",
+   "sym": "?AddSpawnGroupEntityCallback@CSpawnGroupCompletionCallbackGameSystem@@QEAAIIPEAVCBaseEntity@@PEAVCEntityKeyValues@@PEAVCEntityInstance@@AEBV?$CUtlDelegate@$$A6AXPEAVCBaseEntity@@PEAVCEntityKeyValues@@@Z@@@Z"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x742190",
+   "size": 401,
+   "cat": "engine",
+   "sym": "?AddSpawnGroupCompletionCallback@CSpawnGroupCompletionCallbackGameSystem@@QEAAIIPEAVCEntityInstance@@AEBV?$CUtlDelegate@$$A6AXIAEBV?$CUtlVector@VCBaseHandle@@V?$CUtlMemory@VCBaseHandle@@H@@@@@Z@@@Z"
+  }
+ ]
+}

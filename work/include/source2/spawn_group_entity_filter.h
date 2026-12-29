@@ -12,6 +12,9 @@ public:
     // slot 1 guess: name, and types of the first two arguments (not read by the two known filters)
     virtual void FilterEntities(void* pSpawnGroup, void* pContext, const CUtlVector<const CEntityKeyValues*>* pSource,
                                 CUtlVector<const CEntityKeyValues*>* pResult) = 0;
+
+    // src: server.dll:0x420930, client.dll:0x1b8610; guess: name
+    CEntityKeyValues* FilterSingleEntity(uint32_t hSpawnGroup, bool bFlag, CEntityKeyValues* pKeyValues);
 };
 
 // Drops the entities that survive a round restart.

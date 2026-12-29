@@ -79,7 +79,8 @@ static_assert(offsetof(CGlobalVarsClient, m_bOverride) == 0x31, "CGlobalVarsClie
 
 extern CGlobalVarsClient* g_pClientGlobalVars; // src: client.dll:0x105fa28
 
-static inline float ReadClientCurTime() {
+// noinline: approved exception (AGENTS.md 2026-12-27): __forceinline on ReadClientCurTime()
+static __forceinline float ReadClientCurTime() {
     CGlobalVarsClient* pVar = g_pClientGlobalVars;
     if (!pVar) {
         return 0.0f;
@@ -2097,13 +2098,14 @@ public:
     virtual bool HasAmmo();    // slot 271 (+0x878)
     virtual void v272(); virtual void v273(); virtual void v274(); virtual void v275(); virtual void RescindAltFireHudHint(); /* slot 276 (+0x8a0) public SDK name */ virtual void v277(); virtual void v278(); virtual void RescindReloadHudHint(); /* slot 279 (+0x8b8) public SDK name */ virtual void v280();
     virtual void SetActivity(int nActivity); // slot 281 (+0x8c8)
-    virtual void SendViewModelAnim(int nSequence); /* slot 282 (+0x8d0) client.dll:0x7a95e0; this and the next names: public SDK, in its order */ virtual void SetViewModel(); /* slot 283 (+0x8d8) client.dll:0x7a9a30 */ virtual void v284(); virtual void v285(); virtual void v286(); virtual void v287();
+    virtual void SendViewModelAnim(int nSequence); /* slot 282 (+0x8d0) client.dll:0x7a95e0; this and the next names: public SDK, in its order */ virtual void SetViewModel(); /* slot 283 (+0x8d8) client.dll:0x7a9a30 */ virtual void v284(); virtual void v285(); virtual void v286(); virtual bool HasAnyAmmo(); /* slot 287 (+0x8f8) client.dll:0x7a9c40; public SDK name */
     virtual bool HasPrimaryAmmo(); // slot 288 (+0x900)
     virtual bool HasSecondaryAmmo(); // slot 289 (+0x908)
     virtual bool CanHolster(); // slot 290 (+0x910)
     virtual bool DefaultDeploy(const char* pszViewModel, const char* pszWorldModel, int nActivity, const char* pszAnimPrefix); // slot 291 (+0x918) public SDK name
     virtual void v292(); virtual void v293(); virtual bool Holster(C_BaseCombatWeapon* pSwitchingTo = nullptr); /* slot 294 (+0x930) client.dll:0x7aa930 */ virtual C_BaseCombatWeapon* GetLastWeapon(); /* slot 295 (+0x938) returns this; public SDK name */ virtual void SetWeaponVisible(bool bVisible); /* slot 296 (+0x940) client.dll:0x7a9ee0 */ virtual bool IsWeaponVisible(); /* slot 297 (+0x948) client.dll:0x7aa070 */
-    virtual void OnFireOnEmptyEvent(); // slot 298 (+0x950)
+    virtual bool ReloadOrSwitchWeapons(); // slot 298 (+0x950): client.dll:0x7aa230; public Source SDK basecombatweapon_shared.h
+    void OnFireOnEmptyEvent() { ReloadOrSwitchWeapons(); } // alias for HandleFireOnEmpty (client.dll:0x7ab530)
     virtual void v299();
     virtual void ItemPreFrame(); // slot 300 (+0x960) Source SDK name; called by client.dll:0x7b0f35
     virtual void ItemPostFrame(); /* slot 301 (+0x968) client.dll:0x7aae00 */ virtual void ItemBusyFrame(); /* slot 302 (+0x970) client.dll:0x7ab610 */
@@ -2170,7 +2172,6 @@ public:
     virtual void UpdateOnRemove();
     virtual int GetMuzzleAttachmentIndex_1stPerson();
     virtual int OnActiveWeaponChanged(C_BaseCombatCharacter* pOwner);
-    virtual bool HasAnyAmmo();
     virtual bool ShouldDisplayAltFireHUDHint();
     virtual bool HasWeaponIdleTimeElapsed();
     virtual bool PostDataUpdateMuzzleFlash();

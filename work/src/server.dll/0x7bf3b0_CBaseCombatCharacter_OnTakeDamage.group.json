@@ -1,0 +1,32 @@
+{
+  "src": "work/src/server.dll/0x7bf3b0_CBaseCombatCharacter_OnTakeDamage.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "note": "DoSpark (server.dll:0x834580, 436 B) is in the link as a real shipped caller of CEffectsServer::Sparks (server.dll:0x790730) with non-constant magnitude, trail length, and direction pointer; it gets no row yet because DispatchParticleEffect (0x89c990) and CBaseEntity::EmitSound (0x952e70) strip dead default arguments in the full link.",
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x790730",
+      "size": 249,
+      "cat": "game",
+      "sym": "?Sparks@CEffectsServer@@QEAAXAEBVVector@@HHPEBV2@@Z"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x7bf3b0",
+      "size": 473,
+      "cat": "game",
+      "sym": "?OnTakeDamage@CBaseCombatCharacter@@UEAAHAEBVCTakeDamageInfo@@@Z"
+    }
+  ],
+  "neighbours": [
+    {
+      "module": "server.dll",
+      "rva": "0x834580",
+      "size": 436,
+      "sym": "?DoSpark@@YAXPEAVCBaseEntity@@AEBVVector@@HHH_N1@Z",
+      "cause": "needs DispatchParticleEffect (0x89c990) + a pEntity!=null caller and CBaseEntity::EmitSound (0x952e70) in the same link to strip dead default arguments (445 B vs 436 B with EmitSound linked)"
+    }
+  ]
+}

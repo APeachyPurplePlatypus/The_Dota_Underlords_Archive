@@ -87,11 +87,19 @@ static_assert(sizeof(CEntityKeyValuesArenaScope) == 0x18, "CEntityKeyValuesArena
 // - +0x08 is padding: the first member of a class with a 16-byte aligned member (+0x50) is aligned as well, and no function writes
 //   there (the constructor expanded in server.dll:0x85c680).
 // - The members from +0x90 on belong to the base: its own slot 0 (server.dll:0x1efe90) walks the list at +0x90.
+class CBaseEntity;
+class CLoadingSpawnGroup;
+class ISpawnGroupEntityFilter;
+template <typename Signature>
+class CUtlDelegate;
+
+extern void SetIdentityMatrix(matrix3x4_t& mat); // src: server.dll:0xb8e9b0, client.dll:0xadc700
+
 template <typename T>
 class CEntitySpawnerBase {
 public:
     CEntitySpawnerBase()
-        : m_bUnk81(false), m_pKeyValuesNodes(nullptr), m_pDeferredCreation(nullptr), m_nForcedEntityIndex(-1)
+        : m_bUnk81(false), m_pKeyValuesNodes(nullptr)
     {
     }
     ~CEntitySpawnerBase(); // body: source2/entity_spawner_dtor.h
@@ -111,16 +119,13 @@ public:
     CEntitySpawnScope* m_pPrevScope;                 // +0x88
     EntitySpawnerKeyValuesNode_t* m_pKeyValuesNodes; // +0x90
     void* m_pReserved98;                             // +0x98 not read by Spawn
-    void* m_pDeferredCreation;                       // +0xa0 the queued creation is run at once when null
-    int32_t m_nForcedEntityIndex;                    // +0xa8
 };
 static_assert(offsetof(CEntitySpawnerBase<CEntityInstance>, m_pEntityKeyValues) == 0x10, "CEntitySpawnerBase::m_pEntityKeyValues offset");
 static_assert(offsetof(CEntitySpawnerBase<CEntityInstance>, m_sEntityName) == 0x38, "CEntitySpawnerBase::m_sEntityName offset");
 static_assert(offsetof(CEntitySpawnerBase<CEntityInstance>, m_mWorldOffset) == 0x50, "CEntitySpawnerBase::m_mWorldOffset offset");
 static_assert(offsetof(CEntitySpawnerBase<CEntityInstance>, m_pPrevScope) == 0x88, "CEntitySpawnerBase::m_pPrevScope offset");
 static_assert(offsetof(CEntitySpawnerBase<CEntityInstance>, m_pKeyValuesNodes) == 0x90, "CEntitySpawnerBase::m_pKeyValuesNodes offset");
-static_assert(offsetof(CEntitySpawnerBase<CEntityInstance>, m_nForcedEntityIndex) == 0xa8, "CEntitySpawnerBase::m_nForcedEntityIndex offset");
-static_assert(sizeof(CEntitySpawnerBase<CEntityInstance>) == 0xb0, "CEntitySpawnerBase size");
+static_assert(sizeof(CEntitySpawnerBase<CEntityInstance>) == 0xa0, "CEntitySpawnerBase size");
 
 // guess: names. Spawn group that new entities go to, and its transform
 uint32_t GetActiveSpawnGroup(CEntitySystem* pEntitySystem);            // src: server.dll:0xb27530 (+0x1f24)
@@ -142,7 +147,7 @@ inline CEntitySpawnScope* SetCurrentSpawnScope(CEntitySpawnScope* pScope)
 template <typename T>
 class CEntitySpawner : public CEntitySpawnerBase<T> {
 public:
-    CEntitySpawner() { Init(); } // expanded in server.dll:0x85c680
+    CEntitySpawner() : m_pDeferredCreation(nullptr), m_nForcedEntityIndex(-1) { Init(); } // expanded in server.dll:0x85c680
 
     // guess: name, and that this is a function of its own: slot 0 is called through the vtable, which a call written in the
     // constructor itself does not do
@@ -163,4 +168,32 @@ public:
 
     // guess: name. The class pointer that the registration of T fills (ServerEntityClassInit::g_pEntityClass_<T>)
     static CEntityClassInfo* s_pClassInfo;
+
+    void* m_pDeferredCreation;                       // +0xa0 the queued creation is run at once when null
+    int32_t m_nForcedEntityIndex;                    // +0xa8
 };
+static_assert(offsetof(CEntitySpawner<CEntityInstance>, m_nForcedEntityIndex) == 0xa8, "CEntitySpawner::m_nForcedEntityIndex offset");
+static_assert(sizeof(CEntitySpawner<CEntityInstance>) == 0xb0, "CEntitySpawner size");
+
+// src: RTTI .?AV?$CEntitySpawnerAsyncBase@VCBaseEntity@@@@ / .?AV?$CEntitySpawnerAsync@VCBaseEntity@@@@ (server.dll:0xe35050);
+//      client.dll RTTI .?AV?$CEntitySpawnerAsync@VC_ParticleSystem@@@@, VC_DAC_Banner, VC_DAC_Reward_Preview;
+//      disasm server.dll:0x418870, client.dll:0x1b70a0 (482 B, 3 chunks).
+template <typename T>
+class CEntitySpawnerAsyncBase : public CEntitySpawnerBase<T> {
+public:
+    int32_t m_nAsyncMode;                           // +0xa0 guess: name (compared to 2 before FilterSingleEntity)
+    int32_t m_nSpawnFlags;                          // +0xa4 guess: name (passed to CLoadingSpawnGroup::SpawnSingleEntity)
+    CLoadingSpawnGroup* m_pLoadingSpawnGroup;       // +0xa8
+    ISpawnGroupEntityFilter* m_pEntityFilter;       // +0xb0
+};
+static_assert(offsetof(CEntitySpawnerAsyncBase<CEntityInstance>, m_nAsyncMode) == 0xa0, "CEntitySpawnerAsyncBase::m_nAsyncMode offset");
+static_assert(offsetof(CEntitySpawnerAsyncBase<CEntityInstance>, m_pLoadingSpawnGroup) == 0xa8, "CEntitySpawnerAsyncBase::m_pLoadingSpawnGroup offset");
+static_assert(offsetof(CEntitySpawnerAsyncBase<CEntityInstance>, m_pEntityFilter) == 0xb0, "CEntitySpawnerAsyncBase::m_pEntityFilter offset");
+static_assert(sizeof(CEntitySpawnerAsyncBase<CEntityInstance>) == 0xc0, "CEntitySpawnerAsyncBase size");
+
+template <typename T>
+class CEntitySpawnerAsync : public CEntitySpawnerAsyncBase<T> {
+public:
+    uint32_t SpawnAsync(CEntityInstance* pOwner, const CUtlDelegate<void(CBaseEntity*, CEntityKeyValues*)>& callback);
+};
+static_assert(sizeof(CEntitySpawnerAsync<CEntityInstance>) == 0xc0, "CEntitySpawnerAsync size");

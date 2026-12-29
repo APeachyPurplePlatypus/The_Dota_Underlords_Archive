@@ -17,6 +17,8 @@ public:
     CUtlStringAssignable& operator=(const char* src); // src: host.dll:0x2a1c70 (188B x3)
 };
 
+class CBaseEntity;
+
 // The entities of a spawn group between their creation and their spawn. Slots: vtable server.dll:0xef2ef8 (14 slots, none of
 // them a destructor). guess: slot names, from what each function does
 class CLoadingSpawnGroup {
@@ -30,7 +32,8 @@ public:
     virtual const char* GetMapName() const;               // slot 6, server.dll:0x7430b0
     virtual const char* GetLandmarkName() const;          // slot 7, server.dll:0x7430d0
     virtual void v08();
-    virtual void v09(); // server.dll:0x742780
+    virtual CBaseEntity* SpawnSingleEntity(int32_t nFlags, const matrix3x4_t* pTransform, int nCount,
+                                           CEntityKeyValues* pKeyValues, int32_t nEntityIndex); // slot 9 (+0x48), server.dll:0x742780; guess: name
     virtual void SpawnEntities(); // slot 10, server.dll:0x742bc0: the entities are queued for their spawn and spawned
     // slot 11, server.dll:0x742cb0; name from its message. guess: parameter names, they are only handed on
     virtual void RestoreEntities(int nArg, void* pSource, void* pContext, void* pInfo, void* pResult);
