@@ -124,6 +124,7 @@ public:
     // guess: names (game system slots 17 and 18)
     void OnSpawnGroupUnload(const SpawnGroupMessage_t* pMessage); // client.dll:0x808460
     void OnSpawnGroupActivated(const unsigned int& hSpawnGroup);  // client.dll:0x808a70
+    void UpdateAudioParams(const audioparams_t& audioParams);     // src: client.dll:0x809e70 (public Source SDK C_SoundscapeSystem::UpdateAudioParams)
 
     typedef CUtlMap<unsigned int, SoundscapeInfo_t*, unsigned short> SpawnGroupSoundscapeMap_t;
 
@@ -147,3 +148,5 @@ static_assert(offsetof(C_SoundscapeSystem, m_SpawnGroupSoundscapes) == 0x50, "C_
 static_assert(offsetof(C_SoundscapeSystem, m_nActiveSoundscapeCount) == 0x80, "C_SoundscapeSystem::m_nActiveSoundscapeCount");
 static_assert(offsetof(C_SoundscapeSystem, m_playingSounds) == 0x130, "C_SoundscapeSystem::m_playingSounds");
 static_assert(sizeof(C_SoundscapeSystem) == 0x178, "soundscape system allocation");
+
+extern C_SoundscapeSystem* g_pSoundscapeSystem; // src: client.dll:0x11420d0

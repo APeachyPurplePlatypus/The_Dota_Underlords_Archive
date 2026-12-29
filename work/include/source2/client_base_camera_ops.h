@@ -60,9 +60,9 @@ public:
     }
     ~CBaseCamera() override; // slot 0: client.dll:0x810fe0, body 0x811020
 
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
+    virtual bool Init();       // slot 1 (+0x08): client.dll:0x811150, CNoClipCamera 0x811ac0; guess: name
+    virtual void PreUpdate();  // slot 2 (+0x10): client.dll:0x811170; guess: name
+    virtual void Update();     // slot 3 (+0x18): client.dll:0x811180; guess: name
     virtual void Deactivate(); // slot 4 (client.dll:0x8111c0, 7ch, exact-refs)
     virtual void v05();
     virtual void v06();
