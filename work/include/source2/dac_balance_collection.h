@@ -12,6 +12,7 @@
 #include <string.h>
 #include <new>
 
+#include "dac_definition_ids.h"
 #include "dac_definitions.h"
 #include "dac_game_manager.h"
 #include "dac_shareddefs.h"
@@ -71,8 +72,16 @@ struct CDACActiveDataSet {
 };
 
 // Definitions without a number, only with a name. src: mac host 0x201270 and 0x2042c0 receive no key and pass 1 and the id 0.
-class DACNoID_t {};
+class DACNoID_t {
+public:
+    DACNoID_t() : m_Value(0) {}
+    uint8_t m_Value;
+};
 inline uint64_t GetDefinitionID(DACNoID_t) { return 0; }
+inline uint64_t GetDefinitionID(DACPuzzleID_t id) { return static_cast<uint64_t>(id.m_nValue); }
+inline uint64_t GetDefinitionID(DACUnderlordBuildID_t id) {
+    return (static_cast<uint64_t>(static_cast<uint32_t>(id.m_nHigh)) << 32) | static_cast<uint64_t>(id.m_nLow);
+}
 template <class TKey>
 uint64_t GetDefinitionID(TKey id) { return static_cast<uint64_t>(static_cast<int64_t>(id.m_Value)); }
 
@@ -120,6 +129,25 @@ public:
     bool MergeFrom(CDACBalanceCollection<T, TKey>* pSource, TKey nInvalidID); // src: host.dll:0x1c5a70
     bool MergeFrom(CDACBalanceCollection<T, TKey>* pSource);                  // src: host.dll:0x1c5e90
     CUtlVector<T*> GetActiveEntries() const; // src: host.dll:0x1c5200, one body for all thirteen types; guess: name
+    bool HasActiveDefinitionSet() const { return m_activeSet.m_pSet != nullptr; } // src: str "pGameDefsData->HasActiveDefinitionSet()" (host.dll:0x1c39c0)
+    void SelectActiveSet(int nDefSet) { // guess: name (inlined in host.dll:0x1c39c0)
+        switch (nDefSet) {
+        case 2:
+            if (m_pSets[2]) {
+                m_activeSet.m_pSet = m_pSets[2];
+                break;
+            }
+        case 1:
+            if (m_pSets[1]) {
+                m_activeSet.m_pSet = m_pSets[1];
+                break;
+            }
+        case 0:
+        default:
+            m_activeSet.m_pSet = m_pSets[0];
+            break;
+        }
+    }
 };
 static_assert(sizeof(CDACBalanceCollection<IDACGameDefinition, DACAbilityID_t>) == 0x688, "CDACBalanceCollection size");
 

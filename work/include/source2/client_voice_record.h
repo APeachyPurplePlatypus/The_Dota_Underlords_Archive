@@ -42,6 +42,9 @@ public:
     // slot 23 (+0xb8): client.dll:0x7fcda2, 0x807434; guess: name
     virtual void ProcessVoiceData(uint64_t steamID, int nEntIndex, const VoiceFormat_t* pFormat, const void* pData, uint32_t nBytes,
                                   bool bUnknown, VoiceLevel_t* pLevel) = 0;
+    virtual void Slot24() = 0;
+    virtual void AddVoiceRecordListener(IVoiceRecordListener* pListener) = 0;    // slot 25 (+0xc8): client.dll:0x7fdb51; guess: name
+    virtual void RemoveVoiceRecordListener(IVoiceRecordListener* pListener) = 0; // slot 26 (+0xd0): client.dll:0x7fdca9; guess: name
 };
 extern ISoundService* g_pSoundService; // src: client.dll:0x111bf50
 

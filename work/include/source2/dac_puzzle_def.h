@@ -116,15 +116,39 @@ struct DACPuzzleDef : public IDACGameDefinition {
     CUtlStringKV3 m_strName;                                         // +0x28
     DACPuzzleDetail::OutOfLineVectorAssign m_vecPlayerUnits;         // +0x30
     DACPuzzleDetail::ActiveRuleVector m_vecActiveRules;              // +0x48
-    DACPuzzleDetail::OutOfLineVectorAssign m_vecEnemyUnits;          // +0x60
-    DACPuzzleDetail::OutOfLineVectorAssign m_vecBenchUnits;          // +0x78
+    DACPuzzleDetail::OutOfLineVectorAssign m_vecAvailableAlliances;  // +0x60 str "m_vecAvailableAlliances.IsEmpty()"
+    DACPuzzleDetail::OutOfLineVectorAssign m_vecAvailableUnits;      // +0x78 str "m_vecAvailableUnits.IsEmpty()"
     DACPuzzleDetail::OutOfLineSetupAutoPurgeAssign m_vecSetups;      // +0x90
     DACPuzzleDetail::RewardPairVector m_vecRewards;                  // +0xA8
     DACPuzzleDetail::OutOfLineVectorAssign m_vecModifiers;           // +0xC0
 
     DACPuzzleDef& operator=(const DACPuzzleDef& other); // src: host.dll:0x1da500 (429 B, 5 chunks)
+    void ParseModelOverrides();                         // src: host.dll:0x1b48d0 (797 B, 3 chunks); guess: name
+    void ParseAndBindAvailableContent();                // src: host.dll:0x1b4bf0 (740 B, 3 chunks); str "DACPuzzleDef::ParseAndBindAvailableContent"
+    void ParseAndBindSetup();                           // src: host.dll:0x1b5a60 (757 B, 3 chunks); guess: name
+    void RebindReferences() {                           // guess: name (inlined in host.dll:0x1c39c0)
+        ParseAndBindAvailableContent();
+        ParseAndBindSetup();
+        ParseModelOverrides();
+    }
 };
 static_assert(offsetof(DACPuzzleDef, m_strName) == 0x28, "DACPuzzleDef::m_strName offset");
 static_assert(offsetof(DACPuzzleDef, m_vecActiveRules) == 0x48, "DACPuzzleDef::m_vecActiveRules offset");
 static_assert(offsetof(DACPuzzleDef, m_vecRewards) == 0xA8, "DACPuzzleDef::m_vecRewards offset");
 static_assert(sizeof(DACPuzzleDef) == 0xD8, "DACPuzzleDef size");
+
+// KV3 table member name + value pair passed by value to ParseAvailableFromOperations; guess: name
+struct KV3MemberPair_t {
+    CKV3MemberName m_Name;
+    KeyValues3* m_pVal;
+
+    KV3MemberPair_t(const CKV3MemberName& name, KeyValues3* pVal)
+        : m_Name(name.m_nHash, name.m_pszName), m_pVal(pVal) {}
+};
+static_assert(sizeof(KV3MemberPair_t) == 0x18, "KV3MemberPair_t size");
+
+DACPuzzleSetup* ParseSetupAddOwnedItems(KeyValues3* pKV);          // src: host.dll:0x1b4ee0; guess: name
+DACPuzzleSetup* ParseSetupAddOwnedUnits(KeyValues3* pKV);          // src: host.dll:0x1b53c0; guess: name
+DACPuzzleSetup* ParseSetupAddModifiers(KeyValues3* pKV);           // src: host.dll:0x1b5920; guess: name
+CUtlVector<void*> ParseAvailableAlliances(KV3MemberPair_t member); // src: host.dll:0x1bb4c0; guess: name
+CUtlVector<void*> ParseAvailableUnits(KV3MemberPair_t member);     // src: host.dll:0x1bba40; guess: name

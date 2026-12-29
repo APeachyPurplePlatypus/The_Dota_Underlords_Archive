@@ -144,6 +144,7 @@ public:
 
     CDAC_AttackRecord* CreateRecord();          // server.dll:0x18e9d0 guess: name (allocates a record, gives it the next
                                                 //        index, appends it to m_AttackRecords)
+    void RemoveRecord(CDAC_AttackRecord* pRecord); // server.dll:0x18eba0 src: str "CDAC_AttackRecordManager::RemoveRecord"
 
     // src: str "CDAC_AttackRecordManager::GetRecordByIndex - Could not find attack record (%ld)!"; expanded inline in
     //      every handler that reads a record (server.dll 0x138450, 0x279db0, 0x233f90, 0x28c110, 0x33ece0)
