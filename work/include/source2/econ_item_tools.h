@@ -104,7 +104,10 @@ public:
     virtual bool ShouldDisplayQuantity(const IEconItemInterface* pTool) const;                // slot 3 (0x9c2150, str "unlimited quantity")
     virtual bool RequiresToolEscrowPeriod() const { return false; }                            // slot 4
     virtual bool IsValid() const { return true; }                                              // slot 5
-    virtual IEconConsumable* CreateEconConsumable() const { return nullptr; }                 // slot 6
+    virtual IEconConsumable* CreateEconConsumable() const { return nullptr; }                 // slot 6 (client slot 8)
+#ifdef CLIENT_DLL
+    virtual const char* GetUseCommandLocalizationToken(const IEconItemInterface* pItem, int i = 0) const { return m_pszUseString.String(); } // client slot 9 (0x8df3e0)
+#endif
 
     // guess: name; the TF2 constructor body ("bonus_itemdefs" sub keys, atoi of the key name), out of line here
     void InitBonusItemDefs(KeyValues* pUsageKV); // src: server.dll:0x9c2000, client.dll:0x91a3e0
@@ -209,4 +212,12 @@ static_assert(offsetof(CEconTool_StyleUnlock, m_vecUnlocks) == 0x50, "CEconTool_
 class CEconTool_Autograph : public IEconTool {
 public:
     bool CanApplyTo(const IEconItemInterface* pTool, const IEconItemInterface* pToolSubject) const override; // server.dll:0x9c2690
+};
+
+// src: RTTI .?AVCEconTool_WrappedGift@@; str "gifter account id", "#DeliverGift", "#UnwrapGift" (client.dll:0x8df3f0)
+class CEconTool_WrappedGift : public IEconTool {
+public:
+#ifdef CLIENT_DLL
+    const char* GetUseCommandLocalizationToken(const IEconItemInterface* pItem, int i = 0) const override; // client.dll:0x8df3f0 (345 B)
+#endif
 };
