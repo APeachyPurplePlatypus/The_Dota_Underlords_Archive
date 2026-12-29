@@ -18,6 +18,7 @@ extern CConfigValue<int> dac_ui_input_mode; // src: client.dll:0x1149a78
 // src: client.dll:0x210500 (event "DACHidePlayerTooltip"); also declared by client_panorama_swipe_talent_event_parsers.h
 extern panorama::IUIEvent* CreateUIEvent_DACHidePlayerTooltip(panorama::IUIPanelClient* pPanel);
 
+struct DACMatchStateChange_t; // client_dac_match_state.h
 class C_DAC_Underlord;      // client_dac_underlord.h
 class CDAC_UI_PlayerAvatar; // src: RTTI .?AVCDAC_UI_PlayerAvatar@@ (client_dac_ui_player_avatar.h)
 
@@ -38,9 +39,9 @@ public:
     CDAC_UI_UnderlordStatus(panorama::CPanel2D* pParent, const char* pchPanelID); // src: client.dll:0x22f1d0 (factory 0x22f140)
     virtual ~CDAC_UI_UnderlordStatus();                                            // src: client.dll:0x22f710
 
-    // p9: the other handlers the constructor registers (guess: names from the events; arguments not declared).
-    bool OnMatchStateChanged();       // src: client.dll:0x22f840 event "DACMatchStateChanged"
-    bool OnPlayerCombatResult();      // src: client.dll:0x22f8a0 event "DACPlayerCombatResult"
+    // p9: the other handlers the constructor registers (guess: names from the events).
+    bool OnMatchStateChanged(const DACMatchStateChange_t& change); // src: client.dll:0x22f840 event "DACMatchStateChanged"
+    bool OnPlayerCombatResult(PlayerSlot_t nPlayerSlot, const class CMsgPlayerCombatResult& msgResult); // src: client.dll:0x22f8a0 event "DACPlayerCombatResult"
     bool OnSettingsChanged();         // src: client.dll:0x74430 event "DACSettingsChanged" (body shared with other classes by the linker)
     bool OnRefreshUnderlordDisplay(); // src: client.dll:0x22f870 event "DACRefreshUnderlordDisplay"
     bool OnShowTooltip();           // src: client.dll:0x22f750 event "DACUnderlordStatusShowTooltip"

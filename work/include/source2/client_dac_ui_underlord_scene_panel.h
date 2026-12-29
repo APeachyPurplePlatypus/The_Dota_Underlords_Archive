@@ -78,6 +78,7 @@ public:
     void UpdateScene() override; // src: client.dll:0x22cf20, slot 80
 
     bool OnPublicPlayerStateUpdated(class PlayerSlot_t slot); // src: guess - client.dll:0x22cd90
+    void RefreshPortraitAnimationActivity(); // src: guess - client.dll:0x22ce00 reads "PortraitAnimationActivity"
 
     uint8_t m_bField88;          // +0x88 player slot (0 if unset), map key at 0x22cdb8
     UnderlordID_t m_nUnderlordID; // +0x89 guess: name (read as the underlord id at 0x22ba27)
