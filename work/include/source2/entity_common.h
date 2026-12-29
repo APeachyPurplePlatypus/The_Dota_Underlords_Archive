@@ -524,6 +524,8 @@ public:
     // leaves the name and class lists of the system (0xb2a860)
     void DestructEntity(CEntityInstance* pEntity, bool bSkipDestructor);
     void FreeEntity(CEntityInstance* pEntity);
+    CEntityInstance* CreateEntityForPrecache(CEntityKeyValues* pKeyValues); // src: server.dll:0xb201c0, client.dll:0xa4e2a0 guess: name
+    void BuildResourceManifestForClass(const char* pszClassName, class IEntityPrecacheConfiguration* pConfig, IEntityResourceManifest* pManifest); // src: server.dll:0xb20cb0, client.dll:0xa4ed90 guess: name
     void ExecuteDeferredDeletes();
     void NotifyEntityRemoved(CEntityIdentity* pIdentity);
     void ExecuteQueuedDeletionAndCreation(bool bPerformDeallocation); // src: server.dll:0xb25770. guess: name
