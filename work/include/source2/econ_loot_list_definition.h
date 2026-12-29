@@ -92,6 +92,7 @@ public:
     uint32_t m_nListValue2; // +0xc0
 
     void Reset(); // src: server.dll:0x9a38e0, client.dll:0x8fbf50
+    bool BInitFromKV(KeyValues* pKVLootList, class CEconItemSchema& schema, CUtlVector<CUtlString>* pVecErrors, bool bAllowUnknown); // src: server.dll:0x9a0340, client.dll:0x8f89d0
     void ReleaseSubList(uint32_t nIndex) { // guess: name; bounds check keeps ascending uint32_t loop in ~CEconLootListDefinition (server.dll:0x99fdb0)
         if (nIndex < 4) {
             delete m_pSubLists[nIndex];
