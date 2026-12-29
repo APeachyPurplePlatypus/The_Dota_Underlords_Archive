@@ -19,8 +19,8 @@ extern CUtlVector<RootPanelEntry_t> g_vecRootPanels; // src: client.dll:0x11612c
 
 // guess: name. The most recently created root panel that is shown and owns a popup manager. The compare of the index
 // against the count is kept in every expanded copy.
-inline CUI_PopupManager* GetActivePopupManager() {
-    for (int i = g_vecRootPanels.Count() - 1; i >= 0; i--) {
+inline CUI_PopupManager* GetActivePopupManager(int rootCount) {
+    for (int i = rootCount - 1; i >= 0; i--) {
         CUI_Root* pRoot = i < g_vecRootPanels.Count() ? g_vecRootPanels[i].m_pRootPanel : nullptr;
         if (!pRoot->m_pPanel->GetParentWindow()->IsVisible())
             continue;
@@ -30,4 +30,8 @@ inline CUI_PopupManager* GetActivePopupManager() {
             return pRoot->m_pPopupManager;
     }
     return nullptr;
+}
+
+inline CUI_PopupManager* GetActivePopupManager() {
+    return GetActivePopupManager(g_vecRootPanels.Count());
 }

@@ -37,6 +37,7 @@ struct PlayerSlotLess { // guess: name
 // RTTI bases: CUI_Root at +0x00 (CPanel2D, CGameEventListener at +0x20), IDACGameManager::IChangeHandler at +0x50.
 class CDAC_UI_Hud : public CUI_Root, public IDACGameManager::IChangeHandler {
 public:
+    static CDAC_UI_Hud* GetInstance(); // src: str at client.dll:0xe38cc8
     CDAC_UI_Hud(panorama::CPanel2D* pParent, const char* pchPanelID); // src: client.dll:0x14e700
 
     void OnGameManagerChanged() override;            // src: client.dll:0x153690 (vtable client.dll:0xd297e0)
@@ -204,3 +205,7 @@ static_assert(offsetof(CDAC_UI_Hud, m_pOpponentPlayerProfile) == 0x150, "CDAC_UI
 
 extern CDAC_UI_Hud* g_pDACUIHud; // src: client.dll:0x1131c08 (stored by the constructor 0x14e953); guess: name
 static_assert(offsetof(CDAC_UI_Hud, m_pHudModeDropDown) == 0x60, "CDAC_UI_Hud::m_pHudModeDropDown");
+
+inline CDAC_UI_Hud* CDAC_UI_Hud::GetInstance() {
+    return g_pDACUIHud;
+}
