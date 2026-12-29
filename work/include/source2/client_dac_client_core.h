@@ -56,6 +56,7 @@ public:
     void UpdateStatusFlag(); // src: client.dll:0x64e0a0
     // guess: names
     void ReleaseRenderTarget(); // src: client.dll:0x64dd70 (slot 2)
+    void InitDefaultCursor();   // src: guess - client.dll:0x64dda0 (initializes event schema selections and default cursor)
     void Shutdown();            // src: client.dll:0x64e180 (slot 21)
     void UpdateScreenAnchors(); // src: client.dll:0x64df00 (slot 20 of the vtable 0xe2e750); guess: name
 

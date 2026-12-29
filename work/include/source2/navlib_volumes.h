@@ -423,7 +423,7 @@ void InitNavStepHeight(CNavConfigKV* pGameInfo);
 // slots are guesses, see CNavEditor in server_nav_editor.h
 class __declspec(novtable) INavEditor {
 public:
-    virtual ~INavEditor();
+    virtual void Destroy();            // +0x00, server.dll:0x9ee1e0 (deletes the editor instance; guess: name)
     virtual void Update();             // +0x08
     virtual void RemoveInvalidAreas(); // +0x10
     virtual void EditorSlot3();        // +0x18

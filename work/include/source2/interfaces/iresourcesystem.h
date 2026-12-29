@@ -44,8 +44,8 @@ public:
     virtual void UpdateResourceManifests() = 0;                                                               // slot 24 (+0xc0) // src: guess - tail-calls update with bFlag=1
     virtual void ResSlot25() = 0;
     virtual void ResSlot26() = 0;
-    virtual void ResSlot27() = 0;
-    virtual void DestroyResourceManifest(HResourceManifest hManifest) = 0;                                    // slot 28 (+0xe0) // src: guess - "RESOURCE_MANIFEST_HANDLE_INVALID"
+    virtual void DestroyResourceManifest(HResourceManifest hManifest) = 0;                                    // slot 27 (+0xd8) // src: client.dll:0x850a94, client.dll:0x84fee6, host.dll:0x1e4630
+    virtual void ResSlot28() = 0;                                                                             // slot 28 (+0xe0)
     virtual void BlockingLoadResourceManifest(HResourceManifest hManifest) = 0;                               // slot 29 (+0xe8) // src: guess - "Blocking Manifest Load"
     virtual void ResSlot30() = 0;
     virtual void ResSlot31() = 0;

@@ -1658,6 +1658,7 @@ public:
     virtual void Interpolate();
 
     void UpdateViewModelAttachment();
+    void SpawnFromKeyValues(CEntityKeyValues* pKV) override; // slot 7, client.dll:0x7b6fc0
     C_BasePlayer* GetOwnerPlayer() override;
     bool ShouldDraw() override; // slot 82 (+0x290) client.dll:0x7eb8c0 (Source SDK name)
     void AdjustViewModelOrigin(Vector* pOrigin);

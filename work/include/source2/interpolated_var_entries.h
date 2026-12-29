@@ -116,3 +116,19 @@ bool CInterpolatedVarArrayBase<T, A, P, L>::InternalReset(int nMode, T* pValue, 
         pHistory->m_nLastChangedTick = nTick;
     return bChanged;
 }
+
+template <typename T, bool A, bool P, typename L>
+void CInterpolatedVarArrayBase<T, A, P, L>::RestoreToLastNetworked(int nMode) {
+    CHistoryRingBuffer<T>* pHistory = GetHistory(nMode);
+    if (!pHistory || pHistory->Count() == 0)
+        return;
+
+    const T* pValues = pHistory->Values(0);
+    int nCount = m_nMaxCountBits & 0x3F;
+    if (m_nType & 0x40) {
+        memcpy(m_pValue, pValues, nCount * sizeof(T));
+    } else {
+        for (int i = 0; i < nCount; ++i)
+            m_pValue[i] = pValues[i];
+    }
+}

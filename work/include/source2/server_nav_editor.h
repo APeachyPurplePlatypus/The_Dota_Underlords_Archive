@@ -32,7 +32,7 @@ public:
     };
 
     CNavEditor(CNavMesh* pNavMesh);     // src: server.dll:0x9ee060
-    virtual ~CNavEditor();              // slot 0: 0x9ee1e0
+    virtual void Destroy() override;    // slot 0: 0x9ee1e0; deletes this (guess: name)
     virtual void Update();              // slot 1: 0x9ee6a0; guess: name
     virtual void RemoveInvalidAreas();  // slot 2: 0x9ee520; guess: name
     virtual void EditorSlot3();         // slot 3: 0x951b0
@@ -130,6 +130,7 @@ public:
     int m_nDragSelectionVolumeZMax;    // +0x134
     int m_nDragSelectionVolumeZMin;    // +0x138
     void* m_pUnknown140;               // +0x140
+    uint64_t m_nReserved148;           // +0x148 (allocation size 0x150 at server.dll:0xa18c79 and 0x9ee2dc)
 };
 static_assert(offsetof(CNavEditor, m_editCursorPos) == 0x28, "CNavEditor::m_editCursorPos");
 static_assert(offsetof(CNavEditor, m_markedArea) == 0x48, "CNavEditor::m_markedArea");
@@ -139,6 +140,7 @@ static_assert(offsetof(CNavEditor, m_anchor) == 0xf0, "CNavEditor::m_anchor");
 static_assert(offsetof(CNavEditor, m_dragSelectionSet) == 0x100, "CNavEditor::m_dragSelectionSet");
 static_assert(offsetof(CNavEditor, m_isContinuouslySelecting) == 0x130, "CNavEditor::m_isContinuouslySelecting");
 static_assert(offsetof(CNavEditor, m_pUnknown140) == 0x140, "CNavEditor::m_pUnknown140");
+static_assert(sizeof(CNavEditor) == 0x150, "CNavEditor size");
 
 extern CThreadFastMutex g_NavEditMutex; // src: server.dll:0x12937e8; guess: name
 
