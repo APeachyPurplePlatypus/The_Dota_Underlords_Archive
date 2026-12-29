@@ -4,13 +4,13 @@
 <g font-family="Segoe UI,Arial,sans-serif" fill="#f5f7fa">
 <text x="30" y="42" font-size="17" font-weight="700" fill="#b4c5d6" text-anchor="start">FUNCTIONS CONFIRMED</text>
 <text x="30" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">66.94%</text>
-<text x="30" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">98,871 / 147,704</text>
+<text x="30" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">98,879 / 147,704</text>
 <text x="555" y="42" font-size="17" font-weight="700" fill="#b4c5d6" text-anchor="start">CODE BYTES CONFIRMED</text>
-<text x="555" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">55.07%</text>
-<text x="555" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">15,178,472 / 27,563,844</text>
+<text x="555" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">55.08%</text>
+<text x="555" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">15,183,200 / 27,563,844</text>
 <text x="30" y="168" font-size="16" font-weight="500" fill="#b4c5d6" text-anchor="start">Not counted: 6,730 without a build recipe, 7,165 only with a helper file of the project</text>
 <text x="30" y="200" font-size="24" font-weight="700" fill="#f5f7fa" text-anchor="start">client.dll</text>
-<text x="1050" y="200" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">44,919 / 68,732   ·   65.35%</text>
+<text x="1050" y="200" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">44,923 / 68,732   ·   65.36%</text>
 <rect x="30" y="215" width="13" height="28" rx="2" fill="#4dedb9"/>
 <rect x="46" y="215" width="13" height="28" rx="2" fill="#4ce9b6"/>
 <rect x="62" y="215" width="13" height="28" rx="2" fill="#4be7b5"/>
@@ -76,7 +76,7 @@
 <rect x="1022" y="215" width="13" height="28" rx="2" fill="#45c29f"/>
 <rect x="1038" y="215" width="13" height="28" rx="2" fill="#49d9ad"/>
 <text x="30" y="295" font-size="24" font-weight="700" fill="#f5f7fa" text-anchor="start">server.dll</text>
-<text x="1050" y="295" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">40,067 / 61,900   ·   64.73%</text>
+<text x="1050" y="295" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">40,071 / 61,900   ·   64.74%</text>
 <rect x="30" y="310" width="13" height="28" rx="2" fill="#4dedb9"/>
 <rect x="46" y="310" width="13" height="28" rx="2" fill="#4dedb9"/>
 <rect x="62" y="310" width="13" height="28" rx="2" fill="#4cecb8"/>
@@ -124,7 +124,7 @@
 <rect x="734" y="310" width="13" height="28" rx="2" fill="#3e9d89"/>
 <rect x="750" y="310" width="13" height="28" rx="2" fill="#3c9584"/>
 <rect x="766" y="310" width="13" height="28" rx="2" fill="#3fa38c"/>
-<rect x="782" y="310" width="13" height="28" rx="2" fill="#36736f"/>
+<rect x="782" y="310" width="13" height="28" rx="2" fill="#36746f"/>
 <rect x="798" y="310" width="13" height="28" rx="2" fill="#3b8d7f"/>
 <rect x="814" y="310" width="13" height="28" rx="2" fill="#398178"/>
 <rect x="830" y="310" width="13" height="28" rx="2" fill="#3c9584"/>
@@ -137,7 +137,7 @@
 <rect x="942" y="310" width="13" height="28" rx="2" fill="#46cca5"/>
 <rect x="958" y="310" width="13" height="28" rx="2" fill="#3fa38c"/>
 <rect x="974" y="310" width="13" height="28" rx="2" fill="#40ab91"/>
-<rect x="990" y="310" width="13" height="28" rx="2" fill="#3fa48d"/>
+<rect x="990" y="310" width="13" height="28" rx="2" fill="#3fa58d"/>
 <rect x="1006" y="310" width="13" height="28" rx="2" fill="#3fa68e"/>
 <rect x="1022" y="310" width="13" height="28" rx="2" fill="#45c4a0"/>
 <rect x="1038" y="310" width="13" height="28" rx="2" fill="#4addaf"/>

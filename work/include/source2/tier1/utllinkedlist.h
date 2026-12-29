@@ -9,6 +9,19 @@ struct UtlLinkedListElem_t {
     I m_Next;
 };
 
+template <class S, class M>
+struct UtlLinkedListInvalidIndex_t {
+    template <class U>
+    static auto Eval(int) -> decltype(static_cast<S>(U::InvalidIndex())) {
+        return static_cast<S>(U::InvalidIndex());
+    }
+    template <class U>
+    static S Eval(...) {
+        return (S)~0;
+    }
+    static S Get() { return Eval<M>(0); }
+};
+
 template <class T, class S = unsigned short, bool ML = false, class I = S, class M = CUtlMemory<UtlLinkedListElem_t<T, S>, I> >
 class CUtlLinkedList {
 public:
@@ -26,7 +39,7 @@ public:
     }
     ~CUtlLinkedList() { RemoveAll(); } // src: public SDK tier1/utllinkedlist.h; server.dll 0x412970 / client.dll 0x2d39c0
 
-    static S InvalidIndex() { return (S)~0; }
+    static S InvalidIndex() { return UtlLinkedListInvalidIndex_t<S, M>::Get(); }
     static bool IsUtlMultiList() { return ML; }
 
     T& Element(I i) { return m_Memory[i].m_Element; }
@@ -137,8 +150,13 @@ I CUtlLinkedList<T, S, ML, I, M>::AllocInternal(bool bReserve) {
         elem = m_FirstFree;
         m_FirstFree = InternalElement(m_FirstFree).m_Next;
     }
-    InternalElement(elem).m_Next = elem;
-    InternalElement(elem).m_Previous = elem;
+    if (!ML || !bReserve) {
+        InternalElement(elem).m_Next = elem;
+        InternalElement(elem).m_Previous = elem;
+    } else {
+        InternalElement(elem).m_Next = InvalidIndex();
+        InternalElement(elem).m_Previous = InvalidIndex();
+    }
     return elem;
 }
 
