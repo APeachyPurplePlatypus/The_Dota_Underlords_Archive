@@ -59,15 +59,16 @@ enum EDACNPCState : int32_t {
 
 struct DACUnitDef; // dac_definitions.h
 
-// One modifier shown on a client unit. guess: struct and member names; only the members read by client.dll:0x627250 and
-// 0x627490 are declared.
+// One modifier shown on a client unit. guess: struct and member names from client.dll:0x626320 and 0x627490.
 struct C_DAC_NPC_Modifier_t {
     int32_t m_nModifierNameID; // +0x00 key of the name table client.dll:0x115a8b8
     int32_t m_nEntIndex;       // +0x04 CMsgCombatEvent_ModifierDestroy::modifier_entindex is compared with it (0x67cb38)
-    int32_t m_nUnk08;          // +0x08 not read yet (two words)
-    int32_t m_nUnk0C;          // +0x0c
+    float m_flStartTime;       // +0x08 combat clock at creation
+    float m_flDuration;        // +0x0c CMsgCombatEvent_ModifierCreate::duration
     int32_t m_nLevel;          // +0x10 1-based index of the per-level lists of DAC_ModifierData_t
     SoundEventGuid_t m_SoundEvent; // +0x14 stopped when the modifier goes away (client.dll:0x67cb9d)
+
+    C_DAC_NPC_Modifier_t() { m_SoundEvent.m_nGuid = 0; }
 
     ~C_DAC_NPC_Modifier_t() { // expanded before the sized delete (0x18) in client.dll:0x67caf0
         if (m_SoundEvent.m_nGuid && g_pSoundOpSystem) {
