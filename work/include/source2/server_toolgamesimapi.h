@@ -38,6 +38,7 @@ public:
     virtual void Es8();  virtual void Es9();  virtual void Es10(); virtual void Es11();
     virtual void Es12(); virtual void Es13(); virtual void Es14();
     virtual void ChangeLevel(const char* s1, const char* s2, int32_t nFlags, const char* s3); // slot 15 (+0x78)
+    virtual void LoadSaveGame(const char* pszSave, const char* pszMapName, const char* pszArgs); // slot 16 (+0x80)
 };
 
 class IToolSimEngineClientCmd {
@@ -99,7 +100,7 @@ public:
     virtual void SetNoTargetEnabled(bool bEnable); // slot 6 (0x96cf70), guess: name
     virtual void TgSlot7();
     virtual void LoadMap(const char* pszMapName, CToolSimMapArgs* pArgs); // slot 8  (0x96d2e0, 213 B)
-    virtual void TgSlot9();
+    virtual void LoadSavegame(const char* pszSaveName, CToolSimMapArgs* pArgs); // slot 9  (0x96d3c0, 293 B), str "CToolGameSimulationAPI::LoadSavegame"
     virtual void SaveGame(const char* pszSaveName);                       // slot 10 (0x96d4f0, 71 B)
     virtual void TgSlot11();
     virtual const char* GetActiveMapName();                               // slot 12 (0x96d560, 73 B)

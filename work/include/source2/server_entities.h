@@ -2087,6 +2087,7 @@ public:
     bool IsEnemyNavTeam(void* pNavArea);                              // server.dll:0x7c28d0 (50 B)
     bool FInAimConeSpot(const Vector& vecSpot);                       // server.dll:0x7ba070 (183 B)
     void UpdatePlayerCollisionBounds();                               // server.dll:0x7eb4f0 (186 B)
+    void FixupCrouch();                                               // server.dll:0x8e6b70 (1592 B); guess: name (called by Restore when FL_DUCKING)
 
     int32_t m_StuckLast; // +0xa38
     CPlayerLocalData m_Local; // +0xa40

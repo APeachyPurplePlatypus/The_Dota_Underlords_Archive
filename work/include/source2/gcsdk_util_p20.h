@@ -51,6 +51,8 @@ public:
     // src: public gcsdk/steamextra/rtime.cpp (Source SDK 2013); server.dll:0xb41690, client.dll (twin); str "YYYY",
     //      "Mnt", "Z0000" (parses a value by a format string of YYYY / YY / MM / Mnt / DD / hh / mm / ss / Z0000)
     static RTime32 RTime32FromFmtString(const char* pchFmt, const char* pchValue);
+    // src: public gcsdk/steamextra/rtime.h; client.dll:0xa97460
+    static void UpdateRealTime();
 
     uint32_t m_nStartTime; // +0x00
     bool m_bGMT;           // +0x04

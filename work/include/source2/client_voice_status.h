@@ -44,14 +44,16 @@ class CVoiceStatus : public CAutoGameSystem {
 public:
     void GameShutdown(const EventGameShutdown_t& msg) override; // slot 4 (+0x20): client.dll:0x8ad4a0
 
-    virtual void Unk_39(); // slot 39 (+0x138): client.dll:0x74100 (empty), no caller known
+    virtual void InitVoiceStatus(); // slot 39 (+0x138): client.dll:0x74100 (empty), guess: name
     virtual void VidInit(); // slot 40 (+0x140): client.dll:0x74100 (empty), called at client.dll:0x81b92e; public Source SDK voice_status.h
 
     // entindex -1, -2 and -3 are the local player's talking, acknowledged and loopback states.
     void UpdateSpeakerStatus(int entindex, int iSsSlot, bool bTalking); // src: client.dll:0x8ad5e0
+    void UpdateServerState(bool bForce);                                // src: client.dll:0x8ad760; public Source SDK voice_status.h
     void HandleVoiceMaskMsg(const CUserMessageVoiceMask& msg);          // src: client.dll:0x8adbb0
 
-    void* m_pUnknown10;                                 // +0x10 not read by the recorded functions
+    int m_nServerStateTick;                             // +0x10 guess: name (4-byte field before m_LastUpdateServerState)
+    float m_LastUpdateServerState;                      // +0x14 public Source SDK voice_status.h (read at client.dll:0x81b9b6)
     int m_bServerModEnable;                             // +0x18
     CBitVec<VOICE_MAX_PLAYERS> m_VoicePlayers;          // +0x1c who is currently talking
     CBitVec<VOICE_MAX_PLAYERS> m_AudiblePlayers;        // +0x24 who the server lets this client hear
