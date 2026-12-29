@@ -147606,6 +147606,27 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
   ],
+  "99d69968e5f09a2e": [
+    "work/include/source2/client_dac_purchase_controller.h",
+    "work/include/source2/client_steam_controller.h",
+    "work/include/source2/econ_item_definition_index.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/steam_callback.h",
+    "work/include/source2/steam_http.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/utlhashmaplarge.h",
+    "work/include/source2/tier1/utllinkedlist.h",
+    "work/include/source2/tier1/utlmap.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x1008c0_DACPurchaseController.cpp"
+  ],
   "99d729c78e47c15d": [
     "work/include/source2/panorama/iuiengine.h",
     "work/include/source2/panorama/iuipanel.h",
