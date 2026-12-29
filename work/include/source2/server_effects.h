@@ -4,14 +4,8 @@
 // Do not include together with pvs_filter.h (another CPVSFilter).
 #include "server_particle_parse.h" // first: the entity headers and the define for kv3.h
 #include "server_broadcast_recipient_filter.h"
+#include "server_pvs_filter.h"
 #include "server_tempents.h"
-
-// The clients that may see a place. src: RTTI .?AVCPVSFilter@@ (vtable server.dll:0xef9dd0)
-class CPVSFilter : public CRecipientFilter {
-public:
-    explicit CPVSFilter(const Vector& vecOrigin); // src: server.dll:0x7a8d90
-    ~CPVSFilter() override {}
-};
 
 extern CTempEntsSystem g_TempEntsSystem; // src: server.dll:0x11faf98
 static CTempEntsSystem* const te = &g_TempEntsSystem; // public Source SDK itempents.h; calls through it stay virtual

@@ -5,6 +5,7 @@
 // OPEN: server_world.h still has its own stand-in CRecipientFilter (users: server.dll:0x7963c0, 0x766f00). With this class
 //      0x7963c0 differs in one instruction of the destructor (`or eax,0x80000000`, shipped `bts eax,31`), which is the
 //      open item of CUtlMemoryFixedGrowable::Purge in tier1/utlmemory.h. Do not include both headers in one source.
+#include <string.h>
 #include "source2/server_entities.h"
 #include "source2/entity_handle_parts.h" // EntityHandleEntryIndex
 #include "source2/entity_spawner.h"      // GetEntityRefEHandle
@@ -15,6 +16,16 @@
 inline int EntityIndexOf(const CEntityInstance* pEntity) {
     return EntityHandleEntryIndex(GetEntityRefEHandle(pEntity));
 }
+
+// src: server.dll:0x7a8ecf clears two 32-bit words. The exact number of player slots is unknown.
+class CPlayerBitVec {
+public:
+    CPlayerBitVec() { memset(m_Ints, 0, sizeof(m_Ints)); }
+
+private:
+    uint32_t m_Ints[2];
+};
+static_assert(sizeof(CPlayerBitVec) == 8, "CPlayerBitVec size");
 
 class IRecipientFilter {
 public:
@@ -38,6 +49,9 @@ public:
 
     void CopyFrom(const CRecipientFilter& src);        // server.dll:0x766bd0
     void AddRecipient(const CBasePlayer* pPlayer);     // server.dll:0x766d90
+    void AddAllPlayers(); // src: public Source SDK recipientfilter.cpp, inlined at server.dll:0x7a8d90
+    void AddPlayersFromBitMask(const CPlayerBitVec& playerBits); // server.dll:0x767330
+    void AddRecipientsByPVS(const Vector& origin);
     void AddPlayersOfTeam(int nTeam);                  // server.dll:0x766f00 guess: name
     void RemoveRecipient(const CBasePlayer* pPlayer);  // inline in server.dll:0x766fe0, 0x767180
     void RemovePlayersOfTeam(int nTeam);               // server.dll:0x766fe0 guess: name

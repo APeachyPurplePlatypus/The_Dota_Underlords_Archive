@@ -46,6 +46,10 @@ public:
 
     ~CDACItemSchema() override; // slot 58, server 0x287990 / client 0x6a81e0
 
+#ifdef CLIENT_DLL
+    CUtlVector<item_definition_index_t> GetItemDefsForGlobalLoadoutSlot(int32_t globalLoadoutSlot) const;
+#endif
+
     // Client has an extra base-class map at +0x548, moving this member to +0x6c0 (0x6a821e).
     // src: guess - DAC item lookup. Same destructor as m_mapItems, server 0x1dd410.
     CUtlHashMapLarge<int, CEconItemDefinition*> m_mapDACItems;
