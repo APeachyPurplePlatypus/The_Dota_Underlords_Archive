@@ -2594,6 +2594,7 @@ static_assert(sizeof(CMultiplayRules) == 0xc8, "CMultiplayRules size");
 // src: schema (work/schemas/server.dll.json: CBaseProp 0x7e0, 4 fields)
 class CBaseProp : public CBaseAnimating {
 public:
+    void DrawDebugGeometryOverlays(uint64_t nDebugBits) override; // slot 13, server.dll:0x708bf0; public Source SDK props.cpp
     virtual void PropSlot260(); virtual void PropSlot261(); virtual bool PropSlot262(); /* slot 262 (+0x830): 0x925930 tests the result */
     static datamap_t m_DataMap; // src: server.dll:0x117c7b0 (the map the recorded data description of CBaseProp fills; named by its entity class info)
     uint32_t m_bModelOverrodeBlockLOS;      // +0x7a0
@@ -2738,6 +2739,7 @@ static_assert(sizeof(INavObstacle) == 0x08, "INavObstacle size");
 // ---- CPhysicsProp (schema server.dll.json: sizeof 0xbe0, 35 fields) ----
 class CPhysicsProp : public CBreakableProp, public INavObstacle {
 public:
+    void DrawDebugGeometryOverlays(uint64_t nDebugBits) override; // slot 13, server.dll:0x9287b0; public Source SDK props.cpp
     void UseInput(void* pInputData) override; // slot 115, server.dll:0x926ae0 (366 B); public Source SDK props.cpp CPhysicsProp::Use
     void UpdateOnRemove() override; // slot 10, server.dll:0x924750
     void OnRestore() override; // slot 17, server.dll:0x925250

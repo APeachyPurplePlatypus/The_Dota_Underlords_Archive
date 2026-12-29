@@ -1,0 +1,37 @@
+{
+  "src": "work/src/tus/server_gamerules_spawnspot.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "note": "0x0b4970 (QAngle::operator!=) is compiled without /fp:fast (emits jp in shipped server.dll), letting LTCG keep vec3_angle in xmm6..xmm8 across operator!= for both CGameRules::GetPlayerSpawnSpot (0x85ce70) and CMultiplayRules::GetPlayerSpawnSpot (0x89acd0).",
+  "units": [
+    {
+      "src": "work/src/tus/mathlib_vec_compare_precise.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /Iwork/include",
+      "area": "game"
+    }
+  ],
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x85ce70",
+      "size": 533,
+      "cat": "game",
+      "sym": "?GetPlayerSpawnSpot@CGameRules@@UEAAPEAVCBaseEntity@@PEAVCBasePlayer@@@Z"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x89acd0",
+      "size": 533,
+      "cat": "game",
+      "sym": "?GetPlayerSpawnSpot@CMultiplayRules@@UEAAPEAVCBaseEntity@@PEAVCBasePlayer@@@Z"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x0b4970",
+      "size": 43,
+      "sym": "??9@YA_NAEBVQAngle@@0@Z",
+      "bytes_only": true
+    }
+  ]
+}
