@@ -19,7 +19,8 @@ public:
     virtual void BodySlot28(); virtual void BodySlot29(); virtual void BodySlot30(); virtual void BodySlot31(); virtual void BodySlot32(); virtual void BodySlot33();
     virtual void BodySlot34(); virtual void BodySlot35(); virtual void BodySlot36(); virtual void SetSleepThreshold(float flThreshold); /* slot 37 (+0x128) */ virtual void BodySlot38(); virtual void BodySlot39();
     virtual void BodySlot40(); virtual void BodySlot41(); virtual void BodySlot42(); virtual void BodySlot43(); virtual void BodySlot44(); virtual void BodySlot45();
-    virtual void BodySlot46(); virtual void BodySlot47(); virtual void SetTargetPosition(const Vector& vecPos); /* slot 48 (+0x180) */ virtual void BodySlot49(); virtual void BodySlot50(); virtual void BodySlot51();
+    virtual void BodySlot46(); virtual void BodySlot47(); virtual void SetTargetPosition(const Vector& vecPos); /* slot 48 (+0x180) */ virtual void BodySlot49(); virtual void BodySlot50();
+    virtual Quaternion GetOrientation() const; // src: guess - slot 51 (+0x198), client.dll:0x5d7fc8 and 0x5d80e7
     virtual void BodySlot52(); virtual void BodySlot53(); virtual void BodySlot54(); virtual void BodySlot55(); virtual void BodySlot56(); virtual void BodySlot57();
     virtual void BodySlot58(); virtual void BodySlot59(); virtual void BodySlot60(); virtual void BodySlot61(); virtual void BodySlot62(); virtual void BodySlot63();
     virtual void BodySlot64(); virtual void BodySlot65(); virtual void BodySlot66(); virtual void BodySlot67(); virtual void BodySlot68(); virtual void BodySlot69();
