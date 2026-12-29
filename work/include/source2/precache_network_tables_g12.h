@@ -19,6 +19,9 @@
 #include "tier1/utlsignalslot.h"
 #include "tier1/utlsymbol.h"
 
+class CUtlString;
+template <class T, class A> class CUtlVector;
+
 // ---- CPrecacheGameSystem (284 B, 3 ch x2) ----
 struct CPrecacheStringElem {
     char* m_pString; // +0x00
@@ -80,6 +83,8 @@ public:
     ~CPrecacheGameSystem() override;
     void SetGameSystemGlobal(IGameSystem*) override;
     void Shutdown() override;            // src: server.dll:0x915950, client.dll:0x87e150 (284 B, 3 ch x2)
+    // src: guess - recursively finds files matching pszSearchExt under pszDirectory and appends them with pszTargetExt (server.dll:0x915a70, client.dll:0x87e3c0)
+    void BuildDirectoryPrecacheList(const char* pszDirectory, const char* pszSearchExt, const char* pszTargetExt, CUtlVector<CUtlString, CUtlMemory<CUtlString, int>>* pOutList, bool bSubDir);
 };
 static_assert(offsetof(CPrecacheGameSystem, m_nListCount) == 0x50, "CPrecacheGameSystem::m_nListCount");
 static_assert(offsetof(CPrecacheGameSystem, m_ppLists) == 0x58, "CPrecacheGameSystem::m_ppLists");
