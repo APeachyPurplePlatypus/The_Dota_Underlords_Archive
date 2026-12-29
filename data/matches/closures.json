@@ -246645,5 +246645,27 @@
     "work/include/source2/tier0_memalloc.h",
     "work/include/source2/tier0_memalloc_iface.h",
     "work/src/host.dll/0x1b09d0_StdVectorInt_EmplaceReallocate.cpp"
+  ],
+  "8f7de38132a07e5e": [
+    "work/include/source2/client_dac_streetfight_id.h",
+    "work/include/source2/client_notification_subtype.h",
+    "work/include/source2/dac_balance_collection.h",
+    "work/include/source2/dac_definition_ids.h",
+    "work/include/source2/dac_definitions.h",
+    "work/include/source2/dac_game_manager.h",
+    "work/include/source2/dac_shareddefs.h",
+    "work/include/source2/host_game_ops.h",
+    "work/include/source2/panorama_event_arglist_types.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/kv3.h",
+    "work/include/source2/tier1/kv3_context.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlhashmaplarge.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/tus/host_dac_balance_merge_from.cpp"
   ]
 }

@@ -242,13 +242,18 @@ void CUtlVector<T, A>::Purge() {
     m_Memory.Purge();
 }
 
-// src: public SDK CUtlVector::FastRemove; server.dll 0xb2b4a5 (CNetworkFieldScratchData method inlines it)
+// src: public SDK CUtlVector::FastRemove; server.dll 0xb2b4a5 (CNetworkFieldScratchData method inlines it),
+//      host.dll:0x1c5a70..0x1c72c0 (CDACBalanceCollection::MergeFrom), client.dll:0x30d5d0, server.dll:0x1f5560.
+// inferred (owner-approved exception, AGENTS.md 2026-12-27): local size_t nBytes = sizeof(T) keeps memcpy as an OPCALL past
+// MSVC 14.29 ivopt (matching the 32-bit Find() loop counter of ODL L0306) while allowing inline movups/mov for fixed-size T.
 template <class T, class A>
 void CUtlVector<T, A>::FastRemove(int elem) {
     Destruct(&Element(elem));
     if (m_Size > 0) {
-        if (elem != m_Size - 1)
-            memcpy(&Element(elem), &Element(m_Size - 1), sizeof(T));
+        if (elem != m_Size - 1) {
+            size_t nBytes = sizeof(T);
+            memcpy(&Element(elem), &Element(m_Size - 1), nBytes);
+        }
         --m_Size;
     }
 }
