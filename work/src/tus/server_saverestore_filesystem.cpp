@@ -12,14 +12,20 @@
 
 #include "source2/saverestore_filesystem.h"
 
+extern CGameEntitySystem* g_pWorldEntitySystem; // src: server.dll:0x12b3880, as in server_world_gamesystem.h
+
+static inline IEntity2SaveRestore* GetSaveRestore() { // guess: name
+    return static_cast<IEntity2SaveRestore*>(g_pWorldEntitySystem->m_pListenerAux);
+}
+
 // server.dll:0x736f70 (253 B)
 int32_t CSaveRestoreFileSystemPassthrough::AsyncWrite(
     const char* pFileName, const void* pSrc, int32_t nSrcBytes,
     bool bFreeMemory, bool bAppend, void* pfnCallback, void* pUserData) {
-    CSrFsUtlString strSession = g_pSrSaveRestoreOwner->m_pWorldSession->GetSessionName();
-    if (LoggingSystem_IsChannelEnabled(g_nSrLogChannel, 0)) {
+    CSrFsUtlString strSession = GetSaveRestore()->GetSaveName();
+    if (LoggingSystem_IsChannelEnabled(g_nSrLogChannel, LS_MESSAGE)) {
         LoggingSystem_Log(
-            g_nSrLogChannel, 0,
+            g_nSrLogChannel, LS_MESSAGE,
             "%s:  %s WRITE CSaveRestoreFileSystemPassthrough::AsyncWrite( %s : %d bytes )\n",
             "SV", strSession.Get(), pFileName, nSrcBytes);
     }

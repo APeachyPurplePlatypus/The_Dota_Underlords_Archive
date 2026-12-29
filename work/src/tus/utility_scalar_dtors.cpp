@@ -17,4 +17,3 @@ CDACDialogVariableHandlers::CDACDialogVariableHandlers() = default;
 CDACCameraManager::CDACCameraManager() = default;
 CDACCameraParamsBlenderKillerAndVictim::CDACCameraParamsBlenderKillerAndVictim() = default;
 CDynamicFaceOcclusionRendererObject::CDynamicFaceOcclusionRendererObject() = default;
-C_GameInstructor::C_GameInstructor() = default;

@@ -10,10 +10,18 @@ extern "C" __declspec(dllimport) void CMemAllocSystemInitialize();              
 extern "C" __declspec(dllimport) void V_FixSlashes(char* pname, char separator); // src: imp:tier0.dll!V_FixSlashes
 
 #ifdef CLIENT_DLL
+extern CGameEntitySystem* g_pClientEntitySystem; // src: client.dll:0x118d6b0, as in client_entity_index_lookup.h
+#define MODULE_ENTITY_SYSTEM g_pClientEntitySystem
 static const char* const MODULE_TAG = "CL";
 #else
+extern CGameEntitySystem* g_pWorldEntitySystem; // src: server.dll:0x12b3880, as in server_world_gamesystem.h
+#define MODULE_ENTITY_SYSTEM g_pWorldEntitySystem
 static const char* const MODULE_TAG = "SV";
 #endif
+
+static inline IEntity2SaveRestore* GetSaveRestore() { // guess: name
+    return static_cast<IEntity2SaveRestore*>(MODULE_ENTITY_SYSTEM->m_pListenerAux);
+}
 
 extern CSaveRestoreFileSystemPassthrough s_SaveRestoreFileSystemPassthrough; // src: server.dll:0x11f6a18 (public SDK name)
 static ISaveRestoreFileSystem* const g_pSaveRestoreFileSystem = &s_SaveRestoreFileSystemPassthrough;
@@ -51,7 +59,7 @@ static bool FileCopy(void* pOutput, void* pInput, int fileSize) {
 }
 
 bool CSaveRestoreFileSystemPassthrough::DirectoryExtract(void* pFile, int32_t nFileCount, const char* pReason) {
-    CSrFsUtlString strSession = g_pSrSaveRestoreOwner->m_pWorldSession->GetSessionName();
+    CSrFsUtlString strSession = GetSaveRestore()->GetSaveName();
     bool success = true;
     for (int i = 0; i < nFileCount && success; i++) {
         char fileName[260];
@@ -63,8 +71,8 @@ bool CSaveRestoreFileSystemPassthrough::DirectoryExtract(void* pFile, int32_t nF
             return false;
         if (!fileSize)
             return false;
-        if (LoggingSystem_IsChannelEnabled(g_nSrLogChannel, 0)) {
-            LoggingSystem_Log(g_nSrLogChannel, 0, "%s:  %s WRITE DirectoryExtract( %s, %s )\n", MODULE_TAG, strSession.Get(), fileName, pReason);
+        if (LoggingSystem_IsChannelEnabled(g_nSrLogChannel, LS_MESSAGE)) {
+            LoggingSystem_Log(g_nSrLogChannel, LS_MESSAGE, "%s:  %s WRITE DirectoryExtract( %s, %s )\n", MODULE_TAG, strSession.Get(), fileName, pReason);
         }
         CFmtStr szName("%s%s", "SAVE/", fileName);
         V_FixSlashes(const_cast<char*>(szName.Access()), '\\');
