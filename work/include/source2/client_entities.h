@@ -335,8 +335,9 @@ public:
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual CSkeletonInstance* GetSkeletonInstance(); // slot 8 (+0x40)
     virtual void* GetSkeletonForAnim();               // slot 9 (+0x48)
-    virtual void InvalidateRecursive(int nChangeFlags); // slot 10 (+0x50) client.dll:0x71a410 guess: name; takes a set of change bits
-    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void InvalidateRecursive(int nChangeFlags); // slot 10 (+0x50) server.dll:0x75a2e0, client.dll:0x71a410 guess: name; takes a set of change bits
+    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void OnInvalidate(int nChangeFlags); // slot 15 (+0x78) server.dll:0x75a520, client.dll:0x71a650 guess: name; processes pending change bits
     virtual void v16(void* pUnknown); // slot 16 (+0x80) server.dll:0x75b4a7 passes null
     virtual void v17(void* pUnknown); // slot 17 (+0x88) server.dll:0x75b4ba passes null
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
@@ -360,6 +361,7 @@ public:
     void SetLocalTransform(const Vector& vecOrigin, const QAngle& angles, float flScale); // src: server.dll:0x758fb0 guess: name; small differences are ignored
     void SetAbsScale(float flScale); // src: server.dll:0x75a100 guess: name
     void SetLocalScale(float flScale); // src: client.dll:0x71a220 guess: name (stores the scale of the node, +0x120)
+    static void FlushPendingInvalidations(); // src: server.dll:0x759240, client.dll:0x718fd0 guess: name; flushes deferred callbacks when depth hits 0
     const Vector& GetAbsOrigin() {
         UpdateWorldSpace();
         return m_vecAbsOrigin;
@@ -405,11 +407,13 @@ public:
     uint32_t m_WorldSpaceMutex[4]; // +0x0138 guess: name; a CThreadFastMutex, taken by UpdateWorldSpace (thread id at +0)
     CBaseHandle m_hierarchyAttachName; // +0x0148
     float m_flZOffset; // +0x014c
-    uint8_t m_vRenderOrigin[16]; // +0x0150
+    uint8_t m_vRenderOrigin[12]; // +0x0150 (Vector; kept as byte array for existing reinterpret_cast callers)
+    int32_t m_nPendingChangeFlags; // +0x015c guess: name; accumulated change flags for OnInvalidate (server.dll:0x75a2e0)
 };
 static_assert(offsetof(CGameSceneNode, m_pAlignedData) == 0x60, "CGameSceneNode allocation offset");
 static_assert(offsetof(CGameSceneNode, m_pInterpState) == 0x70, "CGameSceneNode::m_pInterpState offset");
 static_assert(offsetof(CGameSceneNode, m_pOwner) == 0x40, "CGameSceneNode::m_pOwner offset");
+static_assert(offsetof(CGameSceneNode, m_nPendingChangeFlags) == 0x15c, "CGameSceneNode::m_nPendingChangeFlags offset");
 static_assert(sizeof(CGameSceneNode) == 0x160, "CGameSceneNode size");
 
 template <class T> class CWeakHandle; // resource_strong_handle.h

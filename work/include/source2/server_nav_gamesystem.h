@@ -10,9 +10,32 @@
 
 #include "entity_common.h"
 #include "tier1/utlmap.h"
+#include "tier1/utlvector.h"
 
 class CNavMesh; // navlib_volumes.h
 struct CNavPreSpawnGroupLoadEvent;
+struct IEntityResourceManifest;
+
+// src: RTTI (.?AVCNavPrecacheInfo@@ in server.dll, vtable 0xc79a80);
+//      dtor server.dll:0x9dd120 (sizeof 0x28), copy 0x9dd090, clear 0x9dd110 -> 0xbbf100.
+struct CNavPrecacheData {
+    CUtlVector<uint32_t> m_vecResourceIds; // +0x00 guess: name
+    bool m_bHasData;                       // +0x18 guess: name
+
+    void Reset(); // src: server.dll:0xbbf100 (clears count and flag)
+};
+static_assert(sizeof(CNavPrecacheData) == 0x20, "CNavPrecacheData size");
+
+class CNavPrecacheInfo {
+public:
+    CNavPrecacheInfo() { m_Data.Reset(); }
+    virtual ~CNavPrecacheInfo() {}                                 // slot 0: server.dll:0x9dd120
+    virtual void CopyFrom(const CNavPrecacheInfo& other);          // slot 1: server.dll:0x9dd090 guess: name
+    virtual void Reset() { m_Data.Reset(); }                       // slot 2: server.dll:0x9dd110 guess: name
+
+    CNavPrecacheData m_Data; // +0x08
+};
+static_assert(sizeof(CNavPrecacheInfo) == 0x28, "CNavPrecacheInfo size");
 
 struct CNavSpawnGroupChangedEvent {
     const char* m_pszGroupName; // +0x00
@@ -30,6 +53,7 @@ struct NavMeshSpawnGroupEntry_t {
 };
 
 CNavMesh* NavMeshFactory(); // src: public SDK nav_mesh_factory.h name; server.dll:0xa18ae0 (allocates and returns the game's mesh)
+bool LoadNavPrecacheInfo(const char* pszMapName, CNavMesh* (*pfnFactory)(), CNavPrecacheInfo* pOutInfo); // src: server.dll:0xbbf530 guess: name
 
 // RTTI gives IGameSystem as the only base (no CAutoGameSystem), so the class implements every slot itself.
 class CNavGameSystem : public IGameSystem {
@@ -60,6 +84,8 @@ public:
     ~CNavGameSystem() override;                                            // slot 38: server.dll:0xa03800
     virtual void NavSlot39();                                              // slot 39: server.dll:0x095180, empty
     virtual void ActivateNavMesh(NavMeshSpawnGroupEntry_t* pEntry, bool bIsDefaultGroup); // slot 40: server.dll:0xa04310 guess: name
+    virtual bool ShouldPrecacheNavMesh();                                  // slot 41 (+0x148): server.dll:0x095290 guess: name
+    virtual void OnPrecacheNavMesh(uint32_t hSpawnGroup, void* pPrerequisites, IEntityResourceManifest* pManifest, CNavPrecacheInfo* pPrecacheInfo); // slot 42 (+0x150): server.dll:0x095180 guess: name
 
     void PreSpawnGroupLoad(const CNavPreSpawnGroupLoadEvent* pEvent);      // server.dll:0xa03c30 (504 B, 5 chunks)
     void ActiveSpawnGroupChanged(const CNavSpawnGroupChangedEvent* pEvent); // server.dll:0xa04400 (126 B)

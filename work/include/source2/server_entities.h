@@ -429,7 +429,8 @@ public:
     virtual CBaseHandle GetEntityHandle(); // slot 2 (+0x10): same name as in client_entities.h; server.dll:0x802093 (entity list walk) reads the returned handle
     virtual void EntSlot3();
     virtual void OnPostCreate(); // src: guess - slot 4 (+0x20): CEntityInstance 0xb182e0, CBaseEntity 0x3a4050 (initializes m_CBodyComponent->m_pSceneNode), CDACPlayer 0x2eee30
-    virtual void EntSlot5(); virtual void EntSlot6(); virtual void Spawn(const CEntityKeyValues* pKeyValues); /* slot 7: CEntityInstance body 0xb1a440 runs the script hook "Spawn"; CBaseEntity 0x7d94a0 (h1) */
+    virtual void Precache(class CEntityPrecacheContext* pContext); // slot 5 (+0x28): public Source 2 SDK
+    virtual void EntSlot6(); virtual void Spawn(const CEntityKeyValues* pKeyValues); /* slot 7: CEntityInstance body 0xb1a440 runs the script hook "Spawn"; CBaseEntity 0x7d94a0 (h1) */
     virtual void PostDataUpdate(int updateType); // slot 8, src: guess - server.dll:0xb2a9af
     virtual void Activate(int nActivateType); // slot 9 (+0x48): 0x7d06f0; public Source SDK baseentity.h; guess: the parameter (every override hands it to its base)
     virtual void UpdateOnRemove();            // slot 10 (+0x50): 0x7d5ab0; public Source SDK baseentity.h
