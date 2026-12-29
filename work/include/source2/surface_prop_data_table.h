@@ -18,6 +18,7 @@ public:
 class CSurfacePropReloadableDataTableBase : public CSurfacePropDataTableBase {
 public:
     CSurfacePropReloadableDataTableBase(const char* pszFileName); // server.dll:0xbce7e0
+    ~CSurfacePropReloadableDataTableBase();                       // client.dll:0xbe4b90
 
     CSurfacePropReloadableDataTableBase* m_pNextTable; // +0x08 guess: the ctor links each table into a global list
     CUtlString m_FileName;                          // +0x10 ctor argument; LoadFromFile (0x753760) parses this file

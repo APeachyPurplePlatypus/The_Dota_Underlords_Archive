@@ -13,6 +13,8 @@
 #include "server_soundscape_system.h"
 
 __declspec(dllimport) void DevMsg(const char* pMsg, ...);
+extern "C" __declspec(dllimport) void Warning(const char* pMsg, ...);
+bool IsDedicatedServer(); // src: server.dll:0xbfefc0
 
 void Server_SoundscapeBasePrecache(CBaseEntity* pSelf);              // src: server.dll:0xb19690
 const char* Server_SoundscapeIdentityDebugName(CEntityIdentity* pId); // src: server.dll:0xb155d0
@@ -23,6 +25,7 @@ public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7, server.dll:0x95eaa0
     void Activate(int nActivateType); // src: guess - base activation followed by soundscape registration (0x95eb20)
     void UpdateOnRemove() override; // slot 10, server.dll:0x95eb40
+    void DrawDebugGeometryOverlays(uint64_t nDebugBits) override; // slot 13, server.dll:0x95ebb0; public Source SDK soundscape.cpp
     void Precache(); // server.dll:0x95eae0 (61 B)
 
     // src: Source SDK game/server/soundscape.cpp (data description names "InputEnable" / "InputDisable" /

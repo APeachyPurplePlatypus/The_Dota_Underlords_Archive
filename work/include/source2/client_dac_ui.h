@@ -260,9 +260,14 @@ public:
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void SetIsCursorClipped(void* pCtx, bool bClip) = 0; // slot 16 (+0x80)
     virtual void EnableInputContext(void* pCtx, bool bEnable) = 0; // slot 17 (+0x88)
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+    virtual void v18();
+    virtual void SetDefaultCursorIcon(void* hCursor) = 0; // slot 19 (+0x98) // src: guess - client.dll:0x64de1d
+    virtual void v20(); virtual void v21();
     virtual void SetMouseCapture(void* pCtx, void* pWindow) = 0; // slot 22 (+0xb0) guess: the window that gets the mouse, null for none (client.dll:0x65f692 passes the engine window)
     virtual void SetCursorVisible(void* pCtx, bool bVisible) = 0; // slot 23 (+0xb8)
+    virtual void SetCursorScale() = 0; // slot 24 (+0xc0) // src: guess - reserved input stack slot
+    virtual void SetCursorClipMode() = 0; // slot 25 (+0xc8) // src: guess - reserved input stack slot
+    virtual void SetCursorIcon(void* pCtx, int32_t nMode, void* hCursor) = 0; // slot 26 (+0xd0) // src: guess - client.dll:0x64de7c
 };
 
 class IDACLocalize {

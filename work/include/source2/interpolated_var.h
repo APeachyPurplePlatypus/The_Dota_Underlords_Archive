@@ -160,7 +160,7 @@ public:
     virtual ~IInterpolatedVar() {} // slot 0 (+0x00)
     virtual void v01(); virtual void v02();
     virtual float GetInterpolationAmount(int nHistory); // slot 3 (+0x18), public SDK name
-    virtual void v04();
+    virtual void RestoreToLastNetworked(int nMode); // slot 4 (+0x20), public SDK name; client.dll:0x616970
     virtual void Reset(); // slot 5 (+0x28), as in client_wrapped_interpolated_var.h; called at the end of SetMaxCount
     virtual void v06(); virtual void v07();
     virtual void v08();
@@ -250,6 +250,7 @@ public:
     void AddToHead(int nMode, int nTick, const T* pValue, bool bFlushNewer);
     // Entries at the last tick of the simulation, when the one before the new entry is too old; where the new one is now.
     int FillGap(int nMode, int nTick, int nIndex); // client.dll:0x258870 guess: name
+    void RestoreToLastNetworked(int nMode) override; // slot 4, client.dll:0x616970, public SDK name
 
     // One history or a second one that is kept apart from it; the entries stay in the first. guess: names
     void SetHistoryMode(bool bSingleHistory, bool bTypeFlag7); // slot 44, client.dll:0x779c20, 0x257b30

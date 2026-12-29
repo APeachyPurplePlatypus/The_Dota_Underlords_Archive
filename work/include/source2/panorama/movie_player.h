@@ -16,16 +16,16 @@ public:
     virtual ~IVideoPlayer() {}
     virtual void Unk_01() = 0;
     virtual void Unk_02() = 0;
-    virtual void Unk_03() = 0;
+    virtual void Play() = 0;                  // slot 3 (+0x18) guess: name (client.dll:0xb5b059)
     virtual void Unk_04() = 0;
     virtual void Unk_05() = 0;
-    virtual void Unk_06() = 0;
+    virtual void SetPlaybackRate(float flRate) = 0; // slot 6 (+0x30) guess: name (client.dll:0xb5b050)
     virtual void Unk_07() = 0;
     virtual void Unk_08() = 0;
     virtual void Unk_09() = 0;
     virtual void Unk_10() = 0;
     virtual void Unk_11() = 0;
-    virtual void Unk_12() = 0;
+    virtual float GetPlaybackRate() = 0;      // slot 12 (+0x60) guess: name (client.dll:0xb5b00f)
     virtual void Unk_13() = 0;
     virtual void Unk_14() = 0;
     virtual EVideoPlayerPlaybackError GetPlaybackError() = 0; // slot 15 (+0x78) guess: name, from the event it feeds (client.dll:0xb59cd0)
@@ -90,8 +90,11 @@ public:
     bool OnVideoPlayerEnded(IVideoPlayer* pPlayer);  // src: client.dll:0xb59cd0
     void SendPendingStopEvents();                    // src: client.dll:0xb5bdb0 guess: name
     void ShowPlaybackStopped();                      // src: client.dll:0xb5d370 guess: name
-    bool OnKeyTyped(const KeyData_t& code) override;  // slot 10: client.dll:0xb5b1c0
-    void TogglePlayback();                           // src: client.dll:0xb5ce90 guess: name (the space key; plays or pauses the player)
+    bool OnKeyTyped(const KeyData_t& code) override;      // slot 10: client.dll:0xb5b1c0
+    bool OnGamePadDown(const GamePadData_t& code) override; // slot 11: client.dll:0xb5af70
+    void TogglePlayback();                                // src: client.dll:0xb5ce90 guess: name (the space key; plays or pauses the player)
+    void StepPlaybackFaster();                            // src: client.dll:0xb59fe0 guess: name
+    void UpdatePlaybackRateUI();                          // src: client.dll:0xb5d4b0 guess: name
 
     // guess: name. Hides the controls, or leaves full screen; for events sent to this panel or to one of its children.
     bool OnCloseControls(const CPanelPtr<IUIPanel>& pPanel); // src: client.dll:0xb58b50
@@ -104,7 +107,8 @@ public:
     uint8_t m_Opaque30[0x89];   // +0x30 RULE-EXCEPTION: filler-member, player state not used here
     bool m_bAudioStopPending;    // +0xb9 guess: name (sends MoviePlayerAudioStop)
     bool m_bPlaybackStopPending; // +0xba guess: name (sends MoviePlayerPlaybackStop)
-    uint8_t m_Opaquebb[0x0d];    // +0xbb RULE-EXCEPTION: filler-member, player state not used here
+    uint8_t m_Opaquebb[0x09];    // +0xbb RULE-EXCEPTION: filler-member, player state not used here
+    int32_t m_eControlState;     // +0xc4 guess: name (2 = fullscreen/playback controls active, client.dll:0xb5af70)
     bool m_bIgnoreSpaceKey;      // +0xc8 guess: name (client.dll:0xb5b1c0; the space key does nothing when set)
     bool m_bPinControlsWindowed; // +0xc9 guess: name (outside full screen the controls stay)
 };
