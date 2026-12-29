@@ -75590,6 +75590,19 @@
   "508e9272b8ad79a9": [
     "work/src/server.dll/0x3ada10_AnimGraphInactiveSendProxy.cpp"
   ],
+  "509e682d0c628181": [
+    "work/include/source2/client_dac_network_client.h",
+    "work/include/source2/client_game_message_handlers.h",
+    "work/include/source2/net_buffer_key.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlmap.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/include/source2/tier1/utlrbtree_insert.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0x6be7a0_CDACNetwork_Client_RecordMessageStats.cpp"
+  ],
   "50a196323287b5bb": [
     "work/protos/gen/CPublishedFile_Subscribe_Request.pb.h",
     "work/src/client.dll/0x966ee0_CPublishedFile_Subscribe_Request_ByteSizeLong.cpp",
@@ -247077,6 +247090,18 @@
     "work/include/source2/variant.h",
     "work/include/source2/vscript/hscript.h",
     "work/src/server.dll/0x6f64b0_CBaseAnimating_ScriptSetGraphLookTarget.cpp"
+  ],
+  "fe6a5bc09b0c3a5b": [
+    "work/include/source2/client_dac_network_client.h",
+    "work/include/source2/client_game_message_handlers.h",
+    "work/include/source2/net_buffer_key.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlmap.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0x6be050_GDACNetwork_Client.cpp"
   ],
   "fe6b02d6487a593b": [
     "work/include/source2/appframework/iappsystem.h",
