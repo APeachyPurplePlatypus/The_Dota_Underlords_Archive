@@ -43,6 +43,16 @@ static_assert(sizeof(CDACPlayerBotBase) == 0x10, "CDACPlayerBotBase size");
 // ---- CDAC_PB_Bot2 (schema server.dll.json: sizeof 0x2a8, 58 fields, base IDACPlayerBot) ----
 class CDAC_PB_Bot2 : public DACPlayerBot::CDACPlayerBotBase {
 public:
+    // src: RTTI CDAC_PB_Bot2 vtable (server.dll:0xdf78e8, 17 slots; slot 0 is inherited base destructor/binding)
+    virtual void DestroyBot();                                                       // slot 1 (+0x08): server.dll:0x2eb910; guess: name
+    virtual void SaveBotState();                                                     // slot 2 (+0x10): server.dll:0x2eda00; guess: name
+    virtual void InitBot();                                                          // slot 3 (+0x18): server.dll:0x2dec60; guess: name
+    virtual void ResetBot();                                                         // slot 4 (+0x20): server.dll:0x29dfe0; guess: name
+    virtual void OnBotConnected();                                                   // slot 5 (+0x28): server.dll:0x2de9d0; guess: name
+    virtual void OnBotDisconnected();                                                // slot 6 (+0x30): noop; guess: name
+    virtual void OnGameStateChanged(int eGameState, int eRoundPhase, int nRoundNumber); // slot 7 (+0x38): server.dll:0x2e0ea0 (646 B); guess: name
+
+    bool DoRoundActions(); // server.dll:0x2ea4a0; guess: name (called in prepare-phase loop)
     void ClearBoardCache(); // server.dll:0x2e0df0 (92 B)
     void KV3TransferSave(CKV3TransferSaveContext* pContext) const; // server.dll:0x2eb920 (8409 B). guess: name
     // guess: names, from what the functions do with the schema members.

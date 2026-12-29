@@ -65,5 +65,6 @@ public:
     virtual void DrawBox(const Vector& mins, const Vector& maxs, uint8_t r, uint8_t g, uint8_t b, uint8_t a, bool bNoDepthTest, float flDuration); // server.dll:0x9e2cb0 (134 B)
     virtual void DrawLine(const Vector& start, const Vector& end, uint8_t r, uint8_t g, uint8_t b, uint8_t a, bool bNoDepthTest, float flDuration); // server.dll:0x9e2d40 (98 B)
     virtual void DrawSphere(const Vector& center, float flRadius, uint8_t r, uint8_t g, uint8_t b, uint8_t a, bool bNoDepthTest, float flDuration); // server.dll:0x9e2db0 (201 B)
+    virtual void DrawArrow(const Vector& pos, const Vector& dir, float flWidth, const NavDrawColor& color, bool bNoDepthTest, float flDuration);    // src: guess - server.dll:0x9e7490 (604 B, vtable slot 5; draws a 4-line chevron arrow)
     virtual void DrawAxes(const Vector& pos, float flSize, const NavDrawColor& color, bool bNoDepthTest, double flDuration);                        // server.dll:0x9e2ea0 (105 B)
 };

@@ -12,6 +12,10 @@
 
 class CGunTarget;
 
+void OnEntityFlagsChanged(CBaseEntity* pEntity, uint32_t nOldFlags, uint32_t nNewFlags); // src: server.dll:0x3e5600
+// src: guess - server.dll:0x704540 applies additional spawn keys after SetModel (twin of client.dll:0x600320).
+void ApplyModelSecondaryKeyValues(CBaseModelEntity* pEntity, const CEntityKeyValues* pKeyValues);
+
 
 // ---- CGunTarget (schema server.dll.json: sizeof 0x6e8, 3 fields, base CBaseToggle) ----
 class CGunTarget : public CBaseToggle {
@@ -23,8 +27,9 @@ public:
     void Next();  // server.dll:0x865ff0
     void Wait();  // server.dll:0x866150
     void Stop();  // server.dll:0x8662a0
+    void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7, server.dll:0x865a40
 
-    uint32_t m_on;                // +0x6b8
+    bool m_on;                    // +0x6b8 (data description FIELD_BOOLEAN, size 1)
     CBaseHandle m_hTargetEnt;     // +0x6bc
     CEntityOutput m_OnDeath;      // +0x6c0..+0x6e8
 };

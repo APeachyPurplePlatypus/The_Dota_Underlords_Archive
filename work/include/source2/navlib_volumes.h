@@ -11,6 +11,17 @@
 #include "source2/tier1/utlvector.h"
 
 class CUtlBuffer; // tier1/utlbuffer.h
+class CUtlString; // tier1/utlstring.h
+
+// src: server.dll:0xbbade0, 0xbbad90, 0xbba500 (8-byte non-POD bitmask returned by CNavPoly::GetSerializableAttributeMask via sret)
+struct CNavAttrMask {
+    uint64_t m_nBits;
+    CNavAttrMask() : m_nBits(0) {}
+};
+static_assert(sizeof(CNavAttrMask) == 8, "CNavAttrMask size");
+
+// src: server.dll:0xbb86f0; guess: name (maps a single nav attribute bit to its string name)
+const char* NavAttributeBitToString(uint64_t nBit);
 
 extern "C" {
 __declspec(dllimport) int V_stricmp_fast(const char* s1, const char* s2); // src: imp:tier0.dll!V_stricmp_fast
@@ -78,7 +89,11 @@ class CNavPoly {
 public:
     CNavPoly();
     void UpdateBounds(); // src: guess - recompute polygon geometry, server.dll:0xbb26f0
-    virtual ~CNavPoly();
+    virtual void OnDestroy();                                       // slot 0 (+0x00): server.dll:0xbba260 on CNavArea
+    virtual ~CNavPoly();                                            // slot 1 (+0x08): server.dll:0xbb87f0 on CNavArea
+    virtual void RemapPlace(const CUtlVector<int>& placeMap);       // slot 2 (+0x10): server.dll:0xbbabe0; guess: name
+    virtual void UpdateBlocked(bool bForce = false);                // slot 3 (+0x18): server.dll:0xbbbdc0; public Source SDK name
+    virtual CNavAttrMask GetSerializableAttributeMask();            // slot 4 (+0x20): server.dll:0x9dcf50; guess: name
 
     bool Contains2D(const Vector& pos, float flTol) const; // src: server.dll:0xbb4880
     float GetZ(float x, float y) const;                    // src: server.dll:0xbb3d60
@@ -183,17 +198,25 @@ extern uint32_t g_nNavAreaNextID;
 // src: RTTI CNavArea (server.dll:0xc794f8 vtable, 0xbb8730 ctor, 0xbb5100 OverlapsSphere, 0xbba0f0 DisconnectLadder, 0xbbab20 IsConnectedToLadder, 0xbc2360 PostLoad)
 class CNavArea : public CNavPoly {
 public:
-    virtual void Destroy(int nFlags);                                                            // +0x08 (slot 1, server.dll:0xbb87f0); scalar deleting dtor / destroy
-    virtual void RemapPlace(const CUtlVector<int>& placeMap);                                    // +0x10 (slot 2, server.dll:0xbbabe0); guess: name
-    virtual void UpdateBlocked(bool bForce = false);                                             // +0x18 (slot 3, server.dll:0xbbbdc0); public Source SDK name
-    virtual uint64_t GetSerializableAttributeMask() const;                                       // +0x20 (slot 4, server.dll:0x9dcf50); guess: name
     virtual void OnAreaPreSave();                                                                // +0x28 (slot 5, server.dll:0x095180); guess: name
     virtual bool HasCustomData() const;                                                          // +0x30 (slot 6, server.dll:0x095270); guess: name
     virtual void Save(CUtlBuffer& fileBuffer) const;                                             // +0x38 (slot 7, server.dll:0xbc3bf0); public Source SDK name
     virtual NavErrorType Load(CUtlBuffer& fileBuffer, uint32_t nVersion, uint32_t nSubVersion);  // +0x40 (slot 8, server.dll:0xbbffb0); public Source SDK name
     virtual NavErrorType PostLoad(CNavMesh* pNavMesh);                                           // +0x48 (slot 9, server.dll:0xbc2360); str "CNavArea::PostLoad"
+    virtual void SaveAttributes(void* pUnused, void* pKV);                                       // +0x50 (slot 10, server.dll:0xbbade0)
+    virtual void LoadAttributes(void* pUnused, void* pKV);                                       // +0x58 (slot 11, server.dll:0xbbad90)
+    virtual void PrintDebugInfo() const;                                                         // +0x60 (slot 12, server.dll:0xbbf720)
+    virtual void OnAreaAddedToGrid();                                                            // +0x68 (slot 13, noop); guess: name
+    virtual void OnAreaRemovedFromGrid();                                                        // +0x70 (slot 14, noop); guess: name
+    virtual void OnAreaSplit();                                                                  // +0x78 (slot 15, noop); guess: name
+    virtual void OnAreaMerged();                                                                 // +0x80 (slot 16, noop); guess: name
+    virtual void OnAreaShifted();                                                                // +0x88 (slot 17, noop); guess: name
+    virtual void OnConnectionsChanged();                                                         // +0x90 (slot 18, noop); guess: name
+    virtual void OnAttributesChanged();                                                          // +0x98 (slot 19, noop); guess: name
+    virtual void RemoveInvalidConnections();                                                     // +0xa0 (slot 20, server.dll:0xbbac00); guess: name
 
     CNavArea();                                                           // src: server.dll:0xbb8730 (179 B)
+    bool IsValid() const;                                                 // src: server.dll:0xbbabb0 (m_nBlockFlags != -1); guess: name
     NavLadderList_t** GetLadderList(int nDir) { return m_pLadders ? &m_pLadders->m_pLists[nDir] : nullptr; } // src: server.dll:0xbc23f0; guess: name
     void Reset();                                                         // src: server.dll:0xbbbbd0
     bool IsOverlapping(const Extent& extent) const;                       // src: server.dll:0xbb44f0 (910 B); public Source SDK name
@@ -210,6 +233,8 @@ public:
     int SplitByPlane(CNavMesh* pNavMesh, const Vector& normal, float distance, bool bDestroyOriginal, CNavArea** ppNewAreas, bool bUnknown);
     uint32_t GetID() const { return m_nID; }
     bool IsConnectedToLadder(const CNavLadder* pLadder, int nDir) const;  // src: server.dll:0xbbab20 (138 B, exact-refs)
+    // src: guess - server.dll:0xbba500 (618 B, vtable slot 24; collects serializable nav attribute key/value pairs)
+    void CollectAttributes(void* pUnused, CUtlVector<CUtlString>& vecKeys, CUtlVector<CUtlString>& vecVals);
     // src: server.dll:0xbb2290 (ComputeEdgeClosestPoints), called by server.dll:0xa37820 (CPathData::OptimizeSegment); guess: name
     void ComputePortal(const CNavArea* pOther, int nEdge, int nOtherEdge, NavPortalSegment* pOut) const;
     // src: server.dll:0xa21800 (inlined in CNavObstacleRegistry::OnObstacleRemoved); guess: name
@@ -427,6 +452,19 @@ public:
     virtual uint64_t GetPointContents(const Vector& vPos, uint64_t nMask) const; // +0x20 (slot 4: 0x9ddb10 -> 0x752740)
 };
 
+// src: server.dll:0xba6130, 0xbab760, 0xbaba90, 0xbab9e0 (mesh listener at CNavMesh+0x30; implemented by CNavObstructionManager)
+class __declspec(novtable) INavMeshListener {
+public:
+    virtual void UpdateObstructions() = 0;                           // +0x00
+    virtual void OnMeshReset() = 0;                                  // +0x08
+    virtual void ResetAndAddObstacles() = 0;                         // +0x10
+    virtual void ResetAndClear() = 0;                                // +0x18
+    virtual void ResetObstructionTimer() = 0;                        // +0x20
+    virtual void ResetLinksAndBlocks() = 0;                          // +0x28
+    virtual void OnAreasRemoved(int nCount, CNavArea** ppAreas) = 0; // +0x30
+    virtual void OnAreaIndexMoved(int nOldIndex, int nNewIndex) = 0; // +0x38
+};
+
 // src: server.dll:0xba6b30 (spatial grid subobject at CNavMesh+0xa0)
 struct NavMeshSpatialGrid_t {
     int WorldToGridX(float wx) const { return ClampToGrid(static_cast<int>((wx - m_flMinX) / m_flCellSize), m_nGridSizeX - 1); }
@@ -536,6 +574,11 @@ public:
     virtual void NavMeshSlot22(); virtual void NavMeshSlot23(); virtual void NavMeshSlot24(); virtual void NavMeshSlot25();
     virtual void NavMeshSlot26(); virtual void NavMeshSlot27();
     virtual void ClearAnalyzed();                     // +0xe0, server.dll:0xbac1e0: clears the byte at +0xf1. guess: name
+    virtual void RegisterNavArea(CNavArea* pArea);    // +0xe8, server.dll:0xba6b30 (recorded on navlib_p12 CNavMeshRegistry::AddNavArea)
+    virtual void NotifyAreasRemoved(int nCount, CNavArea** ppAreas); // +0xf0, server.dll:0xbaba90 (recorded on navlib_p16 CNavMeshBatchRemove::OnAreasRemoved)
+    virtual void RemoveInvalidAreas();                // +0xf8, server.dll:0xbab760 (640 B); guess: name
+
+    INavMeshListener* GetMeshListener() const { return static_cast<INavMeshListener*>(m_pMeshListener); }
 
     void DestroyLadders();                            // src: server.dll:0xba7d30 (82 B, exact-refs)
     bool IsNavFileWritable(const char* pszMapName) const; // src: server.dll:0xbc5080, str "Couldn't test if nav file was writable"; guess: name
