@@ -1717,10 +1717,11 @@ public:
 static_assert(offsetof(C_BaseViewModel, m_vecLastFacing) == 0x8a0, "C_BaseViewModel::m_vecLastFacing offset");
 static_assert(sizeof(C_BaseViewModel) == 0x928, "C_BaseViewModel size");
 
-class C_BaseFlex : public C_BaseAnimatingOverlay {
+class C_BaseFlex : public C_BaseAnimatingOverlay, public IBoneTransformOverride {
 public:
     static void Schema_RegisterFieldTypes(ISchemaSystemTypeScope* pScope); // op 0 of the schema class ops (guess name)
     C_BaseFlex(); // client.dll:0x7d2e40 (schema class ops 0x2fe6f0, 0x30e870)
+    int OnBoneTransformOverride(CSkeletonInstance* pSkeleton, int nBoneIndex, const matrix3x4_t& matBoneToWorld, void* pTransform, bool* pbFlag, const matrix3x4_t* pParentToWorld, matrix3x4_t& matOut) override; // src: client.dll:0x7d6ce0
     virtual void InitPhonemeStrings(); // slot 261 (+0x828)
     virtual void v262(); virtual void v263(); virtual void v264(); virtual void v265();
     virtual bool OnClearAnimation(void* pState, int nArg2, bool bClear); // slot 266 (+0x850)
@@ -1743,8 +1744,6 @@ public:
         uint8_t m_bValidAlign;      // +0x1f
     };
     static_assert(sizeof(Emphasized_Phoneme) == 0x20, "C_BaseFlex::Emphasized_Phoneme size");
-
-    uint64_t m_nFlexBaseAlign; // +0x0898 (8-byte alignment to schema +0x8a0)
 
     uint8_t m_viewtarget[16]; // +0x08a0
     CWrappedInterpolatedVarStorage<Vector>* m_pViewTargetInterpolation; // +0x08b0 guess: name
@@ -1852,7 +1851,7 @@ static_assert(offsetof(C_BaseCombatCharacter, m_flNextAttack) == 0xa58, "C_BaseC
 static_assert(offsetof(C_BaseCombatCharacter, m_flFieldOfView) == 0xb30, "C_BaseCombatCharacter::m_flFieldOfView offset");
 static_assert(sizeof(C_BaseCombatCharacter) == 0xba8, "C_BaseCombatCharacter size");
 
-class C_BasePlayer : public C_BaseCombatCharacter, public IBoneTransformOverride {
+class C_BasePlayer : public C_BaseCombatCharacter {
 public:
     static void Schema_RegisterFieldTypes(ISchemaSystemTypeScope* pScope); // op 0 of the schema class ops (guess name)
     C_BasePlayer(); // client.dll:0x7d9d80 (schema class ops 0x2fecb0)
@@ -1879,6 +1878,7 @@ public:
     void SharedSpawn();              // src: client.dll:0x7b4f80 (public SDK name)
     void UpdateOnRemove();           // slot 10, client.dll:0x7da650
     void TurnOffFlashlight();        // src: client.dll:0x7dcee0 guess: name; clears m_bFlashlightEnabled
+    void DoMuzzleFlash() override;   // slot 251, client.dll:0x7b4da0 (public SDK name)
     void PhysicsSimulate() override; // slot 127 (+0x3f8): client.dll:0x7df8e0 (public SDK name)
     virtual void v302(); virtual void CalcView(Vector& eyeOrigin, QAngle& eyeAngles, float& zNear, float& zFar, float& fov); /* slot 303 (+0x978) client.dll:0x7b3d90; as client_hltv_camera.h */ virtual void CalcViewModelView(const Vector& eyeOrigin, const QAngle& eyeAngles); /* slot 304 (+0x980) client.dll:0x7b4040 */ virtual float CalcRoll(const QAngle& angles, const Vector& velocity, float rollangle, float rollspeed); /* slot 305 (+0x988): called at client.dll:0x7b49e2; public SDK c_baseplayer.h */
     virtual bool OnInEyeObserverCheck(); // slot 306 (+0x990); the result is tested at client.dll:0x7eb981
@@ -1967,6 +1967,8 @@ public:
     virtual const char* GetPlayerName();
     virtual EntIndex_t GetVehicleEntIndex();
 
+    int32_t m_nFieldBA8; // +0x0ba8 guess: name (zeroed at C_BasePlayer ctor client.dll:0x7d9de9)
+    uint32_t m_nFieldBAC; // +0x0bac guess: name (bitfields cleared at client.dll:0x7d9daa..0x7d9dd8)
     Vector m_vecFlashlightOrigin; // +0x0bb0
     Vector m_vecFlashlightForward; // +0x0bbc
     Vector m_vecFlashlightUp; // +0x0bc8

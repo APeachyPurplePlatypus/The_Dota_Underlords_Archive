@@ -25,6 +25,25 @@ public:
         }
     }
 
+    // src: public SDK tier1/utlstring.h CUtlConstStringBase::Set; client.dll:0x8f1c64
+    void Set(const char* pValue) {
+        if (pValue != m_pString) {
+            g_pMemAlloc->Free(m_pString);
+            char* pNew = nullptr;
+            if (pValue && *pValue) {
+                int nLen = static_cast<int>(strlen(pValue));
+                pNew = static_cast<char*>(g_pMemAlloc->Alloc(static_cast<size_t>(nLen) + 1));
+                strcpy(pNew, pValue);
+            }
+            m_pString = pNew;
+        }
+    }
+
+    const char* operator=(const char* pValue) {
+        Set(pValue);
+        return Get();
+    }
+
     const char* Get() const { return m_pString ? m_pString : ""; }
     bool IsEmpty() const { return m_pString == nullptr; } // empty strings are kept as NULL
 
