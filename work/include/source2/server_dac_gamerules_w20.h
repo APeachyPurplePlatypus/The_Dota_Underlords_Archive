@@ -9,6 +9,7 @@
 #include "server_entities.h"
 
 #include "server_gamemodes.h" // CDACGameMode, CDACPlayerState, PlayerSlot_t
+#include "tier1/utlmap.h"
 
 class CMsgCombatEvent;
 class CMsgRoundCombat; // generated protobuf message (work/protos/gen/dac_gamemessages.pb.h)
@@ -43,7 +44,20 @@ class CDACGameRules : public CMultiplayRules {
 public:
     bool Damage_NoPhysicsForce(int iDmgType) override;     // slot 25, server.dll:0x94ae20 (33 B)
     float FlPlayerFallDamage(CBasePlayer* pPlayer) override; // slot 67, server.dll:0x94b320 (96 B)
-    bool AddSpectator(uint32_t unAccountID); // server.dll:0x1aa630 guess: name
+    bool AddSpectator(uint32_t unAccountID); // server.dll:0x1aa630 (739 B) guess: name; assigns a free spectator slot to unAccountID
+    PlayerSlot_t GetPlayerSlotForAccountID(uint32_t unAccountID) const // guess: name; inlined in AddSpectator (0x1aa630)
+    {
+        for (CDACPlayerState* pPlayer : m_vecPlayerStates) {
+            if (pPlayer->m_unAccountID == unAccountID)
+                return pPlayer->m_unPlayerSlot;
+        }
+        int nIdx = m_mapAccountIDToSpectatorSlot.FindKey(unAccountID);
+        return nIdx != m_mapAccountIDToSpectatorSlot.InvalidIndex()
+            ? m_mapAccountIDToSpectatorSlot[nIdx]
+            : PlayerSlot_t{0};
+    }
+    void RemoveSpectator(uint32_t unAccountID); // server.dll:0x1aaaa0 (545 B) guess: name; removes spectator account ID, clears target, recycles slot
+    void SetSpectatorTarget(PlayerSlot_t unSpectatorSlot, PlayerSlot_t unTargetSlot); // server.dll:0x1c5aa0 (291 B) guess: name; called by RemoveSpectator (0x1aab90)
     void ClearBoardsAndMatchState(); // server.dll:0x1ce9e0 (109 B)
     // server.dll:0x1cb830 (538 B): the odds of the five item tiers for the player. guess: name
     const CUtlVectorFixed<int32_t, 5>& GetItemTierOdds(int32_t nRoundConfig, const CDACPlayerState* pPlayer);
@@ -102,6 +116,7 @@ public:
     bool DoesGameMeetEndCriteria(); // server.dll:0x1ab520 (505 B) src: str "DoesGameMeetEndCriteria: true (all players signed out)\n"
     void ApplyCombatAssignments(); // server.dll:0x1bdaa0 (433 B) guess: name
     void Internal_PauseGame(); // server.dll:0x1ab420 (247 B) src: mac552 __PRETTY_FUNCTION__ "void CDACGameRules::Internal_PauseGame()"
+    void ApplyTeamSynergies(int nTeam); // server.dll:0x1bfb70 (1,443 B) guess: name; clamps/records active team synergies and picks random target units
     void ReturnUnitsToPool(int nUnitID, int nCount); // server.dll:0x1bc900 (321 B) guess: name; appends nCount copies of the unit id to its draft tier's pool vector (callers: unit sold / removed, 0x34d7d0, 0x32d820, 0x328ab3)
 
     uint8_t m_OpaqueRuleStateC8[0x60];                 // +0x0c8..+0x128 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_vecItemAssignments (+0x128)
@@ -120,7 +135,11 @@ public:
     CUtlVector<int32_t> m_vecUnitPool[5];              // +0x1c0..+0x238 guess: name; the shared draft pool: one vector of unit ids per draft tier 1..5 (index DACUnitDef::m_nDraftTier - 1); ctor 0x1a4540 constructs 5 vectors here, 0x1bc900 appends to them
     uint8_t m_OpaqueRuleState238[0x24];                // +0x238..+0x25c // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_nActiveCombatId (+0x25c)
     int32_t m_nActiveCombatId;                         // +0x25c
-    uint8_t m_OpaqueRuleState260[0x98];                // +0x260..+0x2f8 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_pRoundCombat (+0x2f8)
+    uint8_t m_OpaqueRuleState260[0x10];                // +0x260..+0x270 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_mapAccountIDToSpectatorSlot (+0x270)
+    CUtlMap<uint32_t, PlayerSlot_t, int, CDefLess<uint32_t>> m_mapAccountIDToSpectatorSlot; // +0x270..+0x2a0 guess: name; maps spectator account ID to assigned PlayerSlot_t (server.dll:0x1aaaa0)
+    CUtlVector<uint32_t> m_vecSpectatorAccountIDs;     // +0x2a0..+0x2b8 guess: name; active spectator account IDs (server.dll:0x1aaaa0)
+    CUtlVector<PlayerSlot_t> m_vecFreeSpectatorSlots;  // +0x2b8..+0x2d0 guess: name; pool of free spectator slots (server.dll:0x1aaaa0)
+    uint8_t m_OpaqueRuleState2D0[0x28];                // +0x2d0..+0x2f8 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_pRoundCombat (+0x2f8)
     CMsgRoundCombat* m_pRoundCombat;                   // +0x2f8 guess: name; the protobuf record of the combat being simulated: the combat-log family 0x1b1750..0x1b4100 prints round_number (+0x78) / player_player_slot (+0x8c) / the opponent oneof (+0x94, case +0x98 == 9) from it and appends CMsgCombatEvent entries to its `events` field (+0x30, RepeatedPtrFieldBase::Add 0x20dca0)
     uint8_t m_OpaqueRuleState300[0x18];                // +0x300..+0x318 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_vecPlayerSlots (+0x318)
     CUtlVector<CDACPlayerSlotEntry*> m_vecPlayerSlots; // +0x318
@@ -155,6 +174,9 @@ static_assert(offsetof(CDACGameRules, m_nRoundNumber) == 0x188, "CDACGameRules::
 static_assert(offsetof(CDACGameRules, m_nActiveRoundId) == 0x1ac, "CDACGameRules::m_nActiveRoundId");
 static_assert(offsetof(CDACGameRules, m_vecUnitPool) == 0x1c0, "CDACGameRules::m_vecUnitPool");
 static_assert(offsetof(CDACGameRules, m_nActiveCombatId) == 0x25c, "CDACGameRules::m_nActiveCombatId");
+static_assert(offsetof(CDACGameRules, m_mapAccountIDToSpectatorSlot) == 0x270, "CDACGameRules::m_mapAccountIDToSpectatorSlot");
+static_assert(offsetof(CDACGameRules, m_vecSpectatorAccountIDs) == 0x2a0, "CDACGameRules::m_vecSpectatorAccountIDs");
+static_assert(offsetof(CDACGameRules, m_vecFreeSpectatorSlots) == 0x2b8, "CDACGameRules::m_vecFreeSpectatorSlots");
 static_assert(offsetof(CDACGameRules, m_pRoundCombat) == 0x2f8, "CDACGameRules::m_pRoundCombat");
 static_assert(offsetof(CDACGameRules, m_vecPlayerSlots) == 0x318, "CDACGameRules::m_vecPlayerSlots");
 static_assert(offsetof(CDACGameRules, m_vecPlayerStates) == 0x3a8, "CDACGameRules::m_vecPlayerStates");

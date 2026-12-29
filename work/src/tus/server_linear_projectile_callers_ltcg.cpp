@@ -68,7 +68,7 @@ int32_t CDAC_ProjectileManager::CreateLinearProjectile(const DACLinearProjectile
     pProj->m_nVisionTeam = info.m_nVisionTeam;
     pProj->m_flExpireTime = info.m_flExpireTime;
     pProj->m_nID = m_nNextProjectileID;
-    pProj->m_nParticle = -1;
+    pProj->m_nParticle.m_Data = 0xffffffffu;
     m_nNextProjectileID++;
 
     if (info.m_pAbility) {
@@ -78,10 +78,10 @@ int32_t CDAC_ProjectileManager::CreateLinearProjectile(const DACLinearProjectile
 
     if (info.m_pszEffectName && info.m_pszEffectName[0]) {
         pProj->m_nParticle = GameParticleManager()->CreateParticle(
-            info.m_pszEffectName, 2, EntityFromHandle(info.m_hSource)).m_Data;
-        SetParticleControlUntrackedSys(pProj->m_nParticle, 0, pProj->m_vPosition);
-        SetParticleControlUntrackedSys(pProj->m_nParticle, 1, pProj->m_vVelocity);
-        ParticleManager_SetSceneObjectGenericFlag(GameParticleManager(), pProj->m_nParticle);
+            info.m_pszEffectName, 2, EntityFromHandle(info.m_hSource));
+        SetParticleControlUntrackedSys(pProj->m_nParticle.m_Data, 0, pProj->m_vPosition);
+        SetParticleControlUntrackedSys(pProj->m_nParticle.m_Data, 1, pProj->m_vVelocity);
+        ParticleManager_SetSceneObjectGenericFlag(GameParticleManager(), pProj->m_nParticle.m_Data);
     }
 
     return m_vecLinear[nIdx]->m_nID;
