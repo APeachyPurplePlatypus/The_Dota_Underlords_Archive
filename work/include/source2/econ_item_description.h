@@ -107,7 +107,7 @@ struct econ_item_description_line_t {
     attrib_colors_t eColor; // +0x00
     uint32_t unMetaType;    // +0x04
     CUtlConstString sText;  // +0x08
-    uint32_t unDefIndex;    // +0x10 guess: name
+    uint32_t unDefIndex = 0; // +0x10 guess: name
 };
 static_assert(sizeof(econ_item_description_line_t) == 0x18, "econ_item_description_line_t size");
 

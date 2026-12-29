@@ -77,6 +77,7 @@ static_assert(sizeof(C_FlexCycler) == 0x2a98, "C_FlexCycler size");
 class C_GenericFlexCycler : public C_FlexCycler {
 public:
     int OnTakeDamage(const CTakeDamageInfo& info) override; // slot 101, client.dll:0x84cf80
+    int OnBoneTransformOverride(CSkeletonInstance* pSkeleton, int nBoneIndex, const matrix3x4_t& matBoneToWorld, void* pTransform, bool* pbFlag, const matrix3x4_t* pParentToWorld, matrix3x4_t& matOut) override; // src: client.dll:0x84e010
     int32_t m_nTestMode;               // +0x2a98
     int32_t m_nTestIndex;              // +0x2a9c
     const char* m_poseParameterName;   // +0x2aa0
