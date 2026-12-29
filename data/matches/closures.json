@@ -73386,6 +73386,16 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
   ],
+  "4e2165e9d704568c": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector_inlines.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/mathlib_vector_inlines.h",
+    "work/include/source2/mathlib_vmatrix.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/src/client.dll/0x5cec70_ComputeViewMatrix.cpp"
+  ],
   "4e34b3693983e853": [
     "work/include/source2/anim_tag_listener.h",
     "work/include/source2/anim_tag_listener_helper.h",
