@@ -39,8 +39,8 @@ public:
         : m_pManager(pManager)
         , m_bActive(true)
         , m_flStartTime(-1.0f)
-        , m_nUnknown30(0)
-        , m_flEndTime(-1.0f)
+        , m_flFrameTime(0.0f)
+        , m_flLastUpdateTime(-1.0f)
         , m_vecOrigin(vec3_origin)
         , m_angAngles(vec3_angle)
         , m_flFOV(0.0f)
@@ -102,8 +102,8 @@ public:
     ICameraManager* m_pManager;              // +0x20 the factory's argument
     bool m_bActive;                          // +0x28
     float m_flStartTime;                     // +0x2c
-    int32_t m_nUnknown30;                    // +0x30
-    float m_flEndTime;                       // +0x34 guess: name
+    float m_flFrameTime;                     // +0x30 guess: name (delta since last Update)
+    float m_flLastUpdateTime;                // +0x34 guess: name
     Vector m_vecOrigin;                      // +0x38 (CNoClipCamera copies the source camera's origin here, client.dll:0x811af0)
     QAngle m_angAngles;                      // +0x44 (and its angles here)
     float m_flFOV;                           // +0x50

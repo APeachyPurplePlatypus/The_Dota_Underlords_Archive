@@ -14,6 +14,7 @@ static_assert(sizeof(RendererToken_t) == 4, "RendererToken_t size");
 
 struct ConfigUtlString_t;
 struct ConfigKeyValues_t;
+class CEntityInstance;
 
 template <class T, class I>
 class CUtlMemory;
@@ -30,7 +31,8 @@ public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
+    virtual CEntityInstance* FindProceduralEntity(const char* pszName); // slot 19 (+0x98): server.dll:0x7457ed, client.dll:0x704840 // guess: name
     virtual void v20(); virtual void v21(); virtual void ResetServerState(); virtual void v23();
     virtual bool IsSpecialEntityClass(const char* pszClassName); // slot 24 guess: name (player, worldent, soundent, player_manager). src: server.dll:0x3d70d0, client.dll:0x2931b0
     virtual void v25();

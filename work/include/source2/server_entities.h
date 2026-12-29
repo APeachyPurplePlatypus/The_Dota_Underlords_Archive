@@ -2356,7 +2356,8 @@ public:
     virtual void WeaponSound(int nSoundType, float flSoundTime); // slot 329 (+0xa48)
     virtual void WSlot330(); virtual void WSlot331(); virtual void WSlot332(); virtual void WSlot333(); virtual void WSlot334(); virtual float GetDamage(float flDistance, int iLocation); /* slot 335 (+0xa78): order of public Source SDK basecombatweapon_shared.h */ virtual void SetActivity(int32_t act, float duration); /* slot 336 (+0xa80): 0x7c8bb0; public Source SDK basecombatweapon_shared.h */ virtual void AddViewKick(); /* slot 337 (+0xa88): PrimaryAttack 0x7ccdce; public Source SDK basecombatweapon_shared.h */ virtual const char* GetDeathNoticeName(); /* slot 338 (+0xa90): 0x7cbfb0; CMultiplayRules::DeathNotice 0x89a6f0 */
     virtual void OnPickedUp(CBasePlayer* pNewOwner); // slot 339 (+0xa98)
-    virtual void WSlot340(); virtual void WSlot341(); virtual void WSlot342(); virtual void WSlot343(); virtual void WSlot344();
+    virtual void WSlot340(); virtual void WSlot341(); virtual void WSlot342(); virtual void WSlot343();
+    virtual const class FileWeaponInfo_t& GetWpnData() const; // slot 344 (+0xac0): server.dll:0x7c6de0; public Source SDK basecombatweapon_shared.h
     virtual const char* GetViewModel(int nIndex); // slot 345 (+0xac8)
     virtual const char* GetWorldModel();          // slot 346 (+0xad0)
     virtual const char* GetAnimPrefix();          // slot 347 (+0xad8)

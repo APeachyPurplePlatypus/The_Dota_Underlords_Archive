@@ -58,6 +58,7 @@ struct VRTeleportEventData_t {
 
 class CVRHandModelOverride : public CBaseVRHandAttachment {
 public:
+    void UpdateTransformFromHand(const Vector& vecOrigin, const QAngle& angles, float flScale) override; // slot 266 (+0x850): server.dll:0x98d330
     // src: guess - teleports this override relative to a moved/teleported target entity (server.dll:0x7b6a10, 249 B)
     void OnTargetEntityEvent(CBaseEntity* pOther, int nEvent, const VRTeleportEventData_t* pEventData);
 };
