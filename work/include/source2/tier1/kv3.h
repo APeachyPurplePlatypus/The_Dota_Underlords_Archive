@@ -82,6 +82,7 @@ namespace kv3_mem {
 int UtlMemory_CalcNewAllocationCount(int nAllocationCount, int nGrowSize, int nNewSize, int nBytesItem);
 void* UtlMemory_Realloc(void* pMemory, bool bWasAllocated, size_t nNewSizeBytes, size_t nOldSizeBytes);
 template <class T> inline T* Construct(T* pMemory) { return ::new (pMemory) T; }
+template <class T> inline T* CopyConstruct(T* pMemory, const T& src) { return ::new (pMemory) T(src); }
 template <class T> inline void Destruct(T* pMemory) { pMemory->~T(); }
 }
 
@@ -302,6 +303,9 @@ public:
         return elem;
     }
 
+    // Out-of-class SDK CUtlVector::AddToTail form (calls base CUtlMemoryKV3::Grow; matches CKV3Table::AddMember)
+    int AppendToTail(const T& val);
+
     // src: public SDK tier1/utlvector.h (verified by host.dll:0x1e3600 and 0x27f700 CKV3Table::CopyFrom)
     void GrowVector(int num = 1);
     void ShiftElementsRight(int elem, int num = 1);
@@ -310,6 +314,17 @@ public:
     void RemoveMultipleFromTail(int num);
     void SetCountNonDestructively(int count);
 };
+
+template <class T, class A>
+int CUtlVectorKV3<T, A>::AppendToTail(const T& val) {
+    int elem = m_Size;
+    if (elem == m_Memory.NumAllocated()) {
+        m_Memory.CUtlMemoryKV3<T>::Grow(1);
+    }
+    ++m_Size;
+    kv3_mem::CopyConstruct(&m_Memory.m_pMemory[elem], val);
+    return elem;
+}
 
 template <class T, class A>
 void CUtlVectorKV3<T, A>::GrowVector(int num) {
@@ -643,6 +658,7 @@ struct CKV3TableHashTable {
         }
     }
     ~CKV3TableHashTable() { RemoveAll(); }
+    uint32_t DoInsert(const uint32_t& key, int nValue, uint32_t nHash, bool* pbInserted); // src: host.dll:0x27cbc0
 };
 static_assert(sizeof(CKV3TableHashTable) == 0x20, "CKV3TableHashTable size mismatch");
 
@@ -667,6 +683,7 @@ struct CKV3Table {
     int FindMemberVal(CKV3MemberName name, int* pOutBucket);
     void ClearAndReserve(KeyValues3* pParent, int nReserve); // src: host.dll:0x27f3e0
     void RebuildHashTable();                                 // src: host.dll:0x281be0
+    int AddMember(KeyValues3* pParent, const CKV3MemberName& name, bool bStaticString); // src: host.dll:0x27e460 (3-DLL shared)
     const char* AllocKeyName(KeyValues3* pParent, const char* pszSrc); // guess: name (shared key intern/copy helper inlined by CopyFrom/AddMember/RenameMember)
     void CopyFrom(KeyValues3* pParent, const CKV3Table* pSrc); // src: host.dll:0x27f700 (3-DLL shared)
 };

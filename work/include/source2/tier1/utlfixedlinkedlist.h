@@ -19,10 +19,50 @@ public:
         Iterator_t(BlockHeader_t* p, intptr_t i) : m_pBlockHeader(p), m_nIndex(i) {}
         BlockHeader_t* m_pBlockHeader;
         intptr_t m_nIndex;
+
+        bool operator==(const Iterator_t it) const {
+            return m_pBlockHeader == it.m_pBlockHeader && m_nIndex == it.m_nIndex;
+        }
+        bool operator!=(const Iterator_t it) const {
+            return m_pBlockHeader != it.m_pBlockHeader || m_nIndex != it.m_nIndex;
+        }
     };
+
+    static intptr_t InvalidIndex() { return 0; }
+    static Iterator_t InvalidIterator() { return Iterator_t(nullptr, 0); }
+
+    bool IsValidIterator(const Iterator_t& it) const {
+        return it.m_pBlockHeader && it.m_nIndex >= 0 && it.m_nIndex < it.m_pBlockHeader->m_nBlockSize;
+    }
+
+    Iterator_t First() const {
+        return m_pBlocks ? Iterator_t(m_pBlocks, 0) : InvalidIterator();
+    }
+
+    Iterator_t Next(const Iterator_t& it) const {
+        if (!IsValidIterator(it)) {
+            return InvalidIterator();
+        }
+        BlockHeader_t* pHeader = it.m_pBlockHeader;
+        if (it.m_nIndex + 1 < pHeader->m_nBlockSize) {
+            return Iterator_t(pHeader, it.m_nIndex + 1);
+        }
+        return pHeader->m_pNext ? Iterator_t(pHeader->m_pNext, 0) : InvalidIterator();
+    }
 
     intptr_t GetIndex(const Iterator_t& it) const {
         return reinterpret_cast<intptr_t>(&reinterpret_cast<T*>(it.m_pBlockHeader + 1)[it.m_nIndex]);
+    }
+
+    intptr_t GetIndexChecked(const Iterator_t& it) const {
+        if (!IsValidIterator(it)) {
+            return InvalidIndex();
+        }
+        return GetIndex(it);
+    }
+
+    T& Element(const Iterator_t& it) {
+        return reinterpret_cast<T*>(it.m_pBlockHeader + 1)[it.m_nIndex];
     }
 
     bool IsIdxAfter(intptr_t i, const Iterator_t& it) const {
@@ -41,6 +81,25 @@ public:
             return true;
         }
         T* pElem = reinterpret_cast<T*>(i);
+        for (BlockHeader_t* pCur = pBlock->m_pNext; pCur != nullptr; pCur = pCur->m_pNext) {
+            T* pStart = reinterpret_cast<T*>(pCur + 1);
+            if (pElem >= pStart && pElem < pStart + pCur->m_nBlockSize) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    bool IsIdxAfterStrict(intptr_t i, const Iterator_t& it) const {
+        BlockHeader_t* pBlock = it.m_pBlockHeader;
+        if (!pBlock || it.m_nIndex < 0 || it.m_nIndex >= pBlock->m_nBlockSize) {
+            return false;
+        }
+        T* pElem = reinterpret_cast<T*>(i);
+        T* pBlockStart = reinterpret_cast<T*>(pBlock + 1);
+        if (pElem >= pBlockStart && pElem < pBlockStart + pBlock->m_nBlockSize) {
+            return i > GetIndexChecked(it);
+        }
         for (BlockHeader_t* pCur = pBlock->m_pNext; pCur != nullptr; pCur = pCur->m_pNext) {
             T* pStart = reinterpret_cast<T*>(pCur + 1);
             if (pElem >= pStart && pElem < pStart + pCur->m_nBlockSize) {
@@ -120,6 +179,16 @@ public:
         return InternalElement(i).m_Previous != i;
     }
 
+    bool IsValidIndexStrict(intptr_t i) const {
+        if (i == InvalidIndex()) {
+            return false;
+        }
+        if (m_Memory.IsIdxAfterStrict(i, m_LastAlloc)) {
+            return false;
+        }
+        return (InternalElement(i).m_Previous != i) || (InternalElement(i).m_Next == i);
+    }
+
     bool IsInList(intptr_t i) const {
         if (i == InvalidIndex() || m_Memory.IsIdxAfter(i, m_LastAlloc)) {
             return false;
@@ -154,6 +223,8 @@ public:
         m_FirstFree = elem;
     }
 
+    void RemoveAll();
+
     CUtlFixedMemory<ListElem_t> m_Memory;
     intptr_t m_Head;
     intptr_t m_Tail;
@@ -162,3 +233,31 @@ public:
     intptr_t m_TotalElements;
     typename CUtlFixedMemory<ListElem_t>::Iterator_t m_LastAlloc;
 };
+
+template <class T>
+void CUtlFixedLinkedList<T>::RemoveAll() {
+    if (m_LastAlloc == m_Memory.InvalidIterator()) {
+        return;
+    }
+
+    for (typename CUtlFixedMemory<ListElem_t>::Iterator_t it = m_Memory.First();
+         it != m_Memory.InvalidIterator();
+         it = m_Memory.Next(it)) {
+        intptr_t i = m_Memory.GetIndexChecked(it);
+        if (IsValidIndexStrict(i)) {
+            ListElem_t& internalElem = m_Memory.Element(it);
+            internalElem.m_Element.~T();
+            internalElem.m_Previous = i;
+            internalElem.m_Next = m_FirstFree;
+            m_FirstFree = i;
+        }
+
+        if (it == m_LastAlloc) {
+            break;
+        }
+    }
+
+    m_Head = InvalidIndex();
+    m_Tail = InvalidIndex();
+    m_ElementCount = 0;
+}
