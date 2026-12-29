@@ -86,6 +86,13 @@ public:
     }
     CSchemaClassBinding* Schema_DynamicBinding() override; // slot 0
     int OnSceneObjectCreated(class CSceneObject* pSceneObj) override; // slot 133: client.dll:0x7a41d0
+    // Slots 260..265 follow C_BaseAnimating (ends at slot 259).
+    virtual bool ShouldRenderHand(); // slot 260 (+0x820): client.dll:0x074430 (true); C_VRHandModelOverride overrides slot 260
+    virtual void OnOtherAttachmentDetached(C_BaseVRHandAttachment* pOther); // slot 261 (+0x828): client.dll:0x074100; guess: name
+    virtual bool ShouldPreventHandHide(); // slot 262 (+0x830): client.dll:0x074440 (false); guess: name
+    virtual void UpdateTransformFromHand(const Vector& vecOrigin, const QAngle& angles, float flScale); // slot 263 (+0x838): client.dll:0x7a42c0; guess: name
+    virtual void OnTransformUpdated(); // slot 264 (+0x840): client.dll:0x074100; guess: name
+    virtual bool IsFollowingHand(); // slot 265 (+0x848): client.dll:0x7a39c0; guess: name
     void AttachToHand(C_PropVRHand* pOldHand, C_PropVRHand* pHand, bool bSetParent); // slot 274: client.dll:0x7a4920 guess: names
     void DetachFromHand(C_PropVRHand* pHand);                                        // slot 275: client.dll:0x7a4af0 guess: names
     bool IsActiveHandOverride() const;                                               // slot 265 (+0x848): client.dll:0x7a39c0 (144 B)

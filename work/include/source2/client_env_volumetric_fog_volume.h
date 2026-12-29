@@ -11,7 +11,9 @@
 class IVolumetricFogSystem {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06();
+    virtual void v04(); virtual void v05();
+    virtual void AddFogVolume(uint32_t hEnt, const Vector& vMins, const Vector& vMaxs, const Vector& vScale,
+                              float flStrength, float flFalloffExponent, bool bSphericalFalloff); // slot 6 (+0x30) guess: name (client.dll:0x289cff)
     virtual void RemoveFogVolume(uint32_t hEnt); // slot 7 (+0x38)
 };
 
@@ -36,6 +38,7 @@ public:
 
 extern IVolumetricFogRendererMgr* g_pVolFogRendererMgr; // src: client.dll:0x118dae0
 extern void VolFog_EntityPreSpawn(CEntityInstance* pEnt, CEntityKeyValues* pKV); // src: client.dll:0xa69540
+extern void VolFog_BasePostDataUpdate(C_BaseEntity* pEnt, DataUpdateType_t updateType); // src: client.dll:0x7c6d60
 extern void VolFog_BaseUpdateOnRemove(C_BaseEntity* pEnt);                       // src: client.dll:0x7c56c0
 
 class C_EnvVolumetricFogVolume : public C_BaseEntity {
@@ -64,6 +67,7 @@ public:
     uint32_t m_nTailAlign;          // +0x0504
 
     void OnPreSpawn(CEntityKeyValues* pKV); // src: client.dll:0x289a80
+    void PostDataUpdate(DataUpdateType_t updateType); // slot 8, src: client.dll:0x289b70
     void UpdateOnRemove();                  // src: client.dll:0x289d30
     void InputDisable(struct inputdata_t& inputdata); // src: client.dll:0x289ad0 (data description 0x2895e0, "Disable")
 };

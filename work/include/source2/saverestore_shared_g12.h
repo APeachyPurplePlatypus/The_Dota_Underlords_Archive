@@ -8,6 +8,8 @@
 #include <stdint.h>
 
 #include "source2/tier1/tier1_symboltable_dtor.h"
+#include "source2/tier1/utlstring.h"
+#include "source2/tier1/utlvector.h"
 
 struct CSaveRestoreSharedMemory {
     void* m_pMemory;            // +0x00
@@ -66,6 +68,8 @@ struct CSaveRestoreSharedData {
     const char* m_pszAllocOwner;           // +0xa8
     void* m_pBlobHeadPrev;                 // +0xb0
     void* m_pBlobHeadNext;                 // +0xb8
+    void Format(CUtlVector<CUtlString>& vecLines); // src: server.dll:0xbf8f90, client.dll:0xc1cf00
+    void Clear();                                  // src: server.dll:0xbf8e80, client.dll:0xc1cdf0
 };
 static_assert(offsetof(CSaveRestoreSharedData, m_TableVec) == 0x18, "CSaveRestoreSharedData::m_TableVec");
 static_assert(offsetof(CSaveRestoreSharedData, m_SymTable) == 0x30, "CSaveRestoreSharedData::m_SymTable");
@@ -75,14 +79,16 @@ class CSaveRestoreShared {
 public:
     virtual ~CSaveRestoreShared(); // src: server.dll:0x7395d0, client.dll:0x6f9420 (??_G, 225 B, 5 ch x2)
 
-    void ResetSharedState(int32_t nMode, const char* pszTag); // src: server.dll:0x73a610, client.dll:0x6fa460
+    void ResetSharedState(bool bFiltered, const char* pszTag); // src: server.dll:0x73a610, client.dll:0x6fa460 (536 B, 6 ch x2)
 
     void* m_pGameSystemOwner;           // +0x08
     void* m_pSaveRestoreBlockMgr;       // +0x10
     void* m_pEntityTable;               // +0x18
     void* m_pActiveContext;             // +0x20
-    uint64_t m_nSaveFlags;              // +0x28
-    uint64_t m_nTransitionGeneration;   // +0x30
+    const char* m_pszPrefix;            // +0x28 // src: server.dll:0x739421, 0x73a62f
+    bool m_bSpewIO;                     // +0x30 // src: server.dll:0x739544, 0x73a61b
+    bool m_bUnknown31;                  // +0x31
+    bool m_bUnknown32;                  // +0x32
     CSaveRestoreSharedData* m_pData;    // +0x38
 };
 static_assert(offsetof(CSaveRestoreShared, m_pData) == 0x38, "CSaveRestoreShared::m_pData");

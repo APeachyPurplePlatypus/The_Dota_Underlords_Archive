@@ -14,12 +14,15 @@ namespace FuncWallToggleDetail {
 
 void FuncWallSpawn(CBaseModelEntity* pSelf, CEntityKeyValues* pKV);                 // src: server.dll:0x7f5d80
 void EntitySetMoveType(CBaseEntity* pSelf, uint8_t nMoveType, uint8_t nMoveCollide);// src: server.dll:0x7d8f10
+void BaseModelEntityApplySpawnKeyValues(CBaseModelEntity* pSelf, const CEntityKeyValues* pKV); // src: server.dll:0x704540; guess: name
 
 } // namespace FuncWallToggleDetail
 
 // ---- CFuncWall (schema server.dll.json: sizeof 0x640, 1 field, base CBaseModelEntity 0x638) ----
 class CFuncWall : public CBaseModelEntity {
 public:
+    void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x7f5d80
+
     int32_t m_nState;       // +0x638
     uint32_t m_nReserved63c;// +0x63c
 };

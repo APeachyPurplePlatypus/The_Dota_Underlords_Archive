@@ -2367,6 +2367,8 @@ public:
     virtual void Unk_00();
 };
 
+enum ButtonCode_t : int;
+
 class CSource2Client : public ISource2Client, public IFieldChangeLimitSpew {
 public:
     void v00() override; void v01() override; void v02() override;
@@ -2416,7 +2418,8 @@ public:
     virtual void OnDemoStart(void* pArg, void** ppOut);
     virtual void Disconnect();
     virtual void ReleaseResourceHandle(void* pUnused, CResourceObject** ppObj, int32_t* pOutStatus);
-    virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77();
+    virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76();
+    virtual void OnKeyBindingChanged(ButtonCode_t buttonCode, const char* pchKeyName, const char* pchNewBinding); // slot 77 (+0x268): client.dll:0x81e4b0; str "keybind_changed"; guess: name
     virtual void AccumulateMouse(int nDeltaX, int nDeltaY); /* slot 78 (+0x270) client.dll:0x818b90 guess: name; adds to the two mouse sums 0x1158ab8, 0x1158abc */ virtual void v79(); virtual void v80(); virtual void v81(); virtual void v82();
     // Slots 83..87: the position data of one entity by its index. guess: names; the bodies prove the types
     virtual bool GetEntityOrigin(CEntityIndex nEntity, Vector& vecOrigin);                       // slot 83 (+0x298) client.dll:0x818e40
