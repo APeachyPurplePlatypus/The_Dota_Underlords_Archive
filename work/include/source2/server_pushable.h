@@ -39,11 +39,13 @@ struct CPushableAnimSkeletonView {
 static_assert(offsetof(CPushableAnimSkeletonView, m_pPhysGroup) == 0x250, "m_pPhysGroup");
 
 void Server_PushableSetSolid(CCollisionProperty* pCol, int32_t nSolidType, int32_t nFlags, int32_t nMode); // src: server.dll:0x8044c0
+void Server_ModelEntityApplyKeyValues(CBaseModelEntity* pEnt, const CEntityKeyValues* pKeyValues);          // src: server.dll:0x704540; guess: name
 
 // ---- CPushable (schema server.dll.json: sizeof 0x710, 0 fields, base CBreakable 0x710) ----
 class CPushable : public CBreakable {
 public:
     typedef CBreakable BaseClass;
+    void Spawn(const CEntityKeyValues* pKeyValues) override;                    // slot 7, server.dll:0x8446c0 (270 B)
     uint32_t GetHierarchyTransmitFlags() override;                              // slot 18 (+0x90), server.dll:0x844640 (112 B)
     bool ShouldIgnoreDamage(const CTakeDamageInfo& info) override;              // server.dll:0x843310 (70 B)
     void ApplyDamageScales(CTakeDamageInfo& info) override;                     // slot 30, server.dll:0x843360 (68 B)

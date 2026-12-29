@@ -13,6 +13,7 @@
 // ---- CBreakable (schema server.dll.json: sizeof 0x710, 24 fields, base CBaseModelEntity 0x638 + IBreakableWithPropDataServer 0x08) ----
 class CBreakable : public CBaseModelEntity, public IBreakableWithPropDataServer, public CDefaultPlayerPickupVPhysics {
 public:
+    void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7, server.dll:0x841310
     bool CreateVPhysics() override; // slot 53, server.dll:0x841bd0
     void StartTouch(CBaseEntity* pOther) override; // slot 117, server.dll:0x841fd0
     virtual void Die(); // slot 215, server.dll:0x8436f0; public Source SDK func_break.cpp

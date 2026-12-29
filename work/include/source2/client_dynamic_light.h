@@ -8,9 +8,13 @@
 
 struct dlight_t;
 
+void DynamicLight_BaseEntityOnDataChanged(C_BaseEntity* pEnt, int32_t nUpdateType); // src: client.dll:0x7ca2b0
+
 class C_DynamicLight : public C_BaseModelEntity {
 public:
     CSchemaClassBinding* Schema_DynamicBinding() override; // slot 0
+    void UpdateOnRemove() override;                        // slot 10, client.dll:0x7f13b0 (311 B, 3 chunks)
+    void OnDataChanged(int32_t nUpdateType);               // slot 86, client.dll:0x7f1260 (324 B, 5 chunks)
 
     uint8_t m_Flags = 0;       // +0x06e8
     uint8_t m_LightStyle = 0;  // +0x06e9
