@@ -1147,7 +1147,8 @@ public:
     virtual bool ShouldCountNonNetworkedEntity(); // slot 80 (+0x280), src: guess - OnAddEntity tests AL before incrementing the non-networked count (client.dll:0x704e7f)
     virtual void OnShadowEffectChanged(); // slot 81 (+0x288)
     virtual bool ShouldDraw(); // slot 82 (+0x290) public SDK name; overrides client.dll:0x5ffae0, 0x7dd070, 0x7eb8c0
-    virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086();
+    virtual void v083(); virtual void v084(); virtual void v085();
+    virtual void OnDataChanged(DataUpdateType_t updateType); // slot 86 (+0x2b0) public SDK name; C_BaseEntity client.dll:0x7ca2b0, C_BasePlayer override client.dll:0x7dba00
     virtual void OnDataChangedNotify(int nUpdateType); // slot 87 (+0x2b8)
     virtual void v088(); virtual class IClientVehicle* GetClientVehicle(); /* slot 89 (+0x2c8): called at client.dll:0x7b48ca; public SDK c_baseentity.h */ virtual void v090(); virtual void v091();
     virtual void v092(); virtual void v093();
@@ -1205,7 +1206,6 @@ public:
 
     void BaseUpdateOnRemove();              // src: client.dll:0x5e6330
     void BaseOnDataChanged();               // src: client.dll:0x5f1e90
-    void OnDataChanged(DataUpdateType_t updateType); // src: client.dll:0x7ca2b0; public Source SDK c_baseentity.h
     void BaseEntitySpawned();               // src: client.dll:0x7c4690
     void BasePostAnimUpdate();              // src: client.dll:0x7c6d60
     void AddToEntityList(int listId, int nValue); // client.dll:0x7cdb40; public SDK c_baseentity.cpp, second parameter: guess
@@ -1333,7 +1333,8 @@ public:
     int32_t m_iEFlags; // +0x02b8
     int8_t m_nWaterType; // +0x02bc
     bool m_bInterpolateEvenWithNoModel; // +0x02bd
-    uint16_t m_bPredictionEligible; // +0x02be
+    bool m_bPredictionEligible; // +0x02be
+    uint8_t m_bPredictionEligibleAlign; // +0x02bf (schema span 2 B)
     int32_t m_nSimulationTick; // +0x02c0
     int32_t m_iCurrentThinkContext; // +0x02c4
     CUtlVectorRaw m_aThinkFunctions; // +0x02c8
@@ -1809,6 +1810,7 @@ public:
     void OnRestore() override;       // slot 17, client.dll:0x7db910
     void OnFirstReceived() override; // slot 35, client.dll:0x7da580 (the body of the public SDK Spawn)
     bool ShouldDraw() override;      // slot 82, client.dll:0x7dd070
+    void OnDataChanged(DataUpdateType_t updateType) override; // slot 86, client.dll:0x7dba00 (public SDK name)
     bool ShouldDrawThisPlayer();     // public SDK name, expanded in ShouldDraw
     bool OnFixAngle(const class CEntityMessageFixAngle& msg); // src: client.dll:0x7e0ee0 guess: name; handler of entity message 141
     void OnObserverTargetChanged();  // client.dll:0x7dff80 (change callback, registered at client.dll:0x2fefd5)

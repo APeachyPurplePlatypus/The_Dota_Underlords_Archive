@@ -130,8 +130,11 @@ struct EventChallengeDef_t {
     CUtlVector<DACChallengeConfig_t*> m_vecConfigs; // +0x08
     uint32_t m_nUnk20;                               // +0x20 guess: meaning not known
     bool m_bDisabled;                                // +0x24
+    CUtlString m_sName;                              // +0x28 src: server.dll:0x195420 (Set), 0x1f2195 (Purge)
 };
 static_assert(offsetof(EventChallengeDef_t, m_bDisabled) == 0x24, "EventChallengeDef_t::m_bDisabled offset");
+static_assert(offsetof(EventChallengeDef_t, m_sName) == 0x28, "EventChallengeDef_t::m_sName offset");
+static_assert(sizeof(EventChallengeDef_t) == 0x30, "EventChallengeDef_t size");
 
 struct EventChallengeList_t;
 

@@ -46,14 +46,14 @@ public:
     virtual void v05();
     virtual void v06();
     virtual void v07();
-    virtual void v08();
+    virtual float GetCurrentTime();                                           // slot 8 (+0x40): client.dll:0x817ba0 guess: name
     virtual void TransitionToCamera(CBaseCamera* pCamera, float flDuration); // slot 9 (+0x48): client.dll:0x816e6a guess: name
     virtual void SetCamera(CBaseCamera* pCamera);                            // slot 10 (+0x50): client.dll:0x816e62 guess: name
-    virtual void v11();
+    virtual void ResetToDefaultCamera();                                     // slot 11 (+0x58): client.dll:0x8172e0 calls SetCamera(m_pDefaultCamera); guess: name
     virtual void v12();
     virtual void v13();
     virtual bool IsTransitioning(); // slot 14 (+0x70): client.dll:0x8172f0 guess: name
-    virtual void v15();
+    virtual bool IsDefaultCamera(CBaseCamera* pCamera); // slot 15 (+0x78): client.dll:0x817300; guess: name
     virtual void v16();
     virtual float GetTransitionFraction(); // slot 17 (+0x88): called by client.dll:0x8174a1 guess: name
     virtual void v18();

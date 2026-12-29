@@ -1804,7 +1804,7 @@ public:
     virtual bool Weapon_EquipAmmoOnly(CBaseCombatWeapon* pWeapon); // slot 324 (+0xa20): 0x7be8e0
     virtual void Weapon_Drop(CBaseCombatWeapon* pWeapon, const Vector* pvecTarget, const Vector* pVelocity); // slot 325 (+0xa28): 0x7bd940, CBasePlayer 0x8f05a0
     virtual bool Weapon_Switch(CBaseCombatWeapon* pWeapon, int nViewModelIndex); // slot 326 (+0xa30): 0x7c2ff0, CBasePlayer 0x7ebfe0
-    virtual Vector Weapon_ShootPosition(); /* slot 327 (+0xa38): 0x7c0920; public Source SDK basecombatcharacter.h */ virtual void CCSlot328();
+    virtual Vector Weapon_ShootPosition(int nArg1 = 0, int nArg2 = 0, int nHand = 0, int nMuzzle = 0); /* slot 327 (+0xa38): 0x7c0920; public Source SDK basecombatcharacter.h; ScriptWeapon_ShootPosition 0x437000 and GetAutoaimVectorParams 0x8ef240 pass 4 ints */ virtual QAngle Weapon_ShootAngles(int nHand = 0); /* slot 328 (+0xa40): 0x3808c0; guess: name */
     virtual bool Weapon_CanSwitchTo(CBaseCombatWeapon* pWeapon); /* slot 329 (+0xa48): 0x7c31f0; public Source SDK basecombatcharacter.cpp */ virtual void CCSlot330(); virtual void CCSlot331(); virtual bool RemovePlayerItem(CBaseCombatWeapon* pItem); /* slot 332 (+0xa60): CBasePlayer 0x8ee660; public Source SDK player.h */ virtual void CCSlot333(); virtual int OnTakeDamage_Alive(const CTakeDamageInfo& info); /* slot 334 (+0xa70): 0x7bf590; public Source SDK basecombatcharacter.h */ virtual int OnTakeDamage_Dying(const CTakeDamageInfo& info); /* slot 335 (+0xa78): the LIFE_DYING case of 0x7bf3b0; public Source SDK basecombatcharacter.h */ virtual int OnTakeDamage_Dead(const CTakeDamageInfo& info); /* slot 336 (+0xa80): 0x7bf780, the LIFE_DEAD case of 0x7bf3b0; public Source SDK basecombatcharacter.h */
     virtual void CCSlot337(); virtual void CCSlot338(); virtual void CCSlot339(); virtual void CCSlot340(); virtual void CCSlot341(); virtual void CCSlot342(); virtual Vector CalcDamageForceVector(const CTakeDamageInfo& info); /* slot 343 (+0xab8): 0x7bc8b0; public Source SDK basecombatcharacter.h */ virtual int GetDeathActivity(); /* slot 344 (+0xac0): 0x7bac00; SetAnimation 0x8e2284; public Source SDK basecombatcharacter.h (Activity there) */
     virtual bool CorpseGib(const CTakeDamageInfo& info); /* slot 345 (+0xac8): 0x7bc881; public Source SDK basecombatcharacter.h */ virtual void CorpseFade(); /* slot 346 (+0xad0): 0x7bc838; public Source SDK basecombatcharacter.h */ virtual bool HasHumanGibs(); /* slot 347 (+0xad8): Event_Gibbed 0x7bc65a (str "violence_hgibs"); public Source SDK basecombatcharacter.h */ virtual bool HasAlienGibs(); /* slot 348 (+0xae0): Event_Gibbed 0x7bc673 (str "violence_agibs"); public Source SDK basecombatcharacter.h */ virtual bool ShouldGib(const CTakeDamageInfo& info); /* slot 349 (+0xae8): 0x7bf3b0 asks it before CorpseGib; public Source SDK basecombatcharacter.h */ virtual void CCSlot350(); virtual void CCSlot351(); virtual void OnKilledNPC(CBaseCombatCharacter* pKilled); /* slot 352 (+0xb00): Source SDK basecombatcharacter.h; InputKilledNPC server.dll:0x7c1a80 tail-jumps to it */
@@ -2053,6 +2053,10 @@ public:
     virtual void PSlot565();
     virtual void OnSpeak(CBasePlayer* pActor, const char* pszSound, float flDuration); // slot 566 (+0x11b0): empty; public Source SDK player.h
     virtual void OnVoiceTransmit(); // slot 567 (+0x11b8): empty; CSource2GameClients::ClientVoice 0x850c50; public Source SDK player.h
+    virtual bool HasHaptics(); // slot 568 (+0x11c0): 0x380220 returns m_bhasHaptics; guess: name
+    virtual void SetHasHaptics(bool bHasHaptics); // slot 569 (+0x11c8): 0x380210 writes m_bhasHaptics; guess: name
+    virtual uint32_t GetAutoaimMask(); // slot 570 (+0x11d0): 0x39f480 returns 0x83011; guess: name
+    virtual Vector AutoaimDeflection(Vector& vecSrc, autoaim_params_t& params); // slot 571 (+0x11d8): 0x8ef690; public Source SDK player.h
 
     CPlayerAmmoSlot* FindAmmoSlot(void* pItem);
     void FUN_3803f0();                                                // server.dll:0x3803f0: clears m_Local.m_bWearingSuit (networked)
@@ -2112,7 +2116,7 @@ public:
     uint64_t m_afButtonLast; // +0xd40
     uint64_t m_afButtonDisabled; // +0xd48
     uint64_t m_afButtonForced; // +0xd50
-    bool m_fOnTarget; // +0xd58
+    CNetworkVar(bool, m_fOnTarget); // +0xd58
     char m_szAnimExtension[35]; // +0xd59
     int32_t m_nUpdateRate; // +0xd7c
     float m_fLerpTime; // +0xd80
@@ -2497,7 +2501,7 @@ public:
     virtual int GetAutoAimMode(); /* slot 71 (+0x238): 0x70c390 compares it with 2; public Source SDK gamerules.h */ virtual void RuleSlot72(); virtual void RuleSlot73(); virtual bool FlPlayerFallDeathDoesScreenFade(CBasePlayer* pPlayer); /* slot 74 (+0x250): 0x8978cf; public Source SDK gamerules.h */ virtual bool AllowDamage(CBaseEntity* pVictim, const CTakeDamageInfo& info); /* slot 75 (+0x258): 0x7d1022; public Source SDK gamerules.h */
     virtual void PlayerSpawn(CBasePlayer* pPlayer); // slot 76 (+0x260), inferred from game_player_equip
     virtual void RuleSlot77(); virtual void RuleSlot78();
-    virtual void RuleSlot79(); virtual CBaseEntity* GetPlayerSpawnSpot(CBasePlayer* pPlayer); /* slot 80 (+0x280): 0x85ce70; public Source SDK gamerules.h */ virtual bool IsSpawnPointValid(CBaseEntity* pSpot, CBasePlayer* pPlayer); /* slot 81 (+0x288): 0x85d090; public Source SDK gamerules.h */ virtual void RuleSlot82(); virtual bool ClientCommand(CBaseEntity* pEdict, const class CCommand& args); /* slot 83 (+0x298): 0x80222d; public Source SDK gamerules.h */ virtual void ClientSettingsChanged(CBasePlayer* pPlayer); /* slot 84 (+0x2a0): 0x84fcce; public Source SDK gamerules.h */ virtual int IPointsForKill(CBasePlayer* pAttacker, CBasePlayer* pKilled); /* slot 85 (+0x2a8): 0x89a510; public Source SDK gamerules.h */
+    virtual void RuleSlot79(); virtual CBaseEntity* GetPlayerSpawnSpot(CBasePlayer* pPlayer); /* slot 80 (+0x280): 0x85ce70; public Source SDK gamerules.h */ virtual bool IsSpawnPointValid(CBaseEntity* pSpot, CBasePlayer* pPlayer); /* slot 81 (+0x288): 0x85d090; public Source SDK gamerules.h */ virtual bool AllowAutoTargetCrosshair(); /* slot 82 (+0x290): CGameRules 0x951f0, CMultiplayRules 0x89a450; public Source SDK gamerules.h */ virtual bool ClientCommand(CBaseEntity* pEdict, const class CCommand& args); /* slot 83 (+0x298): 0x80222d; public Source SDK gamerules.h */ virtual void ClientSettingsChanged(CBasePlayer* pPlayer); /* slot 84 (+0x2a0): 0x84fcce; public Source SDK gamerules.h */ virtual int IPointsForKill(CBasePlayer* pAttacker, CBasePlayer* pKilled); /* slot 85 (+0x2a8): 0x89a510; public Source SDK gamerules.h */
     virtual void PlayerKilled(CBasePlayer* pVictim, const CTakeDamageInfo& info); /* slot 86 (+0x2b0): 0x89a510; public Source SDK gamerules.h */
     virtual void DeathNotice(CBasePlayer* pVictim, const CTakeDamageInfo& info); /* slot 87 (+0x2b8): 0x89a6f0; public Source SDK gamerules.h */
     virtual const char* GetDamageCustomString(const CTakeDamageInfo& info); /* slot 88 (+0x2c0): 0x89a6f0; public Source SDK gamerules.h */ virtual void RuleSlot89(); virtual void RuleSlot90();

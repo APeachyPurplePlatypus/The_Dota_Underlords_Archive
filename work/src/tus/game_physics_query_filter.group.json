@@ -1,0 +1,22 @@
+{
+  "src": "work/src/tus/game_physics_query_filter.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x754bf0",
+      "size": 530,
+      "cat": "game",
+      "sym": "?FilterQueryHits@CGamePhysicsQuery@@QEAA?AUPhysicsQueryHit_t@@AEBVVector@@0PEAVCTraceFilter@@AEAV?$CUtlVector@UPhysicsQueryHit_t@@V?$CUtlMemory@UPhysicsQueryHit_t@@H@@@@@Z"
+    },
+    {
+      "module": "client.dll",
+      "rva": "0x711f70",
+      "size": 530,
+      "cat": "game",
+      "sym": "?FilterQueryHits@CGamePhysicsQuery@@QEAA?AUPhysicsQueryHit_t@@AEBVVector@@0PEAVCTraceFilter@@AEAV?$CUtlVector@UPhysicsQueryHit_t@@V?$CUtlMemory@UPhysicsQueryHit_t@@H@@@@@Z"
+    }
+  ]
+}

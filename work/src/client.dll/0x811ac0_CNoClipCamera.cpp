@@ -12,12 +12,12 @@ bool CNoClipCamera::ActivateCamera() {
 
 void CNoClipCamera::CopyFromCamera(INoClipCameraSource* pSrc) {
     const CNoClipVec3& vOrigin = pSrc->GetOrigin();
-    m_vOrigin.x = vOrigin.x;
-    m_vOrigin.y = vOrigin.y;
-    m_vOrigin.z = vOrigin.z;
+    m_vecOrigin.x = vOrigin.x;
+    m_vecOrigin.y = vOrigin.y;
+    m_vecOrigin.z = vOrigin.z;
     const CNoClipVec3& vAngles = pSrc->GetAngles();
-    m_vAngles.x = vAngles.x;
-    m_vAngles.y = vAngles.y;
-    m_vAngles.z = vAngles.z;
+    m_angAngles.x = vAngles.x;
+    m_angAngles.y = vAngles.y;
+    m_angAngles.z = vAngles.z;
     m_flFOV = pSrc->GetFOV();
 }

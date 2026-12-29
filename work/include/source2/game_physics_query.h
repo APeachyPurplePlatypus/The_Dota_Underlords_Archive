@@ -86,12 +86,18 @@ static_assert(sizeof(RnQueryAttr_t) == 0x28, "RnQueryAttr_t size");
 class IPhysicsBody;
 class IPhysicsFrictionSnapshot {
 public:
-    virtual void FsSlot0();
-    virtual bool IsValid();                    // slot 1 (+0x08) server.dll:0x926dc4
+    virtual ~IPhysicsFrictionSnapshot();         // slot 0 (+0x00)
+    virtual bool IsValid();                      // slot 1 (+0x08) server.dll:0x926dc4
     virtual IPhysicsBody* GetObject(int nIndex); // slot 2 (+0x10) server.dll:0x926ddb
-    virtual void FsSlot3(); virtual void FsSlot4(); virtual void FsSlot5(); virtual void FsSlot6();
-    virtual void FsSlot7(); virtual void FsSlot8(); virtual void FsSlot9(); virtual void FsSlot10();
-    virtual void NextFrictionData();           // slot 11 (+0x58) server.dll:0x926e5d
+    virtual int GetMaterial(int nIndex);         // slot 3 (+0x18) public Source SDK vphysics_interface.h
+    virtual void GetContactPoint(Vector& out);   // slot 4 (+0x20) public Source SDK vphysics_interface.h
+    virtual void GetSurfaceNormal(Vector& out);  // slot 5 (+0x28) public Source SDK vphysics_interface.h
+    virtual float GetNormalForce();              // slot 6 (+0x30) public Source SDK vphysics_interface.h
+    virtual float GetEnergyAbsorbed();           // slot 7 (+0x38) public Source SDK vphysics_interface.h
+    virtual void RecomputeFriction();            // slot 8 (+0x40) public Source SDK vphysics_interface.h
+    virtual void ClearFrictionForce();           // slot 9 (+0x48) public Source SDK vphysics_interface.h
+    virtual void MarkContactForDelete();         // slot 10 (+0x50) public Source SDK vphysics_interface.h
+    virtual void NextFrictionData();             // slot 11 (+0x58) server.dll:0x926e5d
 };
 
 class IPhysicsShape;
@@ -214,9 +220,28 @@ public:
 };
 extern IPhysicsQueryWorld* g_pPhysicsQueryWorld; // src: client.dll:0x1142060 // guess: name
 
+// guess: struct and member names; field access verified at server.dll:0x754c54..0x754dfd.
+struct PhysicsQueryHit_t {
+    PhysicsQueryHit_t()
+        : m_pHitBody(nullptr)
+        , m_pHitShape(nullptr)
+        , m_flFraction(1.0f)
+        , m_nTriangle(-1) {
+    }
+
+    IPhysicsBody* m_pHitBody;   // +0x00
+    IPhysicsShape* m_pHitShape; // +0x08
+    float m_flFraction;         // +0x10
+    int32_t m_nTriangle;        // +0x14
+};
+static_assert(sizeof(PhysicsQueryHit_t) == 0x18, "PhysicsQueryHit_t size");
+
+class CTraceFilter;
+
 // guess: class and function names. None of the functions reads its object.
 class CGamePhysicsQuery {
 public:
     bool TraceBox(const Ray_t& ray, const RnQueryAttr_t& attr, PhysicsTraceList_t& results); // src: client.dll:0x711510
     bool InitGameTrace(CGameTrace* pTrace, const Vector& vStart, const Vector& vDelta, const PhysicsTrace_t& hit); // src: client.dll:0x711da0
+    PhysicsQueryHit_t FilterQueryHits(const Vector& vStart, const Vector& vEnd, CTraceFilter* pFilter, CUtlVector<PhysicsQueryHit_t>& hits); // src: server.dll:0x754bf0, client.dll:0x711f70
 };
