@@ -29,6 +29,7 @@ public:
     };
 
     static intptr_t InvalidIndex() { return 0; }
+    bool IsIdxValid(intptr_t i) const { return i != InvalidIndex(); }
     static Iterator_t InvalidIterator() { return Iterator_t(nullptr, 0); }
 
     bool IsValidIterator(const Iterator_t& it) const {
@@ -51,6 +52,9 @@ public:
     }
 
     intptr_t GetIndex(const Iterator_t& it) const {
+        if (!IsValidIterator(it)) {
+            return InvalidIndex();
+        }
         return reinterpret_cast<intptr_t>(&reinterpret_cast<T*>(it.m_pBlockHeader + 1)[it.m_nIndex]);
     }
 
@@ -64,6 +68,12 @@ public:
     T& Element(const Iterator_t& it) {
         return reinterpret_cast<T*>(it.m_pBlockHeader + 1)[it.m_nIndex];
     }
+
+    T* Base() { return nullptr; }
+    const T* Base() const { return nullptr; }
+    T& operator[](intptr_t i) { return *reinterpret_cast<T*>(i); }
+    const T& operator[](intptr_t i) const { return *reinterpret_cast<const T*>(i); }
+    void Grow(int num = 1); // src: public SDK utlfixedmemory.h; server.dll:0x8ccd30, client.dll:0x885220
 
     bool IsIdxAfter(intptr_t i, const Iterator_t& it) const {
         BlockHeader_t* pBlock = it.m_pBlockHeader;
