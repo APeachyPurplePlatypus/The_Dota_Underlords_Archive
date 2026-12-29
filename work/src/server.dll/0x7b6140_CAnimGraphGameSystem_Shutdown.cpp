@@ -29,8 +29,7 @@ public:
     void Shutdown() override; // server.dll:0x7b6140
 
     CAnimGraphPendingList m_vecPending; // +0x18..+0x28
-    CThreadMutex m_Mutex;               // +0x28..+0x58
-    uint64_t m_nMutexExtraFlags;        // +0x58..+0x60
+    CThreadMutex m_Mutex;
 };
 static_assert(offsetof(CAnimGraphGameSystem, m_vecPending) == 0x18, "CAnimGraphGameSystem::m_vecPending");
 static_assert(offsetof(CAnimGraphGameSystem, m_Mutex) == 0x28, "CAnimGraphGameSystem::m_Mutex");

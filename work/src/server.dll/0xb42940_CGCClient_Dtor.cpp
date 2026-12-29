@@ -122,8 +122,7 @@ public:
     int32_t m_nPriority;                       // +0x02c
     CWorkItemQueue* m_pQueued;                 // +0x030
     CWorkItemQueue* m_pCompleted;              // +0x038
-    CThreadMutex m_MutexCompleted;             // +0x040
-    uint64_t m_nPendingState;                  // +0x070
+    CThreadMutex m_MutexCompleted;
     CUtlVector<void*> m_vecPending;            // +0x078
     bool m_bOrdered;                           // +0x090
     uint64_t m_ulNextSeq;                      // +0x098
@@ -131,8 +130,7 @@ public:
     uint64_t m_ulLastDispatched;               // +0x0a8
     bool m_bReservedB0;                        // +0x0b0
     CUtlVector<CWorkThread*> m_vecWorkThreads; // +0x0b8
-    CThreadMutex m_MutexThreads;               // +0x0d0
-    uint64_t m_nTotalDispatched;               // +0x100
+    CThreadMutex m_MutexThreads;
     // volatile: atomic thread counter in CWorkThreadPool::BStartOneThread
     volatile long m_nRunningThreads;           // +0x108
     // volatile: set by the stopping thread, polled by workers

@@ -45,8 +45,7 @@ private:
 class CTrackedControllerManager : public CAutoGameSystem {
 public:
     void* m_pState;                // +0x10 src: guess - existing state member, zero in server static instance
-    CThreadMutex m_Mutex;           // +0x18..+0x48
-    uint64_t m_nMutexExtraFlags;    // +0x48..+0x50 (tail of tier0 0x38-byte mutex storage)
+    CThreadMutex m_Mutex;
 #ifdef CLIENT_DLL
     TrackedController_t m_Controllers[4]; // +0x50..+0x83b0
     float m_flScale;                      // +0x83b0 guess: name (GameInit sets 1.0)

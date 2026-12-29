@@ -28,8 +28,7 @@ inline const CWpMatrix3x4& SceneObjectTransform(const CSceneObject* pObj) { retu
 class CBasePanelSceneObject : public CSceneObject {
 public:
     CBasePanelSceneObject() : m_nFieldE8(0), m_flDepthOffset(0.0f), m_nFlags108(0x10000), m_pField110(nullptr) {}
-    CThreadMutex m_Mutex;         // +0xb0..+0xe0, destroyed at client.dll:0x078c06
-    uint64_t m_nFieldE0;          // src: guess - unresolved +0xe0..+0xe8, width inferred
+    CThreadMutex m_Mutex;
     uint32_t m_nFieldE8;          // cleared at client.dll:0x078989 (last render frame)
     CWpVec3 m_vLocalMins;         // +0xec..+0xf8
     CWpVec3 m_vLocalMaxs;         // +0xf8..+0x104

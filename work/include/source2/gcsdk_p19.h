@@ -358,8 +358,7 @@ public:
     int32_t m_nPriority;                // +0x2c
     CWorkItemQueue* m_pQueued;          // +0x30 guess: name
     CWorkItemQueue* m_pCompleted;       // +0x38
-    CThreadMutex m_MutexCompleted;      // +0x40..+0x70
-    uint64_t m_nPendingState;           // +0x70
+    CThreadMutex m_MutexCompleted;
     CUtlVector<void*> m_vecPending;     // +0x78..+0x90
     bool m_bOrdered;                    // +0x90
     uint64_t m_ulNextSeq;               // +0x98
@@ -367,8 +366,7 @@ public:
     uint64_t m_ulLastDispatched;        // +0xa8
     bool m_bReservedB0;                 // +0xb0 cleared by the constructor
     CUtlVector<CWorkThread*> m_vecWorkThreads; // +0xb8..+0xd0 guess: name; appended in BStartOneThread (server.dll:0xb58770)
-    CThreadMutex m_MutexThreads;        // +0xd0..+0x100
-    uint64_t m_nTotalDispatched;        // +0x100
+    CThreadMutex m_MutexThreads;
     // volatile: atomic thread counter in CWorkThreadPool::BStartOneThread
     volatile long m_nRunningThreads;    // +0x108
     // volatile: set by the stopping thread, polled by the workers (server.dll:0xb5859a loads it before the test)
