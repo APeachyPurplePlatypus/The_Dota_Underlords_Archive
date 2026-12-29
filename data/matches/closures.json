@@ -69191,6 +69191,15 @@
     "work/include/source2/variant.h",
     "work/src/tus/entity_class_info/client_C_BaseAnimating.cpp"
   ],
+  "4c3c67758d218c8a": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/tus/server_nav_fixed_vector_pool.cpp"
+  ],
   "4c45f3f177f99ab1": [
     "work/include/source2/panorama/button.h",
     "work/include/source2/panorama/carousel_nav.h",
@@ -80766,6 +80775,12 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
   ],
+  "58422564043d2c46": [
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xa47ab0_NavRemoveSortedU64.cpp"
+  ],
   "584a24309b01a2b7": [
     "work/include/source2/anim_tag_listener.h",
     "work/include/source2/anim_tag_listener_helper.h",
@@ -86010,6 +86025,23 @@
     "work/src/server.dll/0x825fd0_CEnvProjectedTexture_Activate.cpp",
     "work/src/server.dll/include/CEnvProjectedTexture_nv.h",
     "work/src/server.dll/include/networkvar.h"
+  ],
+  "5d9aee3abe374b11": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector_inlines.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/nav_breadth_first_search.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/server_nav_boundary_search.h",
+    "work/include/source2/server_path_cost_recorder.h",
+    "work/include/source2/tier0/basetypes.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/tus/server_nav_boundary_search.cpp"
   ],
   "5d9e834d9b6eb31e": [
     "work/include/source2/client_entities.h",
@@ -115221,6 +115253,13 @@
   ],
   "7db05090652848e1": [
     "work/src/server.dll/0x2367f0_CDAC_Item_ClaymoreOld_LoadSpecialValues.cpp"
+  ],
+  "7dc8f49cfaaf20a3": [
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utllinkedlist.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstablehashtable.h",
+    "work/src/tus/server_nav_hashtable_ops.cpp"
   ],
   "7df021e2e06f9542": [
     "work/include/source2/client_entities.h",
@@ -179316,6 +179355,62 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
   ],
+  "ba31644144a6c338": [
+    "work/include/source2/anim_tag_listener.h",
+    "work/include/source2/anim_tag_listener_helper.h",
+    "work/include/source2/client_entities.h",
+    "work/include/source2/entity_common.h",
+    "work/include/source2/entity_event.h",
+    "work/include/source2/entity_io_output.h",
+    "work/include/source2/entity_thinkfunc.h",
+    "work/include/source2/entityindex.h",
+    "work/include/source2/fieldtype.h",
+    "work/include/source2/flex_local_to_global.h",
+    "work/include/source2/gameentitysystem.h",
+    "work/include/source2/gamesystem_factory.h",
+    "work/include/source2/local_flex_controller.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector_inlines.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/networkvar.h",
+    "work/include/source2/playernet_vars.h",
+    "work/include/source2/pose_data.h",
+    "work/include/source2/ragdoll_types.h",
+    "work/include/source2/scene_node_handle.h",
+    "work/include/source2/server_entities.h",
+    "work/include/source2/server_entity_aliases.h",
+    "work/include/source2/server_fog.h",
+    "work/include/source2/server_nav_path.h",
+    "work/include/source2/server_timers.h",
+    "work/include/source2/studio_sequence.h",
+    "work/include/source2/takedamageinfo.h",
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/bitvec.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/utldelegate.h",
+    "work/include/source2/tier1/utlhash.h",
+    "work/include/source2/tier1/utlhashdict.h",
+    "work/include/source2/tier1/utlhashmap.h",
+    "work/include/source2/tier1/utlhashmaplarge.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utllinkedlist.h",
+    "work/include/source2/tier1/utlmap.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/include/source2/tier1/utlscratchmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/include/source2/usercmd.h",
+    "work/include/source2/variant.h",
+    "work/include/source2/vscript/hscript.h",
+    "work/include/source2/world_group_id.h",
+    "work/src/server.dll/0xa30e80_CPath_FinalizePath.cpp"
+  ],
   "ba33c31eac7928e0": [
     "work/include/source2/loading_spawn_group.h",
     "work/include/source2/tier1/utlmemory.h",
@@ -188482,6 +188577,15 @@
   ],
   "c465752a6c817540": [
     "work/src/server.dll/0x3c08c0_ClassOpsDispatch.cpp"
+  ],
+  "c4682f22c628bff4": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/navlib_volumes.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xa49ee0_CNavPriorityQueue_PercolateDown.cpp"
   ],
   "c46b6e422e4cb9b4": [
     "work/include/source2/client_dac_ui_popup_rank_tier_desc.h",
@@ -200692,6 +200796,12 @@
     "work/include/source2/tier1/utlstring.h",
     "work/include/source2/tier1/utlvector.h",
     "work/src/tus/choreo_scene_playback.cpp"
+  ],
+  "d1dd69ad9ad51258": [
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xa4ff50_NavSegmentIntervalVector_InsertMultipleBefore.cpp"
   ],
   "d1e145384af6c9ef": [
     "work/include/source2/choreo_event_ops_g15.h",
