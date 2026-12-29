@@ -36,6 +36,16 @@ struct LootListAdditionalDrop_t {
 };
 static_assert(sizeof(LootListAdditionalDrop_t) == 0x38, "LootListAdditionalDrop_t size");
 
+// guess: names. One 0x40-byte heap-allocated bucket pointed to by m_pSubLists[0..3]
+// (destroyed and operator-deleted with size 0x40 in ~CEconLootListDefinition, server.dll:0x99fdb0 / client.dll:0x8f8440).
+struct LootListBucket_t {
+    CUtlVector<void*> m_vecEntries;  // +0x00..+0x17
+    CUtlVector<void*> m_vecSubLists; // +0x18..+0x2f
+    uint64_t m_nReserved30;          // +0x30
+    uint64_t m_nReserved38;          // +0x38
+};
+static_assert(sizeof(LootListBucket_t) == 0x40, "LootListBucket_t size");
+
 // src: RTTI .?AVIEconLootListDefinition@@ (vtables server.dll:0xf98378 / client.dll:0xeaad20, 14 slots); slot 0..2 as in
 //      the public TF2 / CS:GO econ_item_schema.h interface, the other names are guesses.
 class IEconLootListDefinition {
@@ -62,7 +72,7 @@ public:
     bool GetAdditionalDrop(int iIndex, CUtlString* pName, CUtlString* pListName, int* pValue) const override; // server.dll:0x9a2ed0, client.dll:0x8fb540
 
     CUtlVector<LootListAdditionalDrop_t> m_vecAdditionalDrops; // +0x08 guess: name
-    void* m_pSubLists[4];         // +0x20 guess: name (slots 8 / 9 index it, null-tested; at least one entry)
+    LootListBucket_t* m_pSubLists[4]; // +0x20 guess: name (slots 8 / 9 index it, null-tested; deleted in ~CEconLootListDefinition)
     const char* m_pszName;        // +0x40
     void* m_pReserved48;          // +0x48
     void* m_pReserved50;          // +0x50
@@ -83,6 +93,12 @@ public:
 
     void Reset(); // src: server.dll:0x9a38e0, client.dll:0x8fbf50
     bool BInitFromKV(KeyValues* pKVLootList, class CEconItemSchema& schema, CUtlVector<CUtlString>* pVecErrors, bool bAllowUnknown); // src: server.dll:0x9a0340, client.dll:0x8f89d0
+    void ReleaseSubList(uint32_t nIndex) { // guess: name; bounds check keeps ascending uint32_t loop in ~CEconLootListDefinition (server.dll:0x99fdb0)
+        if (nIndex < 4) {
+            delete m_pSubLists[nIndex];
+            m_pSubLists[nIndex] = nullptr;
+        }
+    }
 };
 static_assert(offsetof(CEconLootListDefinition, m_pszName) == 0x40, "CEconLootListDefinition::m_pszName offset");
 static_assert(offsetof(CEconLootListDefinition, m_vecItems) == 0x60, "CEconLootListDefinition::m_vecItems offset");

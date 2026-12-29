@@ -7,6 +7,9 @@
 #define SOURCE2_NO_GLOBAL_DELETE
 #include "source2/tier0_memalloc.h" // before the KeyValues header, which switches the inline operator new off
 #include "source2/econ_item_def.h"
+#include "source2/econ_item_def_attributes.h"
+#include "source2/econ_item_tools.h"
+#include "source2/tier1/keyvalues.h"
 
 // client.dll:0x8e5aa0, server.dll:0x999620 (423 B); its map purge is client.dll:0x921c90, server.dll:0x9cada0 (609 B)
 void CAssetModifierContainer::Purge() {
@@ -83,5 +86,34 @@ void CEconItemDefinition::BInitVisuals(CEconKeyValues* pRootKV, void* pSchema, v
     CEconKeyValues* pVisualsKV = pRootKV->FindKey(s_symVisuals);
     if (pVisualsKV) {
         m_pVisuals->BInitFromKV(pVisualsKV, pSchema, pErrors);
+    }
+}
+
+// server.dll:0x9a5840, client.dll:0x8fdeb0 (1,028 B)
+// src: RTTI (.?AVCEconItemDefinition@@, vtable server.dll:0xf98230, client.dll:0xeaabd0);
+//      public Source SDK 2013 / TF2 econ_item_schema.cpp (CEconItemDefinition::~CEconItemDefinition)
+CEconItemDefinition::~CEconItemDefinition() {
+    if (m_pKVItem) {
+        m_pKVItem->deleteThis();
+        m_pKVItem = nullptr;
+    }
+
+    delete m_pVisuals;
+    m_pVisuals = nullptr;
+
+    delete m_pvecTreasureChestLines;
+    delete m_pTool;
+    delete m_pBundleInfo;
+    delete m_pvecBundleItemNames;
+
+    for (CEconItemAttrEntry* pAttr = m_vecStaticAttributes.Base(), *pEnd = pAttr + m_vecStaticAttributes.Count();
+         pAttr != pEnd; ++pAttr) {
+        if (pAttr->m_unDefIndex != 0) {
+            const CEconItemAttributeDefinition* pAttrDef =
+                GetItemSchema()->GetAttributeDefinition(pAttr->m_unDefIndex);
+            if (pAttrDef) {
+                pAttrDef->m_pAttrType->UnloadEconAttributeValue(&pAttr->m_Value);
+            }
+        }
     }
 }
