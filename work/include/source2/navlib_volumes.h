@@ -54,6 +54,17 @@ enum { NAV_MESH_STAIRS = 0x1000 }; // public Source SDK nav.h NavAttributeType; 
 enum { TEAM_ANY = -1 };            // public Source SDK shareddefs.h
 
 // public Source SDK nav.h
+enum NavErrorType {
+    NAV_OK = 0,
+    NAV_CANT_ACCESS_FILE,
+    NAV_INVALID_FILE,
+    NAV_BAD_FILE_VERSION,
+    NAV_FILE_OUT_OF_DATE,
+    NAV_CORRUPT_DATA,
+    NAV_OUT_OF_MEMORY,
+};
+
+// public Source SDK nav.h
 enum NavDirType { NORTH = 0, EAST = 1, SOUTH = 2, WEST = 3, NUM_DIRECTIONS };
 inline NavDirType OppositeDirection(NavDirType dir) { return static_cast<NavDirType>((dir + 2) % NUM_DIRECTIONS); } // server.dll:0x9e1d51; the SDK has a switch
 
@@ -118,7 +129,10 @@ static_assert(sizeof(NavPortalSegment) == 0x1c, "NavPortalSegment size");
 
 // src: server.dll:0xa21800 (CNavObstacleRegistry::OnObstacleRemoved clears m_nBlocked at +0x09), 0xbba200 (adjacency list at CNavArea+0xb0)
 struct NavConnect_t {
-    CNavArea* m_pArea;    // +0x00
+    union {
+        CNavArea* m_pArea; // +0x00
+        uint32_t m_nID;    // +0x00 (unresolved area ID before PostLoad; public Source SDK NavConnect)
+    };
     int8_t m_nEdge;       // +0x08
     uint8_t m_nBlocked;   // +0x09; guess: name
 };
@@ -135,13 +149,27 @@ struct NavConnectList_t {
 
     NavConnect_t* begin() { return m_aConnects; }
     NavConnect_t* end() { return m_aConnects + (this ? static_cast<int>(m_nCount) : 0); }
+    uint32_t Count() const { return this ? m_nCount : 0; }
 };
+
+// src: server.dll:0xbc2439 (unresolved ladder ID before PostLoad; public Source SDK NavLadderConnect)
+union NavLadderConnect_t {
+    CNavLadder* m_pLadder;
+    uint32_t m_nID;
+};
+static_assert(sizeof(NavLadderConnect_t) == 8, "NavLadderConnect_t size");
 
 // src: server.dll:0xbbab20 (area ladder connection list at CNavArea+0x90)
 struct NavLadderList_t {
     uint32_t m_nCount;
     uint32_t m_nReserved;
-    CNavLadder* m_aLadders[1];
+    union {
+        CNavLadder* m_aLadders[1];
+        NavLadderConnect_t m_aConnects[1];
+    };
+
+    NavLadderConnect_t* begin() { return m_aConnects; }
+    NavLadderConnect_t* end() { return m_aConnects + (this ? static_cast<int>(m_nCount) : 0); }
 };
 
 // src: server.dll:0xbbab20 (up/down ladder connection array pair at CNavArea+0x90)
@@ -152,10 +180,21 @@ struct NavLadderLists_t {
 // src: server.dll:0x113601c (.data next unique ID counter incremented by CNavArea::CNavArea 0xbb8730)
 extern uint32_t g_nNavAreaNextID;
 
-// src: RTTI CNavArea (server.dll:0xc794f8 vtable, 0xbb8730 ctor, 0xbb5100 OverlapsSphere, 0xbba0f0 DisconnectLadder, 0xbbab20 IsConnectedToLadder)
+// src: RTTI CNavArea (server.dll:0xc794f8 vtable, 0xbb8730 ctor, 0xbb5100 OverlapsSphere, 0xbba0f0 DisconnectLadder, 0xbbab20 IsConnectedToLadder, 0xbc2360 PostLoad)
 class CNavArea : public CNavPoly {
 public:
+    virtual void Destroy(int nFlags);                                                            // +0x08 (slot 1, server.dll:0xbb87f0); scalar deleting dtor / destroy
+    virtual void RemapPlace(const CUtlVector<int>& placeMap);                                    // +0x10 (slot 2, server.dll:0xbbabe0); guess: name
+    virtual void UpdateBlocked(bool bForce = false);                                             // +0x18 (slot 3, server.dll:0xbbbdc0); public Source SDK name
+    virtual uint64_t GetSerializableAttributeMask() const;                                       // +0x20 (slot 4, server.dll:0x9dcf50); guess: name
+    virtual void OnAreaPreSave();                                                                // +0x28 (slot 5, server.dll:0x095180); guess: name
+    virtual bool HasCustomData() const;                                                          // +0x30 (slot 6, server.dll:0x095270); guess: name
+    virtual void Save(CUtlBuffer& fileBuffer) const;                                             // +0x38 (slot 7, server.dll:0xbc3bf0); public Source SDK name
+    virtual NavErrorType Load(CUtlBuffer& fileBuffer, uint32_t nVersion, uint32_t nSubVersion);  // +0x40 (slot 8, server.dll:0xbbffb0); public Source SDK name
+    virtual NavErrorType PostLoad(CNavMesh* pNavMesh);                                           // +0x48 (slot 9, server.dll:0xbc2360); str "CNavArea::PostLoad"
+
     CNavArea();                                                           // src: server.dll:0xbb8730 (179 B)
+    NavLadderList_t** GetLadderList(int nDir) { return m_pLadders ? &m_pLadders->m_pLists[nDir] : nullptr; } // src: server.dll:0xbc23f0; guess: name
     void Reset();                                                         // src: server.dll:0xbbbbd0
     bool IsOverlapping(const Extent& extent) const;                       // src: server.dll:0xbb44f0 (910 B); public Source SDK name
     bool OverlapsSphere(const NavVector3& vCenter, float flRadius) const; // src: server.dll:0xbb5100
@@ -378,6 +417,16 @@ public:
     virtual int GetLadderPlace(CNavLadder* pLadder); // +0x18
 };
 
+// src: RTTI (.?AVINavPhysicsInterface@@ / .?AVCNavPhysicsInterface@@); server.dll:0x9dd620..0x9ddb10, 0xbc237f
+class INavPhysicsInterface {
+public:
+    virtual void TraceLine(const Vector& vStart, const Vector& vEnd, uint64_t nMask, void* pFilter, void* pTrace); // +0x00 (slot 0: 0x9dd620)
+    virtual void TraceLineEx(const Vector& vStart, const Vector& vEnd, uint64_t nMask, void* pFilter, void* pTrace); // +0x08 (slot 1: 0x9dd480)
+    virtual void TraceBox(const Vector& vStart, const Vector& vEnd, const Vector& vMins, const Vector& vMaxs, uint64_t nMask, void* pFilter, void* pTrace); // +0x10 (slot 2: 0x9dd970)
+    virtual void TraceHull(const Vector& vStart, const Vector& vEnd, const Vector& vMins, const Vector& vMaxs, uint64_t nMask, void* pFilter, void* pTrace); // +0x18 (slot 3: 0x9dd6e0)
+    virtual uint64_t GetPointContents(const Vector& vPos, uint64_t nMask) const; // +0x20 (slot 4: 0x9ddb10 -> 0x752740)
+};
+
 // src: server.dll:0xba6b30 (spatial grid subobject at CNavMesh+0xa0)
 struct NavMeshSpatialGrid_t {
     int WorldToGridX(float wx) const { return ClampToGrid(static_cast<int>((wx - m_flMinX) / m_flCellSize), m_nGridSizeX - 1); }
@@ -498,6 +547,14 @@ public:
     // after maxDist are guesses
     CNavArea* GetNearestNavArea(const Vector& pos, int nHull, int nFlags = 8, const void* pFilter = nullptr, float maxDist = 10000.0f, float flHeight = 71.0f + g_flNavStepHeight * 0.5f, float flStepHeight = g_flNavStepHeight, float flTolerance = 16.0f);
     CNavArea* GetNavAreaByID(uint32_t nID) const;     // src: server.dll:0xba9360 (291 B) guess: name (SDK GetNavAreaByID)
+    CNavLadder* GetLadderByID(uint32_t nID) const;    // src: server.dll:0xba8fe0; public Source SDK CNavMesh::GetLadderByID
+    int FindLadder(const CNavLadder* pLadder) const { // src: server.dll:0xbc2430 (inline CUtlVector::Find over m_ppLadders)
+        for (int i = 0; i < m_nLadderCount; ++i) {
+            if (m_ppLadders[i] == pLadder)
+                return i;
+        }
+        return -1;
+    }
     const char* GetFilename(const char* pszMapName) const; // src: server.dll:0xbbfd10 (217 B, str "maps\\%s.vpk", "GAME")
 
     CNavGenParams GetGenParams() const { return m_generationParams; } // expanded in server.dll:0x9e2f40, 0x9e2fc0; guess: name
@@ -510,7 +567,8 @@ public:
     void* m_pMeshListener;                   // +0x30
     void* m_pMeshAux;                        // +0x38
     INavPlaceProvider* m_pPlaceProvider;     // +0x40
-    uint64_t m_aReserved48[4];               // +0x48..+0x68
+    INavPhysicsInterface* m_pPhysicsInterface; // +0x48 (src: server.dll:0xba6130, 0xbc237f)
+    uint64_t m_aReserved50[3];               // +0x50..+0x68
     NavAreaSet m_selectedSet;                // +0x68 SDK name (nav_edit.cpp; server.dll:0x9f7e20, 0x9f8a50)
     const char** m_placeName;                // +0x80 SDK name (server.dll:0xbbee00)
     uint32_t m_placeCount;                   // +0x88 SDK name

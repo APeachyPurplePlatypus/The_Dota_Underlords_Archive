@@ -15,6 +15,15 @@ static_assert(sizeof(RendererToken_t) == 4, "RendererToken_t size");
 struct ConfigUtlString_t;
 struct ConfigKeyValues_t;
 
+template <class T, class I>
+class CUtlMemory;
+template <class T, class A>
+class CUtlVector;
+
+namespace entity2_stringtables {
+struct CNetworkStringTableDesc;
+}
+
 class CBaseConfiguration {
 public:
     void BaseInit(); // src: client.dll:0xad96c0
@@ -26,6 +35,11 @@ public:
     virtual bool IsSpecialEntityClass(const char* pszClassName); // slot 24 guess: name (player, worldent, soundent, player_manager). src: server.dll:0x3d70d0, client.dll:0x2931b0
     virtual void v25();
     virtual void OnPostBaseInit(); // slot 26 (+0xd0)
+    virtual void ParseQueryOptions(const char* pszQuery); // slot 27 (+0xd8) // src: guess - strips '?' and '/' query tokens (client.dll:0x2936b0)
+    virtual void OnPreBuildStringTables();                // slot 28 (+0xe0) // src: guess - empty base hook (client.dll:0x74100)
+    virtual void BuildNetworkStringTableDescs(
+        CUtlVector<entity2_stringtables::CNetworkStringTableDesc,
+                   CUtlMemory<entity2_stringtables::CNetworkStringTableDesc, int>>* pOutTables); // slot 29 (+0xe8) // src: guess - matches IStringTableRegistrationHost::BuildNetworkStringTableDescs
 
     uint8_t m_OpaqueBaseConfig[0x20]; // +0x08..+0x28 // RULE-EXCEPTION: filler-member, opaque CBaseConfiguration fields before m_nLoopRegCount (+0x28)
     int32_t m_nLoopRegCount;          // +0x28
@@ -45,6 +59,10 @@ public:
     bool PostInitClientCore(void* pUnused);
     bool IsSpecialEntityClass(const char* pszClassName) override;
     void GetInitialLoopMode(int32_t eMode, ConfigUtlString_t* pOutLoopMode, ConfigKeyValues_t** ppOutOptions);
+    // slot 29 (+0xe8): client.dll:0x777930, server.dll:0x790440 (521 B x2)
+    void BuildNetworkStringTableDescs(
+        CUtlVector<entity2_stringtables::CNetworkStringTableDesc,
+                   CUtlMemory<entity2_stringtables::CNetworkStringTableDesc, int>>* pOutTables) override;
 
     float m_flTickInterval; // +0x30
 };

@@ -171,7 +171,7 @@ public:
     virtual void ScnSlot136() = 0;
     virtual void ScnSlot137() = 0;
     virtual void ScnSlot138() = 0;
-    virtual void ScnSlot139() = 0;
+    virtual bool IsCubemapFogEnabled() = 0; // slot 139 (+0x458) guess: name; client.dll:0x2724f2 (CEnvCubemapFogSystem)
     virtual void ScnSlot140() = 0;
     virtual void ScnSlot141() = 0;
     virtual void ScnSlot142() = 0;
