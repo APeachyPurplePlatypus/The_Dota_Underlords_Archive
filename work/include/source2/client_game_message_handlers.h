@@ -9,6 +9,8 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <string>
+#include "tier1/utlvector.h"
 
 #include "net_buffer_key.h"
 #include "tier1/utlhashtable.h"
@@ -29,8 +31,25 @@ class CClientNetBuffer {
 public:
     ~CClientNetBuffer(); // src: client.dll:0x6be680
 
-    uint8_t m_Opaque00[0x70]; // RULE-EXCEPTION: filler-member, members not reconstructed yet (size: delete at client.dll:0x6bfab4)
+    // src: guess - OnNetBufferContents updates the two payloads and counters (client.dll:0x6bfba0).
+    NetBufferKey_t m_key;
+    std::string m_sContents;
+    bool m_bCompressed;
+    CUtlVector<uint8_t> m_vecData;
+    CUtlVector<uint8_t> m_vecUncompressed;
+    uint32_t m_nUpdates;
+    uint32_t m_nBytes;
+    uint32_t m_nMaxSize;
 };
+static_assert(offsetof(CClientNetBuffer, m_key) == 0, "CClientNetBuffer::m_key");
+static_assert(offsetof(CClientNetBuffer, m_sContents) == 0x08, "CClientNetBuffer::m_sContents");
+static_assert(offsetof(CClientNetBuffer, m_bCompressed) == 0x28, "CClientNetBuffer::m_bCompressed");
+static_assert(offsetof(CClientNetBuffer, m_vecData) == 0x30, "CClientNetBuffer::m_vecData");
+static_assert(offsetof(CClientNetBuffer, m_vecUncompressed) == 0x48, "CClientNetBuffer::m_vecUncompressed");
+static_assert(offsetof(CClientNetBuffer, m_nUpdates) == 0x60, "CClientNetBuffer::m_nUpdates");
+static_assert(offsetof(CClientNetBuffer, m_nBytes) == 0x64, "CClientNetBuffer::m_nBytes");
+static_assert(offsetof(CClientNetBuffer, m_nMaxSize) == 0x68, "CClientNetBuffer::m_nMaxSize");
+static_assert(sizeof(CClientNetBuffer) == 0x70, "CClientNetBuffer size");
 
 class CDACGameMessageRegistry {
 public:

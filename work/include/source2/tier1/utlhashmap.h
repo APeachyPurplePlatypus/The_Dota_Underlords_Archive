@@ -96,6 +96,24 @@ public:
     bool RemoveNodeFromBucket(int iBucket, int iNodeToRemove);
     void RemoveAll();
 
+    // src: client.dll:0x0e7bd0 releases the bucket storage before the nodes.
+    void Purge() {
+        for (int index = 0; index < MaxElement(); ++index) {
+            if (!IsValidIndex(index))
+                continue;
+            Destruct(&m_memNodes[index].m_key);
+            Destruct(&m_memNodes[index].m_elem);
+        }
+        m_cElements = 0;
+        m_nMaxElement = 0;
+        m_iNodeFreeListHead = kInvalidIndex;
+        m_nMinRehashedBucket = kInvalidIndex;
+        m_nMaxRehashedBucket = kInvalidIndex;
+        m_bitsMigratedBuckets.Resize(0);
+        m_vecHashBuckets.Purge();
+        m_memNodes.Purge();
+    }
+
     struct HashBucket_t {
         IndexType_t m_iNode;
     };
