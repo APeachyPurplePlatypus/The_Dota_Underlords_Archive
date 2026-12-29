@@ -104,16 +104,22 @@ struct InterpSampleEntry_t {
 };
 
 // Where a time lies in the history. src: CInterpolationInfo of the public SDK; client.dll:0x258060 fills it. guess: names
+// m_Entries[3] array default-construction matches client.dll:0x618380 (aligns post-ctor InternalInterpolate entry to 16 B).
 struct InterpSampleState {
-    InterpSampleEntry_t m_Newer;
-    InterpSampleEntry_t m_Older;
-    InterpSampleEntry_t m_Oldest;
+    union {
+        InterpSampleEntry_t m_Entries[3];
+        struct {
+            InterpSampleEntry_t m_Newer;
+            InterpSampleEntry_t m_Older;
+            InterpSampleEntry_t m_Oldest;
+        };
+    };
     float m_flLerpFraction;  // +0x30
     float m_flFraction;      // +0x34
     bool m_bHermite;         // +0x38
     bool m_bNewestEntryOnly; // +0x39
 
-    InterpSampleState() : m_flLerpFraction(0.0f), m_flFraction(0.0f), m_bHermite(false), m_bNewestEntryOnly(false) {}
+    InterpSampleState() : m_Entries{}, m_flLerpFraction(0.0f), m_flFraction(0.0f), m_bHermite(false), m_bNewestEntryOnly(false) {}
 };
 static_assert(offsetof(InterpSampleState, m_flFraction) == 0x34, "InterpSampleState::m_flFraction");
 

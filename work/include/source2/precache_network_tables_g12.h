@@ -128,7 +128,9 @@ public:
     virtual void v04(); virtual void v05(); virtual void v06();
     // slot 7 (+0x38): server.dll:0x93bd76; public SDK networkstringtabledefs.h
     virtual int AddString(bool bIsServer, const char* pszValue, int nLength = -1, const void* pUserData = nullptr);
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    // slot 8 (+0x40): server.dll:0xb15b06, client.dll:0xa6ac96; public SDK networkstringtabledefs.h
+    virtual const char* GetString(int32_t nStringNumber, void* pUserData = nullptr);
+    virtual void v09(); virtual void v10(); virtual void v11();
     virtual void SetStringChangedCallback(CNetworkStringTableChangedDelegate callback, bool bReload); // slot 12 (+0x60)
     virtual void SetAllowClientSideAddString(bool bAllow);                                            // slot 13 (+0x68)
 };
