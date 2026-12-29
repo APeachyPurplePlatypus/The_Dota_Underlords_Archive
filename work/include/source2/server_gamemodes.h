@@ -110,6 +110,10 @@ static_assert(sizeof(CDAC_IntVector) == 0x18, "CDAC_IntVector size");
 // ---- Player slot value type ----
 #include "dac_player_slot.h" // PlayerSlot_t, INVALID_PLAYER_SLOT
 
+inline bool operator==(uint8_t a, const PlayerSlot_t& b) { return a == b.m_Data; }
+inline bool operator!=(uint8_t a, const PlayerSlot_t& b) { return a != b.m_Data; }
+inline bool operator>(const PlayerSlot_t& a, const PlayerSlot_t& b) { return a.m_Data > b.m_Data; }
+
 // ---- One combat assignment of a round (output element of the game modes' CalculateCombatAssignments, slot 35;
 //      str "CalculateCombatAssignments: ..."). guess: type and member names. sizeof 0x20 from the vector growth in
 //      server.dll:0x210390 (`mov r9d,0x20`); default values from the element constructor inlined there. The kinds
@@ -419,12 +423,24 @@ struct DACPlayerSignoutEntry_t {
 // the first four as in every KV3-transferred class). Only the slots this header's users need are named.
 class IDACPlayerBot {
 public:
+    IDACPlayerBot() : m_nDifficulty(0) {}
     virtual void* Schema_DynamicBinding();                     // slot 0
     virtual void SaveToKV3(CKV3TransferSaveContext* pCtx);     // slot 1
     virtual void LoadFromKV3(CKV3TransferLoadContext* pCtx);   // slot 2
     virtual ~IDACPlayerBot();                                  // slot 3 (deleted by ~CDACPlayerState, server.dll:0x327b80)
     virtual const char* GetPersonaName() const;                // slot 4 guess: name (CollectPublicGameState 0x32ac74: null -> "Unknown/Unnamed Bot")
+
+    int32_t m_nDifficulty;                                     // +0x08 (zeroed by CDAC_PB_Empty / CDAC_PB_Bot2 ctors)
 };
+static_assert(sizeof(IDACPlayerBot) == 0x10, "IDACPlayerBot size");
+
+// schema server.dll.json: CDAC_PB_Empty (sizeof 0x10, base IDACPlayerBot); RTTI .?AVCDAC_PB_Empty@@, vtable server.dll:0xdf64f8
+class CDAC_PB_Empty : public IDACPlayerBot {
+public:
+    CDAC_PB_Empty() {}
+    ~CDAC_PB_Empty() override;
+};
+static_assert(sizeof(CDAC_PB_Empty) == 0x10, "CDAC_PB_Empty size");
 
 // Generated protobuf messages (work/protos/gen): two vectors of messages and one message by value.
 class CMsgItemChangedOwner;             // dac_gamemessages.pb.h
@@ -538,6 +554,8 @@ struct CDACPlayerState {
     // src: assert text "!pPlayer->HasSignedOut()" (CDACGameRules::SignoutPlayer, which tests m_nFinalPlace != 0 for it:
     //      server.dll:0x1a8f4e)
     bool HasSignedOut() const { return m_nFinalPlace != 0; }
+    // src: assert text "m_pHumanPlayer && m_pHumanPlayer->IsHumanPlayer()" (CDAC_GM_TechPrototypeA / Tutorial::StartNewGame)
+    bool IsHumanPlayer() const { return m_bHumanPlayer; }
 
     PlayerSlot_t m_unPlayerSlot;                    // +0x0000 schema
     EDACLobbyTeam m_eLobbyTeam = (EDACLobbyTeam)0;  // +0x0004 schema
@@ -924,7 +942,7 @@ public:
     virtual void Unk_24(); // slot 24 (+0xc0)
     virtual bool GetGameModeForceRewards(); // slot 25 (+0xc8) guess: name; returns m_bGameModeForceRewards (schema +0x0c)
     virtual void Unk_26(); // slot 26 (+0xd0)
-    virtual void Unk_27(); // slot 27 (+0xd8)
+    virtual bool StartNewGame(const CUtlVector<CDACPlayerState*>& vecPlayerStates); // slot 27 (+0xd8) str "CDAC_GM_TechPrototypeA::StartNewGame" / "CDAC_GM_Tutorial::StartNewGame"
     virtual bool ShouldRecordPublicPostMatchStats(); // slot 28 (+0xe0) guess: name; called by CDACGameRules::UpdatePublicPostMatchStats (server.dll:0x1c2430)
     virtual const char* GetAutosaveFileName(); // slot 29 (+0xe8) guess: name; returns "saves/autosave.kv3" (3 overrides)
     virtual void OnSaveGameLoaded(); // slot 30 (+0xf0) str "CDAC_GM_Sandbox::OnSaveGameLoaded"; empty in the base (0x95180); Sandbox 0x216bc0, Tutorial 0x21f840, Puzzle 0x213990, Duos 0x1d86e0 re-resolve their player-state pointers from the saved slots

@@ -19,8 +19,13 @@ public:
     virtual void UpdateTransformFromHand(const Vector& vecOrigin, const QAngle& angles, float flScale); // slot 266 (+0x850): server.dll:0x7b73d0
     virtual void OnTransformUpdated(); // slot 267 (+0x858): empty here
     virtual bool IsFollowingHand();    // slot 268 (+0x860): server.dll:0x7b6880
-    virtual void AttachmentSlot269(); virtual void AttachmentSlot270(); virtual void AttachmentSlot271(); virtual void AttachmentSlot272();
-    virtual void AttachmentSlot273(); virtual void AttachmentSlot274(); virtual void AttachmentSlot275(); virtual void AttachmentSlot276();
+    virtual void AttachmentSlot269();
+    virtual bool CanBeActive();         // slot 270 (+0x870): server.dll:0x951f0 (returns true); checked in CPropVRHand::DrawDebugTextOverlays (0x91d442); guess: name
+    virtual void AttachmentSlot271();
+    virtual void AttachmentSlot272();
+    virtual bool IsDefaultAttachment(); // slot 273 (+0x888): server.dll:0x95290 (returns false); checked for " [default]" in 0x91d4f6; guess: name
+    virtual void AttachmentSlot274();
+    virtual void AttachmentSlot275(); virtual void AttachmentSlot276();
     virtual void AttachmentSlot277();
     virtual void OnDetachedFromHand(CPropVRHand* pHand); // slot 278 (+0x8b0): server.dll:0x7b7a30 (515 B); guess: name
 

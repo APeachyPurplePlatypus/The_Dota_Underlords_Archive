@@ -124,6 +124,20 @@ public:
     void StartDefaultTestMatch(); // server.dll:0x1cc9f0 guess: name
     void UpdatePublicPostMatchStats(const CDACPlayerState* pPlayer); // server.dll:0x1c2430 (528 B, 3 chunks) guess: name
     void SelectItemChoiceReward(PlayerSlot_t slot, int32_t nRewardID, int32_t nChoiceIndex); // server.dll:0x1c58d0 (459 B, 6 chunks) guess: name
+    // guess: name; finds the next unused player slot above all player states and spectators (inlined in StartNewGame: 0x21a5d0, 0x21f500)
+    PlayerSlot_t GetNextAvailablePlayerSlot() const
+    {
+        PlayerSlot_t unMaxSlot;
+        for (CDACPlayerState* pPlayer : m_vecPlayerStates) {
+            unMaxSlot = (pPlayer->m_unPlayerSlot > unMaxSlot) ? pPlayer->m_unPlayerSlot : unMaxSlot;
+        }
+        FOR_EACH_MAP_FAST(m_mapAccountIDToSpectatorSlot, i) {
+            unMaxSlot = (m_mapAccountIDToSpectatorSlot[i] > unMaxSlot) ? m_mapAccountIDToSpectatorSlot[i] : unMaxSlot;
+        }
+        return PlayerSlot_t{ static_cast<uint8_t>(unMaxSlot.m_Data + 1) };
+    }
+    // server.dll:0x1cc160 (848 B) guess: name; allocates & initializes a CDACPlayerState and attaches pBot
+    CDACPlayerState* CreatePlayerState(PlayerSlot_t unPlayerSlot, EDACLobbyTeam eLobbyTeam, bool bHumanPlayer, IDACPlayerBot* pBot);
 
     uint8_t m_OpaqueRuleStateC8[0x60];                 // +0x0c8..+0x128 // RULE-EXCEPTION: filler-member, opaque non-schema CDACGameRules state before m_vecItemAssignments (+0x128)
     CUtlVector<DACItemAssignment_t> m_vecItemAssignments; // +0x128 guess: name; filled per round, each item gets a random player (server.dll:0x1b5d30)
