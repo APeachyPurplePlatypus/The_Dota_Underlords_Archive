@@ -19,7 +19,8 @@ class CBaseViewModel : public CBaseAnimatingOverlay {
 public:
     CBaseViewModel(); // server.dll:0x7f0c50
     virtual void SendViewModelMatchingSequence(int nSequence); // slot 261 (+0x828) server.dll:0x7f11e0: public Source SDK baseviewmodel_shared.h, called by SendViewModelAnim
-    virtual void SetWeaponModel(const char* pszModelname, CBaseCombatWeapon* pWeapon); /* slot 262 (+0x830), server.dll:0x7f0f50 (543 B); public Source SDK baseviewmodel_shared.cpp */ virtual void VmSlot263();
+    virtual void SetWeaponModel(const char* pszModelname, CBaseCombatWeapon* pWeapon); /* slot 262 (+0x830), server.dll:0x7f0f50 (543 B); public Source SDK baseviewmodel_shared.cpp */
+    virtual void CalcViewModelLag(Vector& origin, QAngle& angles, QAngle& original_angles); // slot 263 (+0x838), server.dll:0x7f1c10 (617 B); public Source SDK baseviewmodel_shared.cpp
     virtual void CalcViewModelView(CBasePlayer* pOwner, const Vector& eyePosition, const QAngle& eyeAngles); // slot 264 (+0x840), server.dll:0x7f1ac0 (327 B)
     virtual void VmSlot265(); virtual void VmSlot266();
     virtual void AddEffects(int32_t nEffects);                                                               // slot 267 (+0x858), server.dll:0x436640 (86 B)

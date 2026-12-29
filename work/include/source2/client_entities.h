@@ -1608,7 +1608,7 @@ static_assert(sizeof(WearableModelArg_t) == 8, "WearableModelArg_t size");
 
 class C_BaseViewModel : public C_BaseAnimating {
 public:
-    virtual void v260(); virtual void SendViewModelMatchingSequence(int nSequence); /* slot 261 (+0x828) public SDK name, same slot as the server class */ virtual void SetWeaponModel(const char* pszModelname, C_BaseCombatWeapon* pWeapon); /* slot 262 (+0x830) public SDK name, same slot as the server class */ virtual void v263(); virtual void CalcViewModelView(C_BasePlayer* pOwner, const Vector& eyePosition, const QAngle& eyeAngles); /* slot 264 (+0x840) client.dll:0x7b7f50, public SDK name */ virtual void v265();
+    virtual void v260(); virtual void SendViewModelMatchingSequence(int nSequence); /* slot 261 (+0x828) public SDK name, same slot as the server class */ virtual void SetWeaponModel(const char* pszModelname, C_BaseCombatWeapon* pWeapon); /* slot 262 (+0x830) public SDK name, same slot as the server class */ virtual void CalcViewModelLag(Vector& origin, QAngle& angles, QAngle& original_angles); /* slot 263 (+0x838) client.dll:0x7b8190 (617 B), public SDK name */ virtual void CalcViewModelView(C_BasePlayer* pOwner, const Vector& eyePosition, const QAngle& eyeAngles); /* slot 264 (+0x840) client.dll:0x7b7f50, public SDK name */ virtual void v265();
     virtual C_BaseEntity* GetOwnerEntity(); // slot 266 (+0x850)
     virtual void AddEffects(uint32_t nEffects); /* slot 267 (+0x858) client.dll:0x7b72f0 */ virtual void RemoveEffects(uint32_t nEffects); /* slot 268 (+0x860) client.dll:0x7b7350 */ virtual void v269(); virtual void v270(); virtual void v271();
 
