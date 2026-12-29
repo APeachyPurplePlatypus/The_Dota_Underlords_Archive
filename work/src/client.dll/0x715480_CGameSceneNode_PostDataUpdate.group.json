@@ -1,0 +1,47 @@
+{
+  "src": "work/src/client.dll/0x715480_CGameSceneNode_PostDataUpdate.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "note": "LTCG IPA mod-ref on CGameSceneNodeHandle::Get (client.dll:0x713af0) proves m_bForceParentToBeNetworked[1] is unchanged across Get(), keeping bl live in CGameSceneNode::PostDataUpdate (0x715480), and inlines one level of ResetInterpolationHierarchy (client.dll:0x7c3e40). Linked with real client.dll caller CGameSceneNode::ReapplyParent (0x7150e0) so Get() stays out-of-line as in shipped client.dll.",
+  "units": [
+    {
+      "src": "work/src/tus/scenenode_handle_get.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+      "area": "game"
+    },
+    {
+      "src": "work/src/client.dll/0x7150e0_CGameSceneNode_ReapplyParent.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+      "area": "game"
+    },
+    {
+      "src": "work/src/client.dll/0x7c3e40_C_BaseEntity_ResetInterpolationHierarchy.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+      "area": "game"
+    }
+  ],
+  "members": [
+    {
+      "module": "client.dll",
+      "rva": "0x715480",
+      "size": 458,
+      "cat": "engine",
+      "sym": "?PostDataUpdate@CGameSceneNode@@UEAAXH@Z"
+    },
+    {
+      "module": "client.dll",
+      "rva": "0x713af0",
+      "size": 272,
+      "cat": "engine",
+      "sym": "?Get@CGameSceneNodeHandle@@QEBAPEAVCGameSceneNode@@XZ"
+    },
+    {
+      "module": "client.dll",
+      "rva": "0x7c3e40",
+      "size": 140,
+      "cat": "game",
+      "sym": "?ResetInterpolationHierarchy@@YAXPEAVC_BaseEntity@@@Z"
+    }
+  ]
+}

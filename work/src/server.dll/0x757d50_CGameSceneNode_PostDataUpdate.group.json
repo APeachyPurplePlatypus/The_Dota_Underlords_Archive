@@ -1,0 +1,47 @@
+{
+  "src": "work/src/server.dll/0x757d50_CGameSceneNode_PostDataUpdate.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "note": "LTCG IPA mod-ref on CGameSceneNodeHandle::Get (server.dll:0x755e80) proves m_bForceParentToBeNetworked[1] is unchanged across Get(), keeping bl live in CGameSceneNode::PostDataUpdate (0x757d50). Linked with real CGameSceneNode/CSkeletonInstance callers (0x75aa80, 0x78bcc0) so Get() stays out-of-line as in shipped server.dll.",
+  "units": [
+    {
+      "src": "work/src/tus/scenenode_handle_get.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+      "area": "game"
+    },
+    {
+      "src": "work/src/server.dll/0x75aa80_CGameSceneNode_Update.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+      "area": "game"
+    },
+    {
+      "src": "work/src/server.dll/0x78bcc0_CSkeletonInstance_OnParentSet.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+      "area": "game"
+    }
+  ],
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x757d50",
+      "size": 324,
+      "cat": "engine",
+      "sym": "?PostDataUpdate@CGameSceneNode@@UEAAXH@Z"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x755e80",
+      "size": 272,
+      "cat": "engine",
+      "sym": "?Get@CGameSceneNodeHandle@@QEBAPEAVCGameSceneNode@@XZ"
+    },
+    {
+      "module": "server.dll",
+      "rva": "0x75aa80",
+      "size": 54,
+      "cat": "engine",
+      "sym": "?OnParentSet@CGameSceneNode@@QEAAXXZ"
+    }
+  ]
+}

@@ -63,6 +63,7 @@ struct TransformHistory_t {
     bool m_bAbsInvalid;                    // +0x55
 
     TransformHistory_t() : m_nFlags(0) {}
+    bool operator==(const TransformHistory_t& rhs) const; // src: client.dll:0x713470
 };
 static_assert(offsetof(TransformHistory_t, m_nFlags) == 0x50, "TransformHistory_t::m_nFlags");
 static_assert(sizeof(TransformHistory_t) == 0x60, "TransformHistory_t size");
@@ -120,4 +121,5 @@ public:
     void Setup(void* pVar, int32_t nType);
     int32_t GetTransformDebugWidth();
     bool CompareHistoryIdInterpolated(int32_t nTick, float flTime, int32_t nFlags);
+    bool IsInterpolatedEqual(int32_t nTick, float flTime, int32_t nFlags); // slot 33, client.dll:0x720ab0
 };

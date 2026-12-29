@@ -22,11 +22,17 @@
 struct CNetworkViewOffsetVector {
     CNetworkViewOffsetVector();                                               // src: client.dll:0x8c690, server.dll:0x44ccc0
     CNetworkViewOffsetVector& operator=(const CNetworkViewOffsetVector& src); // src: client.dll:0x8c820, server.dll:0xa2050
-    CNetworkVarChainer __m_pChainEntity; // +0x00
+    union {
+        Vector m_vecValue;               // +0x00 (src: client.dll:0x8c690, 0x6184c0)
+        CNetworkVarChainer __m_pChainEntity; // +0x00
+    };
     CNetworkedQuantizedFloat m_vecX;     // +0x18 (24)
     CNetworkedQuantizedFloat m_vecY;     // +0x30 (48)
     CNetworkedQuantizedFloat m_vecZ;     // +0x48 (72)
+
+    Vector GetValue() const { return m_vecValue; }
 };
+bool VectorsAreEqual(const Vector& a, const Vector& b, float flTolerance); // src: client.dll:0x30d310
 static_assert(sizeof(CNetworkViewOffsetVector) == 96, "CNetworkViewOffsetVector size");
 static_assert(offsetof(CNetworkViewOffsetVector, m_vecX) == 24, "CNetworkViewOffsetVector::m_vecX offset");
 static_assert(offsetof(CNetworkViewOffsetVector, m_vecY) == 48, "CNetworkViewOffsetVector::m_vecY offset");
