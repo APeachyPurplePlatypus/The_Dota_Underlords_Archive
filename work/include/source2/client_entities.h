@@ -340,7 +340,8 @@ public:
     virtual void v0(); virtual ~CGameSceneNode(); // slot 1, server.dll:0x0afa30
     virtual void v2();
     virtual void Init(const char* pszName, CEntityInstance* pOwner); // slot 3 (+0x18), server.dll:0x756e90, client.dll:0x714750; guess: name
-    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void v4(); virtual void v5();
+    virtual void DetachFromEntity(class CEntityInstance* pEntity); // slot 6 (+0x30): server.dll:0x758040; guess: name
     virtual void OnDormantStateChanged(CEntityInstance* pEntity, int nOldState, int nNewState); // slot 7 (+0x38), server.dll:0x757ea0, client.dll:0x716f80; guess: name
     virtual CSkeletonInstance* GetSkeletonInstance(); // slot 8 (+0x40)
     virtual void* GetSkeletonForAnim();               // slot 9 (+0x48)

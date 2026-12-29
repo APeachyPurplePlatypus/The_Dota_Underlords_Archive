@@ -546,6 +546,8 @@ public:
     virtual ~CImagePanel();                            // slot 57: client.dll:0xb06210 (complete destructor 0xb061b0)
 
     CImagePanel* Clone();
+    virtual void Paint() override;                                                                  // slot 3: client.dll:0xb085c0
+    virtual bool BSetProperties(const CUtlVector<ParsedPanelProperty_t>& vecProperties) override;   // slot 25: client.dll:0xb06480
     virtual void GetDebugPropertyInfo(CUtlVector<DebugPropertyOutput_t*>* pvecProperties) override; // slot 69: client.dll:0xb076c0
 
     // The handlers carry the names of the events the constructor registers them for. guess: the other names.
@@ -601,6 +603,7 @@ public:
 
     // guess: names after the public panorama CAnimatedImageStrip interface (p1).
     CAnimatedImageStrip(CPanel2D* pParent, const char* pchPanelID); // src: client.dll:0xb63be0
+    virtual void Paint() override;             // slot 3: client.dll:0xb64520
     void SetCurrentFrame(int32_t nFrame);      // src: client.dll:0xb64670 (wraps the frame into the strip's frame count)
     void StartAnimating();                     // src: client.dll:0xb64770 (m_nStopFrame = -1, m_bAnimating = true, schedules the next frame)
     void StopAnimating();                      // src: client.dll:0xb64790 (m_bAnimating = false)

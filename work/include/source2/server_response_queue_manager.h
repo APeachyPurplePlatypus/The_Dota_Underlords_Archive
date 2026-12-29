@@ -12,13 +12,33 @@
 void operator delete(void* pMem, size_t nSize) noexcept; // src: server.dll:0xb7f090
 
 #include "tier1/utlvector.h"
+#include "tier1/utlfixedlinkedlist.h"
 
 class Vector;
 class CAI_Expresser;
 
-// schema (server.dll): size 0x70, one field
+// schema (server.dll): size 0x70, one field; RTTI .?AVCResponseQueue@@ (vtable server.dll:0xf01250)
 class CResponseQueue {
 public:
+    struct CDeferredResponse { // src: RTTI .?AUCDeferredResponse@CResponseQueue@@ (stride 0x260 in server.dll:0x7e2460)
+        virtual void Process();
+        uint16_t m_nPriority;
+        uint16_t m_nFlags;
+        int32_t m_nQueueId;
+        uint32_t m_CriteriaWords[15]; // +0x10 guess: CDeferredCriteriaSet layout
+        int32_t m_nDispatchState;
+        int32_t m_nType;
+        int32_t m_nSpeakerHandle;
+        uint64_t m_ResponseWords[63]; // +0x58 guess: CDeferredResponseResult layout
+    };
+    static_assert(sizeof(CDeferredResponse) == 0x250, "CResponseQueue::CDeferredResponse size");
+
+    virtual CSchemaClassBinding* Schema_DynamicBinding(); // slot 0, server.dll:0x7ad040
+
+    // src: public Source SDK ai_speechqueue.cpp; inlined in CResponseQueueManager::GameInit (server.dll:0x7b2430)
+    CResponseQueue(int nInitialSize = 8)
+        : m_Queue(64, 0), m_pActiveDeferred(nullptr), m_ExpresserTargets(nInitialSize, nInitialSize) {}
+
     void Destroy(); // src: server.dll:0x7b2510
 
     // public Source SDK ai_speechqueue.cpp; expanded in ~CAI_Expresser (server.dll:0x7aedd0)
@@ -28,9 +48,11 @@ public:
             m_ExpresserTargets.FastRemove(idx);
     }
 
-    uint8_t m_OpaqueQueue[0x58];                    // +0x00 // RULE-EXCEPTION: filler-member, the deferred responses, not in the schema
+    CUtlFixedLinkedList<CDeferredResponse> m_Queue; // +0x08 src: RTTI CUtlFixedLinkedList<CResponseQueue::CDeferredResponse>
+    void* m_pActiveDeferred;                        // +0x50 guess: zeroed in ctor (server.dll:0x7b24b5)
     CUtlVector<CAI_Expresser*> m_ExpresserTargets;  // +0x58 schema
 };
+static_assert(offsetof(CResponseQueue, m_ExpresserTargets) == 0x58, "CResponseQueue::m_ExpresserTargets");
 static_assert(sizeof(CResponseQueue) == 0x70, "CResponseQueue size");
 
 namespace ResponseQueueManagerDetail {
@@ -43,6 +65,7 @@ void QueueResponseOriginTarget(void* pTarget, const Vector* pOrigin);           
 // ---- CResponseQueueManager (sizeof 0x20, inherits frozen CBaseGameSystem 0x18) ----
 class CResponseQueueManager : public CBaseGameSystem {
 public:
+    void GameInit(const EventGameInit_t& msg) override; // slot 3, server.dll:0x7b2430 (222 B)
     virtual ~CResponseQueueManager() override; // server.dll:0x7ad0a0 (90 B, ??_GCResponseQueueManager)
 
     CResponseQueue* GetQueue() { return m_pQueue; } // public Source SDK

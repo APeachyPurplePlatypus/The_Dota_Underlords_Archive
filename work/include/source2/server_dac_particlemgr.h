@@ -74,6 +74,13 @@ void Server_BaseParticleCreateWithHandle(
 // ---- CGameParticleManager (RTTI, vtable server.dll:0xef9978) ----
 class CGameParticleManager {
 public:
+    // src: inlined in CGameParticleManagerSystem::GameInit (server.dll:0x726b00): sets base vtable, constructs
+    //      m_ParticleIndices, calls PurgeAndDeleteElements(), and zeroes m_nNextIndex.
+    CGameParticleManager() {
+        m_ParticleIndices.PurgeAndDeleteElements();
+        m_nNextIndex = 0;
+    }
+
     // non-virtual, out of line (the 10-slot vtable has no destructor slot); CGameParticleManagerSystem::GameShutdown
     // server.dll:0x726bf0 = `call 0x722490; operator delete(p, 0x28)` (lt4 REQUEST 2026-11-29)
     ~CGameParticleManager(); // src: server.dll:0x722490

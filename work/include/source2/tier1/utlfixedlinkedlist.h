@@ -6,6 +6,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "../tier0_memalloc_iface.h"
+
 template <class T>
 class CUtlFixedMemory {
 public:
@@ -27,6 +29,30 @@ public:
             return m_pBlockHeader != it.m_pBlockHeader || m_nIndex != it.m_nIndex;
         }
     };
+
+    // src: public Source SDK tier1/utlfixedmemory.h; inlined in CResponseQueueManager::GameInit (server.dll:0x7b2430)
+    CUtlFixedMemory(int nGrowSize = 0, int nInitSize = 0)
+        : m_pBlocks(nullptr), m_nAllocationCount(0), m_nGrowSize(0) {
+        Init(nGrowSize, nInitSize);
+    }
+
+    // src: public Source SDK tier1/utlfixedmemory.h; also inlined in CResponseQueue::Destroy (server.dll:0x7b2589)
+    void Purge() {
+        BlockHeader_t* pBlock = m_pBlocks;
+        while (pBlock) {
+            BlockHeader_t* pNext = pBlock->m_pNext;
+            g_pMemAlloc->Free(pBlock);
+            pBlock = pNext;
+        }
+        m_pBlocks = nullptr;
+        m_nAllocationCount = 0;
+    }
+
+    void Init(int nGrowSize = 0, int nInitSize = 0) {
+        Purge();
+        m_nGrowSize = nGrowSize;
+        Grow(nInitSize);
+    }
 
     static intptr_t InvalidIndex() { return 0; }
     bool IsIdxValid(intptr_t i) const { return i != InvalidIndex(); }
@@ -134,6 +160,16 @@ public:
     };
 
     static intptr_t InvalidIndex() { return 0; }
+
+    // src: public Source SDK tier1/utlfixedlinkedlist.h; inlined in CResponseQueueManager::GameInit (server.dll:0x7b2430)
+    CUtlFixedLinkedList(int growSize = 0, int initSize = 0)
+        : m_Memory(growSize, initSize), m_LastAlloc(nullptr, 0) {
+        m_Head = InvalidIndex();
+        m_Tail = InvalidIndex();
+        m_FirstFree = InvalidIndex();
+        m_ElementCount = 0;
+        m_TotalElements = 0;
+    }
 
     ListElem_t& InternalElement(intptr_t i) { return *reinterpret_cast<ListElem_t*>(i); }
     const ListElem_t& InternalElement(intptr_t i) const { return *reinterpret_cast<const ListElem_t*>(i); }

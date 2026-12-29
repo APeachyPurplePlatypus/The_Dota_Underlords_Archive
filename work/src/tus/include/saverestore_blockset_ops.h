@@ -33,6 +33,7 @@ public:
 
 class CSaveRestoreBlockSet : public ISaveRestoreBlockHandler {
 public:
+    void PreSave(void* pSave, void* pData) override;                                // server.dll:0x734ee0, client.dll:0x6f5c90 (186 B)
     void Save(IESRSave* pSave) override;                                            // server.dll:0x734fa0, client.dll:0x6f5d50 (424 B)
     void PostSave(IESRSave* pSave) override;                                        // server.dll:0x735150, client.dll:0x6f5f00 (1201 B)
     void WriteSaveHeaders(void* pSave) override;                                    // server.dll:0x735610, client.dll:0x6f63c0

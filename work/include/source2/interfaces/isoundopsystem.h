@@ -16,6 +16,7 @@
 
 struct SoundEventFieldValue_t; // guess: name (client.dll:0x86edc0)
 struct SoundEventGuid_t;
+struct KeyValues3;
 
 class ISoundOpSystem : public IAppSystem {
 public:
@@ -70,6 +71,29 @@ public:
     virtual void SosSlot55() = 0;
     virtual void SosSlot56() = 0;
     virtual int16_t AllocateSoundOpSequenceId() = 0;                                                                       // slot 57 (+0x1c8) // src: guess - wraps non-(-1) int16 at +0x2438
+    virtual void SosSlot58() = 0;
+    virtual void SosSlot59() = 0;
+    virtual void SosSlot60() = 0;
+    virtual void SosSlot61() = 0;
+    virtual void SosSlot62() = 0;
+    virtual void SosSlot63() = 0;
+    virtual void SosSlot64() = 0;
+    virtual void SosSlot65() = 0;
+    virtual void SosSlot66() = 0;
+    virtual void SosSlot67() = 0;
+    virtual void SosSlot68() = 0;
+    virtual void SosSlot69() = 0;
+    virtual void SosSlot70() = 0;
+    virtual void SosSlot71() = 0;
+    virtual void SosSlot72() = 0;
+    virtual void SosSlot73() = 0;
+    virtual void SosSlot74() = 0;
+    virtual void SosSlot75() = 0;
+    virtual void SosSlot76() = 0;
+    virtual void SosSlot77() = 0;
+    virtual void SosSlot78() = 0;
+    virtual void SaveSoundStack(uint32_t nStackHash, KeyValues3* pRoot) = 0;                                               // slot 79 (+0x278) // src: guess - server.dll:0x959e6d (CSoundStackSave::Save)
+    virtual void RestoreSoundStack(uint32_t nStackHash, KeyValues3* pRoot) = 0;                                            // slot 80 (+0x280) // src: guess - server.dll:0x95a14b (CSoundStackSave::Restore)
 };
 
 extern ISoundOpSystem* g_pSoundOpSystem; // src: client.dll:0x111bd40, server.dll:0x1254440, host.dll:0x03a7e80
