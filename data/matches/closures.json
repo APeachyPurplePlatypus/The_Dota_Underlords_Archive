@@ -7209,6 +7209,21 @@
     "work/include/source2/tier1/utlvector.h",
     "work/src/host.dll/0x1df2c0_DAC_ModifierData_dtor.cpp"
   ],
+  "07885cc9abe5cd79": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama/scroll_bar.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0xaf7a40_CPanel2D_EventPageLeft.cpp"
+  ],
   "0791dac71296d8b7": [
     "work/include/source2/tier0_memalloc.h",
     "work/include/source2/tier0_memalloc_iface.h",
@@ -198576,6 +198591,26 @@
     "work/include/source2/tier0_memalloc_iface.h",
     "work/src/host.dll/0x27efe0_KeyValues3_ArrayAndTableOps.cpp",
     "work/src/host.dll/kv3_core_common.h"
+  ],
+  "ca7a131e400935bc": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuiimagemanager.h",
+    "work/include/source2/panorama/iuiinputengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama/scroll_bar.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_panel2d.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0xb66f80_CTextEntry_BIsDelayedProperty.cpp"
   ],
   "ca809e10b46be6e9": [
     "work/include/source2/client_panorama_uievent_factories.h",
