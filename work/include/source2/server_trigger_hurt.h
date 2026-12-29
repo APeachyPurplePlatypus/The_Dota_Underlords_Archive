@@ -60,6 +60,7 @@ public:
 class CScriptTriggerHurt : public CTriggerHurt {
 public:
     CSchemaClassBinding* Schema_DynamicBinding() override; // slot 0
+    void Spawn(CEntityKeyValues* pKeyValues);              // server.dll:0x971380 (438 B, slot 7)
 
     Vector m_vExtent; // +0x880
 };

@@ -5,6 +5,7 @@
 //      verified against client.dll:0xbc61b0, 0xbc7380, 0xbc74f0, 0xbc82a0, 0xbc8ba0, 0xbc8c70, 0xbc8dc0, 0xbc98f0.
 // Source 2 client particleslib manager, effect, and host interface declarations.
 
+#include <functional>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -21,6 +22,78 @@ class CWeakHandle;
 struct InfoForResourceTypeIParticleSystemDefinition;
 class CParticleMgr;
 class CNewParticleEffect;
+class CParticleProperty;
+class CSceneObject;
+class Vector;
+
+// src: client.dll:0xbc5ea9 (component-wise Vector assignment from global vec3_origin)
+struct ParticleBoundsVec3 {
+    float x;
+    float y;
+    float z;
+
+    ParticleBoundsVec3& operator=(const ParticleBoundsVec3& other) {
+        x = other.x;
+        y = other.y;
+        z = other.z;
+        return *this;
+    }
+};
+static_assert(sizeof(ParticleBoundsVec3) == 12, "ParticleBoundsVec3 size");
+
+// src: client.dll:0xbc6020 (CUtlBlockMemory<std::function<void()>> backing CNewParticleEffect callback vector)
+struct CParticleCallbackBlockMemory {
+    std::function<void()>** m_pBlocks;
+    int32_t m_nNumBlocks;
+    uint32_t m_nMask : 27;
+    uint32_t m_nShift : 5;
+
+    ~CParticleCallbackBlockMemory() {
+        Purge();
+    }
+
+    std::function<void()>& operator[](int i) {
+        return m_pBlocks[i >> m_nShift][i & static_cast<int>(m_nMask)];
+    }
+
+    void Purge() {
+        if (m_pBlocks) {
+            for (int i = 0; i < m_nNumBlocks; ++i) {
+                g_pMemAlloc->Free(m_pBlocks[i]);
+            }
+            m_nNumBlocks = 0;
+            g_pMemAlloc->Free(m_pBlocks);
+            m_pBlocks = nullptr;
+        }
+    }
+};
+static_assert(sizeof(CParticleCallbackBlockMemory) == 0x10, "CParticleCallbackBlockMemory size");
+
+// src: client.dll:0xbc6020 (231 B, 3ch: 0xbc6020, 0xbc6042, 0xbc609a)
+struct CParticleCallbackBlockVector {
+    int32_t m_Size;
+    CParticleCallbackBlockMemory m_Memory;
+
+    ~CParticleCallbackBlockVector() {
+        Purge();
+    }
+
+    void RemoveAll() {
+        for (int i = m_Size; --i >= 0;) {
+            m_Memory[i].~function();
+        }
+        m_Size = 0;
+    }
+
+    void Purge(); // src: client.dll:0xbc6020 (231 B, 3ch)
+};
+static_assert(sizeof(CParticleCallbackBlockVector) == 0x18, "CParticleCallbackBlockVector size");
+
+// src: client.dll:0xbc55dc (virtual destructor slot 0 deleted by ~CNewParticleEffect)
+class IParticleControlPointData {
+public:
+    virtual ~IParticleControlPointData() = 0;
+};
 
 // src: public/vstdlib/jobthread.h (IThreadPool::Stop at vtable slot 5, +0x28; imp:vstdlib.dll!DestroyThreadPool)
 class IThreadPool {
@@ -96,6 +169,57 @@ public:
     virtual void StartEmission(bool bInfiniteOnly) = 0;          // slot 32 (+0x100)
     virtual bool IsEmissionStopped() const = 0;                  // slot 33 (+0x108)
     virtual bool IsFinished() = 0;                               // slot 34 (+0x110)
+    virtual float GetNextSleepTime() = 0;                        // slot 35 (+0x118) // src: client.dll:0xbc49ee (guess: name)
+    virtual void SetControlPointModel(int nPoint, void* pModel) = 0;               // slot 36 (+0x120)
+    virtual void SetControlPointHitbox(int nPoint, int nHitbox) = 0;               // slot 37 (+0x128)
+    virtual void SetControlPointObject(int nPoint, void* pObject) = 0;             // slot 38 (+0x130)
+    virtual void SetControlPointPosition(int nPoint, const ParticleBoundsVec3& v) = 0; // slot 39 (+0x138)
+    virtual void SetControlPointForward(int nPoint, const ParticleBoundsVec3& v) = 0;  // slot 40 (+0x140)
+    virtual void SetControlPointUp(int nPoint, const ParticleBoundsVec3& v) = 0;       // slot 41 (+0x148)
+    virtual void SetControlPointRight(int nPoint, const ParticleBoundsVec3& v) = 0;    // slot 42 (+0x150)
+    virtual void SetControlPointData(int nPoint, const void* pData) = 0;           // slot 43 (+0x158)
+    virtual void GetControlPointPosition(int nPoint, ParticleBoundsVec3* pOut) const = 0; // slot 44 (+0x160)
+    virtual void SetNeedsBBoxUpdate(bool bNeedsUpdate) = 0;                        // slot 45 (+0x168)
+    virtual bool IsBoundsValid() const = 0;                                        // slot 46 (+0x170)
+    virtual const ParticleBoundsVec3& GetBoundsMin() const = 0;                    // slot 47 (+0x178)
+    virtual const ParticleBoundsVec3& GetBoundsMax() const = 0;                    // slot 48 (+0x180)
+    virtual void SetBoundsRadius(float flRadius) = 0;                              // slot 49 (+0x188)
+    virtual void SetBoundsFallback(const Vector& vFallback) = 0;                   // slot 50 (+0x190)
+    virtual void SetBoundsMinValue(Vector vMin) = 0;                               // slot 51 (+0x198)
+    virtual void SetBoundsMaxValue(Vector vMax) = 0;                               // slot 52 (+0x1a0)
+    virtual void RecomputeBounds() = 0;                                            // slot 53 (+0x1a8)
+    virtual void SetControlPointScale(int nPoint, float flScale) = 0;              // slot 54 (+0x1b0)
+    virtual void SetControlPointTint(int nPoint, const float* pTint) = 0;          // slot 55 (+0x1b8)
+    virtual void SetColor(uint8_t r, uint8_t g, uint8_t b, uint8_t a) = 0;         // slot 56 (+0x1c0)
+    virtual void SetControlPointAttachment(int nPoint, int nAttach) = 0;           // slot 57 (+0x1c8)
+    virtual void SetControlPointBone(int nPoint, int nBone) = 0;                   // slot 58 (+0x1d0)
+    virtual void SetControlPointOffset(int nPoint, const Vector& vOff) = 0;        // slot 59 (+0x1d8)
+    virtual void SetControlPointSnapshot(int nPoint, void* pSnapshot) = 0;         // slot 60 (+0x1e0)
+    virtual void SetControlPointNamedValue(int nPoint, const char* pszVal) = 0;    // slot 61 (+0x1e8)
+    virtual void SetControlPointTexture(int nPoint, void* pTexture) = 0;           // slot 62 (+0x1f0)
+    virtual void SetControlPointMaterial(int nPoint, void* pMat) = 0;              // slot 63 (+0x1f8)
+    virtual void SetControlPointString(int nPoint, const char* pszStr) = 0;        // slot 64 (+0x200)
+    virtual void SetControlPointAudio(int nPoint, void* pAudio) = 0;               // slot 65 (+0x208)
+    virtual void SetControlPointPath(int nPoint, void* pPath) = 0;                 // slot 66 (+0x210)
+    virtual void SetControlPointLight(int nPoint, void* pLight) = 0;               // slot 67 (+0x218)
+    virtual void SetControlPointCamera(int nPoint, void* pCam) = 0;                // slot 68 (+0x220)
+    virtual void SetControlPointMesh(int nPoint, void* pMesh) = 0;                 // slot 69 (+0x228)
+    virtual void SetControlPointSkeleton(int nPoint, void* pSkel) = 0;             // slot 70 (+0x230)
+    virtual void SetControlPointPhysics(int nPoint, void* pPhys) = 0;              // slot 71 (+0x238)
+    virtual void SetControlPointCloth(int nPoint, void* pCloth) = 0;               // slot 72 (+0x240)
+    virtual void SetFreeze(bool bFrozen) = 0;                                      // slot 73 (+0x248) // src: client.dll:0x742920
+    virtual void SetControlPointFlex(int nPoint, void* pFlex) = 0;                 // slot 74 (+0x250)
+    virtual void SetControlPointSequence(int nPoint, int nSeq) = 0;                // slot 75 (+0x258)
+    virtual void SetControlPointCycle(int nPoint, float flCycle) = 0;              // slot 76 (+0x260)
+    virtual void SetControlPointPlaybackRate(int nPoint, float flRate) = 0;        // slot 77 (+0x268)
+    virtual void SetControlPointPoseParam(int nPoint, float flVal) = 0;            // slot 78 (+0x270)
+    virtual void SetControlPointSkin(int nPoint, int nSkin) = 0;                   // slot 79 (+0x278)
+    virtual void SetControlPointBodyGroup(int nPoint, int nGroup) = 0;             // slot 80 (+0x280)
+    virtual void SetControlPointTeam(int nPoint, int nTeam) = 0;                   // slot 81 (+0x288)
+    virtual void SetControlPointOwner(int nPoint, void* pOwner) = 0;               // slot 82 (+0x290)
+    virtual void SetControlPointWorld(int nPoint, void* pWorld) = 0;               // slot 83 (+0x298)
+    virtual void SetSceneObject(CSceneObject* pSceneObj) = 0;                      // slot 84 (+0x2a0)
+    virtual CSceneObject* GetSceneObject() = 0;                                    // slot 85 (+0x2a8) // src: client.dll:0xbc560f
 };
 
 // src: public/particles/particles.h (IParticleSystemMgr::SetSimulationTime at slot 26, +0xd0; client.dll:0x111be08)
@@ -120,7 +244,7 @@ public:
     virtual void PrecacheParticleSystem(const char* pName) = 0;  // slot 16 (+0x80)
     virtual int GetParticleSystemCount() const = 0;              // slot 17 (+0x88)
     virtual const char* GetParticleSystemName(int nIndex) const = 0; // slot 18 (+0x90)
-    virtual int GetParticleSystemIndex(const char* pName) const = 0; // slot 19 (+0x98)
+    virtual void DeleteParticleCollection(IParticleCollection* pColl) = 0; // slot 19 (+0x98) // src: client.dll:0xbc563e
     virtual void SetLastSimulationTime(float flTime) = 0;        // slot 20 (+0xa0)
     virtual float GetLastSimulationTime() const = 0;             // slot 21 (+0xa8)
     virtual void SetLastSimulationDuration(float flDuration) = 0; // slot 22 (+0xb0)
@@ -133,31 +257,30 @@ public:
 
 extern IParticleSystemMgr* g_pParticleSystemMgr; // src: client.dll:0x111be08
 
-// src: RTTI (.?AVIParticleEffect@@, .?AVCNewParticleEffect@@ in client.dll)
+// src: RTTI (.?AVIParticleEffect@@, .?AVCNewParticleEffect@@ in client.dll; sizeof(IParticleEffect) == 8 at client.dll:0xbc5748)
 class IParticleEffect {
 public:
     virtual void Update(float flTimeDelta) = 0;                  // slot 0 (+0x00)
-    virtual ~IParticleEffect() = 0;                              // slot 1 (+0x08)
+    virtual ~IParticleEffect() {}                                // slot 1 (+0x08)
     virtual void SetShouldDelete(bool bShouldDelete) = 0;        // slot 2 (+0x10)
     virtual bool ShouldDelete() const = 0;                       // slot 3 (+0x18)
     virtual void Simulate(float flTimeDelta) = 0;                // slot 4 (+0x20)
     virtual void Render() = 0;                                   // slot 5 (+0x28)
     virtual void OnRemovedFromMgr() = 0;                         // slot 6 (+0x30)
-
-    CUtlReferenceList<CNewParticleEffect> m_References;          // +0x08 (src: client.dll:0x743549, head of the references to the effect)
-    IParticleEffect* m_pNext;                                    // +0x10
-    IParticleEffect* m_pPrev;                                    // +0x18
 };
-static_assert(offsetof(IParticleEffect, m_pNext) == 0x10, "IParticleEffect::m_pNext");
-static_assert(offsetof(IParticleEffect, m_pPrev) == 0x18, "IParticleEffect::m_pPrev");
+static_assert(sizeof(IParticleEffect) == 8, "IParticleEffect size");
 
 class CNewParticleEffect : public IParticleEffect {
 public:
+    ~CNewParticleEffect() override; // src: client.dll:0xbc55b0 (378 B, 8ch)
     void StopEmission(bool bInfiniteOnly, bool bRemoveAllParticles, bool bWakeOnStop, bool bPlayEndCap); // src: client.dll:0xbc6750 (used by 0xbc48e0, 0xbc4a90)
     void MarkDestroyImmediately();                                                                       // src: client.dll:0xbc6700 (used by 0xbc4a90)
     void DecrementRefCount(); // src: client.dll:0xbc61b0 (51 B, exact-refs)
     void SetControlPoint(int nControlPoint, const Vector& vecValue); // src: client.dll:0xbc64f0 (public SDK CNewParticleEffect::SetControlPoint)
 
+    CUtlReferenceList<CNewParticleEffect> m_References;          // +0x08 (src: client.dll:0x743549, 0xbc56c9)
+    CNewParticleEffect* m_pNext;                                 // +0x10
+    CNewParticleEffect* m_pPrev;                                 // +0x18
     IParticleCollection* m_pCollection;                          // +0x20
     void* m_pParticleSystemDef;                                  // +0x28
     uint8_t m_nFlags;                                            // +0x30
@@ -169,25 +292,27 @@ public:
     float m_vSortOrigin[3];                                      // +0x40 (src: client.dll:0xbc6137)
     int32_t m_nBoundingState;                                    // +0x4c
     void* m_pOwnerEntity;                                        // +0x50
-    void* m_pSceneObject;                                        // +0x58
+    CParticleProperty* m_pSceneObject;                           // +0x58 (CParticleProperty* owner; src: client.dll:0xbc55f2, 0xbc3d49)
     CParticleMgr* m_pParticleMgr;                                // +0x60 (src: client.dll:0xbc6657)
-    void* m_pControlPointData;                                   // +0x68
+    IParticleControlPointData* m_pControlPointData;              // +0x68 (src: client.dll:0xbc55dc)
     float m_vBoundsMin[3];                                       // +0x70
     float m_vBoundsMax[3];                                       // +0x7c
     int32_t m_nSplitScreenSlot;                                  // +0x88 (src: client.dll:0xbc664f)
     int32_t m_nControlPointMask;                                 // +0x8c
     void* m_pFallbackEffect;                                     // +0x90
-    const char* m_pszDebugName;                                  // +0x98
-    uint64_t m_nCreationTick;                                    // +0xa0
-    void* m_pSoundContext;                                       // +0xa8
+    CParticleCallbackBlockVector m_Callbacks;                    // +0x98..+0xb0 (src: client.dll:0xbc5648, 0xbc6020)
     int32_t m_nRefCount;                                         // +0xb0 (src: client.dll:0xbc61b6)
 };
+static_assert(offsetof(CNewParticleEffect, m_pNext) == 0x10, "CNewParticleEffect::m_pNext");
+static_assert(offsetof(CNewParticleEffect, m_pPrev) == 0x18, "CNewParticleEffect::m_pPrev");
 static_assert(offsetof(CNewParticleEffect, m_pCollection) == 0x20, "CNewParticleEffect::m_pCollection");
 static_assert(offsetof(CNewParticleEffect, m_nFlags) == 0x30, "CNewParticleEffect::m_nFlags");
 static_assert(offsetof(CNewParticleEffect, m_vSortOrigin) == 0x40, "CNewParticleEffect::m_vSortOrigin");
 static_assert(offsetof(CNewParticleEffect, m_pParticleMgr) == 0x60, "CNewParticleEffect::m_pParticleMgr");
 static_assert(offsetof(CNewParticleEffect, m_nSplitScreenSlot) == 0x88, "CNewParticleEffect::m_nSplitScreenSlot");
+static_assert(offsetof(CNewParticleEffect, m_Callbacks) == 0x98, "CNewParticleEffect::m_Callbacks");
 static_assert(offsetof(CNewParticleEffect, m_nRefCount) == 0xb0, "CNewParticleEffect::m_nRefCount");
+static_assert(sizeof(CNewParticleEffect) == 0xb8, "CNewParticleEffect size");
 
 // src: client.dll:0xbc5f90 (called by CParticleMgr::RemoveEffect at 0xbc8dc0)
 void DetachParticleEffectSceneObjects(CNewParticleEffect* pEffect);
@@ -215,7 +340,7 @@ public:
 private:
     inline void ReleaseResources() {
         while (m_pEffectList) {
-            IParticleEffect* pNext = m_pEffectList->m_pNext;
+            CNewParticleEffect* pNext = m_pEffectList->m_pNext;
             delete m_pEffectList;
             m_pEffectList = pNext;
         }
@@ -239,7 +364,7 @@ private:
 public:
     IParticlesLibHost* m_pHost;                                  // +0x08
     bool m_bInitialized;                                         // +0x10
-    IParticleEffect* m_pEffectList;                              // +0x18
+    CNewParticleEffect* m_pEffectList;                           // +0x18
     CParticleEffectVector m_Effects;                             // +0x20..+0x38
     float m_flLastSimTime;                                       // +0x38
     float m_flFrameTime;                                         // +0x3c

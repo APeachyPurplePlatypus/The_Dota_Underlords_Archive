@@ -105,6 +105,7 @@ public:
     void StopEmission(CNewParticleEffect* pEffect = nullptr, bool bWakeOnStop = false, bool bDestroyAsleep = false,
                       bool bForceRemoveInstantly = false, bool bPlayEndCap = false); // src: client.dll:0xbc48e0 (422 B, 5ch)
     void StopEmissionAndDestroyImmediately(CNewParticleEffect* pEffect = nullptr);   // src: client.dll:0xbc4a90 (462 B, 5ch)
+    void OnParticleSystemDestroyed(CNewParticleEffect* pEffect);                     // src: client.dll:0xbc3d00 (117 B)
     // public SDK names (public/particle_property.h)
     int GetParticleEffectIndex(CNewParticleEffect* pEffect) const {
         for (int i = 0; i < m_ParticleEffects.m_Size; ++i) {

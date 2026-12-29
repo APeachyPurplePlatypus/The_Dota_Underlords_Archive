@@ -25,7 +25,7 @@ void CNewParticleEffect::DecrementRefCount() {
 
 void CParticleMgr::Shutdown() {
     while (m_pEffectList) {
-        IParticleEffect* pNext = m_pEffectList->m_pNext;
+        CNewParticleEffect* pNext = m_pEffectList->m_pNext;
         delete m_pEffectList;
         m_pEffectList = pNext;
     }

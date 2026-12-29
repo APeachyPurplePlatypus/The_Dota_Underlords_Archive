@@ -197,6 +197,7 @@ extern CUIEventType g_EventType_TabSelected;       // src: client.dll:0x104d2d0
 class CTabContents : public CPanel2DTwoArgBase {
 public:
     virtual ~CTabContents() {}
+    virtual bool BSetProperties(const CUtlVector<ParsedPanelProperty_t>& vecProperties) override; // slot 25: client.dll:0xba84b0
     bool OnTabSelected(); // src: client.dll:0xba8b70
 
     CTabContents(CPanel2D* pParent, const char* pszId)

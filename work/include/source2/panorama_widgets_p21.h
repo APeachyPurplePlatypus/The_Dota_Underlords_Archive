@@ -200,6 +200,9 @@ public:
 
     bool BaseSetProperty(const CPanelSym16& sym, const char* pszVal);      // src: client.dll:0xaf6260
     bool BSetProperty(const CPanelSym16* pSym, const char* pszVal);        // src: client.dll:0xba5480 (116 B)
+    CPanel2D* GetScrollTarget();                                           // src: client.dll:0xba55b0; guess: name
+    bool OnKeyDown(const KeyData_t& code) override;                        // slot 8: client.dll:0xba5810 (430 B)
+    bool OnMouseWheel(const MouseData_t& code) override;                   // slot 18: client.dll:0xba59c0 (115 B)
 
     CUtlStringAssignable m_strTarget; // +0x20
     CPanelPtr<IUIPanel> m_pTarget;    // +0x28 guess: name (panel handle next to the target id; the constructor stores

@@ -5,12 +5,15 @@
 
 #include "steamclientpublic.h"
 
+class CGamestatsData;
+
 class IEngineServerGC {
 public:
     virtual void EngGcSlot0(); virtual void EngGcSlot1(); virtual void EngGcSlot2(); virtual void EngGcSlot3();
     virtual void EngGcSlot4(); virtual void EngGcSlot5(); virtual void EngGcSlot6(); virtual void EngGcSlot7();
     virtual void EngGcSlot8(); virtual void EngGcSlot9(); virtual void EngGcSlot10(); virtual void EngGcSlot11();
-    virtual void EngGcSlot12(); virtual void EngGcSlot13(); virtual void EngGcSlot14(); virtual void EngGcSlot15();
+    virtual void EngGcSlot12(); virtual void EngGcSlot13(); virtual void EngGcSlot14();
+    virtual int GetAppIDInt(); // slot 15 (+0x78), public SDK IVEngineServer::GetAppID; server.dll:0x8612f9, 0x8617c4
     virtual void EngGcSlot16();
     virtual EUniverse GetSteamUniverse(); // slot 17 (+0x88); src: server.dll:0x1ada51, 0x1c8cd3, 0x31b21e (compares with k_EUniversePublic)
     virtual void EngGcSlot18(); virtual void EngGcSlot19();
@@ -29,7 +32,9 @@ public:
     virtual void EngGcSlot64(); virtual void EngGcSlot65(); virtual void EngGcSlot66();
     virtual uint32_t GetAppID(); // slot 67 (+0x218), public SDK name; server.dll:0x31c1a3 compares it with app ids
     virtual void EngGcSlot68(); virtual void EngGcSlot69(); virtual void EngGcSlot70(); virtual void EngGcSlot71();
-    virtual void EngGcSlot72(); virtual void EngGcSlot73(); virtual void EngGcSlot74(); virtual void EngGcSlot75();
+    virtual void EngGcSlot72();
+    virtual CGamestatsData* GetGamestatsData(); // slot 73 (+0x248), public SDK IVEngineServer::GetGamestatsData; server.dll:0x8612a5, 0x861781
+    virtual void EngGcSlot74(); virtual void EngGcSlot75();
     virtual void EngGcSlot76(); virtual void EngGcSlot77(); virtual void EngGcSlot78(); virtual void EngGcSlot79();
     virtual void EngGcSlot80(); virtual void EngGcSlot81(); virtual void EngGcSlot82(); virtual void EngGcSlot83();
     virtual void EngGcSlot84(); virtual void EngGcSlot85(); virtual void EngGcSlot86();

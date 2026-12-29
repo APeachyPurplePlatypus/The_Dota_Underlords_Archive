@@ -8,6 +8,7 @@ extern CNavMesh* TheNavMesh; // src: server.dll:0x1259f68
 
 void Server_BaseTriggerSpawn(CBaseTrigger* pSelf, CEntityKeyValues* pKV);       // src: server.dll:0x96f220
 void Server_BaseTriggerInitTrigger(CBaseTrigger* pSelf, CEntityKeyValues* pKV); // src: server.dll:0x96f7c0
+void Server_CollisionSetSolidBounds(CCollisionProperty* pProp, CEntityKeyValues* pKV, int32_t nSolidType, const Vector& mins, const Vector& maxs); // src: server.dll:0x804110
 
 enum { DMG_RADIATION = 1 << 18 }; // public Source SDK shareddefs.h
 
@@ -33,4 +34,19 @@ void CTriggerHurt::Spawn(CEntityKeyValues* pKeyValues) {
 
     if (TheNavMesh)
         Entity_SetThink(this, static_cast<BASEPTR>(&CTriggerHurt::NavThink), CurTime(), ThinkContextToken(0xc72d8f8fu), nullptr);
+}
+
+static inline Vector NegateExtent(const Vector& v) {
+    Vector r;
+    r.x = -v.x;
+    r.y = -v.y;
+    r.z = -v.z;
+    return r;
+}
+
+// server.dll:0x971380 (438 B)
+void CScriptTriggerHurt::Spawn(CEntityKeyValues* pKeyValues) {
+    Vector vMins = NegateExtent(m_vExtent);
+    Server_CollisionSetSolidBounds(&m_Collision, pKeyValues, 2, vMins, m_vExtent);
+    CTriggerHurt::Spawn(pKeyValues);
 }

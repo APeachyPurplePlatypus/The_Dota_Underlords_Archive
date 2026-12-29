@@ -11,6 +11,15 @@
 
 #include "server_entities.h"
 
+class KeyValues;
+
+// src: public SDK game/shared/gamestats.h StatSendType_t
+enum StatSendType_t {
+    STATSEND_LEVELSHUTDOWN,
+    STATSEND_APPSHUTDOWN,
+    STATSEND_NOTENOUGHPLAYERS,
+};
+
 struct BasicGameStatsRecord_t {
     int32_t m_nCount;           // +0x00
     int32_t m_nSeconds;         // +0x04
@@ -61,7 +70,10 @@ public:
     // 53-slot vtable (RTTI .?AVCBaseGameStats@@, server.dll vtable 0xf2b138; no destructor slot). Names: the
     // "CBaseGameStats::Event_*" log strings of the bodies and the public SDK gamestats.h order for the rest of the
     // Event block; slots nobody here calls or overrides stay numbered.
-    virtual bool GsVSlot0(); virtual bool GsVSlot1(); virtual bool GsVSlot2(); virtual bool GsVSlot3(); // 0x951f0 / 0x95290 constant-bool stubs
+    virtual bool UseOldFormat();                                                  // slot 0  (+0x00), public SDK gamestats.h
+    virtual bool AddDataForSend(KeyValues* pKV, StatSendType_t sendType);         // slot 1  (+0x08), public SDK gamestats.h
+    virtual bool GsVSlot2();
+    virtual bool StatTrackingEnabledForMod();                                     // slot 3  (+0x18), public SDK gamestats.h
     virtual void Event_Init();                             // slot 4  server.dll:0x85fb70 (208 B)
     virtual void Event_Shutdown();                         // slot 5  server.dll:0x85fc40 (45 B)
     virtual void Event_MapChange(const char* szOldMapName, const char* szNewMapName); // slot 6 server.dll:0x85fc70; guess: SDK order between Event_Shutdown and Event_LevelInit
@@ -89,9 +101,12 @@ public:
     virtual void Event_IncrementCountedStatistic(const Vector& vecAbsOrigin, const char* pszStatName, float flIncrementAmount); // slot 36 server.dll:0x8608c0 (58 B)
     virtual void GsVSlot37(); virtual void GsVSlot38(); virtual void GsVSlot39(); virtual void GsVSlot40();
     virtual void SaveToFileNOW(bool bForceSyncWrite = false); // slot 41 (+0x148): SDK name, Event_Credits (server.dll:0x860070)
-    virtual void GsVSlot42(); virtual void GsVSlot43(); virtual void GsVSlot44();
+    virtual bool UploadStatsFileNOW();                        // slot 42 (+0x150): SDK name, CBaseGameStats_Driver::Shutdown (server.dll:0x861280)
+    virtual void GsVSlot43();
+    virtual bool AutoSave_OnShutdown();                       // slot 44 (+0x160): SDK name, CBaseGameStats_Driver::Shutdown (server.dll:0x861242)
     virtual void GsVSlot45(); virtual void GsVSlot46(); virtual void GsVSlot47(); virtual void GsVSlot48();
-    virtual void GsVSlot49(); virtual void GsVSlot50(); virtual void GsVSlot51(); virtual void GsVSlot52();
+    virtual bool AutoUpload_OnShutdown();                     // slot 49 (+0x188): SDK name, CBaseGameStats_Driver::Shutdown (server.dll:0x861268)
+    virtual void GsVSlot50(); virtual void GsVSlot51(); virtual void GsVSlot52();
 
     void StatsLog(const char* fmt, ...);                                                                                // src: server.dll:0x85f9f0
     void SetCaptionsStatistic(bool bClosedCaptionsEnabled);                                                             // SDK gamestats.h inline helpers (bodies with their users)

@@ -8,9 +8,25 @@
 
 #define SOURCE2_NO_GLOBAL_DELETE
 #include "entity_common.h"
-#include "client_dac_input.h"
+#include "usercmd.h"
+#include "tier1/keyvalues.h"
 
 void operator delete(void* pMem, size_t nSize) noexcept; // src: server.dll:0xb7f090
+
+// src: public SDK game/shared/gamestats.h CGamestatsData (sizeof 0x10; server.dll:0x8612cf delete size 0x10)
+class CGamestatsData {
+public:
+    ~CGamestatsData() {
+        if (m_pKVData) {
+            m_pKVData->deleteThis();
+            m_pKVData = nullptr;
+        }
+    }
+
+    KeyValues* m_pKVData; // +0x00
+    bool m_bHaveData;     // +0x08
+};
+static_assert(sizeof(CGamestatsData) == 0x10, "CGamestatsData size");
 
 namespace BaseGameStatsDriverDetail {
 
@@ -157,7 +173,7 @@ public:
     float m_flPauseStartTime;                                 // +0x12c4
     int32_t m_nMapLoadCount;                                  // +0x12c8
     int32_t m_nMapShutdownCount;                              // +0x12cc
-    bool m_bShuttingDown;                                     // +0x12d0
+    bool m_bLegacyShuttingDown;                               // +0x12d0
     bool m_bInLevelLegacy;                                    // +0x12d1
     bool m_bPaused;                                           // +0x12d2
     bool m_bFirstLevel;                                       // +0x12d3
@@ -173,7 +189,7 @@ public:
     int32_t m_nLastCommandTick;                               // +0x1308
     bool m_bWaitingForShutdown;                               // +0x130c
     bool m_bEnabled;                                          // +0x130d
-    bool m_bShuttingDownLevel;                                // +0x130e
+    bool m_bShuttingDown;                                     // +0x130e (src: server.dll:0x86120f)
     bool m_bInLevel;                                          // +0x130f
     float m_flLastInputTime;                                  // +0x1310
     float m_flLastSaveInterval;                               // +0x1314
@@ -181,15 +197,19 @@ public:
     float m_flLevelStartTime;                                 // +0x1320
     float m_flReserved1324;                                   // +0x1324
     uint64_t m_nMatchID;                                      // +0x1328
-    CUserCmd m_LastUserCmd;                                   // +0x1330..+0x1680 (frozen CUserCmd sizeof 0x350)
-    uint64_t m_nPauseState;                                   // +0x1680..+0x1688
+    CUserCmd m_LastUserCmd;                                   // +0x1330..+0x1678 (usercmd.h CUserCmd sizeof 0x348)
+    bool m_bPauseActive;                                      // +0x1678 (src: server.dll:0x861e70)
+    float m_flPauseStart;                                     // +0x167c (src: server.dll:0x861e70)
+    CGamestatsData* m_pGamestatsData;                         // +0x1680..+0x1688 (src: server.dll:0x8612b3, 0x86178b)
 };
 static_assert(offsetof(CBaseGameStats_Driver, m_flTotalTimeInLevels) == 0x12e4, "m_flTotalTimeInLevels");
 static_assert(offsetof(CBaseGameStats_Driver, m_nNumLevels) == 0x12e8, "m_nNumLevels");
 static_assert(offsetof(CBaseGameStats_Driver, m_KVHolder) == 0x12f0, "m_KVHolder");
+static_assert(offsetof(CBaseGameStats_Driver, m_bShuttingDown) == 0x130e, "m_bShuttingDown");
 static_assert(offsetof(CBaseGameStats_Driver, m_bInLevel) == 0x130f, "m_bInLevel");
 static_assert(offsetof(CBaseGameStats_Driver, m_flLevelStartTime) == 0x1320, "m_flLevelStartTime");
 static_assert(offsetof(CBaseGameStats_Driver, m_LastUserCmd) == 0x1330, "m_LastUserCmd");
+static_assert(offsetof(CBaseGameStats_Driver, m_pGamestatsData) == 0x1680, "m_pGamestatsData");
 static_assert(sizeof(CBaseGameStats_Driver) == 0x1688, "CBaseGameStats_Driver size");
 
 void CC_ResetGameStats(); // server.dll:0x861f80 (93 B)

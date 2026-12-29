@@ -8,6 +8,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <string.h>
 
 #include "entity_common.h"
 #include "networkvar.h"
@@ -258,6 +259,21 @@ public:
 };
 static_assert(sizeof(CSkeletonAnimationController) == 0x10, "CSkeletonAnimationController size");
 
+// src: public Source SDK 2013 public/networkvar.h (CNetworkArray element access + memcmp write-on-change)
+template <class T, int COUNT>
+class CNetworkArrayBase {
+public:
+    const T& Get(int i) const { return m_Value[i]; }
+    const T& operator[](int i) const { return m_Value[i]; }
+    void Set(int i, const T& val) {
+        if (memcmp(&m_Value[i], &val, sizeof(T)) != 0)
+            m_Value[i] = val;
+    }
+    operator T*() { return m_Value; }
+    operator const T*() const { return m_Value; }
+    T m_Value[COUNT];
+};
+
 // Schema: client.dll C_BaseAnimatingController prefix after the common skeleton base.
 class ISkeletonAnimationController : public CSkeletonAnimationController {
 public:
@@ -277,7 +293,7 @@ public:
     float m_flLastEventAnimTime;                // +0x0064
     uint8_t m_flPlaybackRate[24];               // +0x0068
     float m_flPrevAnimTime;                     // +0x0080
-    uint8_t m_flPoseParameter[96];              // +0x0084
+    CNetworkArrayBase<float, 24> m_flPoseParameter; // +0x0084
     bool m_bClientSideAnimation;                // +0x00e4
     bool m_bNetworkedAnimationInputsChanged;    // +0x00e5
     int8_t m_nPrevNewSequenceParity;            // +0x00e6
@@ -294,8 +310,16 @@ public:
     float m_flCachedOneMinusLastVisibleCycle;   // +0x0120
     bool m_bModelHasNoPoseParams;               // +0x0124
     bool m_bNotifyWhenSequenceFinished;         // +0x0125
-    alignas(4) uint8_t m_SequenceTransitioner[632];        // +0x0128
+    alignas(4) uint8_t m_SequenceTransitioner[0x238]; // +0x0128
+    class CAnimGraphSaveableInstance* m_pAnimGraphInstance; // +0x0360
+    CAnimTagListenerHelper<ISequenceFinishedAnimTag> m_SeqFinishedListener; // +0x0368
+    void* m_pAnimGraphTagRef;                   // +0x0388
+    void* m_pAnimGraphSecondary;                // +0x0390
+    void* m_pAnimGraphReserved;                 // +0x0398
 };
+static_assert(offsetof(ISkeletonAnimationController, m_flPoseParameter) == 0x84, "ISkeletonAnimationController::m_flPoseParameter offset");
+static_assert(offsetof(ISkeletonAnimationController, m_pAnimGraphInstance) == 0x360, "ISkeletonAnimationController::m_pAnimGraphInstance offset");
+static_assert(sizeof(ISkeletonAnimationController) == 0x3a0, "ISkeletonAnimationController size");
 static_assert(offsetof(ISkeletonAnimationController, m_bSequenceFinished) == 0x58, "ISkeletonAnimationController::m_bSequenceFinished offset");
 static_assert(offsetof(ISkeletonAnimationController, m_flGroundSpeed) == 0x5c, "ISkeletonAnimationController::m_flGroundSpeed offset");
 static_assert(offsetof(ISkeletonAnimationController, m_bClientSideAnimation) == 0xe4, "ISkeletonAnimationController::m_bClientSideAnimation offset");
@@ -1552,7 +1576,9 @@ public:
 
     // Slots 212..259 (vtable client.dll:0xe20598, 260 entries).
     virtual void v212();
-    virtual void v213(); virtual void UpdateClientSideAnimation(); virtual void v215(); virtual void v216(); virtual void v217(); virtual void v218(); virtual void v219();
+    virtual void v213(); virtual void UpdateClientSideAnimation(); virtual void v215(); virtual void v216();
+    virtual void ResetPoseParameters(); // slot 217 (+0x6c8), client.dll:0x5e8280 guess: name (mirror of CBaseAnimating::ResetPoseParameters)
+    virtual void v218(); virtual void v219();
     virtual void SetModelScale(float flScale); /* slot 220 (+0x6e0), client.dll:0x84dbee, TEST_MODEL_SCALE */ virtual void v221();
     virtual void v222(); virtual void v223();
     // src: guess - client.dll:0x22d1b9, slot 224 (+0x700), refresh after changing sequence

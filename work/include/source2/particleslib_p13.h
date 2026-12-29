@@ -58,58 +58,12 @@ public:
 static_assert(offsetof(CParticlePropertyOps, m_ParticleEffects) == 0x10, "CParticlePropertyOps::m_ParticleEffects");
 
 // ---- 4) CParticleCallbackBlockVector::Purge (client.dll:0xbc6020, 231 B, 3ch) ----
-
-// src: client.dll:0xbc6020 (CUtlBlockMemory<std::function<void()>> backing CNewParticleEffect callback vector)
-struct CParticleCallbackBlockMemory {
-    std::function<void()>** m_pBlocks;
-    int32_t m_nNumBlocks;
-    uint32_t m_nMask : 27;
-    uint32_t m_nShift : 5;
-
-    std::function<void()>& operator[](int i) {
-        return m_pBlocks[i >> m_nShift][i & static_cast<int>(m_nMask)];
-    }
-
-    void Purge() {
-        if (m_pBlocks) {
-            for (int i = 0; i < m_nNumBlocks; ++i) {
-                g_pMemAlloc->Free(m_pBlocks[i]);
-            }
-            m_nNumBlocks = 0;
-            g_pMemAlloc->Free(m_pBlocks);
-            m_pBlocks = nullptr;
-        }
-    }
-};
-static_assert(sizeof(CParticleCallbackBlockMemory) == 0x10, "CParticleCallbackBlockMemory size");
-
-// src: client.dll:0xbc6020 (231 B, 3ch: 0xbc6020, 0xbc6042, 0xbc609a)
-struct CParticleCallbackBlockVector {
-    int32_t m_Size;
-    CParticleCallbackBlockMemory m_Memory;
-
-    void RemoveAll() {
-        for (int i = m_Size; --i >= 0;) {
-            m_Memory[i].~function();
-        }
-        m_Size = 0;
-    }
-
-    void Purge(); // src: client.dll:0xbc6020 (231 B, 3ch)
-};
-static_assert(sizeof(CParticleCallbackBlockVector) == 0x18, "CParticleCallbackBlockVector size");
+// CParticleCallbackBlockMemory and CParticleCallbackBlockVector are defined in particleslib.h.
 
 // ---- 5) CNewParticleEffectBoundsUpdate::UpdateBounds (client.dll:0xbc6110, 153 B, 3ch, exact-refs) ----
 
-// src: public/particles/particles.h (CParticleCollection bounds update slots 49..53 extending IParticleCollectionBounds)
-class IParticleCollectionBoundsUpdate : public IParticleCollectionBounds {
-public:
-    virtual void SetBoundsRadius(float flRadius) = 0;                // slot 49 (+0x188)
-    virtual void SetBoundsFallback(const Vector& vFallback) = 0;     // slot 50 (+0x190)
-    virtual void SetBoundsMinValue(Vector vMin) = 0;                 // slot 51 (+0x198)
-    virtual void SetBoundsMaxValue(Vector vMax) = 0;                 // slot 52 (+0x1a0)
-    virtual void RecomputeBounds() = 0;                              // slot 53 (+0x1a8)
-};
+// src: public/particles/particles.h (CParticleCollection bounds update slots 49..53 now directly on IParticleCollection)
+class IParticleCollectionBoundsUpdate : public IParticleCollectionBounds {};
 
 // src: client.dll:0xbc6110 (153 B, 3ch, exact-refs: 0xbc6110, 0xbc6141, 0xbc61a1)
 class CNewParticleEffectBoundsUpdate : public CNewParticleEffect {
