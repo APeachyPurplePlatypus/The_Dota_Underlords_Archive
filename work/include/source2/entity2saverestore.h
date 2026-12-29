@@ -267,6 +267,18 @@ extern ISaveRestoreHost* g_pSaveRestoreHost;    // src: server.dll:0x12b3868
 // src: RTTI (??_7CEntity2SaveRestore@@6B@), server.dll ctor 0x7486be..0x7487f6
 class CCallQueue; // tier1/callqueue.h
 struct EntitySpawnInfo_t; // entity_spawner.h
+struct SaveRestoreDataHandle_t;
+struct SaveSpawnGroupParams_t;
+
+// src: str "ET:  AccumulateElapsedTime %u seconds to %u, now at %s\n", "%u:%02u:%02u",
+//      "ET:  SetMostRecentElapsedTime( %s ) at %d\n"; embedded at CEntity2SaveRestore + 0x68 (server.dll:0x728210, 0x731300)
+struct CSaveElapsedTime { // src: guess - elapsed time tracker embedded in CEntity2SaveRestore
+    uint32_t m_nElapsedSeconds; // +0x00 src: server.dll:0x74870b
+    CUtlString m_sElapsedTime;  // +0x08 src: server.dll:0x74870e
+
+    void AccumulateElapsedTime(uint32_t nSeconds); // src: server.dll:0x728210
+};
+static_assert(sizeof(CSaveElapsedTime) == 0x10, "CSaveElapsedTime size");
 
 class CEntity2SaveRestore {
 public:
@@ -276,13 +288,19 @@ public:
     virtual void ClearSaveDirectory(); // src: guess - slot 11, client.dll:0x6f2800
     virtual void Unk_12();
     virtual void Unk_13(); virtual void Unk_14(); virtual void Unk_15(); virtual void Unk_16(); virtual void Unk_17(); virtual void Unk_18();
-    virtual void Unk_19(); virtual void Unk_20(); virtual void Unk_21(); virtual void Unk_22(); virtual void Unk_23(); virtual void Unk_24();
+    virtual void Unk_19(); virtual void Unk_20(); virtual void Unk_21();
+    virtual bool SaveGame_StreamSpawnGroup(SaveRestoreDataHandle_t* pSaveHandle, const SaveSpawnGroupParams_t* pParams); // slot 22 (+0xb0) src: guess - streams spawn group entities and records entry (client.dll:0x6f04a0, server.dll:0x72cab0)
+    virtual void Unk_23(); virtual void Unk_24();
     virtual void SaveEntitySpawnKeyValues(int nCount, const EntitySpawnInfo_t* pEntities); // src: guess - slot 25 (+0xc8), server.dll:0x7309a0, client.dll:0x6f3320
-    virtual void Unk_26(); virtual void Unk_27(); virtual void Unk_28(); virtual void Unk_29(); virtual void Unk_30();
-    virtual void Unk_31(); virtual void Unk_32();
+    virtual void Unk_26(); virtual void Unk_27(); virtual void Unk_28(); virtual void Unk_29();
+    virtual void SetMostRecentElapsedTime(const CSaveElapsedTime& elapsedTime); // slot 30 (+0xf0) src: str "ET:  SetMostRecentElapsedTime( %s ) at %d\n" (client.dll:0x6f3480, server.dll:0x731300)
+    virtual void AccumulateElapsedTime(); // slot 31 (+0xf8) src: str "ET:  AccumulateElapsedTime( %s ) at %d\n" (client.dll:0x6f35a0, server.dll:0x731420)
+    virtual int GetSaveElapsedTime();     // slot 32 (+0x100) src: guess - returns elapsed seconds since m_nElapsedTimeRecordedAt (client.dll:0x6f3780, server.dll:0x731550)
     virtual CUtlString LocalizeTokens(const CUtlString& strInput); // slot 33 (+0x108) src: guess - splits on space and localizes '#' tokens via g_pLocalize->Find (server.dll:0x731680, client.dll:0x6f38b0)
     virtual void Unk_34(); virtual void Unk_35();
     virtual CUtlStringSave GetSaveName(); // slot 36 (+0x120) guess: name (client.dll:0x6ed3e0, server.dll:0x728c80 print the result)
+
+    bool StreamEntitiesToFile(SaveRestoreDataHandle_t* pSaveHandle, const SaveSpawnGroupParams_t* pParams); // src: str "CEntity2SaveRestore::StreamEntitiesToFile on %s failed\n" (client.dll:0x6ed810, server.dll:0x7290b0)
 
     void DispatchAsyncSave();                                                          // src: server.dll:0x728c80 (name in its log text)
     void FinishAsyncSave();                                                            // src: server.dll:0x728a70 (name in 0x728c80)
@@ -324,9 +342,7 @@ public:
     bool m_bFinishSaveNow;                // +0x058 when set, FinishAsyncSave follows (0x72dbf6)
     bool m_bSetLastSaveFile;              // +0x059 src: server.dll:0x748701 (= true), 0x72d33d
     CUtlString m_sLastSaveFile;           // +0x060 "SaveGame_SetLastSaveFile" (0x72d366)
-    uint32_t m_nMostRecentElapsedSeconds; // +0x068 src: server.dll:0x74870b
-    uint32_t m_nElapsedReserved;          // +0x06c src: alignment
-    CUtlStringSave m_sMostRecentSaveName; // +0x070 src: server.dll:0x74870e
+    CSaveElapsedTime m_ElapsedTime;       // +0x068..+0x078 src: server.dll:0x74870b, 0x74870e, 0x731300, 0x731454
     int m_nElapsedTimeRecordedAt;         // +0x078 src: server.dll:0x74874c
     int m_nMaxSaveSize;                   // +0x07c src: server.dll:0x74874f (= 0x1000000)
     bool m_bSaveFlag80;                   // +0x080 src: server.dll:0x748756

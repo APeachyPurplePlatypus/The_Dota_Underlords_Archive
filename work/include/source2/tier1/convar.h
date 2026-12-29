@@ -1,4 +1,5 @@
 #pragma once
+#define SOURCE2_TIER1_CONVAR_DEFINED
 // Source 2 tier1 console variables: IConVar, ICvar, ConCommandBase, ConVar, ConVarRef - the ONE shared SDK-form declaration
 // (leg1, 2026-11-28; text moved from work/src/host.dll/include/w231_convar.h, which checked every slot against the shipped
 // vtables, onto the shared containers; ConVarRef and the inline value accessors from work/src/client.dll/include/w220_convar*.h).

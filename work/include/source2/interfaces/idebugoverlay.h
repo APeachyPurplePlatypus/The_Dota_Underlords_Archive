@@ -10,6 +10,7 @@
 #define SOURCE2_IVDEBUGOVERLAY_DEFINED
 
 struct Vector;
+struct Vector2D;
 struct ColorRGBA_t;
 struct Quaternion;
 struct DebugOverlayRect_t;
@@ -50,7 +51,8 @@ public:
     virtual void AddOrientedQuadOverlayColor(const Vector& vOrigin, const Vector& vUp, const Vector& vRight, const Vector& vExtents, const ColorRGBA_t& color, bool bNoDepthTest, double flDuration) = 0;      // slot 22 (+0xb0)
     // slot 23 (+0xb8): server.dll:0x722002..0x72204c passes an int as the second argument and a char buffer as the third. guess: name
     virtual void AddTextOverlayAtLine(const Vector& vOrigin, int nLine, const char* pszText, float flMaxDistance, const ColorRGBA_t& color, double flDuration) = 0;
-    virtual void DoSlot24() = 0;
+    // slot 24 (+0xc0): server.dll:0xa03ffd, 0xa04053 passes screen pos (20, 20), line offset (0/1), text, scale (1.0f), color, duration (25.0). guess: name
+    virtual void AddScreenTextOverlayAtLine(const Vector2D& vScreenPos, int nLineOffset, const char* pszText, float flScale, const ColorRGBA_t& color, double flDuration) = 0;
     virtual void DoSlot25() = 0;
     virtual void DoSlot26() = 0;
     virtual void AddScreenRectOverlayColor(const DebugOverlayRect_t& rect, const ColorRGBA_t& color, double flDuration) = 0;                                                                                   // slot 27 (+0xd8)

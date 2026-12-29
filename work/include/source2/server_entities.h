@@ -365,6 +365,7 @@ class KeyValues;
 struct SndOpEventGuid_t; // source2/server_lerpdata.h (8-byte sound event guid returned by CBaseEntity::EmitSound)
 
 // ---- Source 2 ConVar (tier1/convar.h — verified in server.dll:0x85f270, 0x89af20, 0x89b6c3, 0x8ef110) ----
+#ifndef SOURCE2_TIER1_CONVAR_DEFINED
 #define SOURCE2_SERVER_CONVAR_DEFINED
 class ConVar {
 public:
@@ -398,6 +399,7 @@ static_assert(offsetof(ConVar, m_pParent) == 0x38, "ConVar::m_pParent");
 static_assert(offsetof(ConVar, m_pszString) == 0x48, "ConVar::m_pszString");
 static_assert(offsetof(ConVar, m_fValue) == 0x54, "ConVar::m_fValue");
 static_assert(offsetof(ConVar, m_nValue) == 0x58, "ConVar::m_nValue");
+#endif
 
 // ---- CBaseEntity (schema server.dll.json: sizeof 0x440, 81 fields) ----
 // src: public Source SDK iservervehicle.h IServerVehicle; server.dll:0x7c4700 and 0x7c0e90 ask for passenger 0 through slot 1.

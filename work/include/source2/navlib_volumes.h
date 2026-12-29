@@ -480,7 +480,8 @@ public:
     virtual void OnAreaDestroyed();                   // +0x38
     virtual void OnActivate();                        // +0x40
     virtual void OnDeactivate();                      // +0x48
-    virtual void NavMeshSlot10(); virtual void NavMeshSlot11(); virtual void NavMeshSlot12(); virtual void NavMeshSlot13();
+    virtual void NavMeshSlot10(); virtual void NavMeshSlot11(); virtual void NavMeshSlot12();
+    virtual void OnPostSpawnGroupLoad();              // +0x68, server.dll:0xbaaea0 (called by CNavGameSystem::PostSpawnGroupLoad 0xa03f59) guess: name
     virtual void NavMeshSlot14(); virtual void NavMeshSlot15(); virtual void NavMeshSlot16(); virtual void NavMeshSlot17();
     virtual void NavMeshSlot18(); virtual void NavMeshSlot19(); virtual void NavMeshSlot20(); virtual void NavMeshSlot21();
     virtual void NavMeshSlot22(); virtual void NavMeshSlot23(); virtual void NavMeshSlot24(); virtual void NavMeshSlot25();

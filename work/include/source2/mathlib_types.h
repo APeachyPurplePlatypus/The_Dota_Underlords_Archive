@@ -8,6 +8,10 @@
 // src: RTTI Vector2D (public/mathlib/vector2d.h)
 struct Vector2D {
     float x, y;
+#ifdef SOURCE2_MATHLIB_SDK_VECTOR_CTORS
+    Vector2D() = default;
+    Vector2D(float X, float Y) : x(X), y(Y) {}
+#endif
 };
 
 // class Vector / class QAngle: ONE definition for the whole tree, in mathlib/vector.h (SDK member functions). The entity
