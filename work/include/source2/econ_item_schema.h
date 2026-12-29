@@ -300,7 +300,8 @@ public:
     virtual void Reset(); // slot 72: server.dll:0x9af270
     // slot 73: public TF2 name (a static function there); server.dll:0x9b7960, client.dll:0x910180
     virtual int CalculateNumberOfConcreteItems(const CEconItemDefinition* pItemDef);
-    virtual void v74(); virtual void v75();
+    virtual bool BInitBundles(CUtlVector<CUtlString>* pVecErrors); // slot 74: server.dll:0x9b4780, client.dll:0x90cfa0; guess: name (resolves bundle items and checks for circular references)
+    virtual void v75();
     virtual bool BInitSchema(KeyValues* pKVRawDefinition, CUtlVector<CUtlString>* pVecErrors = nullptr); // slot 76: server.dll:0x9affd0
 
     // src: guess - default-item cleanup also inlined in CEconItemSystem destruction (server 0x9c07f7).

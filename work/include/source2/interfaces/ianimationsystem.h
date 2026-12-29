@@ -10,6 +10,17 @@
 
 class CUtlString;
 
+// src: guess - 4-byte strong-typedef anim event index (SysV 0-arg return in libanimationsystem.dylib slot 69,
+//      MSVC Win64 sret return via rdx in server.dll:0x84c3f0).
+struct AnimEventId_t {
+    int32_t m_nId;
+    AnimEventId_t() : m_nId(0) {}
+    explicit AnimEventId_t(int32_t id) : m_nId(id) {}
+    int32_t Get() const { return m_nId; }
+    bool operator<=(const AnimEventId_t& other) const { return m_nId <= other.m_nId; }
+    AnimEventId_t& operator++() { ++m_nId; return *this; }
+};
+
 class IAnimationSystem : public IAppSystem {
 public:
     virtual void AnimSlot11() = 0;
@@ -71,7 +82,7 @@ public:
     virtual void ClearAnimEventNames() = 0;                                                                          // slot 66 (+0x210) // src: guess - libanimationsystem.dylib
     virtual const char* GetAnimEventName(int nEventId) = 0;                                                          // slot 67 (+0x218) // src: guess - client.dll:0x5f8c09 returns ptr (9 callers)
     virtual int GetAnimEventFlags(int nEventId) = 0;                                                                 // slot 68 (+0x220) // src: guess - client.dll:0xaf1b72 returns int
-    virtual void ShutdownAnimEvents() = 0;                                                                           // slot 69 (+0x228) // src: guess - libanimationsystem.dylib
+    virtual AnimEventId_t GetMaxAnimEventId() = 0;                                                                   // slot 69 (+0x228) // src: guess - server.dll:0x84c3f0 (SysV 0-arg, Win64 sret)
 };
 
 extern IAnimationSystem* g_pAnimationSystem; // src: client.dll:0x111bba8, server.dll:0x12542a8

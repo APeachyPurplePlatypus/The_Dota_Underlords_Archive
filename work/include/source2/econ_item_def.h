@@ -129,6 +129,8 @@ public:
 
     // public TF2 name; server.dll:0x9ac5c0
     bool BInitItemMappings(CEconItemSchema& schema, CUtlVector<CUtlString>* pVecErrors);
+    // guess: name; str "Unable to find item definition '%s' for bundle '%s'."; server.dll:0x9acba0, client.dll:0x9052a0
+    bool BInitBundle(CEconItemSchema& schema, CUtlVector<CUtlString>* pVecErrors);
     // guess: name; str "branding", "corporation_id", "team_id"; server.dll:0x9a6de0
     void BInitBranding(KeyValues* pKVItem, CEconItemSchema& schema, CUtlVector<CUtlString>* pVecErrors);
 
