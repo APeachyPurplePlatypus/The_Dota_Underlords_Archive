@@ -32,6 +32,8 @@
 #include "tier1/utlhashdict.h"
 #include "tier1/utlhashmap.h" // CDAC_NPC::m_mapPseudoRandom
 
+__declspec(dllimport) void DevWarning(const char* pMsg, ...); // src: imp:tier0.dll!?DevWarning@@YAXPEBDZZ
+
 // src: public Source SDK eiface.h
 enum MapLoadType_t {
     MapLoad_NewGame = 0,
@@ -400,6 +402,8 @@ static_assert(offsetof(ConVar, m_pszString) == 0x48, "ConVar::m_pszString");
 static_assert(offsetof(ConVar, m_fValue) == 0x54, "ConVar::m_fValue");
 static_assert(offsetof(ConVar, m_nValue) == 0x58, "ConVar::m_nValue");
 #endif
+
+extern ConVar buddha; // src: server.dll:0x12897a0 str "buddha" ("Player takes damage but won't die")
 
 // ---- CBaseEntity (schema server.dll.json: sizeof 0x440, 81 fields) ----
 // src: public Source SDK iservervehicle.h IServerVehicle; server.dll:0x7c4700 and 0x7c0e90 ask for passenger 0 through slot 1.
@@ -1935,6 +1939,7 @@ public:
     HSCRIPT ScriptGetHMDAvatar();                         // server.dll:0x8df6b0 (150 B): script instance of m_hPropHMDAvatar's entity
     int Save(ISaveFull& save) override; // slot 14, server.dll:0x8ea4f0
     int Restore(class IRestore& restore) override; // slot 15, server.dll:0x8ea5b0
+    void DrawDebugGeometryOverlays(uint64_t nDebugBits) override; // slot 13, server.dll:0x8dfc20; public Source SDK player.cpp
     void Event_Killed(const CTakeDamageInfo& info) override; // slot 98, server.dll:0x8e1c10; public Source SDK player.cpp
     bool SetFOV(CBaseEntity* pRequester, int FOV, float zoomRate = 0.0f, int iZoomStart = 0); // server.dll:0x7ee930; public Source SDK player_shared.cpp
     bool RemovePlayerItem(CBaseCombatWeapon* pItem) override; // slot 332 (+0xa60): server.dll:0x8ee660; public Source SDK player.cpp
@@ -2035,7 +2040,10 @@ public:
     virtual void CommitSuicide(bool bExplode, bool bForce); /* slot 547 (+0x1118): 0x8eab10; public Source SDK player.cpp */ virtual void CommitSuicide(const Vector& vecForce, bool bExplode, bool bForce); /* slot 546 (+0x1110): 0x8eacb0; the overloads take their slots in reverse order */ virtual bool IsHLTV(); // slot 548 (+0x1120), StartTrackPredictionErrors at 0x8527d0 mirrors client 0x8585d0
     virtual struct CMultiplayerExpresser* GetExpresser(); // slot 549 (+0x1128): public Source SDK player.h; CBasePlayer's body 0x95270 is replaced by CBaseMultiplayerPlayer 0x7e9b60
     virtual void SetGamePaused(bool bPaused); /* slot 550 (+0x1130): called last by 0x8e5140; guess: name */ virtual void PSlot551(); virtual void UpdateTonemapController(); /* slot 552 (+0x1140): 0x8e7470; public Source SDK player.h */ virtual void CalcPlayerView(Vector& eyeOrigin, QAngle& eyeAngles, float& fov); /* slot 553 (+0x1148): 0x7edf30; public Source SDK player.h */ virtual void PSlot554();
-    virtual void PSlot555(); virtual void PSlot556(); virtual void PSlot557(); virtual void PSlot558(); virtual void PSlot559(); virtual void PSlot560();
+    virtual void PSlot555(); virtual void PSlot556(); virtual void PSlot557();
+    virtual CBaseEntity* FindEntityClassForward(const char* pszClassname); // slot 558 (+0x1170): server.dll:0x7ef160; public Source SDK player.cpp; client twin slot 413
+    virtual void PSlot559();
+    virtual CBaseEntity* FindPickerEntityClass(const char* pszClassname); // slot 560 (+0x1180): server.dll:0x7ef710; public Source SDK player.cpp; client twin slot 415
     virtual CBaseEntity* FindPickerEntity(); // slot 561 (+0x1188): public Source SDK player.cpp FindPickerEntity(CBasePlayer*); ent_fire 0x7db2f9, ent_rotate 0x92b061, GetNextCommandEntity 0x790c6e // guess: name of the member
     virtual class CAI_Node* FindPickerAINode(int nNodeType); // slot 562 (+0x1190): 0x7efac0; public Source SDK player.h
     virtual class CAI_Link* FindPickerAILink(); // slot 563 (+0x1198): 0x7efdb0 calls slot 562; public Source SDK player.h
