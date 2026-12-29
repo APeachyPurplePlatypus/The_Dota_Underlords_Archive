@@ -244948,5 +244948,38 @@
     "work/src/client.dll/include/panorama_debug_layout.h",
     "work/src/client.dll/include/panorama_debugger.h",
     "work/src/client.dll/include/panorama_dispatch_event.h"
+  ],
+  "3f6f8ed283a99639": [
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/tier1_appinterfaces.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/src/host.dll/0x27bfa0_ConnectInterfaces.cpp"
+  ],
+  "4a53c55e00324470": [
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/tier1_appinterfaces.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/src/host.dll/0x27b770_ConnectGameInterfaces.cpp"
+  ],
+  "6803b66a1aebac7c": [
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0x057b00_sound_bucket_table.cpp",
+    "work/src/server.dll/include/sound_bucket_table.h"
+  ],
+  "69d7eb54783848cf": [
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0x057e70_sound_bucket_table.cpp",
+    "work/src/server.dll/include/sound_bucket_table.h"
+  ],
+  "722caf8dab1dee02": [
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/splitstring.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/host.dll/0x2a4d50_CSplitString_Construct.cpp"
   ]
 }
