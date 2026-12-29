@@ -11,6 +11,7 @@
 //     (server.dll 0xb35aa0, 0xb35c50, 0xb35df0, 0xb36390, 0xb365a0).
 
 #include "../../include/source2/entity_common.h"
+#include "../../include/source2/entity_handle_parts.h"
 
 extern "C" __declspec(dllimport) void Warning(const char* pMsg, ...);
 
@@ -88,6 +89,12 @@ public:
         kv.m_nValue = val;
     }
 
+    static void AssignEntityValue(KeyValueInfo_t& kv, CEntityInstance* pEntity) {
+        kv.Clear();
+        kv.m_nType = EKV_FIELD_EHANDLE;
+        kv.m_nValue = HandleFromEntity(pEntity).m_Index;
+    }
+
     static void AssignStringValue(KeyValueInfo_t& kv, const char* psz) {
         kv.Clear();
         kv.m_nType = EKV_FIELD_CSTRING;
@@ -157,6 +164,7 @@ public:
     void SetUInt8AsInt32(CUtlStringToken key, const uint8_t& value);
     void SetCStringValue(CUtlStringToken key, const char* value);
     void SetUtlStringValue(CUtlStringToken key, const CUtlString& value);
+    void SetEntityValue(CUtlStringToken key, CEntityInstance* const& pEntity);
 };
 
 void CEntityKeyValuesGameSetters::SetUInt8AsInt32(CUtlStringToken key, const uint8_t& value) {
@@ -215,6 +223,28 @@ void CEntityKeyValuesGameSetters::SetUtlStringValue(CUtlStringToken key, const C
         m_Keys[nNew] = key.m_nHashCode;
         m_Values.AddToTail();
         AssignStringValue(m_Values[nNew], value.Get());
+        m_Values[nNew].m_pszKeyName = nullptr;
+    }
+}
+
+// server.dll:0x9361f0 (558 B), client.dll:0x982250 (558 B)
+// src: guess - entity pointer overload of CEntityKeyValues::SetValue (stores FIELD_EHANDLE via HandleFromEntity)
+void CEntityKeyValuesGameSetters::SetEntityValue(CUtlStringToken key, CEntityInstance* const& pEntity) {
+    if (m_nLockCount > 0) {
+        return;
+    }
+    int nIdx = FindKeyIndex(key.m_nHashCode);
+    if (nIdx >= 0) {
+        if (m_Values[nIdx].m_pszKeyName != nullptr) {
+            Warning("Attempted to set attribute %s as if it was a non-attribute key!\n", m_Values[nIdx].m_pszKeyName);
+            return;
+        }
+        AssignEntityValue(m_Values[nIdx], pEntity);
+    } else {
+        int nNew = m_Keys.BaseClass::AddToTail();
+        m_Keys[nNew] = key.m_nHashCode;
+        m_Values.AddToTail();
+        AssignEntityValue(m_Values[nNew], pEntity);
         m_Values[nNew].m_pszKeyName = nullptr;
     }
 }
