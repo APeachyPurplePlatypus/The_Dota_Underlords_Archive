@@ -527,7 +527,7 @@ public:
     virtual bool IsWorld(); // slot 150 (+0x4b0): 0x951f0 returns true in CWorld, 0x95290 returns false in every other entity; public Source SDK baseentity.h
     virtual bool ShouldDisplayInActorNames(); /* slot 151 (+0x4b8): tested by the console command ent_actornames (0x3ef5b9); guess: name */ virtual void EntSlot152(); virtual void EntSlot153(); virtual void EntSlot154(); virtual void EntSlot155();
     virtual CBasePlayer* MyCombatCharacterPointer(); // slot 156 (+0x4e0)
-    virtual void EntSlot157(); virtual void EntSlot158(); virtual void EntSlot159(); virtual void EntSlot160(); virtual void EntSlot161(); virtual void EntSlot162(); virtual void EntSlot163();
+    virtual void EntSlot157(); virtual void EntSlot158(); virtual void EntSlot159(); virtual void EntSlot160(); virtual void* MyNextBotPointer(); /* slot 161 (+0x508): public Source SDK baseentity.h */ virtual void EntSlot162(); virtual void EntSlot163();
     virtual int GetMaxHealth() const; // slot 164 (+0x520): base server.dll:0x7e0670 `return m_iMaxHealth` (+0x204)
     virtual void SetHealth(int nHealth); // slot 165 (+0x528)
     virtual void EntSlot166(); virtual void EntSlot167(); virtual void EntSlot168(); virtual int GetDamageType() const; /* slot 169 (+0x548): 0x8b8350 (Physics_TraceEntity); public Source SDK baseentity.h */ virtual void EntSlot170(); virtual void EntSlot171();

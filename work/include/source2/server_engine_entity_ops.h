@@ -136,6 +136,7 @@ public:
 // ---- 10. CDecalOps (schema server.dll.json: sizeof 0x450, 3 fields, base CBaseEntity) ----
 class CDecalOps : public CBaseEntity {
 public:
+    void Spawn(CEntityKeyValues* pKV); // src: server.dll:0x794a00 (422 B)
     void Spawn(); // server.dll:0x794bb0 (85 B)
     void TriggerDecal(CBaseEntity* pActivator, CBaseEntity* pCaller, int useType, float value); // src: server.dll:0x795140 (data description name)
     void StaticDecal(); // server.dll:0x795340 (334 B; data description name)

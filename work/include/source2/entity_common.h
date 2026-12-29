@@ -18,6 +18,8 @@
 #include "world_group_id.h"
 
 class CUtlBuffer;
+class Vector;
+class QAngle;
 
 // LoggingSeverity_t, LOG_GENERAL, and LoggingSystem_IsChannelEnabled are provided by tier1/utlmemory.h (via tier1_containers.h).
 extern "C" __declspec(dllimport) int LoggingSystem_Log(int channelID, LoggingSeverity_t severity, const char* pMessageFormat, ...);
@@ -179,6 +181,10 @@ public:
     bool HasKey(uint32_t nKeyHash) const;
     void SetEHandle(CUtlStringToken key, const CBaseHandle& handle); // src: guess - server.dll:0x1fc8a0
     void SetString(uint32_t nKeyHash, const char* pszValue);
+    void SetVector(CUtlStringToken key, const Vector& value);        // src: guess - server.dll:0x208b50, client.dll:0x089570
+    void SetQAngle(CUtlStringToken key, const QAngle& value);        // src: guess - server.dll:0x208d30, client.dll:0x089750
+    void SetFloat(CUtlStringToken key, const float& value);          // src: guess - server.dll:0x416170, client.dll:0x088830
+    void SetAttributeUInt32(const char* pszKeyName, const uint32_t& value); // src: guess - server.dll:0x6ea290, client.dll:0x5dd9e0
 
     // public SDK name. guess: the flag's name. src: server.dll:0xb36c80, client.dll:0xa620c0
     void CopyFrom(const CEntityKeyValues* pSource, bool bRemoveAllKeys);

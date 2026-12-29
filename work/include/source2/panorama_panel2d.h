@@ -635,7 +635,8 @@ public:
     uint16_t m_nCarouselAlign4E;        // +0x4e
     uint8_t m_OpaqueCarousel50[0x09];   // +0x50..+0x59 // RULE-EXCEPTION: filler-member, layout state not used here
     bool m_bFollowsInputFocus;          // +0x59 guess: name (client.dll:0xb177c4)
-    uint8_t m_OpaqueCarousel5A[0x9f];   // +0x5a..+0xf9 // RULE-EXCEPTION: filler-member, layout state not used here
+    uint8_t m_OpaqueCarousel5A[0x9e];   // +0x5a..+0xf8 // RULE-EXCEPTION: filler-member, layout state not used here
+    bool m_bFlowChildrenNone;           // +0xf8 guess: name (client.dll:0xb1b6dc, true when flow-children == 3)
     bool m_bPositionDirty;              // +0xf9 guess: name (client.dll:0xb1777b)
     double m_flLastMouseWheelTime;      // +0x100 guess: name (client.dll:0xb1b3f0)
     int32_t m_nMouseWheelCount;         // +0x108 guess: name
@@ -653,6 +654,7 @@ public:
     virtual bool OnMoveLeft(int nRepeats) override;  // slot 63 (vtable client.dll:0xcc0dd0): 0xb1ae40
     virtual bool OnMoveRight(int nRepeats) override; // slot 64: 0xb1b110
     virtual void OnAfterChildrenChanged() override;  // slot 30: 0xb1a040
+    virtual void OnStylesChanged() override;         // slot 32: 0xb1b680
     // guess: names of the functions below
     void SendFocusedChildChanged();                  // src: client.dll:0xb16680
     void QueueAutoScroll();                          // src: client.dll:0xb167a0

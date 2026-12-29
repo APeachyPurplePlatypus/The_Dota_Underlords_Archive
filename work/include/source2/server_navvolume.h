@@ -7,6 +7,7 @@
 #include <stdint.h>
 
 #include "server_entities.h"
+#include "mathlib_types.h"
 
 struct CNavDebugColor {
     uint8_t r;
@@ -36,15 +37,16 @@ class CNavVolumeMarkupVolume {
 public:
     virtual void NvSlot0();
 
+    void UpdateBounds();          // server.dll:0xa55b50 (395 B)
     void Draw(float flDuration); // server.dll:0xa55db0 (98 B)
 
-    uint64_t m_aReserved08[14]; // +0x08..+0x78
-    void* m_pMarkupEntity;      // +0x78
-    Vector m_vWorldMins;        // +0x80..+0x8c
-    Vector m_vWorldMaxs;        // +0x8c..+0x98
-    Vector m_vLocalMins;        // +0x98..+0xa4
-    Vector m_vLocalMaxs;        // +0xa4..+0xb0
-    uint8_t m_aTransform[48];   // +0xb0..+0xe0
+    uint64_t m_aReserved08[14];       // +0x08..+0x78
+    CBaseModelEntity* m_pMarkupEntity; // +0x78
+    Vector m_vWorldMins;              // +0x80..+0x8c
+    Vector m_vWorldMaxs;              // +0x8c..+0x98
+    Vector m_vLocalMins;              // +0x98..+0xa4
+    Vector m_vLocalMaxs;              // +0xa4..+0xb0
+    matrix3x4_t m_matTransform;       // +0xb0..+0xe0
 };
 static_assert(offsetof(CNavVolumeMarkupVolume, m_pMarkupEntity) == 0x78, "CNavVolumeMarkupVolume::m_pMarkupEntity");
 static_assert(offsetof(CNavVolumeMarkupVolume, m_vWorldMins) == 0x80, "CNavVolumeMarkupVolume::m_vWorldMins");
@@ -54,3 +56,6 @@ static_assert(sizeof(CNavVolumeMarkupVolume) == 0xe0, "CNavVolumeMarkupVolume si
 extern IDebugOverlayNavServer* g_pDebugOverlayNav; // src: server.dll:0x12b6380
 extern Vector g_NavVec3Origin;                     // src: server.dll:0x12557a0
 extern QAngle g_NavQAngleZero;                     // src: server.dll:0x1134be0
+
+extern void TransformAABB(const matrix3x4_t& transform, const Vector& vecMinsIn, const Vector& vecMaxsIn, Vector& vecMinsOut, Vector& vecMaxsOut); // src: server.dll:0xb8ec20 (public SDK mathlib.h)
+extern void SetIdentityMatrix(matrix3x4_t& matrix); // src: server.dll:0xb8e9b0 (public SDK mathlib.h)

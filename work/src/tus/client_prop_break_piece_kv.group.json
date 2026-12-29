@@ -1,0 +1,24 @@
+{
+  "src": "work/src/tus/client_prop_break_piece_kv.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "members": [
+    {
+      "module": "client.dll",
+      "rva": "0x5d9ca0",
+      "size": 486,
+      "cat": "game",
+      "sym": "?PopulateBreakPieceKeyValues@@YAXPEAV?$CEntitySpawnerBase@VC_BaseEntity@@@@PEBUPropBreakBatch_t@@PEBUBreakPieceModel_t@@AEBVVector@@AEBVQAngle@@@Z"
+    }
+  ],
+  "neighbours": [
+    {
+      "module": "client.dll",
+      "rva": "0x5dd9e0",
+      "size": 478,
+      "sym": "?SetAttributeUInt32@CEntityKeyValues@@QEAAXPEBDAEBI@Z",
+      "cause": "Sole callee of 0x5d9ca0 with constant string literal breakpiece_name_token; LTCG constant-propagates pszKeyName and eliminates rdx at 0x5d9dc5."
+    }
+  ]
+}

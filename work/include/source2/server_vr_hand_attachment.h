@@ -46,6 +46,19 @@ public:
 static_assert(offsetof(CBaseVRHandAttachment, m_hAttachedHand) == 0x7f0, "m_hAttachedHand");
 static_assert(sizeof(CBaseVRHandAttachment) == 0x7f8, "CBaseVRHandAttachment size");
 
+// src: guess - transform pair passed inside teleport entity event data (server.dll:0x7b6a10)
+struct VRTeleportTransform_t {
+    Vector m_vecOrigin; // +0x00
+    QAngle m_angAngles; // +0x0c
+};
+
+struct VRTeleportEventData_t {
+    const VRTeleportTransform_t* m_pOldTransform; // +0x00
+};
+
 class CVRHandModelOverride : public CBaseVRHandAttachment {
+public:
+    // src: guess - teleports this override relative to a moved/teleported target entity (server.dll:0x7b6a10, 249 B)
+    void OnTargetEntityEvent(CBaseEntity* pOther, int nEvent, const VRTeleportEventData_t* pEventData);
 };
 static_assert(sizeof(CVRHandModelOverride) == 0x7f8, "CVRHandModelOverride size");
