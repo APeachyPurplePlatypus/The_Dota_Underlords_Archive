@@ -1,5 +1,7 @@
 #pragma once
 
+struct SocketDescString; // econ_item_socket_empty_g10.h
+
 // src: RTTI - .?AVIItemSocket@@ and .?AVCItemSocket_Empty@@
 class IItemSocket {
 public:
@@ -7,7 +9,9 @@ public:
     // src: guess - slot 1 (server 0x9ca090) creates a socket and copies its serialized state.
     virtual IItemSocket* Clone() const = 0;
     virtual void v02() = 0; virtual void v03() = 0; virtual void v04() = 0; virtual void v05() = 0; virtual void v06() = 0;
-    virtual void v07() = 0; virtual void v08() = 0; virtual void v09() = 0; virtual void v10() = 0; virtual void v11() = 0;
+    virtual void v07() = 0; virtual void v08() = 0;
+    virtual void GetBaseImagePath(SocketDescString* pOutImage, SocketDescString* pOutOverlay) const = 0; // slot 9 (+0x48) guess: name; server.dll:0x9cbea0, 0x9ccb60
+    virtual void v10() = 0; virtual void v11() = 0;
     virtual void v12() = 0;
     virtual int GetGemDefIndex() const = 0;             // slot 13 (+0x68) guess: name; 0 = none (server.dll:0x9970de)
     virtual void v14() = 0; virtual void v15() = 0; virtual void v16() = 0; virtual void v17() = 0; virtual void v18() = 0;

@@ -339,6 +339,7 @@ public:
     bool BGCPostSchemaInitStartupChecks(CUtlVector<CUtlString>* pVecErrors) const; // server.dll:0x9bc9b0 (name in its error text)
     CEconItemDefinition* FindItemDefinitionByName(const CUtlSymbolLarge& sName) const; // server.dll:0x9bc6c0 guess: name
     const CEconColorDefinition* GetColorDefinitionByName(const char* pszDefName) const; // public SDK 2013 name
+    const ItemPartner_t* GetPartnerDefinition(int ePartnerType, uint32_t unID) const; // server.dll:0x9bc320, client.dll:0x914a00 guess: name
 
     // src: public SDK 2013 attr_type_t (16-byte elements: BInitAttributeTypes server.dll:0x9b1460 grows the vector
     //      with element size 0x10; Reset deletes m_pAttrType)

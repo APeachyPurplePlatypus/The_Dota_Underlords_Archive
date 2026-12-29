@@ -104,7 +104,9 @@ public:
     virtual item_definition_index_t GetDefinitionIndex() const; // slot 0: server.dll:0x20e6c0 (+0x18), returned through a pointer
     virtual const char* GetItemClass() const; // slot 1 ("dynamic_recipe", server.dll:0x99ab4a)
     virtual const char* GetItemBaseName() const; // slot 2: client.dll:0x92e30 (+0x48) public TF2 name
-    virtual void Id3(); virtual void Id4(); virtual void Id5(); virtual void Id6();
+    virtual void Id3(); virtual void Id4();
+    virtual const char* GetInventoryImage() const; // slot 5 (+0x28): public TF2 name; "image_inventory" (+0x78), server.dll:0x9a9730
+    virtual void Id6();
     virtual const char* GetPlayerDisplayModel(int iClass) const; // slot 7: server.dll:0x296ab0 (public TF2 name, guess: slot)
     virtual void Id8(); virtual void Id9();
     virtual uint8_t GetRarity() const;                           // slot 10: passed to GetRarityName, server.dll:0x99ac4e
@@ -150,7 +152,10 @@ public:
     CUtlSymbolLarge m_pszItemBaseName;           // +0x48 public TF2 name; the item name of the schema messages
     uint8_t m_OpaqueGap50[0x18];                 // +0x50..+0x68 // RULE-EXCEPTION: filler-member, opaque CEconItemDefinition fields before m_rtExpiration (+0x68)
     uint32_t m_rtExpiration;                     // +0x68 public TF2 name: server.dll:0x99a7c4
-    uint8_t m_OpaqueGap6c[0x24];                 // +0x6c..+0x90 // RULE-EXCEPTION: filler-member, opaque CEconItemDefinition fields before m_vecPlayerModels (+0x90)
+    uint8_t m_OpaqueGap6c[0x0c];                 // +0x6c..+0x78 // RULE-EXCEPTION: filler-member, opaque CEconItemDefinition fields before m_sInventoryImage (+0x78)
+    CUtlSymbolLarge m_sInventoryImage;           // +0x78 public TF2 name; "image_inventory", server.dll:0x9a9730
+    uint8_t m_OpaqueGap80[0x08];                 // +0x80..+0x88 // RULE-EXCEPTION: filler-member, opaque CEconItemDefinition field before m_sInventoryImageOverlay (+0x88)
+    CUtlSymbolLarge m_sInventoryImageOverlay;    // +0x88 public TF2 name; "image_inventory_overlay", server.dll:0x9a97da
     CUtlVector<CUtlSymbolLarge> m_vecPlayerModels; // +0x90 guess: name; "model_player", "model_player%i", client.dll:0x902135
     int32_t m_iInventoryImagePosition[2];        // +0xa8 public TF2 name; "image_inventory_pos_x", "image_inventory_pos_y", client.dll:0x901ecf
     int32_t m_iInventoryImageSize[2];            // +0xb0 public TF2 name; "image_inventory_size_w", "image_inventory_size_h", client.dll:0x901f97

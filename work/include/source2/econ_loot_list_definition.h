@@ -10,29 +10,25 @@
 #define SOURCE2_NO_GLOBAL_DELETE
 #include "econ_item.h" // CEconItemAttrEntry
 #include "tier0_memalloc.h"
+#include "tier1_containers.h" // CUtlSymbolLarge
 #include "tier1/utlvector.h"
 
 class CUtlString;
 class KeyValues;
 
 // guess: names. One 0x38-byte entry of the vector at +0x08 (server.dll:0x9a2ed0 hands out its first three fields;
-// server.dll:0x9d48b0 / client.dll:0x92c360 default-construct the five pointer/64-bit fields at +0x08..+0x30).
+// server.dll:0x9d48b0 / client.dll:0x92c360 default-construct the five CUtlSymbolLarge fields at +0x08..+0x30;
+// server.dll:0x9cb010 / client.dll:0x921f00 copy float +0x00, bool +0x04, CUtlSymbolLarge +0x08/+0x10, bool +0x18,
+// and CUtlSymbolLarge +0x20/+0x28/+0x30).
 struct LootListAdditionalDrop_t {
-    LootListAdditionalDrop_t()
-        : m_pszName(nullptr)
-        , m_pszListName(nullptr)
-        , m_nReserved20(0)
-        , m_nReserved28(0)
-        , m_nReserved30(0) {
-    }
-
-    int32_t m_nValue;          // +0x00
-    const char* m_pszName;     // +0x08
-    const char* m_pszListName; // +0x10
-    uint64_t m_nReserved18;    // +0x18
-    uint64_t m_nReserved20;    // +0x20
-    uint64_t m_nReserved28;    // +0x28
-    uint64_t m_nReserved30;    // +0x30
+    float m_flChance;                  // +0x00 guess: name (returned by GetAdditionalDrop)
+    bool m_bApplyToAll;                // +0x04 guess: name
+    CUtlSymbolLarge m_sLootList;       // +0x08 guess: name
+    CUtlSymbolLarge m_sItem;           // +0x10 guess: name
+    bool m_bRequireAll;                // +0x18 guess: name
+    CUtlSymbolLarge m_sRequiredEvent;  // +0x20 guess: name
+    CUtlSymbolLarge m_sRequiredAttr;   // +0x28 guess: name
+    CUtlSymbolLarge m_sExtraTag;       // +0x30 guess: name
 };
 static_assert(sizeof(LootListAdditionalDrop_t) == 0x38, "LootListAdditionalDrop_t size");
 
