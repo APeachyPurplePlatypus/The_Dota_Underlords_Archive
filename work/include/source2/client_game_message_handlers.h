@@ -22,6 +22,8 @@ class CMsgNetBufferContents;
 class CMsgNetBufferRemoved;
 class CMsgPlayerCombinedHero;
 class CMsgPlayerCombatResult;
+class IGameNetBufferHandler;
+enum EDACNetBuffer : int;
 
 class CClientNetBuffer {
 public:
@@ -33,6 +35,8 @@ public:
 class CDACGameMessageRegistry {
 public:
     void UnregisterMessageHandler(int32_t nMsgType, void* pHandler); // src: client.dll:0x6bf530
+    // src: client.dll:0x6bf740 (registers a handler in m_mapNetBufferHandlers if not already registered)
+    void RegisterNetBufferHandler(EDACNetBuffer eNetBuffer, IGameNetBufferHandler* pHandler);
     void OnNetBufferContents(const CMsgNetBufferContents* pMsg);     // src: client.dll:0x6bfba0
 
     void OnNetBufferRemoved(const CMsgNetBufferRemoved* pMsg);       // src: client.dll:0x6bf9a0
@@ -44,12 +48,16 @@ public:
     void RecordMessage(int32_t nMsgType, bool bSent, uint64_t unBytes); // src: client.dll:0x6be7a0
 
     typedef CUtlMap<int, void*, int, CDefLess<int>> HandlerMap_t;
+    typedef CUtlMap<EDACNetBuffer, IGameNetBufferHandler*, int, CDefLess<EDACNetBuffer>> NetBufferHandlerMap_t;
 
     CUtlHashtable<NetBufferKey_t, CClientNetBuffer*> m_mapNetBuffers; // +0x00
     uint8_t m_Opaque20[0x60];    // +0x20 // RULE-EXCEPTION: filler-member, a vector and two maps not used here (constructor 0x6be050)
     HandlerMap_t m_mapHandlers;  // +0x80 by message type
+    NetBufferHandlerMap_t m_mapNetBufferHandlers; // +0xb0 (src: client.dll:0x6be050, 0x6bf740, NewNode 0x6d7f50)
 };
 static_assert(offsetof(CDACGameMessageRegistry, m_mapHandlers) == 0x80, "CDACGameMessageRegistry::m_mapHandlers");
+static_assert(offsetof(CDACGameMessageRegistry, m_mapNetBufferHandlers) == 0xb0,
+              "CDACGameMessageRegistry::m_mapNetBufferHandlers");
 
 extern CDACGameMessageRegistry* GetDACGameMessageRegistry(); // src: client.dll:0x6be050
 

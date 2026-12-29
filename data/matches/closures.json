@@ -246739,5 +246739,64 @@
     "work/include/source2/mathlib/vector_inlines.h",
     "work/include/source2/mathlib_types.h",
     "work/src/tus/mathlib_rotate_aabb.cpp"
+  ],
+  "66b3a54d69e1cabb": [
+    "work/include/source2/bone_accessor_ops_g14.h",
+    "work/include/source2/space_agnostic_bone_accessor.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xb01f20_CSpaceAgnosticBoneAccessor_GetBoneMatrix.cpp"
+  ],
+  "879bc49ab5f86609": [
+    "work/include/source2/entity_common.h",
+    "work/include/source2/entity_event.h",
+    "work/include/source2/entityindex.h",
+    "work/include/source2/fieldtype.h",
+    "work/include/source2/gamesystem_factory.h",
+    "work/include/source2/interfaces/inetworkmessages.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/bitvec.h",
+    "work/include/source2/tier1/utldelegate.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlscratchmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/include/source2/variant.h",
+    "work/include/source2/world_group_id.h",
+    "work/src/server.dll/0xb1c540_CEntityUpdateContext_Ctor.cpp"
+  ],
+  "8c8c9c38cf50c2c3": [
+    "work/include/source2/client_game_message_handlers.h",
+    "work/include/source2/net_buffer_key.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlmap.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/src/client.dll/0x6bf740_CDACGameMessageRegistry_RegisterNetBufferHandler.cpp"
+  ],
+  "937d104bf4c8171e": [
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlmap.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0x2ac660_CGameMsgMgr_Register.cpp"
+  ],
+  "d2ebc866905fc1fd": [
+    "work/include/source2/gcsdk_console_table.h",
+    "work/include/source2/steamclientpublic.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xb4e890_CConsoleTable_EndRow.cpp"
   ]
 }

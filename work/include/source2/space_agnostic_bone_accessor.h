@@ -33,6 +33,10 @@ extern const BoneMatrix3x4* TransformToMatrix3x4(const void* pXform, BoneMatrix3
 extern void ConcatBoneTransforms(const BoneMatrix3x4* pIn1, const BoneMatrix3x4* pIn2, BoneMatrix3x4* pOut); // src: server.dll:0xb8ad30
 
 struct BoneTransform32_t;
+class CStudioModelData;
+
+extern int StudioModelGetBoneParent(const CStudioModelData* pModel, int iBone); // src: guess - server.dll:0xba02a0
+extern void BoneTransformToMatrix3x4(const BoneTransform32_t& transform, BoneMatrix3x4& out); // src: guess - server.dll:0xb8fac0
 
 // One bit per bone in 32-bit words. src: public SDK bitvec.h (GetBitForBitnum); guess: the names of the other two
 inline int GetBitForBitnum(int bitNum) { return 1 << (bitNum & 31); }
@@ -108,6 +112,7 @@ public:
         const BonePoseCache<BoneMatrix3x4a>& outputMatrices,
         float flScale);
     void SetLocalBoneTransform(int32_t iBone, const BoneTransform32_t& transform) override; // slot 3 (+0x18): server.dll:0xb02370, client.dll:0xa37230
+    BoneMatrix3x4a GetBoneMatrix(int32_t iBone) override; // slot 8 (+0x40): server.dll:0xb01f20, client.dll:0xa36ec0
     void InvalidateBoneMatrices(int32_t iBone); // src: guess - server.dll:0xb020c0 clears bone and descendant bits
 
     BonePoseCache<BoneMatrix3x4a> m_Matrices;
