@@ -18,6 +18,7 @@ struct KeyValues3;
 class IDACGameDefinition {
 public:
     virtual ~IDACGameDefinition();
+    void RebindReferences() {} // guess: name (no-op base; overridden by DACItemDef, DACPuzzleDef, DAC_WaveData_t, DAC_BotPersonality_t)
 };
 
 // ---- DACUnitDef (RTTI .?AUDACUnitDef@@ : IDACGameDefinition, host.dll vtable 0x33cc78; sizeof 0x2f8 from the
@@ -245,6 +246,7 @@ struct DACItemDef : public IDACGameDefinition {
     CUtlVector<const char*> m_vecPrecache;      // +0x128 key "precache" (host.dll:0x1dc9b8 / 0x1deef0; sizeof 0x140)
 
     DACItemDef& operator=(const DACItemDef& other); // src: host.dll:0x1d9ae0 (899 B)
+    void RebindReferences();                        // src: str "DACItemDef::RebindReferences", assert dac_gamedefinitions.cpp:956 (inlined in host.dll:0x1c39c0)
 
     // src: host.dll:0x1dc9b8 (inlined in CDACBalanceCollection<DACItemDef>::ParseSet 0x1dc930)
     DACItemDef()
@@ -317,6 +319,7 @@ struct DAC_WaveData_t : public IDACGameDefinition {
     CUtlVectorFixed<int32_t, 5> m_vecRewardTiersClassic; // +0x68 key "rewardTiers_classic" (host.dll:0x1b9164)
 
     DAC_WaveData_t& operator=(const DAC_WaveData_t& other); // src: host.dll:0x1daa10 (345 B, 7 chunks)
+    void RebindReferences();                                // src: str "DAC_WaveData_t::RebindReferences", assert dac_gamedefinitions.cpp:1235 (inlined in host.dll:0x1c39c0)
 };
 static_assert(offsetof(DAC_WaveData_t, m_nRound) == 0x10, "DAC_WaveData_t::m_nRound");
 static_assert(offsetof(DAC_WaveData_t, m_pKeyValues) == 0x30, "DAC_WaveData_t::m_pKeyValues");
