@@ -1,0 +1,16 @@
+{
+ "src": "work/src/tus/server_custom_game_event_mgr.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x3e9a10",
+   "size": 268,
+   "cat": "game",
+   "sym": "?GameInit@CCustomGameEventManager@@UEAAXAEBUEventGameInit_t@@@Z"
+  }
+ ],
+ "note": "CVariant temporary in expanded ScriptRegisterInstance; plain object drops the trailing Clear() stores (248 of 268 B), /GL link keeps them: work/notes/link-keeps-stores-of-expanded-locals.md."
+}

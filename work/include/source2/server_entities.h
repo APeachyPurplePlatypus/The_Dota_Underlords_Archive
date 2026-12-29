@@ -1096,7 +1096,7 @@ public:
     virtual CBaseFlex* FindNamedActor(class CChoreoActor* pChoreoActor);  // slot 255 (+0x7f8): server.dll:0x9417b0
     virtual CBaseFlex* FindNamedActor(const char* name);                  // slot 254 (+0x7f0): server.dll:0x9417f0
     virtual CBaseEntity* FindNamedEntity(const char* pszName, CBaseEntity* pSearchingEntity, bool bAllowWildcard, bool bForceFind); // slot 257 (+0x808)
-    virtual void SceneSlot258();
+    virtual CBaseEntity* FindNamedEntityClosest(const char* name, CBaseEntity* pActor = nullptr, bool bBaseFlexOnly = false, bool bUseClear = false, const char* pszSecondary = nullptr); // slot 258 (+0x810): server.dll:0x942a20; public Source SDK sceneentity.cpp
     virtual CBaseEntity* FindCamera(); // slot 259 (+0x818): server.dll:0x942ca0; the script binding ScriptFindCamera 0x941e70 calls it
     virtual void SetCamera(CBaseEntity* pCam); // slot 260 (+0x820)
 
@@ -1575,7 +1575,8 @@ public:
     virtual void SetViewtarget(const Vector& viewtarget); /* slot 261 (+0x828): server.dll:0x3aed40; public Source SDK baseflex.h */ virtual void FlexSlot262(); virtual void FlexSlot263();
     virtual bool ProcessSceneEvent(CSceneEventInfo* info, CChoreoScene* scene, CChoreoEvent* event); // slot 264 (+0x840): server.dll:0x7e8840; public Source SDK baseflex.h
     virtual bool ClearSceneEvent(CSceneEventInfo* info, bool fastKill, bool canceled); // slot 265 (+0x848): server.dll:0x3af370; public Source SDK baseflex.h
-    virtual void FlexSlot266(); virtual void FlexSlot267();
+    virtual bool CheckSceneEventCompletion(CSceneEventInfo* info, float currenttime, CChoreoScene* scene, CChoreoEvent* event); // slot 266 (+0x850): public Source SDK baseflex.h
+    virtual void FlexSlot267();
     virtual float ScriptPlayScene(const char* pszScene, float flDelay); // slot 268 (+0x860)
     virtual void FlexSlot269();
     virtual HSCRIPT ScriptGetOldestScene();                             // slot 270 (+0x870)
@@ -1606,6 +1607,7 @@ public:
     void SetLayerCycle(int iLayer, float flCycle, float flPrevCycle);
     void SetLayerWeight(int iLayer, float flWeight);
     void SetLayerPriority(int iLayer, int iPriority);
+    bool CheckSceneEvent(float currenttime, CChoreoScene* scene, CChoreoEvent* event); // inlined into CSceneEntity::CheckEvent; public Source SDK baseflex.h
     void ClearSceneEvents(CChoreoScene* scene, bool canceled);                     // inlined into CSceneEntity::ClearSceneEvents
     void RemoveChoreoScene(CChoreoScene* scene, bool canceled = false);            // inlined into CSceneEntity::OnSceneFinished
     int FlexControllerLocalToGlobal(const flexsettinghdr_t* pSettinghdr, int key); // server.dll:0x3aee90
