@@ -959,7 +959,7 @@ public:
     virtual void ResetPlayer(CDACPlayerState* pPlayer); // slot 38 (+0x130) guess: name; pure in the base; Sandbox 0x2177c0 / Puzzle 0x214fa0 / Tutorial 0x21fd60 clear the player's talents and board state
     virtual void ResetPlayers(); // slot 39 (+0x138) guess: name; Sandbox 0x217900 calls slot 38 for its human and enemy player states
     virtual void Unk_40(); // slot 40 (+0x140)
-    virtual void Unk_41(); // slot 41 (+0x148)
+    virtual bool GetShopOverride(CDACPlayerState* pPlayer); // slot 41 (+0x148) guess: name; base returns false; Tutorial 0x21ff10 replaces the player's shop units from m_pShopOverride
     virtual void GetItemChoiceOverride(DACItemChoiceReward* pReward); // slot 42 (+0x150) guess: name; empty in the base; Tutorial 0x220190 replaces the offered choices by its scripted ones
     virtual int32_t Unk_43(); // slot 43 (+0x158) returns 3; Tutorial/Turbo/Streetfight 2
     virtual int32_t Unk_44(); // slot 44 (+0x160) returns 3
@@ -1167,6 +1167,7 @@ static_assert(sizeof(CDAC_GM_Sandbox) == 0x30, "CDAC_GM_Sandbox size");
 class CDAC_GM_Tutorial : public CDACGameMode {
 public:
     void ResetPlayer(CDACPlayerState* pPlayer) override; // server.dll:0x21fd60 (323 B), slot 38
+    bool GetShopOverride(CDACPlayerState* pPlayer) override; // server.dll:0x21ff10 (637 B), slot 41
     void GetItemChoiceOverride(DACItemChoiceReward* pReward) override; // server.dll:0x220190 (427 B), slot 42
     void OnSaveGameLoaded() override;                                  // server.dll:0x21f840 (48 B), slot 30: asserts (str "CDAC_GM_Tutorial::OnSaveGameLoaded")
     void CalculateCombatAssignments(CUtlVector<const CDACPlayerState*> vecActivePlayers, CUtlVector<DACCombatAssignment_t>* pvecCombatAssignments) override; // server.dll:0x21fb00 (584 B), slot 35

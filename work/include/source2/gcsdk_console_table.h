@@ -62,6 +62,8 @@ public:
 
 class CConsoleTable {
 public:
+    ~CConsoleTable(); // server.dll:0xb4de10, client.dll:0xa9d760
+
     bool AddStringColumn(const char* pszName, int nWidth);             // server.dll:0xb4e1b0, client.dll:0xa9db00
     bool AddIntColumn(const char* pszName, int nWidth, int eUnit);     // server.dll:0xb4e120, client.dll:0xa9da70
     bool AddUintColumn(const char* pszName, int nWidth, int eUnit);    // server.dll:0xb4e2e0
@@ -82,6 +84,8 @@ private:
     CUtlVector<ConsoleTableColumn_t> m_vecColumns; // +0x00
     CUtlVector<CConsoleTableRow*> m_vecRows;       // +0x18
     CConsoleTableRow m_Row;                        // +0x30 the row that gets cells
+    CUtlString m_sTitle;                           // +0x48
 };
+static_assert(sizeof(CConsoleTable) == 0x50, "CConsoleTable size");
 
 } // namespace GCSDK
