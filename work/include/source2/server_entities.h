@@ -1933,6 +1933,7 @@ class CHintSystem;              // src: public SDK hintsystem.h
 class IPhysicsPlayerController; // src: public SDK vphysics_interface.h
 class IPhysicsObject;           // src: public SDK vphysics_interface.h
 struct surfacedata_t;           // src: public SDK decals / surface props
+template <int NUM_BITS> class CFixedBitVec; // src: tier1/bitvec_fixed.h
 
 class CBasePlayer : public CBaseCombatCharacter {
 public:
@@ -1976,7 +1977,7 @@ public:
     int FragCount() const { return m_iFrags; }            // public Source SDK player.h
     int ScriptGetUserID();                                // server.dll:0x3805e0
     bool ScriptIsPlayerNoclipping();                      // server.dll:0x4458d0
-    virtual void PSlot386(); virtual void CreateViewModel(int iViewModel = 0); /* slot 387 (+0xc18): 0x8ddae0; public Source SDK player.h */ virtual void SetupVisibility(CBaseEntity* pViewEntity, struct vis_info_t* pVisInfo); /* slot 388 (+0xc20): 0x8df0e0; public Source SDK player.h */ virtual void PSlot389(); virtual bool IsRemovedOnDisconnect(); /* slot 390 (+0xc30): ClientDisconnect 0x84ee97, 0x84f181; guess: name */ virtual void PSlot391();
+    virtual void PSlot386(); virtual void CreateViewModel(int iViewModel = 0); /* slot 387 (+0xc18): 0x8ddae0; public Source SDK player.h */ virtual void SetupVisibility(CBaseEntity* pViewEntity, struct vis_info_t* pVisInfo); /* slot 388 (+0xc20): 0x8df0e0; public Source SDK player.h */ virtual void PSlot389(); virtual bool IsRemovedOnDisconnect(); /* slot 390 (+0xc30): ClientDisconnect 0x84ee97, 0x84f181; guess: name */ virtual bool WantsLagCompensationOnEntity(CBaseEntity* pEntity, const CUserCmd* pCmd, const CFixedBitVec<16384>* pEntityTransmitBits) const; /* slot 391 (+0xc38): 0x8df4a0; public Source SDK player.h */
     virtual void OnPlayerStateReset(const CEntityKeyValues* pKeyValues); // slot 392 (+0xc40)
     virtual void PSlot393(); virtual void PSlot394(); virtual void PSlot395();
     virtual void ShowViewPortPanel(const char* pszName, bool bShow = true, KeyValues* pData = nullptr); // slot 396 (+0xc60) server.dll:0x8e2be0: public Source SDK player.h; CGameRules::GoToIntermission 0x89b090 passes "scores"

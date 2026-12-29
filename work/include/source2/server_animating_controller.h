@@ -20,6 +20,7 @@
 // ---- CNetworkedSequenceOperation (schema server.dll.json: sizeof 0x40, 8 fields) ----
 struct CNetworkedSequenceOperation {
     CNetworkedSequenceOperation(); // src: server.dll:0x783800
+    void OnSpawn(CBaseEntity* pOwner, class CModel* pModel, class CEntityKeyValues* pKV); // src: guess - server.dll:0x7839c0
     virtual void SeqOpSlot0();
     virtual void SeqOpSlot1();
     virtual void NotifyFieldChanged(uint32_t nOffset, int32_t nIdx, uint16_t nChain); // slot 2 (+0x10)
@@ -63,10 +64,28 @@ extern CBaseEntity* g_pConstructingEntity;
 // public Source SDK BaseAnimatingOverlay.h CAnimationLayer
 enum { ANIM_LAYER_ACTIVE = 0x0001, ANIM_LAYER_AUTOKILL = 0x0002, ANIM_LAYER_KILLME = 0x0004 };
 
+// src: guess - 16-byte active sequence entry filled by CAnimationLayer::BuildSequenceEntry (server.dll:0x6ede10)
+struct AnimSequenceEntry_t {
+    int32_t m_hSequence; // +0x00
+    float m_flCycle;     // +0x04
+    float m_flWeight;    // +0x08
+    int32_t m_nFlags;    // +0x0c
+};
+static_assert(sizeof(AnimSequenceEntry_t) == 0x10, "AnimSequenceEntry_t size");
+
+// src: guess - 12-byte layer timing entry collected alongside AnimSequenceEntry_t (server.dll:0x7012cd)
+struct AnimSequenceMeta_t {
+    float m_flPlaybackRate; // +0x00
+    float m_flAnimTime;     // +0x04
+    float m_flPrevCycle;    // +0x08
+};
+static_assert(sizeof(AnimSequenceMeta_t) == 0x0c, "AnimSequenceMeta_t size");
+
 class CAnimationLayer {
 public:
     bool IsActive() const { return (m_nFlags & ANIM_LAYER_ACTIVE) != 0; } // public Source SDK BaseAnimatingOverlay.h
     void SetSequence(HSequence hSequence, int nFlags); // server.dll:0x6ed230 guess: name, as slot 23 of the controller
+    void BuildSequenceEntry(AnimSequenceEntry_t* pOut) const; // src: guess - server.dll:0x6ede10
     CAnimationLayer(); // src: server.dll:0x6ecc30
     CAnimationLayer(const CAnimationLayer& src);
     void Reset(); // src: guess - server.dll:0x6ecd70 resets sequence and layer state
@@ -168,18 +187,18 @@ public:
     void OnModelChanged(class C_BaseEntity* pOwner, int32_t nUpdateType) override; // server.dll:0x6fb1c0 (123 B); reads neither parameter
     void UpdateAnimationInterval(CAnimSequenceArg a, CAnimSequenceArg b) override; // src: server.dll:0x6ff0e0
     float SequenceDuration(HSequence hSequence) override;                          // src: str, server.dll:0x722070
-    void ExtractBbox(Vector& mins, Vector& maxs) override;                         // src: server.dll:0x6fe0e0; public SDK name
     float LastVisibleCycle(class CStudioHdr* pStudioHdr, HSequence hSequence);     // src: str, server.dll:0x6fd570
-    class CAnimGraphSaveableInstance* GetAnimGraphInstance() const { return m_pAnimGraphInstance; }
-    HSequence GetBaseLayerSequence() const { return HSequence(m_baseLayer.m_hSequence); }
     // RTTI vtable of CBaseAnimatingController (server.dll:0xee0e58) has 31 slots; slot 26 (+0xd0) is NetworkStateChanged
     virtual void NetworkStateChanged(uint32_t nOffset, int32_t nArrayIdx, ChangeAccessorFieldPathIndex_t nChainIdx); // slot 26 (+0xd0)
     virtual void ControllerSlot27(); // empty (server.dll:0x95180)
     virtual void ControllerSlot28(); // empty (server.dll:0x95180)
     virtual float GetPlaybackRate(); // slot 29 (+0xe8) SDK name; server.dll:0x2ddfb0
+    virtual void CollectSequences(CUtlVector<AnimSequenceEntry_t>* pEntries, CUtlVector<AnimSequenceMeta_t>* pMeta); // src: guess - slot 30 (+0xf0), server.dll:0x6ff530
 
     // public Source SDK CBaseAnimating::ResetClientsideFrame; the convar it reads is "anim_resetclientsideframe_old_behavior"
     void ResetClientsideFrame(); // server.dll:0x6fb300
+    void OnSpawn(CBaseEntity* pOwner, class CEntityKeyValues* pKV); // src: guess - slot 5 (+0x28), server.dll:0x6fb060
+    void ResetAnimGraph();                                          // src: guess - server.dll:0x6fc3d0
 
     // Collects the animation events between the last checked cycle and the current one. guess: name
     int GetAnimationEvents(float flAnimTime, float flLastEventAnimTime, int nMaxEvents, struct AnimationEvent_t* pEvents); // server.dll:0x6fd6c0
@@ -217,6 +236,7 @@ static_assert(sizeof(CBaseAnimatingController) == 0x338, "CBaseAnimatingControll
 class CBaseAnimatingOverlayController : public CBaseAnimatingController {
 public:
     void UpdateAnimationInterval(CAnimSequenceArg a, CAnimSequenceArg b) override;// server.dll:0x700470 (40 B)
+    void CollectSequences(CUtlVector<AnimSequenceEntry_t>* pEntries, CUtlVector<AnimSequenceMeta_t>* pMeta) override; // src: guess - slot 30 (+0xf0), server.dll:0x701050 (731 B)
 
     bool IsValidLayer(int iLayer) { // public Source SDK BaseAnimatingOverlay.cpp
         return iLayer >= 0 && iLayer < m_AnimOverlay.Count() && m_AnimOverlay[iLayer].IsActive();
@@ -242,3 +262,5 @@ public:
 };
 static_assert(offsetof(CBaseAnimatingOverlayController, m_AnimOverlay) == 0x338, "m_AnimOverlay");
 static_assert(sizeof(CBaseAnimatingOverlayController) == 0x388, "CBaseAnimatingOverlayController size");
+
+void Skeleton_UpdateAnimGraphState(CSkeletonInstance* pSkeleton); // src: guess - server.dll:0x78f0f0

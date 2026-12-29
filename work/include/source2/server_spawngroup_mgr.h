@@ -13,9 +13,11 @@ class IGameSpawnGroupMgr {
 public:
     virtual void AllocateSpawnGroup(SpawnGroupHandle_t hSpawnGroup, IGameSpawnGroup* pSpawnGroup); // name: str at server.dll:0xe324b0
     virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); 
+    virtual void v04();
+    virtual void SpawnGroupSpawnEntities(SpawnGroupHandle_t hSpawnGroup); // slot 5 (+0x28): str "%s:  SpawnGroupSpawnEntities\n" (server.dll:0x408ba0)
+    virtual void v06(); 
     virtual void ActivateSpawnGroup(SpawnGroupHandle_t hSpawnGroup); // slot 7 (+0x38); guess: name, from "spawn_group_activate" (server.dll:0x40c400)
-    virtual void v08();
+    virtual void UnloadSpawnGroup(SpawnGroupHandle_t hSpawnGroup); // slot 8 (+0x40): str "CSpawnGroupMgrGameSystem::UnloadSpawnGroup" (server.dll:0x40b870)
     // guess: both names, from the caller server.dll:0x741db0; bodies 0x40cf50 and 0x40cf80 ask the spawn group
     virtual SpawnGroupHandle_t GetParentSpawnGroup(SpawnGroupHandle_t hSpawnGroup); // slot 9 (+0x48), 0 at the root
     virtual int GetChildSpawnGroupCount(SpawnGroupHandle_t hSpawnGroup);            // slot 10 (+0x50)
@@ -29,6 +31,8 @@ class CSpawnGroupMgrGameSystem : public IGameSpawnGroupMgr, public CAutoGameSyst
 public:
     CSpawnGroupMgrGameSystem(); // 0x407990
     void AllocateSpawnGroup(SpawnGroupHandle_t hSpawnGroup, IGameSpawnGroup* pSpawnGroup) override; // server.dll:0x407f50
+    void SpawnGroupSpawnEntities(SpawnGroupHandle_t hSpawnGroup) override; // server.dll:0x408ba0
+    void UnloadSpawnGroup(SpawnGroupHandle_t hSpawnGroup) override; // server.dll:0x40b870
     void GameInit(const EventGameInit_t& msg) override;
     void GameShutdown(const EventGameShutdown_t& msg) override;
     void PreSpawnGroupLoad(const EventPreSpawnGroupLoad_t& msg) override;
@@ -48,6 +52,11 @@ public:
 
     // guess: names
     SpawnGroupEntry_t* FindSpawnGroup(SpawnGroupHandle_t hSpawnGroup); // server.dll:0x40a500
+    void SpawnGroupSpawnEntitiesInternal(SpawnGroupHandle_t hSpawnGroup); // server.dll:0x408dc0
+    const char* GetSpawnGroupName(SpawnGroupHandle_t hSpawnGroup) {
+        SpawnGroupEntry_t* pEntry = FindSpawnGroup(hSpawnGroup);
+        return pEntry ? pEntry->m_pSpawnGroup->GetName() : "";
+    }
     SpawnGroupHandle_t FindSpawnGroupHandleByName(const char* pszName); // server.dll:0x40a760
     // These three work on g_pSpawnGroupMgr and do not read `this`; their callers leave the register unset.
     SpawnGroupEntry_t* FindSpawnGroupByName(const char* pszName);       // server.dll:0x40a5d0
@@ -61,8 +70,8 @@ public:
     CConCommandMemberAccessor<CSpawnGroupMgrGameSystem> m_Unload;
     CConCommandMemberAccessor<CSpawnGroupMgrGameSystem> m_List;
 
-    CUtlVector<void*> m_vecGroups; // +0x280 guess: name; element type open, only the constructor and the destructor touch it
-    uint64_t m_unk298; // first byte read at server.dll:0x408bba
+    CUtlVector<SpawnGroupHandle_t> m_vecGroups; // +0x280 guess: name; deferred spawn group handles (server.dll:0x408bc7)
+    bool m_bDeferSpawnEntities; // +0x298 read at server.dll:0x408bba; guess: name
     CUtlMap<SpawnGroupHandle_t, SpawnGroupEntry_t*> m_mapGroups; // src: server.dll:0x40a500, searched by handle
     CThreadFastMutex m_Mutex; // +0x2c8 locked by AllocateSpawnGroup; guess: name
     CUtlVector<SpawnGroupHandle_t> m_vecPendingGroups; // +0x2d8 guess: name; entries compared with a handle at server.dll:0x40b8a0

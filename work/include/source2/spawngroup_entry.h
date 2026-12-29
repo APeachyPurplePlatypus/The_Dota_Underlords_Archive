@@ -1,6 +1,7 @@
 #pragma once
 // src: what the spawn group managers of server.dll and client.dll keep for one spawn group (moved from server_spawngroup_mgr.h)
 #include <stdint.h>
+#include "tier1/utlstring.h"
 #include "tier1/utlvector.h"
 
 typedef uint32_t SpawnGroupHandle_t; // src: public Source 2 name (IGameSpawnGroupMgr)
@@ -16,7 +17,9 @@ public:
     virtual int VFunc_8() = 0;                          // slot 8 (+0x40): server.dll:0x4018e9
     virtual void v09() = 0;
     virtual void VFunc_10(void* pArgument) = 0;         // slot 10 (+0x50): server.dll:0x408b89
-    virtual void v11() = 0; virtual void v12() = 0; virtual void v13() = 0; virtual void v14() = 0; virtual void v15() = 0;
+    virtual void v11() = 0;
+    virtual CUtlString GetDescription() const = 0;     // slot 12 (+0x60): server.dll:0x408d61 (sret CUtlString; matches ISpawnGroup::GetDescription)
+    virtual void v13() = 0; virtual void v14() = 0; virtual void v15() = 0;
     virtual void v16() = 0; virtual void v17() = 0; virtual void v18() = 0;
     virtual void CopySpawnGroupDesc(CSpawnGroupDesc* pOut) const = 0; // slot 19 (+0x98): server.dll:0x40196e
     virtual void v20() = 0;
@@ -27,6 +30,8 @@ public:
 // What the manager keeps for one spawn group. guess: type and member names
 struct SpawnGroupEntry_t {
     SpawnGroupEntry_t() : m_bUnk8(false), m_bNamed(false) { m_pWorld = nullptr; }
+
+    CUtlString GetDescription() const { return m_pSpawnGroup->GetDescription(); } // expanded in server.dll:0x408d56; matches ClientSpawnGroupEntry_t::GetDescription
 
     IGameSpawnGroup* m_pSpawnGroup; // +0x00
     bool m_bUnk8;                   // +0x08 not read yet
