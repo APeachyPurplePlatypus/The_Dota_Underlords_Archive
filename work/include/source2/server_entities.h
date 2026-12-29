@@ -33,6 +33,8 @@
 #include "tier1/utlhashmap.h" // CDAC_NPC::m_mapPseudoRandom
 
 __declspec(dllimport) void DevWarning(const char* pMsg, ...); // src: imp:tier0.dll!?DevWarning@@YAXPEBDZZ
+// src: server.dll:0xbd9e20; guess: name (checks if pChild schema class binding derives from pBase)
+bool SchemaClassBinding_InheritsFrom(const CSchemaClassBinding* pChild, const CSchemaClassBinding* pBase);
 
 // src: public Source SDK eiface.h
 enum MapLoadType_t {
@@ -2045,8 +2047,8 @@ public:
     virtual void PSlot559();
     virtual CBaseEntity* FindPickerEntityClass(const char* pszClassname); // slot 560 (+0x1180): server.dll:0x7ef710; public Source SDK player.cpp; client twin slot 415
     virtual CBaseEntity* FindPickerEntity(); // slot 561 (+0x1188): public Source SDK player.cpp FindPickerEntity(CBasePlayer*); ent_fire 0x7db2f9, ent_rotate 0x92b061, GetNextCommandEntity 0x790c6e // guess: name of the member
-    virtual class CAI_Node* FindPickerAINode(int nNodeType); // slot 562 (+0x1190): 0x7efac0; public Source SDK player.h
-    virtual class CAI_Link* FindPickerAILink(); // slot 563 (+0x1198): 0x7efdb0 calls slot 562; public Source SDK player.h
+    virtual CBaseEntity* FindEntityClassForwardByBinding(const CSchemaClassBinding* pClassBinding); // slot 562 (+0x1190): server.dll:0x7efac0; distinct name avoids MSVC virtual overload grouping with slot 558
+    virtual CBaseEntity* FindPickerEntityClassByBinding(const CSchemaClassBinding* pClassBinding); // slot 563 (+0x1198): server.dll:0x7efdb0; distinct name avoids MSVC virtual overload grouping with slot 560
     virtual int AvailableEntitySteadyState();   // slot 564 (+0x11a0): server.dll:0x8f3460; guess: name (pairs with m_availableEntitySteadyState)
     virtual void PSlot565();
     virtual void OnSpeak(CBasePlayer* pActor, const char* pszSound, float flDuration); // slot 566 (+0x11b0): empty; public Source SDK player.h

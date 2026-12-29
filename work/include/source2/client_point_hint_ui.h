@@ -77,8 +77,7 @@ public:
     bool m_bCheckCSSClasses;                     // +0x72a (1834)
     uint8_t m_nAlign72B;                         // +0x72b
     uint8_t m_matAnchorDelta[0x34];              // +0x72c..+0x760 (schema CTransform; stored raw)
-    CPanoramaWorldPanel m_WorldPanel;            // +0x760 constructed by client.dll:0x77960 (RTTI of its vtable 0xd08178) guess: member name
-    panorama::CPanel2D* m_pWorldPanelRoot;       // +0x880 cleared with the window by 0x7eda4, takes "Opening" at 0x8640a guess: name
+    CPanoramaWorldPanel m_WorldPanel;            // +0x760..+0x888 constructed by client.dll:0x77960 (RTTI of its vtable 0xd08178; m_pPanelRoot at +0x120 = +0x880) guess: member name
     uint8_t m_Opaque888[0x40];                   // +0x888..+0x8c8 // RULE-EXCEPTION: filler-member, opaque rest of the world panel state
     class CPointOffScreenIndicatorUi* m_pOffScreenIndicator;          // +0x8c8 (2248)
     bool m_bIgnoreInput;                         // +0x8d0 (2256)

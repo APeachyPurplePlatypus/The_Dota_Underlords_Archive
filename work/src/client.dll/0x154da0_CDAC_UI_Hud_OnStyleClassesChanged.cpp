@@ -14,7 +14,7 @@ bool CDAC_UI_Hud::OnStyleClassesChanged(const panorama::CPanelPtr<panorama::IUIP
         C_PointClientUIWorldPanel* pWorldPanel = static_cast<C_PointClientUIWorldPanel*>(
             EntityFromHandle(reinterpret_cast<const CBaseHandle&>(m_Opaque80[0x20])));
         if (pWorldPanel) {
-            panorama::IUIPanel* pChildUI = pWorldPanel->m_pWorldPanelRoot->m_pPanel->FindChildTraverse("DACWorldMain");
+            panorama::IUIPanel* pChildUI = pWorldPanel->m_WorldPanel.m_pPanelRoot->m_pPanel->FindChildTraverse("DACWorldMain");
             panorama::CPanel2D* pWorldMain = pChildUI ? static_cast<panorama::CPanel2D*>(pChildUI->ClientPtr()) : nullptr;
             SyncPanelStyleClasses(pWorldMain, this);
         }

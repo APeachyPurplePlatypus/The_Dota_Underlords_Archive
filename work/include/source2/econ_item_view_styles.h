@@ -12,6 +12,8 @@
 class CEconStyleInfo {
 public:
     virtual ~CEconStyleInfo();
+    virtual bool BInitFromKV(KeyValues* pKV, CUtlVector<CUtlString>* pVecErrors); // slot 1 (+0x08); guess: public TF2 CEconStyleInfo::BInitFromKV
+    virtual void Precache(struct CEntityPrecacheContext* pContext) const; // slot 2 (+0x10): called by CEconItemDefinition::Precache (server.dll:0x9a7030, client.dll:0x8ff6a0)
 
     int GetSkin() const { return m_iSkin; }
     const char* GetPlayerDisplayModel() const { return m_pszPlayerDisplayModel; }
@@ -38,7 +40,7 @@ class CDACItemDefinition : public CEconItemDefinition {
 public:
     virtual ~CDACItemDefinition() override; // src: client.dll:0x6a77a0
     const CEconItemVisuals* GetVisuals() const { return m_pVisuals; }
-    int GetNumStyles() const { return GetVisuals()->GetNumStyles(); }
+    int GetNumStyles() const { return GetVisuals()->m_pStyles ? GetVisuals()->m_pStyles->Count() : 0; }
     const CEconStyleInfo* GetStyleInfo(style_index_t unStyle) const { return GetVisuals()->GetStyleInfo(unStyle); }
     int GetSkin() const { return m_pVisuals->m_iSkin; }
     int GetDefaultLoadoutSlot() const { return m_iDefaultLoadoutSlot; }
@@ -78,6 +80,9 @@ static_assert(offsetof(CDACItemDefinition, m_nIngameItemID) == 0x24c, "CDACItemD
 
 // src: public TF2 econ_item_system.h GetItemSchema()
 inline CEconItemSchema* GetItemSchema() { return ItemSystem()->GetItemSchema(); }
+
+class IModelResourcePrecacher;
+void PrecacheParticleFolder(const char* pszFolder, IModelResourcePrecacher* pManifest); // src: server.dll:0x915e90
 
 inline const CDACItemDefinition* CEconItemView::GetStaticData() const {
     const CEconItemDefinition* pRet = GetItemSchema()->GetItemDefinition(m_iItemDefinitionIndex, false);

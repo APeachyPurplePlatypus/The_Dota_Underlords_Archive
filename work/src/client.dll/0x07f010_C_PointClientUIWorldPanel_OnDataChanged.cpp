@@ -71,7 +71,7 @@ void C_PointClientUIWorldPanel_OnDataChanged(C_PointClientUIWorldPanel* pPanel, 
 void C_PointClientUIWorldTextPanel_OnDataChanged(C_PointClientUIWorldTextPanel* pPanel, int32_t nUpdateType) {
     C_PointClientUIWorldPanel_OnDataChanged(pPanel, nUpdateType);
     if (nUpdateType == 1) {
-        Panel2D_SetDialogVariable(pPanel->m_pWorldPanelRoot, "text_label", pPanel->m_messageText);
+        Panel2D_SetDialogVariable(pPanel->m_WorldPanel.m_pPanelRoot, "text_label", pPanel->m_messageText);
         BaseWorldPanel_SetActive(&pPanel->m_WorldPanel, pPanel->m_bEnabled);
     }
 }

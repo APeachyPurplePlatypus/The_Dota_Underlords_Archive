@@ -7,6 +7,10 @@
 
 #include "tier1/utlmap.h"
 
+namespace panorama {
+class CPanel2D;
+}
+
 extern bool* GetWorldPanelReadyFlag(); // src: client.dll:0x0766c0
 
 // Two floats copied one by one (guess: name; the shape of the SDK Vector2D).
@@ -67,6 +71,7 @@ public:
 
     // src: guess - slot 16 constructs a keyed input record (client.dll:0x076800).
     void AddInputState(int32_t slot);
+    WorldPanelButtonState_t& GetButtonState(int32_t nSlot); // src: client.dll:0x0766c0; guess: name
 
     bool m_bActive;               // +0x08
     bool m_bDisabled;             // +0x09
@@ -74,26 +79,42 @@ public:
     void* m_pRenderUserData;      // +0x78 guess: passed to render callback registration at client.dll:0x07f455
     WorldPanelButtonMap_t m_ButtonStates; // +0x80 guess: name
     int32_t m_nOwnerSlot;         // +0xa8
+    bool m_bAutoOwner;            // +0xac guess: name (set to 1 in client.dll:0x07ade8)
 };
 static_assert(offsetof(CBaseWorldPanel, m_bActive) == 0x08, "CBaseWorldPanel::m_bActive");
 static_assert(offsetof(CBaseWorldPanel, m_nOwnerSlot) == 0xa8, "CBaseWorldPanel::m_nOwnerSlot");
+static_assert(offsetof(CBaseWorldPanel, m_bAutoOwner) == 0xac, "CBaseWorldPanel::m_bAutoOwner");
 
-// guess: names. The input event a world panel forwards for a tracked controller pose (built in client.dll:0x7b3c0).
+// guess: names. The input event a world panel forwards for a tracked controller pose (built in client.dll:0x7b3c0, 0x07ad90).
 struct WorldPanelPointerEvent_t {
-    int32_t m_nCode;           // +0x00 (15 here)
+    WorldPanelPointerEvent_t() {}
+    int32_t m_nCode;           // +0x00 (15 in OnPointerEvent, 10 in OnPointerHover, 4/5 in DispatchButton)
     uint32_t m_nReserved04;    // +0x04
     uint8_t m_nSource;         // +0x08 (3 here and in DispatchButton 0x7b31a)
     bool m_bAnalog;            // +0x09
     uint16_t m_nReserved0A;    // +0x0a
     int32_t m_nButtons;        // +0x0c
-    bool m_bTouched;           // +0x10
-    uint8_t m_nReserved11[3];  // +0x11
-    float m_flValue;           // +0x14
-    WorldPanelVec2_t m_vecPosition; // +0x18
-    WorldPanelVec2_t m_vecDelta;    // +0x20
+    union {
+        struct {
+            bool m_bTouched;                // +0x10
+            uint8_t m_nReserved11[3];       // +0x11
+            float m_flValue;                // +0x14
+            WorldPanelVec2_t m_vecPosition; // +0x18
+            WorldPanelVec2_t m_vecDelta;    // +0x20
+        };
+        struct {
+            int32_t m_nMouseFlags;          // +0x10
+            bool m_bMouseShift;             // +0x14
+            int32_t m_nMouseWheel;          // +0x18
+            float m_flMouseX;               // +0x1c
+            float m_flMouseY;               // +0x20
+        };
+    };
     uint64_t m_nReserved28[2];      // +0x28 guess: extent (the shipped frames reserve 0x38..0x40 bytes for the event)
 };
 static_assert(offsetof(WorldPanelPointerEvent_t, m_vecDelta) == 0x20, "WorldPanelPointerEvent_t::m_vecDelta");
+static_assert(offsetof(WorldPanelPointerEvent_t, m_flMouseX) == 0x1c, "WorldPanelPointerEvent_t::m_flMouseX");
+static_assert(offsetof(WorldPanelPointerEvent_t, m_flMouseY) == 0x20, "WorldPanelPointerEvent_t::m_flMouseY");
 static_assert(sizeof(WorldPanelPointerEvent_t) == 0x38, "WorldPanelPointerEvent_t size");
 
 // guess: names; the window at +0x118 and the input sink its slot 5 returns.
@@ -107,7 +128,9 @@ public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual IWorldPanelInputSink* GetInputSink(); // slot 5 (+0x28)
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
-    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual uint32_t GetWidth();  // slot 11 (+0x58) guess: name (client.dll:0x07ae99, 0x07b329)
+    virtual uint32_t GetHeight(); // slot 12 (+0x60) guess: name (client.dll:0x07aec5, 0x07b355)
+    virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
     virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
     virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30();
@@ -124,11 +147,14 @@ public:
     virtual void SetVisible(bool bVisible); // slot 1 (+0x08): client.dll:0x7ba30, passed on to the window; guess: name
     virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
-    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual uint32_t GetWidth();  // slot 11 (+0x58) guess: name (client.dll:0x07ae99, 0x07b329)
+    virtual uint32_t GetHeight(); // slot 12 (+0x60) guess: name (client.dll:0x07aec5, 0x07b355)
+    virtual void v13(); virtual void v14(); virtual void v15();
     virtual void InitSlotState(int32_t nSlot); // slot 16 (+0x80): client.dll:0x7bb90 guess: name
     uint8_t m_OpaqueB0[0x40];     // +0xb0..+0xf0 // RULE-EXCEPTION: filler-member, opaque panel state before m_PointerStates (+0xf0)
     WorldPanelPointerMap_t m_PointerStates; // +0xf0 guess: name
     IWorldPanelWindow* m_pWindow; // +0x118 guess: name
+    panorama::CPanel2D* m_pPanelRoot; // +0x120 guess: name (client.dll:0x07adf5 -> UIPanel() -> SetAttribute("OwnerContext", nSlot); was C_PointClientUIWorldPanel::m_pWorldPanelRoot at +0x880)
 
     void DispatchButton(int32_t nSlot, int32_t nButton, int32_t nDown); // src: client.dll:0x07b260
 
@@ -136,8 +162,11 @@ public:
     void OnButtonEventB(int32_t nSlot, int32_t nState);
     WorldPanelPointerState_t& GetPointerState(int32_t nSlot);  // src: client.dll:0x7ba50 guess: name
     void UpdateControllerClass();                              // src: client.dll:0x7a000 guess: name
+    // vtable slot 7: client.dll:0x07ad90 guess: name
+    void OnPointerHover(int32_t nSlot);
     // vtable slot 9: client.dll:0x7b3c0 guess: names of the method and its parameters
     void OnPointerEvent(int32_t nSlot, int32_t nButtons, bool bTouched, float flValue, const WorldPanelVec2_t& vecPosition,
                         float flUnused, const WorldPanelVec2_t& vecDelta);
 };
 static_assert(offsetof(CPanoramaWorldPanel, m_pWindow) == 0x118, "CPanoramaWorldPanel::m_pWindow");
+static_assert(offsetof(CPanoramaWorldPanel, m_pPanelRoot) == 0x120, "CPanoramaWorldPanel::m_pPanelRoot");
