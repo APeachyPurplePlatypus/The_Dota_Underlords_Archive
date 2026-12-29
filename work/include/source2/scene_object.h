@@ -10,6 +10,7 @@
 #include "interfaces/iscenesystem.h"
 #include "mathlib/vector.h"
 #include "simd_token_map.h"
+#include "tier1/utlvector.h"
 
 struct Vector4D; // tier1/kv3.h
 
@@ -24,11 +25,20 @@ public:
 
 // src: str "CSceneObjectExtraData_t" (scenesystem module); allocated by ISceneSystem::AllocateExtraData
 struct CSceneObjectExtraData_t {
+    // src: guess - libscenesystem 0x125590 and 0x125a20 look up two keys per binding.
+    struct Binding {
+        uint32_t key;
+        uint32_t index;
+        void* value;
+    };
+
     // The attributes the object hands to its materials, by name and type. guess: names
     CVector4DAttributeMap m_Vector4DAttributes; // +0x000 client.dll:0x2789af
     uint8_t m_Opaque0B0[0x60];                  // +0x0b0..+0x110 // RULE-EXCEPTION: filler-member, opaque attributes of other types
     CSimdTokenMap<int, 12> m_IntAttributes;     // +0x110 client.dll:0x744203
-    uint8_t m_Opaque180[0x298];    // +0x180..+0x418 // RULE-EXCEPTION: filler-member, opaque scene object extra data
+    uint8_t m_Opaque180[0x248];    // +0x180..+0x3c8 // RULE-EXCEPTION: filler-member, opaque scene object extra data
+    CUtlVectorFixedGrowable<Binding, 1> m_GlowBindings; // +0x3c8 client.dll:0x826363, libscenesystem:0x12b5d8
+    CUtlVectorFixedGrowable<Binding, 1> m_ResourceBindings; // +0x3f0 libscenesystem:0x12b63b
     int32_t m_nChildren;           // +0x418 the objects attached to this one (DeleteSceneObject walks them)
     uint8_t m_Opaque41C[0x34];     // +0x41c..+0x450 // RULE-EXCEPTION: filler-member, opaque scene object extra data
     uint32_t m_nLightGroup;        // +0x450 (ISceneSystem slot 126)
@@ -43,6 +53,8 @@ struct CSceneObjectExtraData_t {
     }
 };
 static_assert(offsetof(CSceneObjectExtraData_t, m_IntAttributes) == 0x110, "CSceneObjectExtraData_t::m_IntAttributes");
+static_assert(offsetof(CSceneObjectExtraData_t, m_GlowBindings) == 0x3c8, "CSceneObjectExtraData_t::m_GlowBindings");
+static_assert(offsetof(CSceneObjectExtraData_t, m_ResourceBindings) == 0x3f0, "CSceneObjectExtraData_t::m_ResourceBindings");
 static_assert(offsetof(CSceneObjectExtraData_t, m_nLightGroup) == 0x450, "CSceneObjectExtraData_t::m_nLightGroup");
 static_assert(offsetof(CSceneObjectExtraData_t, m_vecLightingOrigin) == 0x454, "CSceneObjectExtraData_t::m_vecLightingOrigin");
 static_assert(offsetof(CSceneObjectExtraData_t, m_bUseLightingOrigin) == 0x46c, "CSceneObjectExtraData_t::m_bUseLightingOrigin");

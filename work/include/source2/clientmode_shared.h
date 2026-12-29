@@ -147,6 +147,8 @@ struct AudioState_t {
 
 struct CHLTVViewSetup;
 
+class Vector4D;
+
 class IClientMode {
 public:
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004();
@@ -167,7 +169,7 @@ public:
     virtual void OnColorCorrectionRemoved(class C_ColorCorrection* pColorCorrection); // slot 41 (+0x148) guess: name; called by C_ColorCorrection::UpdateOnRemove (client.dll:0x7ef242)
     virtual void v042(); virtual void v043();
     virtual int HudElementKeyInput(int nDown, int nKeyNum, const char* pszBinding); // slot 44 (+0x160): called by client.dll:0x82fab1 (Source SDK name)
-    virtual void v045();
+    virtual Vector4D GetGlowColor(C_BaseModelEntity* pEntity); // src: guess - slot 45, client.dll:0x82612a
     virtual SplitScreenSlot_t GetSplitScreenPlayerSlot(); // slot 46 (+0x170)
     virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051();
     virtual void UpdateClientMode(); // slot 52 (+0x1a0) public Source SDK IClientMode::Update (distinct name preserves non-virtual ClientModeShared::Update mangling)
