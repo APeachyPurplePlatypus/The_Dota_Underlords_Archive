@@ -1,0 +1,23 @@
+{
+ "src": "work/src/tus/client_data_changed_events.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x81c820",
+   "size": 372,
+   "sym": "?AddDataChangeEvent@@YA_NPEAVC_BaseEntity@@W4DataUpdateType_t@@PEAH@Z"
+  }
+ ],
+ "neighbours": [
+  {
+   "module": "client.dll",
+   "rva": "0x836940",
+   "size": 723,
+   "sym": "?AllocInternal@?$CUtlLinkedList@VCDataChangedEvent@@G$0A@GV?$CUtlMemory@U?$UtlLinkedListElem_t@VCDataChangedEvent@@G@@G@@@@QEAAG_N@Z",
+   "cause": "Real callee, does not match yet: ours has 724 of 723 B, one of the two keeps m_LastAlloc in a register across Grow() and the other reads it again; the server twin 0x845840 has the same difference. Its body has to be in the link: the compiler then sees that it needs neither the list nor the flag as an argument. Control, the plain object with the call: 0x81c820 has 381 of 372 B, because it sets both arguments (lea rcx, xor edx)"
+  }
+ ]
+}
