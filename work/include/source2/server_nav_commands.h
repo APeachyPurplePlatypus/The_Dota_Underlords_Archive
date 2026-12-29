@@ -34,6 +34,8 @@ struct FileFindHandle_t {
         if (m_pFileSystem) {
             m_pFileSystem->FindClose(this);
         }
+        m_pFileSystem = nullptr;
+        m_nHandle = 0;
     }
 };
 static_assert(sizeof(FileFindHandle_t) == 0x10, "FileFindHandle_t size");

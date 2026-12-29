@@ -68,10 +68,11 @@ bool CGameMessageDelegateHook<T>::Dispatch(const T& msg) {
         return true;
     }
     if (msg.IsForEntity(m_hEntity)) {
-        if (m_bQueued)
+        if (m_bQueued) {
             g_ClientCallQueue.QueueCall(&DispatchQueuedGameMessage<T>, m_Handler, msg);
-        else
-            m_Handler(msg);
+            return true;
+        }
+        m_Handler(msg);
     }
     return true;
 }
