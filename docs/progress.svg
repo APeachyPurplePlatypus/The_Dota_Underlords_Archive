@@ -3,14 +3,14 @@
 <rect width="1080" height="540" rx="20" fill="#101923"/>
 <g font-family="Segoe UI,Arial,sans-serif" fill="#f5f7fa">
 <text x="30" y="42" font-size="17" font-weight="700" fill="#b4c5d6" text-anchor="start">FUNCTIONS CONFIRMED</text>
-<text x="30" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">67.06%</text>
-<text x="30" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">99,057 / 147,704</text>
+<text x="30" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">67.10%</text>
+<text x="30" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">99,107 / 147,704</text>
 <text x="555" y="42" font-size="17" font-weight="700" fill="#b4c5d6" text-anchor="start">CODE BYTES CONFIRMED</text>
-<text x="555" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">55.16%</text>
-<text x="555" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">15,205,059 / 27,563,844</text>
+<text x="555" y="103" font-size="54" font-weight="700" fill="#4defba" text-anchor="start">55.18%</text>
+<text x="555" y="138" font-size="22" font-weight="500" fill="#f5f7fa" text-anchor="start">15,209,357 / 27,563,844</text>
 <text x="30" y="168" font-size="16" font-weight="500" fill="#b4c5d6" text-anchor="start">Not counted: 6,730 without a build recipe, 7,165 only with a helper file of the project</text>
 <text x="30" y="200" font-size="24" font-weight="700" fill="#f5f7fa" text-anchor="start">client.dll</text>
-<text x="1050" y="200" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">45,013 / 68,732   ·   65.49%</text>
+<text x="1050" y="200" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">45,029 / 68,732   ·   65.51%</text>
 <rect x="30" y="215" width="13" height="28" rx="2" fill="#4dedb9"/>
 <rect x="46" y="215" width="13" height="28" rx="2" fill="#4ce9b6"/>
 <rect x="62" y="215" width="13" height="28" rx="2" fill="#4be7b5"/>
@@ -48,14 +48,14 @@
 <rect x="574" y="215" width="13" height="28" rx="2" fill="#388178"/>
 <rect x="590" y="215" width="13" height="28" rx="2" fill="#387f76"/>
 <rect x="606" y="215" width="13" height="28" rx="2" fill="#39857a"/>
-<rect x="622" y="215" width="13" height="28" rx="2" fill="#3a8c7e"/>
-<rect x="638" y="215" width="13" height="28" rx="2" fill="#3c9684"/>
+<rect x="622" y="215" width="13" height="28" rx="2" fill="#3b8c7e"/>
+<rect x="638" y="215" width="13" height="28" rx="2" fill="#3c9785"/>
 <rect x="654" y="215" width="13" height="28" rx="2" fill="#388177"/>
 <rect x="670" y="215" width="13" height="28" rx="2" fill="#3c9382"/>
 <rect x="686" y="215" width="13" height="28" rx="2" fill="#387d75"/>
 <rect x="702" y="215" width="13" height="28" rx="2" fill="#39867b"/>
 <rect x="718" y="215" width="13" height="28" rx="2" fill="#3a887c"/>
-<rect x="734" y="215" width="13" height="28" rx="2" fill="#3a877b"/>
+<rect x="734" y="215" width="13" height="28" rx="2" fill="#3a887c"/>
 <rect x="750" y="215" width="13" height="28" rx="2" fill="#3d9885"/>
 <rect x="766" y="215" width="13" height="28" rx="2" fill="#3b9181"/>
 <rect x="782" y="215" width="13" height="28" rx="2" fill="#3d9885"/>
@@ -76,7 +76,7 @@
 <rect x="1022" y="215" width="13" height="28" rx="2" fill="#45c29f"/>
 <rect x="1038" y="215" width="13" height="28" rx="2" fill="#49d9ad"/>
 <text x="30" y="295" font-size="24" font-weight="700" fill="#f5f7fa" text-anchor="start">server.dll</text>
-<text x="1050" y="295" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">40,156 / 61,900   ·   64.87%</text>
+<text x="1050" y="295" font-size="21" font-weight="500" fill="#f5f7fa" text-anchor="end">40,190 / 61,900   ·   64.93%</text>
 <rect x="30" y="310" width="13" height="28" rx="2" fill="#4dedb9"/>
 <rect x="46" y="310" width="13" height="28" rx="2" fill="#4dedb9"/>
 <rect x="62" y="310" width="13" height="28" rx="2" fill="#4cecb8"/>
@@ -93,7 +93,7 @@
 <rect x="238" y="310" width="13" height="28" rx="2" fill="#3b8d7f"/>
 <rect x="254" y="310" width="13" height="28" rx="2" fill="#3c9684"/>
 <rect x="270" y="310" width="13" height="28" rx="2" fill="#3e9f8a"/>
-<rect x="286" y="310" width="13" height="28" rx="2" fill="#3fa28b"/>
+<rect x="286" y="310" width="13" height="28" rx="2" fill="#3fa28c"/>
 <rect x="302" y="310" width="13" height="28" rx="2" fill="#3b8c7e"/>
 <rect x="318" y="310" width="13" height="28" rx="2" fill="#43b798"/>
 <rect x="334" y="310" width="13" height="28" rx="2" fill="#46c8a3"/>
@@ -116,16 +116,16 @@
 <rect x="606" y="310" width="13" height="28" rx="2" fill="#45c29f"/>
 <rect x="622" y="310" width="13" height="28" rx="2" fill="#47d1a8"/>
 <rect x="638" y="310" width="13" height="28" rx="2" fill="#36746f"/>
-<rect x="654" y="310" width="13" height="28" rx="2" fill="#3e9e89"/>
+<rect x="654" y="310" width="13" height="28" rx="2" fill="#3e9f8a"/>
 <rect x="670" y="310" width="13" height="28" rx="2" fill="#3b9081"/>
 <rect x="686" y="310" width="13" height="28" rx="2" fill="#3ea18b"/>
 <rect x="702" y="310" width="13" height="28" rx="2" fill="#3b9081"/>
 <rect x="718" y="310" width="13" height="28" rx="2" fill="#398479"/>
-<rect x="734" y="310" width="13" height="28" rx="2" fill="#3e9d89"/>
-<rect x="750" y="310" width="13" height="28" rx="2" fill="#3c9684"/>
+<rect x="734" y="310" width="13" height="28" rx="2" fill="#3e9e89"/>
+<rect x="750" y="310" width="13" height="28" rx="2" fill="#3d9785"/>
 <rect x="766" y="310" width="13" height="28" rx="2" fill="#3fa48d"/>
-<rect x="782" y="310" width="13" height="28" rx="2" fill="#36746f"/>
-<rect x="798" y="310" width="13" height="28" rx="2" fill="#3b8d7f"/>
+<rect x="782" y="310" width="13" height="28" rx="2" fill="#367470"/>
+<rect x="798" y="310" width="13" height="28" rx="2" fill="#3b8e80"/>
 <rect x="814" y="310" width="13" height="28" rx="2" fill="#398379"/>
 <rect x="830" y="310" width="13" height="28" rx="2" fill="#3c9584"/>
 <rect x="846" y="310" width="13" height="28" rx="2" fill="#40a78f"/>

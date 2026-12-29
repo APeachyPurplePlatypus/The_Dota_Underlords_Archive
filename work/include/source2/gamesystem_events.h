@@ -37,29 +37,18 @@ struct IVTableIndexCalculator {
 class CDontUseThisGameSystem : public CAutoGameSystem {
 };
 
-// guess: names of the two templates and of the function below
+// guess: name of the template below; internal linkage lets MSVC see s_nIndex never escapes (matching shipped LTCG)
 template <typename EventMsg_t, void (IGameSystem::*pfnHandler)(const EventMsg_t&)>
-struct GameSystemEventIndex {
-    static int s_nIndex; // the vtable slot of the handler; -1 until the first use
-
-    static int Get() {
-        if (s_nIndex < 0) {
-            s_nIndex = Calculate();
-        }
-        return s_nIndex;
-    }
-
-private:
-    static int Calculate() {
+static int GetGameSystemEventIndex() {
+    static int s_nIndex = -1; // the vtable slot of the handler; -1 until the first use
+    if (s_nIndex < 0) {
         CDontUseThisGameSystem system;
         static IVTableIndexCalculator s_calculator;
         *reinterpret_cast<void**>(&system) = *reinterpret_cast<void**>(&s_calculator);
-        return (system.*reinterpret_cast<int (IGameSystem::*)()>(pfnHandler))();
+        s_nIndex = (system.*reinterpret_cast<int (IGameSystem::*)()>(pfnHandler))();
     }
-};
-
-template <typename EventMsg_t, void (IGameSystem::*pfnHandler)(const EventMsg_t&)>
-int GameSystemEventIndex<EventMsg_t, pfnHandler>::s_nIndex = -1;
+    return s_nIndex;
+}
 
 template <typename Callback>
 inline void ForEachListenerOfEvent(const CUtlVector<CUtlVector<IGameSystem*>>& listenersOfEvents, int nEventIndex, Callback callback) {
@@ -88,13 +77,13 @@ inline void ForEachOutOfGameSystemListener(int nEventIndex, Callback callback) {
 
 template <typename EventMsg_t, void (IGameSystem::*pfnHandler)(const EventMsg_t&)>
 inline void DispatchGameSystemEvent(const EventMsg_t& msg) {
-    ForEachGameSystemListener(GameSystemEventIndex<EventMsg_t, pfnHandler>::Get(),
+    ForEachGameSystemListener(GetGameSystemEventIndex<EventMsg_t, pfnHandler>(),
                               [&msg](IGameSystem* pSystem) { (pSystem->*pfnHandler)(msg); });
 }
 
 // The same while no loop mode is active.
 template <typename EventMsg_t, void (IGameSystem::*pfnHandler)(const EventMsg_t&)>
 inline void DispatchOutOfGameSystemEvent(const EventMsg_t& msg) {
-    ForEachOutOfGameSystemListener(GameSystemEventIndex<EventMsg_t, pfnHandler>::Get(),
+    ForEachOutOfGameSystemListener(GetGameSystemEventIndex<EventMsg_t, pfnHandler>(),
                                    [&msg](IGameSystem* pSystem) { (pSystem->*pfnHandler)(msg); });
 }

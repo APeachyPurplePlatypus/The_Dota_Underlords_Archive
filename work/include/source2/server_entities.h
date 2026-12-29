@@ -1986,7 +1986,8 @@ public:
     virtual void UpdateClientData(); // slot 432 (+0xd80)
     virtual void RumbleEffect(unsigned char index, unsigned char rumbleData, unsigned char rumbleFlags); // slot 433 (+0xd88): public Source SDK player.h, declared after UpdateClientData; PlayerRoughLandingEffects 0x859b23 passes 18, 0, 0
     virtual void PSlot434(); virtual surfacedata_t* GetLadderSurface(const Vector& origin); /* slot 435 (+0xd98): 0x7eb5b0; UpdateStepSound 0x7eb773; public Source SDK player.h */ virtual void PSlot436(); virtual void PSlot437(); virtual int FlashlightIsOn(); /* slot 438 (+0xdb0) */ virtual bool FlashlightTurnOn(bool playSound); /* slot 439 (+0xdb8) */ virtual void FlashlightTurnOff(bool playSound); /* slot 440 (+0xdc0): these three by Event_Killed 0x8e1f08; public Source SDK player.h; guess: the parameter names */
-    virtual void PSlot441(); virtual void PSlot442();
+    virtual void PSlot441();
+    virtual void UpdatePlayerSound(); // slot 442 (+0xdd0) server.dll:0x8e69d0, public SDK name
     virtual void UpdateStepSound(surfacedata_t* psurface, const Vector& vecOrigin, const Vector& vecVelocity); // slot 443 (+0xdd8) server.dll:0x7eb5e0, public SDK name
     virtual void PlayStepSound(const Vector& vecOrigin, surfacedata_t* psurface, float fvol, bool force); // slot 444 (+0xde0) server.dll:0x7eb900, public SDK name
     virtual void GetStepSoundVelocities(float* velwalk, float* velrun); /* slot 445 (+0xde8): 0x7ebd00; UpdateStepSound 0x7eb6d0; public Source SDK player.h */ virtual void SetStepSoundTime(int iStepSoundTime, bool bWalking); /* slot 446 (+0xdf0): 0x7ebd50; UpdateStepSound 0x7eb793; public Source SDK player.h (stepsoundtimes_t there) */ virtual void DeathSound(const CTakeDamageInfo& info); /* slot 447 (+0xdf8): Event_Dying 0x8e20a1; public Source SDK player.h */ virtual void PSlot448();
@@ -2035,7 +2036,8 @@ public:
     virtual CBaseEntity* FindPickerEntity(); // slot 561 (+0x1188): public Source SDK player.cpp FindPickerEntity(CBasePlayer*); ent_fire 0x7db2f9, ent_rotate 0x92b061, GetNextCommandEntity 0x790c6e // guess: name of the member
     virtual class CAI_Node* FindPickerAINode(int nNodeType); // slot 562 (+0x1190): 0x7efac0; public Source SDK player.h
     virtual class CAI_Link* FindPickerAILink(); // slot 563 (+0x1198): 0x7efdb0 calls slot 562; public Source SDK player.h
-    virtual void PSlot564(); virtual void PSlot565();
+    virtual int AvailableEntitySteadyState();   // slot 564 (+0x11a0): server.dll:0x8f3460; guess: name (pairs with m_availableEntitySteadyState)
+    virtual void PSlot565();
     virtual void OnSpeak(CBasePlayer* pActor, const char* pszSound, float flDuration); // slot 566 (+0x11b0): empty; public Source SDK player.h
     virtual void OnVoiceTransmit(); // slot 567 (+0x11b8): empty; CSource2GameClients::ClientVoice 0x850c50; public Source SDK player.h
 

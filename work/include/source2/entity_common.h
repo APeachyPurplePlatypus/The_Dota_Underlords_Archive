@@ -442,7 +442,10 @@ static_assert(sizeof(QueuedDormancyChange_t) == 0x08, "QueuedDormancyChange_t si
 class CEntitySystem {
 public:
     virtual void VSlot0();
-    virtual void VSlot1();
+    // src: guess - IEntityResourceManifestBuilder slot 1 (+0x08), client.dll:0xa4ed60, server.dll:0xb20c80;
+    //      CGameEntitySystem override checks V_stricmp_fast(pszManifestName, "GameSessionManifest.vrgrp")
+    //      (client.dll:0x7004c0, server.dll:0x7412f0). Distinct name avoids MSVC virtual-overload vtable reordering with slot 3.
+    virtual void BuildResourceManifestForGroup(const char* pszManifestName, const void* pContext, IEntityResourceManifest* pResourceManifest);
     virtual void VSlot2();
     virtual void BuildResourceManifest(uint32_t hSpawnGroup, int nEntities, const CEntityKeyValues* const* ppKeyValues,
                                        const char* pFilterName, IEntityResourceManifest* pResourceManifest); // slot 3 (+0x18) server.dll:0xb206c0 guess: name of pFilterName

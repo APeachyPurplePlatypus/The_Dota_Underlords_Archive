@@ -25,6 +25,7 @@ void Server_MultiLightProxyRemoveKey(CEntityKeyValues* pKV, uint32_t nKeyHash); 
 class CMultiLightProxy : public CLogicalEntity {
 public:
     void Spawn(CEntityKeyValues* pKV); // server.dll:0x3d0140 (197 B)
+    void DrawDebugGeometryOverlays(uint64_t nDebugBits) override; // slot 13, server.dll:0x3d1070 (299 B)
     void InputFlickerLights(inputdata_t& inputdata); // server.dll:0x3d0940 (354 B, datadesc 0x3cfa00)
     void InputDisableLights(inputdata_t& inputdata); // server.dll:0x3d0ab0 (354 B, datadesc 0x3cfa00)
     void RestoreFlashlightThink();                   // server.dll:0x3d0cf0 (396 B, datadesc 0x3cfa00)
