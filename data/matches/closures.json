@@ -168871,6 +168871,33 @@
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0xbb1260_CPanoramaVideoPlayer_Dtor.cpp"
   ],
+  "ad2f0e7c4c0764db": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/panorama/debug_style_animation.h",
+    "work/include/source2/panorama/debug_style_block.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuiimagemanager.h",
+    "work/include/source2/panorama/iuiinputengine.h",
+    "work/include/source2/panorama/iuilayoutmanager.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama/scroll_bar.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_panel2d.h",
+    "work/include/source2/panorama_styles_events_p25.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/fmtstr.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0xb99020_CDebugStyleAnimation.cpp"
+  ],
   "ad30c2d4e26a08d4": [
     "work/src/client.dll/0xb47a50_ConditionalCall_FUN_b3a290_Then_FUN_b3a190.cpp"
   ],
