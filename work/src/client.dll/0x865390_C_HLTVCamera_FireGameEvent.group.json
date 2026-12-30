@@ -1,0 +1,19 @@
+{
+  "src": "work/src/client.dll/0x865390_C_HLTVCamera_FireGameEvent.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "exports": [
+    "?FireGameEvent@C_HLTVCamera@@UEAAXPEAVIGameEvent@@@Z"
+  ],
+  "members": [
+    {
+      "module": "client.dll",
+      "rva": "0x865390",
+      "size": 1121,
+      "cat": "game",
+      "sym": "?FireGameEvent@C_HLTVCamera@@UEAAXPEAVIGameEvent@@@Z"
+    }
+  ],
+  "note": "Authentic single-TU /GL link of C_HLTVCamera::FireGameEvent (client.dll:0x865390, 1,121 B, 9 chunks, vtable slot 1). Under /GL, MSVC proves gpGlobals does not alias this->m_aCamAngle.z and hoists mov rax,[gpGlobals] above movss [rbx+0x64],xmm0 in both SetCameraAngle sites."
+}

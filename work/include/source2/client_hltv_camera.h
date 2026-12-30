@@ -106,12 +106,15 @@ extern void HLTV_OnServerTickMsg(); // src: client.dll:0x863cb0
 class C_HLTVCamera : public CGameEventListener {
 public:
     C_HLTVCamera();
+    virtual void FireGameEvent(IGameEvent* event) override; // slot 1 (+0x08), src: client.dll:0x865390
     virtual void Init();              // slot 2 (+0x10), src: client.dll:0x8639e0
     virtual void Shutdown();          // slot 3 (+0x18), src: client.dll:0x863b50
     virtual void Reset();             // slot 4 (+0x20), src: client.dll:0x863bb0
+    virtual void CalcView(CHLTVViewSetup* pSetup); // slot 5 (+0x28), src: client.dll:0x865120
+    virtual void SetMode(int iMode);  // slot 6 (+0x30), src: client.dll:0x865280
+    virtual int GetMode();            // slot 7 (+0x38), src: client.dll:0x864790
 
-    void CalcView(CHLTVViewSetup* pSetup); // src: client.dll:0x865120
-
+    void SetPrimaryTarget(int nEntity);                                        // src: client.dll:0x865290
     void CalcChaseCamView(Vector& eyeOrigin, QAngle& eyeAngles);               // src: client.dll:0x863cc0
     void CalcInEyeCamView(Vector& eyeOrigin, QAngle& eyeAngles, float& fov);   // src: client.dll:0x8647a0
     void CalcRoamingView(Vector& eyeOrigin, QAngle& eyeAngles, float& fov);    // src: client.dll:0x864a80
@@ -133,11 +136,13 @@ public:
     float m_flInertia;                        // +0x088
     float m_flLastAngleUpdateTime;            // +0x08c
     int32_t m_nLastTick;                      // +0x090
-    bool m_bEntityPacketReceived;             // +0x094
-    uint8_t m_Opaque95[0x43];                 // +0x095..+0x0d8 // RULE-EXCEPTION: filler-member, opaque HLTV camera state between m_bEntityPacketReceived and m_LastCmd
+    union {
+        char m_szTitleText[64];               // +0x094..+0x0d4 (V_strncpy 0x40 from "hltv_title"/"text")
+        bool m_bEntityPacketReceived;         // legacy alias at +0x094 (Init clears first byte)
+    };
     CUserCmd m_LastCmd;                       // +0x0d8..+0x428
     int32_t m_nCmdSeq;                        // +0x428
-    int32_t m_nCmdPad;                        // +0x42c
+    int32_t m_nVersion;                       // +0x42c (set from "hltv_versioninfo"/"version")
     bool m_bInitialized;                      // +0x430
     uint8_t m_nAlign431[7];                   // +0x431..+0x438
 };
