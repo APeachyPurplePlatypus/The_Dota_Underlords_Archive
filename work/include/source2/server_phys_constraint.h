@@ -177,11 +177,23 @@ struct inputdata_t;
 class IPhysicsObjectBody; // source2/server_physics_object.h
 // src: public Source SDK physconstraint.cpp hl_constraint_info_t; the objects are read by server.dll:0x8a4760 and 0x8a61b0
 struct hl_constraint_info_t {
+    hl_constraint_info_t() {
+        objectPosition[0].Init();
+        objectPosition[1].Init();
+        swapped = false;
+        massScale[1] = 1.0f;
+        massScale[0] = 1.0f;
+    }
+
     Vector objectPosition[2];         // +0x00 (src: server.dll:0x8ab551, 0x8ab574; local attachment positions)
     IPhysicsObjectBody* pObjects[2];  // +0x18
     float massScale[2];               // +0x28 (public Source SDK physconstraint.cpp hl_constraint_info_t)
     bool swapped;                     // +0x30 (public Source SDK physconstraint.cpp hl_constraint_info_t)
 };
+
+static_assert(offsetof(hl_constraint_info_t, pObjects) == 0x18, "pObjects");
+static_assert(offsetof(hl_constraint_info_t, massScale) == 0x28, "massScale");
+static_assert(offsetof(hl_constraint_info_t, swapped) == 0x30, "swapped");
 
 // ---- CPhysConstraint (schema server.dll.json: sizeof 0x498, 8 fields, base CBaseEntity 0x440) ----
 class CPhysConstraint : public CBaseEntity {
@@ -192,6 +204,7 @@ public:
     virtual void OnConstraintSetup(hl_constraint_info_t& info); // slot 211 (+0x698): server.dll:0x8a4760; public Source SDK physconstraint.cpp
     virtual IPhysConstraintHandle* CreateConstraint(const hl_constraint_info_t& info); // slot 212 (+0x6a0): _purecall in CPhysConstraint; public Source SDK physconstraint.cpp
 
+    void GetConstraintObjects(hl_constraint_info_t& info); // src: server.dll:0x8a4890
     bool ActivateConstraint(); // server.dll:0x8a4b20; public Source SDK physconstraint.cpp
     void OnRestore() override; // slot 17, server.dll:0x8a3750
     void NotifySystemEvent(CBaseEntity* pNotify, notify_system_event_t eventType, const notify_system_event_params_t& params) override; // slot 133, server.dll:0x8a4c40 (2033 B); public Source SDK physconstraint.cpp
