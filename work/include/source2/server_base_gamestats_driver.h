@@ -164,6 +164,7 @@ public:
     void FlushStatsToFile();       // src: server.dll:0x8613a0
     void CollectData(BaseGameStatsDriverDetail::StatSendType_t sendType); // src: server.dll:0x861770
     void SendData();               // src: server.dll:0x8618c0
+    void ResetData();              // src: server.dll:0x861b50
     void LevelShutdownPreEntity(); // server.dll:0x861e50 (27 B)
 
     BaseGameStatsDriverDetail::CBasicGameStatsRecord m_MapStatRecords[85]; // +0x0018..+0x12b0
@@ -193,7 +194,7 @@ public:
     bool m_bInLevel;                                          // +0x130f
     float m_flLastInputTime;                                  // +0x1310
     float m_flLastSaveInterval;                               // +0x1314
-    uint64_t m_nClientSteamID;                                // +0x1318
+    int64_t m_tLastUpload;                                    // +0x1318 (src: server.dll:0x86114d, SDK time_t m_tLastUpload)
     float m_flLevelStartTime;                                 // +0x1320
     float m_flReserved1324;                                   // +0x1324
     uint64_t m_nMatchID;                                      // +0x1328

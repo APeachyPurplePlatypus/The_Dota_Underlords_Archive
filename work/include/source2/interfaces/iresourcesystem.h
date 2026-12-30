@@ -38,6 +38,18 @@ struct ResourceManifestLoadRequest_t {
     int m_nGroupId;                  // +0x34 guess: group id
 };
 
+// src: server.dll:0xb2f0a8..0xb2f2a0 / client.dll:0xa5c9b8..0xa5cbb0 (returned by IResourceSystem slot 68 +0x220);
+//      guess: class and virtual method names.
+class IResourceEventTracker {
+public:
+    virtual void InitTracker() = 0;                                                                   // slot 0 (+0x00)
+    virtual void ShutdownTracker() = 0;                                                               // slot 1 (+0x08)
+    virtual void RegisterEntity(uint32_t hEntity, const char* pszName, const char* pszClassName) = 0; // slot 2 (+0x10)
+    virtual void RecordEntityEvent(uint32_t hEntity, int nEventType, int nEventPhase) = 0;            // slot 3 (+0x18)
+    virtual void FlushTracker() = 0;                                                                  // slot 4 (+0x20)
+    virtual bool IsTrackingEnabled() = 0;                                                             // slot 5 (+0x28)
+};
+
 class IResourceSystem : public IAppSystem {
 public:
     virtual void InstallResourceTypeManager(void* pMgr, uint64_t nType, const char* pszExt, void* pDesc) = 0; // slot 11 (+0x58)
@@ -98,7 +110,7 @@ public:
     virtual void ResSlot65() = 0;
     virtual void ResSlot66() = 0;
     virtual void ResSlot67() = 0;
-    virtual void* GetResourceManifestRegistry() = 0;                                                          // slot 68 (+0x220) // src: guess - returns global ptr
+    virtual IResourceEventTracker* GetResourceEventTracker() = 0;                                             // slot 68 (+0x220) // src: guess - server.dll:0xb2f0a8 / client.dll:0xa5c9b8
     virtual void ResSlot69() = 0;
     virtual void ResSlot70() = 0;
     virtual void BlockingFinishAllCurrentlyLoadingManifests() = 0;                                            // slot 71 (+0x238)

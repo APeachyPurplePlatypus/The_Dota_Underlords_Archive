@@ -53,7 +53,9 @@ public:
     virtual void GsSlot4(); virtual void GsSlot5(); virtual void GsSlot6(); virtual void GsSlot7();
     virtual void GsSlot8(); virtual void GsSlot9(); virtual void GsSlot10();
     virtual bool UploadGameStats(const char* mapname, unsigned int blobversion, unsigned int blobsize, const void* pvBlobData); // slot 11 (+0x58): public SDK igamestatsuploader.h
-    virtual void GsSlot12(); virtual void GsSlot13(); virtual void GsSlot14(); virtual void GsSlot15();
+    virtual void GsSlot12(); virtual void GsSlot13();
+    virtual bool IsGameStatsLoggingEnabled();                           // slot 14 (+0x70): public SDK igamestatsuploader.h
+    virtual void GetPseudoUniqueId(char* buf, size_t bufsize);          // slot 15 (+0x78): public SDK igamestatsuploader.h
     virtual bool IsCyberCafe(); // slot 16 (+0x80)
     virtual bool IsHDREnabled(); // slot 17 (+0x88): called by CBaseGameStats::Event_LevelInit (server.dll:0x85fc80) for SetHDRStatistic; guess: name from the SDK statistic it feeds
 };
@@ -82,7 +84,8 @@ public:
     virtual void Event_LevelShutdown(float flElapsed);     // slot 8  server.dll:0x85fe80 (144 B)
     virtual void Event_SaveGame();                         // slot 9  server.dll:0x85ff10; guess: SDK order
     virtual void Event_LoadGame();                         // slot 10 server.dll:0x85ff40; guess: SDK order
-    virtual void GsVSlot11(); virtual void GsVSlot12();
+    virtual CBaseGameStats* OnInit(CBaseGameStats* pGameStats, const char* gamedir); // slot 11 (+0x58): public SDK gamestats.h
+    virtual void GsVSlot12();
     virtual bool HaveValidData();                           // slot 13 (+0x68): public SDK gamestats.h
     virtual bool ShouldTrackStandardStats();                // slot 14 (+0x70): public SDK gamestats.h
     virtual void GsVSlot15();
@@ -104,12 +107,14 @@ public:
     virtual void Event_PlayerEnteredNoClip(CBasePlayer* pBasePlayer);           // slot 34 server.dll:0x860860 (44 B)
     virtual void Event_DecrementPlayerEnteredNoClip(CBasePlayer* pBasePlayer);  // slot 35 server.dll:0x860890 (44 B)
     virtual void Event_IncrementCountedStatistic(const Vector& vecAbsOrigin, const char* pszStatName, float flIncrementAmount); // slot 36 server.dll:0x8608c0 (58 B)
-    virtual void GsVSlot37(); virtual void GsVSlot38(); virtual void GsVSlot39(); virtual void GsVSlot40();
+    virtual void GsVSlot37(); virtual void GsVSlot38(); virtual void GsVSlot39();
+    virtual bool LoadFromFile();                              // slot 40 (+0x140): public SDK gamestats.h
     virtual void SaveToFileNOW(bool bForceSyncWrite = false); // slot 41 (+0x148): SDK name, Event_Credits (server.dll:0x860070)
     virtual bool UploadStatsFileNOW();                        // slot 42 (+0x150): SDK name, CBaseGameStats_Driver::Shutdown (server.dll:0x861280)
-    virtual void GsVSlot43();
+    virtual bool AutoSave_OnInit();                           // slot 43 (+0x158): public SDK gamestats.h
     virtual bool AutoSave_OnShutdown();                       // slot 44 (+0x160): SDK name, CBaseGameStats_Driver::Shutdown (server.dll:0x861242)
-    virtual void GsVSlot45(); virtual void GsVSlot46(); virtual void GsVSlot47(); virtual void GsVSlot48();
+    virtual void GsVSlot45(); virtual void GsVSlot46(); virtual void GsVSlot47();
+    virtual bool AutoUpload_OnInit();                         // slot 48 (+0x180): public SDK gamestats.h
     virtual bool AutoUpload_OnShutdown();                     // slot 49 (+0x188): SDK name, CBaseGameStats_Driver::Shutdown (server.dll:0x861268)
     virtual void GsVSlot50(); virtual void GsVSlot51(); virtual void GsVSlot52();
 
@@ -119,6 +124,8 @@ public:
     void SetSkillStatistic(int iSkillSetting);
     void SetSteamStatistic(bool bUsingSteam);
     void SetCyberCafeStatistic(bool bIsCyberCafeUser);
+    void SetLogging(bool bState) { m_bLogging = bState ? true : false; }
+    void SetLoggingToFile(bool bState) { m_bLoggingToFile = bState ? true : false; }
 
     BasicGameStats_t m_BasicStats; // +0x08..+0x60
     bool m_bSteam;                 // +0x60

@@ -605,9 +605,9 @@ public:
     CUtlVector<CEntityIdentity*> m_vecDeferredDestroyQueue; // +0xe20..+0xe38 guess: name (was the guess m_vecPendingListeners); QueueDestroyEntityDeferred appends the identity here (client.dll:0xa59549)
     CUtlVector<CEntityIdentity*> m_vecDeferredDeletes; // +0xe38..+0xe50 (elements: server.dll:0xb251e0)
     CUtlVector<QueuedDormancyChange_t> m_vecDormancyChanges; // +0xe50..+0xe68 guess: name; filled by server.dll:0xb2e980, emptied by 0xb25c40
-    // Separate qwords zeroed at server.dll:0xb1c342, 0xb1c349 and 0xb1c4c2.
-    void* m_pPostSpawnContext;               // +0xe68 guess
-    void* m_pPostSpawnData;                  // +0xe70 guess
+    // src: server.dll:0xb2f2fe..0xb2f318 / client.dll:0xa5cc0e..0xa5cc28 (invoked after CEntitySystem::Spawn loop);
+    //      zeroed at server.dll:0xb1c342, 0xb1c349; guess: member name.
+    CUtlDelegate<void(int, const EntitySpawnInfo_t*)> m_OnPostSpawn; // +0xe68..+0xe78
     CEntityUpdateContext* m_pUpdateContext;  // +0xe78
     void* m_pSpawnGroupTable;                 // +0xe80
     void* m_pSpawnGroupMeta;                  // +0xe88
