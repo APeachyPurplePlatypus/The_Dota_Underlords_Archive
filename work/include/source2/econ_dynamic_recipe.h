@@ -128,9 +128,13 @@ static_assert(sizeof(CEconTool_ItemDynamicRecipe::CDynamicRecipeComponentSpecifi
 class CEconTool_ItemDynamicRecipe::CDynamicRecipeComponentSpecificItemFromLootList : public CEconTool_ItemDynamicRecipe::CBaseRecipeComponent {
 public:
     CDynamicRecipeComponentSpecificItemFromLootList();
+    bool BInitFromKV(KeyValues* pKVComponent, CUtlVector<CUtlString>* pVecErrors, CEconTool_ItemDynamicRecipe* pTool) override; // server.dll:0x9c39b0 / client.dll:0x91bd90
 
-    uint64_t m_aOwn[3]; // +0x68
+    CUtlSymbolLarge m_sItemName; // +0x68
+    uint64_t m_nItemDetail;      // +0x70
+    CUtlSymbolLarge m_sLootList; // +0x78 src: server.dll:0x9c3c59 ("lootlist")
 };
+static_assert(offsetof(CEconTool_ItemDynamicRecipe::CDynamicRecipeComponentSpecificItemFromLootList, m_sLootList) == 0x78, "CDynamicRecipeComponentSpecificItemFromLootList::m_sLootList");
 static_assert(sizeof(CEconTool_ItemDynamicRecipe::CDynamicRecipeComponentSpecificItemFromLootList) == 0x80, "CDynamicRecipeComponentSpecificItemFromLootList size");
 
 // guess: name; src: server.dll:0x9c47a0 / client.dll (str "components", "input", "output", "Failed to parse components

@@ -1,0 +1,19 @@
+{
+  "src": "work/src/server.dll/0x761610_CLoopModeGame_LoopActivate.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "exports": [
+    "?LoopActivate@CLoopModeGame@@UEAAXPEAX0@Z"
+  ],
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x761610",
+      "size": 607,
+      "cat": "game",
+      "sym": "?LoopActivate@CLoopModeGame@@UEAAXPEAX0@Z"
+    }
+  ],
+  "note": "Authentic single-TU /GL link of CLoopModeGame::LoopActivate (server.dll:0x761610). Module-internal globals (g_flTickInterval, LOG_SPAWN_GROUP, g_pGameEntitySystem) have non-taken addresses under /GL so their loads schedule ahead of member stores."
+}
