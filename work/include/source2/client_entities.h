@@ -1950,6 +1950,8 @@ public:
     void TurnOffFlashlight();        // src: client.dll:0x7dcee0 guess: name; clears m_bFlashlightEnabled
     void DoMuzzleFlash() override;   // slot 251, client.dll:0x7b4da0 (public SDK name)
     void PhysicsSimulate() override; // slot 127 (+0x3f8): client.dll:0x7df8e0 (public SDK name)
+    void GetRagdollInitBoneArrays(BonePoseCache<matrix3x4_t>& deltaBones0, BonePoseCache<matrix3x4_t>& deltaBones1,
+                                  BonePoseCache<matrix3x4_t>& currentBones, float boneDt); // src: SDK c_baseplayer.h, client.dll:0x7e0060
     virtual void v302(); virtual void CalcView(Vector& eyeOrigin, QAngle& eyeAngles, float& zNear, float& zFar, float& fov); /* slot 303 (+0x978) client.dll:0x7b3d90; as client_hltv_camera.h */ virtual void CalcViewModelView(const Vector& eyeOrigin, const QAngle& eyeAngles); /* slot 304 (+0x980) client.dll:0x7b4040 */ virtual float CalcRoll(const QAngle& angles, const Vector& velocity, float rollangle, float rollspeed); /* slot 305 (+0x988): called at client.dll:0x7b49e2; public SDK c_baseplayer.h */
     virtual bool OnInEyeObserverCheck(); // slot 306 (+0x990); the result is tested at client.dll:0x7eb981
     virtual void SetPlayerUnderwater(bool bState); // slot 307 (+0x998) client.dll:0x7b5460, public SDK name

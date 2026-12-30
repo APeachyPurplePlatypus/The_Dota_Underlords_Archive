@@ -163,11 +163,28 @@ public:
 };
 static_assert(offsetof(CEconTool_Subscription, m_unRenewalFrequency) == 0x4c, "CEconTool_Subscription::m_unRenewalFrequency");
 
+// src: public TF2 SDK econ_item_constants.h (EEconItemQuality::AE_STRANGE = 9)
+enum { AE_STRANGE = 9 };
+
+// src: str "kill eater" .. "kill eater user score type 3" (server.dll:0x089b30, 0x11facf0..0x11fae08, 5 x 0x38 B)
+struct kill_eater_attr_pair_t {
+    kill_eater_attr_pair_t(const char* pScoreAttrName, const char* pTypeAttrName, bool bIsUserCustomizable)
+        : m_attrScore(pScoreAttrName), m_attrType(pTypeAttrName), m_bIsUserCustomizable(bIsUserCustomizable) {}
+
+    CSchemaAttributeDefHandle m_attrScore; // +0x00
+    CSchemaAttributeDefHandle m_attrType;  // +0x18
+    bool m_bIsUserCustomizable;            // +0x30
+};
+static_assert(sizeof(kill_eater_attr_pair_t) == 0x38, "kill_eater_attr_pair_t size");
+
+extern kill_eater_attr_pair_t g_KillEaterAttr[5];
+
 // src: RTTI .?AVCEconTool_StrangePart@@; str "required_tags", "required_hero", "required_slot" (server 0x99c4c0,
 //      client 0x8ddd50); sizeof 0x68 (recorded scalar deleting dtor server 0x99c730 purges the vector at +0x50)
 class CEconTool_StrangePart : public IEconTool {
 public:
     bool BInitFromKV(KeyValues* pKVDef, CUtlVector<CUtlString>* pVecErrors) override;
+    bool CanApplyTo(const IEconItemInterface* pTool, const IEconItemInterface* pToolSubject) const override; // server.dll:0x9c2330 / client.dll:0x91a710
     int m_nRequiredHero;                             // +0x48 guess: name; str "required_hero"
     int m_nRequiredSlot;                             // +0x4c guess: name; str "required_slot"
     CUtlVector<econ_tag_handle_t> m_vecRequiredTags; // +0x50 guess: name; str "required_tags"

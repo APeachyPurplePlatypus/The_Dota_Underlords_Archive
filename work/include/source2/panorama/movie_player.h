@@ -5,6 +5,8 @@
 //      .?AVCPanoramaVideoPlayer@panorama@@ (bases CRefCounted1<IVideoPlayer>, IVideoPlayer, CRefCountServiceBase<true,CRefMT>).
 #include "../../../src/client.dll/include/w252_refcount.h"
 #include "../panorama_panel2d.h"
+#include "../tier1/utlbuffer.h"
+#include "iuirenderengine.h"
 #include "panelptr.h"
 
 // src: RTTI .?AVEVideoPlayerPlaybackError in .?AV?$CUIPanelEvent1@W4EVideoPlayerPlaybackError@@@panorama@@
@@ -33,29 +35,6 @@ public:
 
 namespace panorama {
 
-class IUIRenderEngine {
-public:
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    // slot 2 (+0x10) client.dll:0xb5b8f2; guess: method and parameter names
-    virtual void DrawTexturedRect(void* pTexture, uint32_t unFlags, float flLeft, float flTop, float flRight, float flBottom,
-                                  float flU0, float flV0, float flU1, float flV1) = 0;
-    // slots 3..11 (+0x18..+0x58) uncalled render primitives; guess: names
-    virtual void DrawTexturedRectEx() = 0;    // slot 3 (+0x18)
-    virtual void DrawColoredRect() = 0;       // slot 4 (+0x20)
-    virtual void DrawGradientRect() = 0;      // slot 5 (+0x28)
-    virtual void DrawBorder() = 0;            // slot 6 (+0x30)
-    virtual void DrawBoxShadow() = 0;         // slot 7 (+0x38)
-    virtual void DrawTextLayout() = 0;        // slot 8 (+0x40)
-    virtual void PushClipRect() = 0;          // slot 9 (+0x48)
-    virtual void PopClipRect() = 0;           // slot 10 (+0x50)
-    virtual void FlushDrawCommands() = 0;     // slot 11 (+0x58)
-    // slot 12 (+0x60) client.dll:0xb612a2 (CRenderPanel::Paint); guess: method and parameter names
-    virtual void DrawRenderTexture(void* pRenderTexture, float flLeft, float flTop, float flRight, float flBottom,
-                                   float flPadLeft, float flPadRight, float flPadTop, float flPadBottom,
-                                   uint8_t unFlags) = 0;
-};
-
 // src: RTTI .?AVCPanoramaVideoPlayer@panorama@@ (sizeof 0x40c0 from its deleting destructor client.dll:0xbb1680)
 // Layout from ~CPanoramaVideoPlayer (client.dll:0xbb1260): +0x18 video64 player, +0x20 frame-sink subobject, +0x30 render texture.
 class CPanoramaVideoPlayer : public CRefCounted1<IVideoPlayer> {
@@ -77,12 +56,26 @@ class CMoviePanel : public CPanel2D {
 public:
     virtual void Paint() override; // slot 3; src: str "CMoviePanel::Paint" (client.dll:0xb5b770)
     virtual void OnContentSizeTraverse(float* pflWidth, float* pflHeight, float flMaxWidth, float flMaxHeight, bool bFinalDimensions) override; // slot 6; src: client.dll:0xb5ad80
+    virtual bool BSetProperties(const CUtlVector<ParsedPanelProperty_t>& vecProperties) override; // slot 25; src: client.dll:0xb562e0
 
     // Called by client.dll:0xb5b4f0, expanded in 0xb59cd0 and 0xb59c30: a source that expands it defines it itself.
     CSmartPtr<CPanoramaVideoPlayer> GetVideoPlayer(); // src: client.dll:0xb5a0f0
+    void SetMovie(const char* pchSrc, int eLoadMode); // src: client.dll:0xb5c170; guess: name
 
     CSmartPtr<CPanoramaVideoPlayer> m_pVideoPlayer; // +0x20 (released by "CMoviePanel::Clear", client.dll:0xb56ca0)
+    bool m_bPausedOnHide;                           // +0x28 guess: name (client.dll:0xb5ac30)
+    bool m_bAutoPlayPending;                        // +0x29 guess: name
+    CUtlBuffer m_bufMovie;                          // +0x30..+0x70 (client.dll:0xb5ac30)
+    void* m_pMovieFile;                             // +0x70 guess: name
+    int32_t m_nAutoPlay;                            // +0x78 0=off, 1=onload, 2=onfocus (client.dll:0xb5636e)
+    bool m_bRepeat;                                 // +0x7c (client.dll:0xb5652f)
+    bool m_bMuted;                                  // +0x7d (client.dll:0xb56577)
+    float m_flVolume;                               // +0x80 (client.dll:0xb565b8)
+    uint32_t m_nReservedFlags;                      // +0x84 guess: name
 };
+static_assert(offsetof(CMoviePanel, m_nAutoPlay) == 0x78, "CMoviePanel::m_nAutoPlay");
+static_assert(offsetof(CMoviePanel, m_flVolume) == 0x80, "CMoviePanel::m_flVolume");
+static_assert(sizeof(CMoviePanel) == 0x88, "CMoviePanel size");
 
 // A delegate the engine calls after a delay; the same object as CUIScheduledDel of panorama_panel2d.h, with its constructor.
 // guess: name (as in work/src/tus/client_panorama_batch25.cpp)
