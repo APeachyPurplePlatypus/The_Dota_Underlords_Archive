@@ -417,6 +417,8 @@ public:
 
 #include "entity_thinkfunc.h"
 
+struct CFieldPath;
+
 class CBaseEntity : public CGameEntity {
 public:
     typedef CBaseEntity ThisClass;
@@ -451,7 +453,9 @@ public:
     virtual uint32_t GetHierarchyTransmitFlags(); // slot 18 (+0x90)
     virtual void EntSlot19();
     virtual void NetworkStateChanged(uint32_t nOffset, int32_t nArrayIdx, ChangeAccessorFieldPathIndex_t nChainIdx); // slot 20 (+0xa0)
-    virtual void EntSlot21(); virtual void LogEntityMessage(const char* pszFunction, const char* pszMessage); /* slot 22 (+0xb0): 0x3ae340 logs "%d:%s::%s %s"; guess: names */ virtual void EntSlot23(); virtual void EntSlot24();
+    virtual void EntSlot21(); virtual void LogEntityMessage(const char* pszFunction, const char* pszMessage); /* slot 22 (+0xb0): 0x3ae340 logs "%d:%s::%s %s"; guess: names */
+    virtual ChangeAccessorFieldPathIndex_t RegisterChangeAccessorFieldPath(const CFieldPath& path); // src: guess - slot 23 (+0xb8), server.dll:0xa2770 forwards to 0xabf90
+    virtual void EntSlot24();
     virtual datamap_t* GetDataDescMap(); /* slot 25, server.dll:0x95a22d */ virtual void EntSlot26();
     virtual CCollisionProperty* GetCollisionProp(); // slot 27 (+0xd8)
     virtual void EntSlot28(); virtual bool ShouldIgnoreDamage(const CTakeDamageInfo& info); /* src: guess - slot 29, CPushable 0x843310 */ virtual void ApplyDamageScales(CTakeDamageInfo& info); /* slot 30 (+0xf0): 0x7d1050 scales by slots 185 and 186; guess: name */ virtual void OnPostTakeDamage(const CTakeDamageInfo& info); /* src: guess - slot 31 (+0xf8): CBaseEntity 0x7d1100, CBreakable 0x8433b0, CPhysBox 0x8d19a0 */ virtual void EntSlot32();
