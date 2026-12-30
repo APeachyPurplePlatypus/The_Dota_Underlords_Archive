@@ -19,6 +19,7 @@
 #include <stdint.h>
 #include <float.h>
 
+#include "source2/tier1/utlbuffer.h"
 #include "source2/panorama_style_p16.h"
 #include "source2/panorama_style_border.h"
 #include "source2/panorama_style_props_p19.h"
@@ -47,16 +48,16 @@ bool BParseAnimationIterationCount(float* pOut, const char* pszText, const char*
 // ---------------------------------------------------------------------------
 class CStyleParseLexer {
 public:
-    bool ReadTokenWithDelimiters(void* pOut, bool bFlag, const char* pszDelims, int nCount);  // src: client.dll:0xb3c510
+    // src: guess - client.dll:0xb3c360 consumes a CSS line or block comment.
+    bool ReadStyleComment(char* output, unsigned capacity);
+    // src: guess - client.dll:0xb3c510 uses the full 32-bit output capacity.
+    bool ReadTokenWithDelimiters(char* output, unsigned capacity, const char* delimiters, unsigned count);
+    bool ReadDefaultToken(char* output, unsigned capacity); // src: client.dll:0xb3c4f0
 
-    bool ReadDefaultToken(void* pOut, bool bFlag);                                            // src: client.dll:0xb3c4f0 (29 B)
-
-    const char* m_pszStart;   // +0x00
-    const char* m_pszCurrent; // +0x08
-    const char* m_pszEnd;     // +0x10
-    bool m_bAtEof;            // +0x18
+    CUtlBuffer m_Input;
 };
-static_assert(offsetof(CStyleParseLexer, m_bAtEof) == 0x18, "CStyleParseLexer::m_bAtEof");
+static_assert(offsetof(CStyleParseLexer, m_Input) == 0, "Style lexer input");
+static_assert(offsetof(CUtlBuffer, m_nError) == 0x18, "Style lexer buffer error");
 
 // ---------------------------------------------------------------------------
 // 3. CTransformScale3D::Clone (client.dll:0xb3c990, 76 B)
