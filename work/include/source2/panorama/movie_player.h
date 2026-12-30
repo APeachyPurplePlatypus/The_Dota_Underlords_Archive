@@ -23,7 +23,7 @@ public:
     virtual void Unk_05() = 0;
     virtual void SetPlaybackRate(float flRate) = 0; // slot 6 (+0x30) guess: name (client.dll:0xb5b050)
     virtual void Unk_07() = 0;
-    virtual void Unk_08() = 0;
+    virtual void SetRepeat(bool bRepeat) = 0; // slot 8 (+0x40) guess: name (client.dll:0xb569ea)
     virtual void Unk_09() = 0;
     virtual int GetPlaybackState() = 0; // slot 10 (+0x50) guess: name; 2 = playing (client.dll:0xb5b90a)
     virtual void Unk_11() = 0;
@@ -44,13 +44,20 @@ public:
         void* m_pContext;
     };
 
+    struct AudioSink_t { // src: client.dll:0xbb1274 (+0x38), 0xbb2770 SetVolume(float); guess: name
+        void SetVolume(float flVolume); // src: client.dll:0xbb2770 guess: name
+        void* m_pVTable;
+    };
+
     void GetVideoDimensions(uint32_t* punWidth, uint32_t* punHeight); // src: client.dll:0xbb2330 guess: name
 
     IVideoPlayer* m_pVideoPlayer; // +0x18
     FrameSink_t m_FrameSink;      // +0x20
     void* m_pTexture;             // +0x30
+    AudioSink_t m_AudioSink;      // +0x38
 };
 static_assert(offsetof(CPanoramaVideoPlayer, m_pTexture) == 0x30, "CPanoramaVideoPlayer::m_pTexture");
+static_assert(offsetof(CPanoramaVideoPlayer, m_AudioSink) == 0x38, "CPanoramaVideoPlayer::m_AudioSink");
 
 class CMoviePanel : public CPanel2D {
 public:
@@ -61,6 +68,18 @@ public:
     // Called by client.dll:0xb5b4f0, expanded in 0xb59cd0 and 0xb59c30: a source that expands it defines it itself.
     CSmartPtr<CPanoramaVideoPlayer> GetVideoPlayer(); // src: client.dll:0xb5a0f0
     void SetMovie(const char* pchSrc, int eLoadMode); // src: client.dll:0xb5c170; guess: name
+    void SetRepeat(bool bRepeat) { // src: client.dll:0xb569ce (inlined); guess: name
+        m_bRepeat = bRepeat;
+        if (m_pVideoPlayer.IsValid()) {
+            m_pVideoPlayer->SetRepeat(bRepeat);
+        }
+    }
+    void SetMuted(bool bMuted) { // src: client.dll:0xb56a3e (inlined); guess: name
+        m_bMuted = bMuted;
+        if (m_pVideoPlayer.IsValid()) {
+            m_pVideoPlayer->m_AudioSink.SetVolume(m_bMuted ? 0.0f : m_flVolume);
+        }
+    }
 
     CSmartPtr<CPanoramaVideoPlayer> m_pVideoPlayer; // +0x20 (released by "CMoviePanel::Clear", client.dll:0xb56ca0)
     bool m_bPausedOnHide;                           // +0x28 guess: name (client.dll:0xb5ac30)
@@ -117,6 +136,7 @@ static_assert(sizeof(CMovieDebug) == 0x70, "CMovieDebug size");
 
 class CMoviePlayer : public CPanel2D {
 public:
+    virtual bool BSetProperties(const CUtlVector<ParsedPanelProperty_t>& vecProperties) override; // slot 25: client.dll:0xb56660
     bool OnMouseButtonDown(const MouseData_t& code) override; // slot 14: client.dll:0xb5b4f0
     // src: str "VideoPlayerEnded" (handler registered by the constructor at client.dll:0xb5d26b)
     bool OnVideoPlayerEnded(IVideoPlayer* pPlayer);  // src: client.dll:0xb59cd0
@@ -133,18 +153,42 @@ public:
     bool BControlsVisible();                         // src: client.dll:0xb561d0 guess: name
     void HideControls(bool bForce);                  // src: client.dll:0xb58560 guess: name and parameter name
     void SetTitleVisible(bool bVisible);             // src: client.dll:0xb587c0 guess: name and parameter name
+    void SetMovie(const char* pchSrc, int eLoadMode); // src: client.dll:0xb5c610 guess: name
+    void SetControls(int eControlState);              // src: client.dll:0xb5c030 guess: name
 
-    CMoviePanel* m_pMoviePanel; // +0x20, child "MoviePanel" found by the constructor (client.dll:0xb553c3)
-    CPanelPtr<CMovieDebug> m_pMovieDebug; // +0x28 the statistics panel of the convar @panorama_debug_movies (client.dll:0xb5b4f0)
-    uint8_t m_Opaque30[0x89];   // +0x30 RULE-EXCEPTION: filler-member, player state not used here
-    bool m_bAudioStopPending;    // +0xb9 guess: name (sends MoviePlayerAudioStop)
-    bool m_bPlaybackStopPending; // +0xba guess: name (sends MoviePlayerPlaybackStop)
-    uint8_t m_Opaquebb[0x09];    // +0xbb RULE-EXCEPTION: filler-member, player state not used here
-    int32_t m_eControlState;     // +0xc4 guess: name (2 = fullscreen/playback controls active, client.dll:0xb5af70)
-    bool m_bIgnoreSpaceKey;      // +0xc8 guess: name (client.dll:0xb5b1c0; the space key does nothing when set)
-    bool m_bPinControlsWindowed; // +0xc9 guess: name (outside full screen the controls stay)
+    CMoviePanel* m_pMoviePanel;               // +0x20, child "MoviePanel" found by the constructor (client.dll:0xb553c3)
+    CPanelPtr<CMovieDebug> m_pMovieDebug;     // +0x28 the statistics panel of the convar @panorama_debug_movies (client.dll:0xb5b4f0)
+    CPanel2D* m_pLoadingThrobber;             // +0x30 child "LoadingThrobber" (client.dll:0xb5544e)
+    CPanel2D* m_pPlayIndicator;               // +0x38 child "PlayIndicator" (client.dll:0xb55423)
+    CPanoramaSymbol m_symUnk40;               // +0x40 init 0xffff (client.dll:0xb55349)
+    CPanel2D* m_pPlaybackTitleAndControls;    // +0x48 child "PlaybackTitleAndControls" (client.dll:0xb555dd)
+    CLabel* m_pPlaybackTitle;                 // +0x50 child "PlaybackTitle" (client.dll:0xb55608, SetText at 0xb56b0c)
+    bool m_bUnk58;                            // +0x58 init false (client.dll:0xb553aa)
+    CPanel2D* m_pPlaybackControls;            // +0x60 child "PlaybackControls" (client.dll:0xb554a7)
+    CPanel2D* m_pPlaybackProgress;            // +0x68 child "PlaybackProgress" (client.dll:0xb55500)
+    CPanel2D* m_pPlayPause;                   // +0x70 child "PlayPause" (client.dll:0xb55587)
+    CPanel2D* m_pPlaybackSpeed;               // +0x78 child "PlaybackSpeed" (client.dll:0xb555b2)
+    CPanel2D* m_pTimeline;                    // +0x80 child "Timeline" (client.dll:0xb5552b)
+    CPanel2D* m_pControlBarRow;               // +0x88 child "ControlBarRow" (client.dll:0xb55559)
+    CPanel2D* m_pVolumeControl;               // +0x90 child "VolumeControl" (client.dll:0xb554d2)
+    CPanel2D* m_pErrorMessage;                // +0x98 child "ErrorMessage" (client.dll:0xb55479)
+    CPanelPtr<IUIPanel> m_pUnkA0;             // +0xa0 init invalid handle (client.dll:0xb55354)
+    CPanelPtr<IUIPanel> m_pUnkA8;             // +0xa8 init invalid handle (client.dll:0xb55362)
+    CPanel2D* m_pVideoQualityBtn;             // +0xb0 child "VideoQualityBtn" (client.dll:0xb55626)
+    bool m_bLoadingLayout;                    // +0xb8 set true during BLoadLayout("movie.xml") (client.dll:0xb553b2)
+    bool m_bAudioStopPending;                 // +0xb9 guess: name (sends MoviePlayerAudioStop)
+    bool m_bPlaybackStopPending;              // +0xba guess: name (sends MoviePlayerPlaybackStop)
+    bool m_bUnkBB;                            // +0xbb zeroed with +0xb9..+0xbc in ctor
+    bool m_bUnkBC;                            // +0xbc zeroed with +0xb9..+0xbc in ctor
+    int32_t m_nAutoPlay;                      // +0xc0 0=off, 1=onload, 2=onfocus (client.dll:0xb5675d)
+    int32_t m_eControlState;                  // +0xc4 guess: name (0=none, 1=minimal, 2=full, client.dll:0xb56971, 0xb5af70)
+    bool m_bIgnoreSpaceKey;                   // +0xc8 guess: name ("disableactivatepause", client.dll:0xb5b1c0)
+    bool m_bPinControlsWindowed;              // +0xc9 guess: name ("controlsnotfullscreen", outside full screen the controls stay)
 };
+static_assert(offsetof(CMoviePlayer, m_pPlaybackTitle) == 0x50, "CMoviePlayer::m_pPlaybackTitle");
+static_assert(offsetof(CMoviePlayer, m_bLoadingLayout) == 0xb8, "CMoviePlayer::m_bLoadingLayout");
 static_assert(offsetof(CMoviePlayer, m_bAudioStopPending) == 0xb9, "CMoviePlayer::m_bAudioStopPending");
+static_assert(offsetof(CMoviePlayer, m_nAutoPlay) == 0xc0, "CMoviePlayer::m_nAutoPlay");
 static_assert(offsetof(CMoviePlayer, m_bPinControlsWindowed) == 0xc9, "CMoviePlayer::m_bPinControlsWindowed");
 
 } // namespace panorama

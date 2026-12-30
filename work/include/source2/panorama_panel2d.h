@@ -286,6 +286,7 @@ public:
     virtual bool GetContextUIBounds(float* px, float* py, float* pflWidth, float* pflHeight) override; // slot 58: client.dll:0xb0b3c0
     virtual void InitClonedPanel(CPanel2D* pOther) override;                                           // slot 76: client.dll:0xb0ca00
     virtual bool OnMouseButtonDown(const MouseData_t& code) override;                   // slot 14: client.dll:0xb0e2d0
+    virtual bool OnMouseButtonUp(const MouseData_t& code) override;                     // slot 15: client.dll:0xb0e4c0
     virtual void OnMouseMove(float x, float y) override;                                // slot 19: client.dll:0xb0e9d0
     void SetTextInternal(const char* pchText, int32_t eTextType, bool bUnk3);           // src: client.dll:0xb13030 guess: name
     bool OnTextBufferChanged(const CPanelPtr<IUIPanel>& pPanel, ILabelTextBuffer* pBuffer, int nFirstChanged); // src: client.dll:0xb0e260
