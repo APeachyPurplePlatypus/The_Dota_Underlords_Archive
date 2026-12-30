@@ -8,6 +8,7 @@
 #define SOURCE2_NO_GLOBAL_DELETE
 #include "client_dac_postgame.h"
 #include "client_dac_ui_underlord_scene_panel.h"
+#include "client_panorama_uievent_factories_ext.h"
 #include "econ_item_definition_index.h"
 #include "tier1/utlvector.h"
 
@@ -29,7 +30,9 @@ public:
     bool FUN_000ccdf0(const char* pszCategory); // src: client.dll:0x0ccdf0 (str "Show%s", "CurrentCategory")
 
     int32_t Open();                                          // src: client.dll:0x0cbf30
-    void SelectUnderlord(UnderlordID_t unUnderlordID);       // src: client.dll:0x0cd130; guess: name
+    // src: guess - the event forwards a 32-bit index at 0xcd114. Open widens the stored byte at 0xcbff7.
+    void SelectUnderlord(int nUnderlordID); // client.dll:0x0cd130
+    void SelectUnderlord(UnderlordID_t id) { SelectUnderlord(id.m_Value); }
     void ShowItem(item_definition_index_t unItemDefIndex);   // src: client.dll:0x0cc130; guess: name
     bool OnEquipItem(item_definition_index_t unItemDefIndex); // src: client.dll:0x0cccf0, job "CDAC_UI_EquipControl::EquipLoadoutItem"; guess: name
     bool OnEquipLoadoutSuccess(const panorama::CPanelPtr<panorama::IUIPanel>& hPanel,
@@ -44,5 +47,7 @@ public:
 };
 static_assert(offsetof(CDAC_DB_Page_Loadout, m_vecSlots) == 0x28, "CDAC_DB_Page_Loadout::m_vecSlots");
 static_assert(offsetof(CDAC_DB_Page_Loadout, m_LoadoutState) == 0x40, "CDAC_DB_Page_Loadout::m_LoadoutState");
+static_assert(offsetof(CDAC_DB_Page_Loadout, m_unUnderlordID) == 0x99, "loadout underlord");
+static_assert(offsetof(CDAC_DB_Page_Loadout, m_pItemScenePanel) == 0xa0, "loadout item scene");
 static_assert(offsetof(CDAC_DB_Page_Loadout, m_pCategoryScenePanel) == 0xa8, "CDAC_DB_Page_Loadout::m_pCategoryScenePanel");
 static_assert(sizeof(CDAC_DB_Page_Loadout) == 0xb0, "CDAC_DB_Page_Loadout size");

@@ -128,9 +128,10 @@ static_assert(offsetof(DACUnitDef, m_bAIAura) == 0x27a, "DACUnitDef::m_bAIAura")
 //      NOT complete: never allocate, copy or take sizeof of it. src: client.dll:0x1668e0 reads the KV3 member
 //      "transitionEvents" from +0x10. guess: names (as in DACItemDef) ----
 struct DACTutorialDef_State : public IDACGameDefinition {
-    int32_t m_nID;          // +0x08
+    const char* m_pszName;  // src: str - client.dll:0x16779d passes this pointer to "State name: %s"
     KeyValues3* m_pKVData;  // +0x10
 };
+static_assert(offsetof(DACTutorialDef_State, m_pszName) == 0x08, "DACTutorialDef_State::m_pszName");
 static_assert(offsetof(DACTutorialDef_State, m_pKVData) == 0x10, "DACTutorialDef_State::m_pKVData");
 
 // ---- DAC_SynergyData_t (RTTI .?AUDAC_SynergyData_t@@ : IDACGameDefinition, host.dll vtable 0x33cc68; sizeof 0x1c8

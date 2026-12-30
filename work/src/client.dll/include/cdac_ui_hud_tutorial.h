@@ -11,6 +11,7 @@
 
 extern void ConCommand_Unregister(ConCommand* pCmd); // src: client.dll:0xbfadb0
 
+struct KeyValues3;
 class CMsgGameModeState;
 struct DACTutorialDef_State; // RTTI .?AUDACTutorialDef_State@@
 
@@ -60,6 +61,7 @@ public:
     bool OnMatchStateChanged(const struct DACMatchStateChange_t& change); // src: client.dll:0x166770 event "DACMatchStateChanged"
     bool OnSwitchToGame(); // src: client.dll:0x166ab0 event "DACSwitchToGame" (0x10a8f84)
     void UpdateState();             // src: client.dll:0x166d20; guess: name
+    void QueuePanoramaEvents(const KeyValues3* events); // src: guess - client.dll:0x166290 reads event strings and delays
     void SendDelayedEvents();       // src: client.dll:0x167540; guess: name
     void UpdateDebugText();         // src: client.dll:0x167690; guess: name (compares +0x108)
     // Handler of a UI event registered by 0x165c30 and called by three other handlers of the panel.

@@ -9,6 +9,7 @@
 // Canonical Panorama UI home-page social tab and HUD item-drag handlers
 // (reads panorama_panel2d.h read-only).
 
+#include "networkvar.h"
 #include "client_dac_db_page_home.h"
 #include "client_player_slot.h"
 #include "client_sound_guid.h"
@@ -127,7 +128,7 @@ public:
     bool OnPlayerCombatResult(PlayerSlot_t playerSlot, const class CMsgPlayerCombatResult& result); // src: client.dll:0x15cbf0 event "DACPlayerCombatResult"
     bool OnSpectatePlayerAwayGame();                 // src: client.dll:0x15ef30 event "DACSpectatePlayerAwayGame"
     bool ReturnFromSpectating();                     // src: client.dll:0x15eb00; guess: name
-    void SpectatePlayer(PlayerSlot_t slot);          // src: client.dll:0x15e810; guess: name
+    bool SpectatePlayer(PlayerSlot_t slot);          // src: client.dll:0x15e810; guess: name
     void ShowMatchIntro(bool bEnding);                // src: client.dll:0x15c820 (called by 0x15b670); guess: names
     // Game-speed handlers (registered by the constructor 0x14e700; real names unknown). Merged from a private
     // header of the sources (leg2).
@@ -187,8 +188,13 @@ public:
     bool m_bUnk229; // +0x229 the end of the game is not evaluated while it is set, OnFinishEndGame clears it (client.dll:0x15f5a6, 0x15f79b)
     bool m_bUnk22a; // +0x22a the end of the game is not evaluated while it is set (client.dll:0x15f5b6)
     bool m_bFinishedEndGame; // +0x22b guess: name (client.dll:0x15f6e6)
-    uint8_t m_Opaque22c[0x34]; // +0x22c..+0x260 // RULE-EXCEPTION: filler-member, members that are not declared yet
+    uint8_t m_Opaque22c[0x0c]; // +0x22c..+0x238 // RULE-EXCEPTION: filler-member, members that are not declared yet
+    // src: guess - CountdownTimer duration and timestamp written by SpectatePlayer (client.dll:0x15e8cc).
+    CNetworkVariableBase<float> m_flSpectateTransitionDuration;
+    CNetworkVariableBase<float> m_flSpectateTransitionEndTime;
+    uint8_t m_Opaque240[0x20]; // +0x240..+0x260 // RULE-EXCEPTION: filler-member, members that are not declared yet
 };
+static_assert(offsetof(CDAC_UI_Hud, m_flSpectateTransitionDuration) == 0x238, "HUD spectate duration");
 static_assert(sizeof(CDAC_UI_Hud) == 0x260, "CDAC_UI_Hud size"); // allocation size in the factory client.dll:0x14a770
 static_assert(offsetof(CDAC_UI_Hud, m_vecDebugSearchWords) == 0x88, "CDAC_UI_Hud::m_vecDebugSearchWords");
 static_assert(offsetof(CDAC_UI_Hud, m_vecBenchSlots) == 0x1e0, "CDAC_UI_Hud::m_vecBenchSlots");
