@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include "panorama/panel2d.h"
 #include "tier1/utlvector.h"
+#include "client_video_modes.h"
 #include "tier1/utlstring.h"
 #include "tier1/convar.h"
 #include "client_dac_input.h"
@@ -55,19 +56,6 @@ static_assert(sizeof(CDAC_UI_SettingsKeyBinder) == 0x58, "CDAC_UI_SettingsKeyBin
 // Child ids of every key-binder row in the settings layout ("SellUnitBinder", "ShopToggleBinder", "Buy1Binder", ...),
 // filled by the loaded-handler client.dll:0x207070. guess: name
 extern CUtlVector<const char*> g_SettingsKeyBinderIDs; // src: client.dll:0x1148598
-
-// One display mode offered by the resolution drop-down (0x1c bytes; client.dll:0x208b0c compares +4 / +8 with the
-// chosen width / height and +0x10 / +0x14 with two further values). guess: type and member names
-struct SettingsVideoMode_t {
-    int m_nIndex;        // +0x00 guess
-    int m_nWidth;        // +0x04
-    int m_nHeight;       // +0x08
-    int m_nFormat;       // +0x0c guess
-    int m_nRefreshNum;   // +0x10 guess
-    int m_nRefreshDenom; // +0x14 guess
-    int m_nFlags;        // +0x18 guess
-};
-static_assert(sizeof(SettingsVideoMode_t) == 0x1c, "SettingsVideoMode_t size");
 
 // One sound output device offered by the device drop-down (0x304 bytes; client.dll:0x209857 passes +0x200 as the
 // label text and converts +0 with V_UTF16ToUTF8, 0x100 characters). guess: type and member names

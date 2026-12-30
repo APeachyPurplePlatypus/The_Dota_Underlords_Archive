@@ -106,6 +106,8 @@ public:
     uint32_t GetLocalAccountID() const;
     void SetSelectedPlayerSlot(PlayerSlot_t slot); // src: guess - client.dll:0x673b60, called on DACSelectPlayerSlot
     PlayerSlot_t GetLocalPlayerSlot() const;
+    // src: guess - client.dll:0x674d80 resolves a player loadout slot to an item definition.
+    class item_definition_index_t GetLoadoutItem(PlayerSlot_t player, int slot, uint16_t variant) const;
     bool IsLocalPlayerAlive() const;
     bool IsLocalPlayerSpectating() const; // src: client.dll:0x6737a0; guess: name (true for a dead player and without a slot)
     // guess: name. All public player states.
