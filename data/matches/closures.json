@@ -8220,6 +8220,27 @@
   "08cdcfa31ec39c77": [
     "work/src/server.dll/0x26b400_CDAC_Modifier_Hand_Of_Midas.cpp"
   ],
+  "08d13842669ea21b": [
+    "work/include/source2/client_ui_custom_layout_panel.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuiimagemanager.h",
+    "work/include/source2/panorama/iuiinputengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama/scroll_bar.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_panel2d.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x93c060_CUI_CustomLayoutPanel.cpp"
+  ],
   "08d80fd076f77818": [
     "work/include/source2/client_command_args.h",
     "work/include/source2/client_countdown_timer.h",

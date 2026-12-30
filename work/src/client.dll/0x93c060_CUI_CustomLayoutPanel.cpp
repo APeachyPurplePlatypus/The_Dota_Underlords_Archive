@@ -7,7 +7,7 @@ bool CUI_CustomLayoutPanel::BSetProperty(const panorama::CPanoramaSymbol& symNam
     static panorama::CPanoramaSymbol s_symLayout("layout");
 
     if (symName.m_nId == s_symLayout.m_nId) {
-        return m_LayoutLoader.LoadLayoutFile(pszValue, false);
+        return m_LayoutLoader.LoadLayoutFile(pszValue, nullptr);
     }
     return panorama::CPanel2D::BSetProperty(panorama::CPanoramaSymbol(symName), pszValue);
 }

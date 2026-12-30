@@ -10,7 +10,24 @@
 #include "panorama_panel2d.h"
 
 struct CCustomLayoutLoader {
-    bool LoadLayoutFile(const char* pszLayout, bool bOverride); // src: client.dll:0x93b930
+    struct Parameter {
+        CUtlString name;
+        CUtlString value;
+    };
+
+    panorama::CPanelPtr<panorama::CPanel2D> m_TargetPanel;
+    CUtlString m_LayoutFile;
+    CUtlString m_ParameterText;
+    CUtlVector<Parameter> m_Parameters;
+
+    // src: guess - client.dll:0x93bca0 parses the attribute names and values.
+    static void ParseLayoutParameters(const char* text, CUtlVector<Parameter>& parameters);
+
+    void SetTargetParameter(const char* name, const char* value) {
+        m_TargetPanel.Get()->m_pPanel->SetAttribute(name, value);
+    }
+
+    bool LoadLayoutFile(const char* pszLayout, const char* pszParameters); // src: client.dll:0x93b930
 };
 
 class CUI_CustomLayoutPanel : public panorama::CPanel2D {
