@@ -23,6 +23,7 @@ public:
     ~CMagnifingScrollList() override;                                // src: client.dll:0x0f30b0
 
     void OnVisibleRectChanged(const PanelRect_t& rect) override;                             // slot 4: client.dll:0xf39d0
+    void OnLayoutTraverse(float flFinalWidth, float flFinalHeight) override;                 // slot 7: client.dll:0xf3f70
     bool BSetProperties(const CUtlVector<ParsedPanelProperty_t>& vecProperties) override;    // slot 25: client.dll:0xf42f0
 
     // guess: names of the methods.

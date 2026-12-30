@@ -5,7 +5,8 @@
 // The entity that keeps two others from colliding until they have separated.
 class CPhysicsEntitySolver : public CBaseEntity {
 public:
-    void UpdateOnRemove() override; // slot 10, server.dll:0x8bcdf0
+    void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7, server.dll:0x8bc9f0 (1011 B)
+    void UpdateOnRemove() override;                          // slot 10, server.dll:0x8bcdf0
 
     CHandle<CBaseEntity> m_hMovingEntity;   // +0x440
     CHandle<CBaseEntity> m_hPhysicsBlocker; // +0x444
