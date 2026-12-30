@@ -20,6 +20,7 @@ struct Vector;
 template <class T>
 class CWeakHandle;
 struct InfoForResourceTypeIParticleSystemDefinition;
+struct InfoForResourceTypeIParticleSnapshot;
 class CParticleMgr;
 class CNewParticleEffect;
 class CParticleProperty;
@@ -148,12 +149,12 @@ public:
     virtual IParticleCollection* GetNextSibling() = 0;           // slot 11 (+0x58)
     virtual void Restart() = 0;                                  // slot 12 (+0x60)
     virtual void Simulate(float flDt) = 0;                       // slot 13 (+0x68)
-    virtual void SkipToTime(float flTime) = 0;                   // slot 14 (+0x70)
+    virtual void SkipToTimeSingle(float flTime) = 0;             // slot 14 (+0x70)
     virtual void SetControlPoint(int nPoint, const float* pVec) = 0;        // slot 15 (+0x78)
     virtual void SetControlPointOrientation(int nPoint, const float* pQ) = 0; // slot 16 (+0x80)
     virtual void SetControlPointEntity(int nPoint, void* pEnt) = 0;         // slot 17 (+0x88)
     virtual void SetControlPointForwardVector(int nPoint, const float* pV) = 0; // slot 18 (+0x90)
-    virtual void SetControlPointUpVector(int nPoint, const float* pV) = 0;  // slot 19 (+0x98)
+    virtual void SetControlPointSnapshot(int nPoint, CWeakHandle<InfoForResourceTypeIParticleSnapshot> hSnapshot) = 0; // slot 19 (+0x98), src: client.dll:0x73f614
     virtual void SetControlPointRightVector(int nPoint, const float* pV) = 0; // slot 20 (+0xa0)
     virtual void SetDormant(bool bDormant) = 0;                  // slot 21 (+0xa8)
     virtual bool IsDormant() const = 0;                          // slot 22 (+0xb0)
@@ -166,7 +167,7 @@ public:
     virtual bool HasValidBounds() const = 0;                     // slot 29 (+0xe8)
     virtual void UpdateBounds() = 0;                             // slot 30 (+0xf0)
     virtual void StopEmission(bool bInfiniteOnly) = 0;           // slot 31 (+0xf8)
-    virtual void StartEmission(bool bInfiniteOnly) = 0;          // slot 32 (+0x100)
+    virtual void SkipToTime(float flTime, bool bUnk) = 0;        // slot 32 (+0x100), src: client.dll:0x73f6af
     virtual bool IsEmissionStopped() const = 0;                  // slot 33 (+0x108)
     virtual bool IsFinished() = 0;                               // slot 34 (+0x110)
     virtual float GetNextSleepTime() = 0;                        // slot 35 (+0x118) // src: client.dll:0xbc49ee (guess: name)
@@ -194,7 +195,7 @@ public:
     virtual void SetControlPointAttachment(int nPoint, int nAttach) = 0;           // slot 57 (+0x1c8)
     virtual void SetControlPointBone(int nPoint, int nBone) = 0;                   // slot 58 (+0x1d0)
     virtual void SetControlPointOffset(int nPoint, const Vector& vOff) = 0;        // slot 59 (+0x1d8)
-    virtual void SetControlPointSnapshot(int nPoint, void* pSnapshot) = 0;         // slot 60 (+0x1e0)
+    virtual void SetControlPointSnapshotPtr(int nPoint, void* pSnapshot) = 0;      // slot 60 (+0x1e0)
     virtual void SetControlPointNamedValue(int nPoint, const char* pszVal) = 0;    // slot 61 (+0x1e8)
     virtual void SetControlPointTexture(int nPoint, void* pTexture) = 0;           // slot 62 (+0x1f0)
     virtual void SetControlPointMaterial(int nPoint, void* pMat) = 0;              // slot 63 (+0x1f8)

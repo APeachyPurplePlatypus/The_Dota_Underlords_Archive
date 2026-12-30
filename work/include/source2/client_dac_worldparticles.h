@@ -18,9 +18,10 @@ __declspec(dllimport) void Warning(const char* pMsg, ...);
 }
 
 struct CDacWpResourceBinding {
-    uint8_t m_Opaque00[0x10]; // +0x00..+0x10 // RULE-EXCEPTION: filler-member, opaque ResourceBinding_t prefix
-    uint64_t m_nFlags;        // +0x10
-    int32_t m_nRefCount;      // +0x18
+    void* m_pData;               // +0x00
+    const char* const* m_pName;  // +0x08 (points to ResourceNameInfo_t::m_ResourceNameSymbol)
+    uint64_t m_nFlags;           // +0x10
+    int32_t m_nRefCount;         // +0x18
 };
 
 class IDacWpResourceSystem {
