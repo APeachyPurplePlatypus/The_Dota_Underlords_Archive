@@ -76,6 +76,9 @@ public:
     virtual void SetNotifyDelegate(const CPhysConstraintNotifyDelegate& cb); // slot 50 (+0x190)
 };
 
+struct constraint_lengthparams_t;
+class IPhysicsObjectBody;
+
 class IPhysConstraintWorld {
 public:
     virtual void Pw0(); virtual void Pw1(); virtual void Pw2(); virtual void Pw3();
@@ -88,7 +91,8 @@ public:
     virtual void Pw28(); virtual void Pw29(); virtual void Pw30(); virtual void Pw31();
     virtual void Pw32(); virtual void Pw33(); virtual void Pw34(); virtual void Pw35();
     virtual void Pw36(); virtual void Pw37(); virtual void Pw38(); virtual void Pw39();
-    virtual void Pw40(); virtual void Pw41(); virtual void Pw42(); virtual void Pw43();
+    virtual void Pw40(); virtual void Pw41(); virtual void Pw42();
+    virtual IPhysConstraintHandle* CreateLengthConstraint(IPhysicsObjectBody* pRef, IPhysicsObjectBody* pAttached, const constraint_lengthparams_t& params); // slot 43 (+0x158) src: server.dll:0x8abbcd; public SDK IPhysicsEnvironment::CreateLengthConstraint
     virtual void Pw44(); virtual void Pw45(); virtual void Pw46(); virtual void Pw47();
     virtual void Pw48(); virtual void Pw49(); virtual void Pw50(); virtual void Pw51();
     virtual void Pw52(); virtual void Pw53(); virtual void Pw54(); virtual void Pw55();
@@ -142,6 +146,8 @@ class IPhysicsObjectBody; // source2/server_physics_object.h
 struct hl_constraint_info_t {
     uint8_t m_Opaque00[0x18];         // +0x00 // RULE-EXCEPTION: filler-member, no reader found; the SDK struct starts with pObjects
     IPhysicsObjectBody* pObjects[2];  // +0x18
+    float massScale[2];               // +0x28 (public Source SDK physconstraint.cpp hl_constraint_info_t)
+    bool swapped;                     // +0x30 (public Source SDK physconstraint.cpp hl_constraint_info_t)
 };
 
 // ---- CPhysConstraint (schema server.dll.json: sizeof 0x498, 8 fields, base CBaseEntity 0x440) ----
@@ -151,7 +157,7 @@ public:
     // own vtable slots 210..212 (RTTI vtable server.dll:0xf4bdd8, 213 slots; CBaseEntity has 210)
     virtual void Deactivate();        // slot 210 (+0x690): server.dll:0x8a2b90 releases m_pConstraint (+0x440); guess: Source SDK CPhysConstraint::Deactivate, called first by UpdateOnRemove
     virtual void OnConstraintSetup(hl_constraint_info_t& info); // slot 211 (+0x698): server.dll:0x8a4760; public Source SDK physconstraint.cpp
-    virtual void Unk_212();           // slot 212 (+0x6a0): _purecall in CPhysConstraint (guess: SDK pure CreateConstraint)
+    virtual IPhysConstraintHandle* CreateConstraint(const hl_constraint_info_t& info); // slot 212 (+0x6a0): _purecall in CPhysConstraint; public Source SDK physconstraint.cpp
 
     void OnRestore() override; // slot 17, server.dll:0x8a3750
     void OnNotifyForceReached(); // src: guess - server.dll:0x8a2c40, same callback as CGenericConstraint
