@@ -102,6 +102,7 @@ public:
     float GetMaxVertexDistance() const;                    // src: server.dll:0xbb1520 (430 B, 4 chunks); guess: name
     float GetDistSqrToPoint(const Vector& pos) const;      // src: server.dll:0xbb1a50 (507 B, 3 chunks); guess: name
     void ComputeCenter();                                  // src: server.dll:0xbb1c50 (840 B, 3 chunks); guess: name
+    void ComputePlane();                                   // src: server.dll:0xbb1fa0; guess: name
     int GetClosestCorner2D(const Vector2D& pos) const;     // src: server.dll:0xbb24b0 (572 B, 3 chunks); guess: name
     float GetMaxCornerDist2DSqr(const Vector& pos) const;  // src: server.dll:0xbb3450 (379 B, 1 chunk); guess: name
     bool Contains2DWithHullMask(const Vector& pos, const uint8_t* pMask, float flTol) const; // src: server.dll:0xbb49e0 (368 B, 1 chunk); guess: name

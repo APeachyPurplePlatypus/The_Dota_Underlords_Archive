@@ -2577,6 +2577,7 @@ public:
 
     bool GetPlayerViewTransform(void* pUnused, CSplitScreenSlot nSlot, ClientViewTransform_t* pOut); // vtable slot 79: client.dll:0x81ed60 guess: name
     void OnClientDisconnect(int nReasonCode);                                                        // vtable slot 114: client.dll:0x81d5f0
+    void OnRestoreGame(void* pRestore);                                                              // vtable slot 131: client.dll:0x81fd80 guess: name (dispatches IGameSystem slot 32)
 
     CSceneLightObject* CreateOrUpdateSceneObject(void* pOwner, void* pDesc, CSceneLightObject** ppObj);
     bool CheckInterval();
