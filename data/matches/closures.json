@@ -26938,6 +26938,14 @@
   "1d17ce5737628c2c": [
     "work/src/server.dll/0x2a3980_CDAC_Modifier_Jull_HappyHour_Dec.cpp"
   ],
+  "1d195864dc9fea0a": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/vscript_binding_g15.h",
+    "work/src/server.dll/0x4323f0_ScriptBind_ReturnVector.cpp"
+  ],
   "1d2d9c75389bdbd6": [
     "work/include/source2/client_entities.h",
     "work/include/source2/entity_common.h",
