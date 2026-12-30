@@ -17,24 +17,39 @@ struct CPhysBoxFmtBuf {
 static_assert(sizeof(CPhysBoxFmtBuf) == 0x110, "CPhysBoxFmtBuf size");
 
 struct inputdata_t; // source2/variant.h
+class CPropData;
 class CPhysBoxDebugOverlay;
 extern CPhysBoxDebugOverlay* g_pPhysBoxDebugOverlay; // src: server.dll:0x12b36a0
+extern CPropData* g_pPropDataSystem;                 // src: server.dll:0x126e590
+extern CGameEntitySystem* g_pGameEntitySystem;       // src: server.dll:0x12538a0
+
+extern ConVar func_breakdmg_bullet;    // src: server.dll:0x127c4a0 str "func_breakdmg_bullet"
+extern ConVar func_breakdmg_club;      // src: server.dll:0x127c530 str "func_breakdmg_club"
+extern ConVar func_breakdmg_explosive; // src: server.dll:0x127c5c0 str "func_breakdmg_explosive"
 
 int32_t Server_PhysBoxBaseDrawDebugTextOverlays(CBaseEntity* pSelf, uint64_t nBits, int32_t nFlags); // src: server.dll:0x844170
 const char* Server_PhysBoxFormatText(CPhysBoxFmtBuf* pBuf, const char* pszFmt, ...);               // src: server.dll:0x0a2a90
 void Server_PhysBoxAddEntityTextOverlay(CPhysBoxDebugOverlay* pOverlay, CBaseEntity* pEnt, int32_t nLine, const char* pszText, double flDuration, int32_t r, int32_t g, int32_t b, int32_t a); // src: server.dll:0x711620
+int Server_PropDataParseFromBase(CPropData* pPropData, CBaseEntity* pProp, IBreakableWithPropData* pBreakable, const char* pszPropData, bool bUnknown); // src: server.dll:0x6e4b90
+const char* Server_PhysBoxIdentityDebugName(const CEntityIdentity* pIdentity);                                                                           // src: server.dll:0xb155d0
+void Server_PhysBoxApplySpawnKeyValues(CBaseModelEntity* pSelf, const CEntityKeyValues* pKV);                                                            // src: server.dll:0x704540
 
 // ---- CPhysBox (schema server.dll.json: sizeof 0x8c0, 18 fields, inherits CBreakable / CBaseEntity) ----
 enum { // public Source SDK physobj.h names; the bits are the shipped ones
+    SF_PHYSBOX_NODAMAGE = 1 << 0,                     // 0x8d018e
+    SF_BREAK_DONT_TAKE_PHYSICS_DAMAGE = 1 << 10,      // 0x8d025a
+    SF_PHYSBOX_DEBRIS = 1 << 14,                      // 0x8d0412
     SF_PHYSBOX_MOTIONDISABLED = 1 << 15,              // 0x8d0849
     SF_PHYSBOX_ASLEEP = 1 << 20,                      // 0x8d0f6b, cleared at the first movement
     SF_PHYSBOX_PREVENT_PLAYER_TOUCH_ENABLE = 1 << 23, // 0x8d13d6
+    SF_PHYSBOX_NAV_IGNORE = 1 << 24,                  // 0x8d06ab
 };
 
 class CPhysBox : public CBreakable {
 public:
     typedef CBreakable BaseClass;
     bool HasSpawnFlags(uint32_t nFlags) const { return (m_spawnflags & nFlags) != 0; } // public Source SDK baseentity.h
+    void Spawn(const CEntityKeyValues* pKeyValues) override;                  // slot 7, server.dll:0x8d0090 (1663 B)
     void UseInput(void* pInputData) override; // slot 115, server.dll:0x8d09e0 (236 B)
     void VPhysicsUpdate(IPhysicsObjectBody* pPhysics) override;                 // server.dll:0x8d0f50 (223 B)
     void VPhysicsCollision(int index, gamevcollisionevent_t* pEvent) override; // server.dll:0x8d1330 (230 B)
