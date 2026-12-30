@@ -30,11 +30,14 @@ public:
     virtual void RemoveBrowser(uint32_t unBrowserHandle);                                                    // slot 4 (+0x20): client.dll:0xb821c5
     virtual void LoadURL(uint32_t unBrowserHandle, const char* pchURL, const char* pchPostData);             // slot 5 (+0x28): client.dll:0xb847b9
     virtual void SetSize(uint32_t unBrowserHandle, uint32_t unWidth, uint32_t unHeight);                     // slot 6 (+0x30): client.dll:0xb8551c
-    virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
+    virtual void v07();
+    virtual void Reload(uint32_t unBrowserHandle);                                                           // slot 8 (+0x40): client.dll:0xb827b1 (ISteamHTMLSurface order)
+    virtual void v09(); virtual void v10();
     virtual void AddHeader(uint32_t unBrowserHandle, const char* pchKey, const char* pchValue);              // slot 11 (+0x58): client.dll:0xb84733
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void MouseMove(uint32_t unBrowserHandle, int x, int y);                                          // slot 16 (+0x80): client.dll:0xb80f3a (ISteamHTMLSurface order)
-    virtual void v17(); virtual void v18();
+    virtual void v17();
+    virtual void KeyDown(uint32_t unBrowserHandle, uint32_t nNativeKeyCode, uint32_t eHTMLKeyModifiers, bool bIsSystemKey); // slot 18 (+0x90): client.dll:0xb82c1e (ISteamHTMLSurface order)
     virtual void KeyUp(uint32_t unBrowserHandle, uint32_t nNativeKeyCode, uint32_t eHTMLKeyModifiers);       // slot 19 (+0x98): client.dll:0xb82ef1 (ISteamHTMLSurface order)
     virtual void v20();
     virtual void SetHorizontalScroll(uint32_t unBrowserHandle, uint32_t nAbsolutePixelScroll);               // slot 21 (+0xa8): client.dll:0xb8209e
@@ -293,7 +296,8 @@ public:
     bool m_bFormFocusSent;           // +0x558 guess: name
     bool m_bMouseDown;               // +0x559
     bool m_bZoomPending;             // +0x55a guess: name (client.dll:0xb7f1f6)
-    uint8_t m_Opaque55B[0x11];       // +0x55b..+0x56c // RULE-EXCEPTION: filler-member, opaque CHTML state before m_unBrowserHandle (+0x56c)
+    uint8_t m_Opaque55B[0xd];        // +0x55b..+0x568 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_bKeyDown (+0x568)
+    bool m_bKeyDown;                 // +0x568 guess: name (client.dll:0xb82723)
     uint32_t m_unBrowserHandle;      // +0x56c
     uint8_t m_Opaque570[0x30];       // +0x570..+0x5a0 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_pFileOpenDialog (+0x5a0)
     CPanelPtr<CFileOpenDialog> m_pFileOpenDialog;   // +0x5a0 guess: name
@@ -315,6 +319,7 @@ public:
     // Handler of the event HTMLFormFocusPending (registered at client.dll:0xb7b6cf). guess: name
     bool OnFormFocusPending(const CPanelPtr<IUIPanel>& hPanel); // client.dll:0xb812e0
     void OnContentSizeTraverse(float* pflWidth, float* pflHeight, float flMaxWidth, float flMaxHeight, bool bFinalDimensions) override; // slot 6: client.dll:0xb7fcd0
+    bool OnKeyDown(const KeyData_t& code) override; // slot 8: client.dll:0xb82710
     bool OnKeyUp(const KeyData_t& code) override; // slot 9: client.dll:0xb82e40
     void OnMouseMove(float flX, float flY) override; // slot 19: client.dll:0xb83d90
     void GetDebugPropertyInfo(CUtlVector<DebugPropertyOutput_t*>* pvecProperties) override; // slot 69: client.dll:0xb7efc0
