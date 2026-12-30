@@ -15,6 +15,8 @@ static_assert(sizeof(RendererToken_t) == 4, "RendererToken_t size");
 struct ConfigUtlString_t;
 struct ConfigKeyValues_t;
 class CEntityInstance;
+class CSVCMsg_GameSessionConfiguration;
+class IPrerequisiteRegistry;
 
 template <class T, class I>
 class CUtlMemory;
@@ -33,9 +35,12 @@ public:
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
     virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
     virtual CEntityInstance* FindProceduralEntity(const char* pszName); // slot 19 (+0x98): server.dll:0x7457ed, client.dll:0x704840 // guess: name
-    virtual void v20(); virtual void v21(); virtual void ResetServerState(); virtual void v23();
+    virtual void v20();
+    virtual bool OnServerInfo(const CSVCMsg_GameSessionConfiguration& config); // slot 21 (+0xa8): client.dll:0x73b986, server.dll:0x761dd0 // guess: name
+    virtual void ResetServerState();
+    virtual void v23();
     virtual bool IsSpecialEntityClass(const char* pszClassName); // slot 24 guess: name (player, worldent, soundent, player_manager). src: server.dll:0x3d70d0, client.dll:0x2931b0
-    virtual void v25();
+    virtual bool AddPrerequisites(const CSVCMsg_GameSessionConfiguration& config, IPrerequisiteRegistry* pRegistry); // slot 25 (+0xc8): client.dll:0x73b9dc, server.dll:0x761e1c // guess: name
     virtual void OnPostBaseInit(); // slot 26 (+0xd0)
     virtual void ParseQueryOptions(const char* pszQuery); // slot 27 (+0xd8) // src: guess - strips '?' and '/' query tokens (client.dll:0x2936b0)
     virtual void OnPreBuildStringTables();                // slot 28 (+0xe0) // src: guess - empty base hook (client.dll:0x74100)
