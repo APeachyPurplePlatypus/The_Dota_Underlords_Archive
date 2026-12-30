@@ -82,3 +82,24 @@ public:
     CUtlVectorRaw m_vecSpecial[11]; // +0x578..+0x680
 };
 static_assert(sizeof(CDAC_Item_ShivasGuard) == 0x680, "CDAC_Item_ShivasGuard size");
+
+// src: RTTI and schema CDAC_Item_Pipe. Spawn (server.dll:0x281d90) loads the per-level lists by item key.
+class CDAC_Item_Pipe : public CDAC_Item {
+public:
+    CDAC_Item_Pipe();
+    void Spawn(const CEntityKeyValues* pKeyValues) override;
+    void OnSpellStart() override;
+
+    CUtlVector<int32_t> m_vecBarrierRadius;          // +0x578
+    CUtlVector<int32_t> m_vecBarrierAmount;          // +0x590
+    CUtlVector<float> m_vecBarrierDuration;          // +0x5a8
+    CUtlVector<int32_t> m_vecManaTriggerPercentage;  // +0x5c0
+    CUtlVector<int32_t> m_vecBonusMagicalResistance; // +0x5d8
+    CUtlVector<int32_t> m_vecOffensiveAoeDamage;     // +0x5f0
+    CUtlVector<int32_t> m_vecOffensiveAoeRadius;     // +0x608
+    CUtlVector<int32_t> m_vecDefensiveBarrierAmount; // +0x620
+    bool m_bManaTriggerHit = false;
+};
+static_assert(offsetof(CDAC_Item_Pipe, m_vecDefensiveBarrierAmount) == 0x620, "m_vecDefensiveBarrierAmount");
+static_assert(offsetof(CDAC_Item_Pipe, m_bManaTriggerHit) == 0x638, "CDAC_Item_Pipe::m_bManaTriggerHit");
+static_assert(sizeof(CDAC_Item_Pipe) == 0x640, "CDAC_Item_Pipe size");

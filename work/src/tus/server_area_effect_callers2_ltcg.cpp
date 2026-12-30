@@ -41,22 +41,6 @@ void CDAC_Axe_BerserkersCall::OnSpellStart()
     DACGameRules()->EmitSoundOnUnit(GetAbilityCaster(this), true, "Hero_Axe.Berserkers_Call", nullptr, false);
 }
 
-// Members as in 0x0d2670 (keys of Spawn)
-class CDAC_Item_Pipe : public CDAC_Item {
-public:
-    void OnSpellStart() override;
-
-    CUtlVector<int32_t> m_vecBarrierRadius;          // +0x578
-    CUtlVector<int32_t> m_vecBarrierAmount;          // +0x590
-    CUtlVector<float> m_vecBarrierDuration;          // +0x5a8
-    CUtlVector<int32_t> m_vecManaTriggerPercentage;  // +0x5c0
-    CUtlVector<int32_t> m_vecBonusMagicalResistance; // +0x5d8
-    CUtlVector<int32_t> m_vecOffensiveAoeDamage;     // +0x5f0
-    CUtlVector<int32_t> m_vecOffensiveAoeRadius;     // +0x608
-    CUtlVector<int32_t> m_vecDefensiveBarrierAmount; // +0x620
-};
-static_assert(offsetof(CDAC_Item_Pipe, m_vecDefensiveBarrierAmount) == 0x620, "m_vecDefensiveBarrierAmount");
-
 // server.dll:0x2825a0 (1907 B, slot 245). As CDAC_Item_PipeOLD::OnSpellStart, with the three gems.
 void CDAC_Item_Pipe::OnSpellStart()
 {
