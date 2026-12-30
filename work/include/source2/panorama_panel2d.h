@@ -497,6 +497,9 @@ public:
     void IME_SelectItemInList(int32_t nItem) override;                                  // src: client.dll:0xb6bc00
     void IME_AddToList(const uchar32* pchText) override;                                // src: client.dll:0xb6a160
 
+    // ITextInputControl overrides
+    void InsertCharacters(const uint32_t* pchText, size_t nCount) override; // src: client.dll:0xb6c800
+
     // Text editing (guess: names).
     void DeleteSelection(bool bSkipUndo);     // src: client.dll:0xb69b00 (IME_DeleteSelection passes true)
     void RemoveCharacter(int32_t nIndex);     // src: client.dll:0xb713b0
