@@ -184,6 +184,7 @@ public:
     ~CBaseAnimatingController();                                              // src: server.dll:0x6fad70
     static void Schema_RegisterFieldTypes(ISchemaSystemTypeScope* pScope);    // inlined into op 0 of the class ops
 
+    void PostDataUpdate(class C_BaseEntity* pOwner, int32_t nUpdateType) override; // server.dll:0x6fb240
     void OnModelChanged(class C_BaseEntity* pOwner, int32_t nUpdateType) override; // server.dll:0x6fb1c0 (123 B); reads neither parameter
     void UpdateAnimationInterval(CAnimSequenceArg a, CAnimSequenceArg b) override; // src: server.dll:0x6ff0e0
     float SequenceDuration(HSequence hSequence) override;                          // src: str, server.dll:0x722070
