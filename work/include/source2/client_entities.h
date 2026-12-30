@@ -1289,7 +1289,7 @@ public:
     virtual bool IsWorld(); // slot 150 (+0x4b0) guess: name; true ends ShouldInterpolate with false (client.dll:0x7c7fee)
     virtual void v151(); virtual void v152(); virtual void v153();
     virtual void* IsVisiblePointTarget(); // slot 154 (+0x4d0)
-    virtual void v155(); virtual void v156(); virtual void v157(); virtual void v158();
+    virtual void v155(); virtual class C_BaseCombatWeapon* MyCombatWeaponPointer(); /* slot 156 (+0x4e0) public SDK name */ virtual void v157(); virtual void v158();
     virtual void v159(); virtual void v160(); virtual void v161(); virtual void v162(); virtual void v163();
     virtual void SetHealth(int nHealth); // slot 164 (+0x520)
     virtual int GetHealth();             // slot 165 (+0x528)

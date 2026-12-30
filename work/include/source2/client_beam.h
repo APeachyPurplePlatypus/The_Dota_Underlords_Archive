@@ -62,6 +62,8 @@ public:
     Vector WorldSpaceCenter();                   // src: client.dll:0x7bbbc0
     void UpdateOnRemove();                       // vtable slot 10: client.dll:0x7bdcb0
     void OnDataChanged(int32_t updateType);      // src: client.dll:0x7bd330
+    void OnDataChanged(DataUpdateType_t updateType) override; // slot 86 (+0x2b0): client.dll:0x7bdf30
+    void ComputeBounds(Vector& mins, Vector& maxs);           // src: client.dll:0x7be7a0 (public SDK name)
     void SetStartEntity(C_BaseEntity* pEntity);  // client.dll:0x7bd660 (public SDK name)
     void SetEndEntity(C_BaseEntity* pEntity);    // client.dll:0x7bd790 (public SDK name)
     void RelinkBeam();                           // src: client.dll:0x7bdad0 (public SDK name)

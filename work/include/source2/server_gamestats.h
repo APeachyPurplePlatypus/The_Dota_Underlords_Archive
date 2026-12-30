@@ -10,7 +10,9 @@
 #include <stdint.h>
 
 #include "server_entities.h"
+#include "tier1/utldict.h"
 
+class CUtlBuffer;
 class KeyValues;
 
 // src: public SDK game/shared/gamestats.h StatSendType_t
@@ -32,6 +34,17 @@ struct BasicGameStatsRecord_t {
     int32_t m_nDeaths;          // +0x24 (ParseFromBuffer, server.dll:0x862f20, stores an int)
 
     bool ParseFromBuffer(class CUtlBuffer& LoadBuffer, int iBufferStatsVersion); // server.dll:0x862f20
+    void Clear() {
+        m_nCount = 0;
+        m_nSeconds = 0;
+        m_nCommentary = 0;
+        m_nHDR = 0;
+        m_nCaptions = 0;
+        m_bSteam = true;
+        m_bCyberCafe = false;
+        memset(m_nSkill, 0, sizeof(m_nSkill));
+        m_nDeaths = 0;
+    }
 };
 static_assert(sizeof(BasicGameStatsRecord_t) == 0x28, "BasicGameStatsRecord_t size"); // elements of the map tree, server.dll:0x8693d0
 static_assert(offsetof(BasicGameStatsRecord_t, m_nCommentary) == 0x08, "BasicGameStatsRecord_t::m_nCommentary");
@@ -40,12 +53,20 @@ static_assert(offsetof(BasicGameStatsRecord_t, m_bCyberCafe) == 0x21, "BasicGame
 
 struct BasicGameStats_t {
     BasicGameStatsRecord_t* FindOrAddRecordForMap(const char* mapname); // src: server.dll:0x863620
+    bool ParseFromBuffer(CUtlBuffer& LoadBuffer, int iBufferStatsVersion); // src: server.dll:0x863770
+    void Clear() {
+        m_nSecondsToCompleteGame = 0;
+        m_Summary.Clear();
+        m_MapTotals.RemoveAll();
+    }
 
-    int32_t m_nSecondsToCompleteGame; // +0x00 (CBaseGameStats+0x08)
-    BasicGameStatsRecord_t m_Summary; // +0x04..+0x2c (CBaseGameStats+0x0c..+0x34)
-    uint64_t m_aMapListReserved[5];   // +0x30..+0x58 (CBaseGameStats+0x38..+0x60)
+    int32_t m_nSecondsToCompleteGame;                                   // +0x00 (CBaseGameStats+0x08)
+    BasicGameStatsRecord_t m_Summary;                                   // +0x04..+0x2c (CBaseGameStats+0x0c..+0x34)
+    CUtlDict<BasicGameStatsRecord_t, unsigned short> m_MapTotals;       // +0x30..+0x58 (CBaseGameStats+0x38..+0x60)
 };
 static_assert(offsetof(BasicGameStats_t, m_Summary) == 0x04, "BasicGameStats_t::m_Summary");
+static_assert(offsetof(BasicGameStats_t, m_MapTotals) == 0x30, "BasicGameStats_t::m_MapTotals");
+static_assert(sizeof(BasicGameStats_t) == 0x58, "BasicGameStats_t size");
 
 class IGameStatsSteamCheck {
 public:
@@ -107,7 +128,9 @@ public:
     virtual void Event_PlayerEnteredNoClip(CBasePlayer* pBasePlayer);           // slot 34 server.dll:0x860860 (44 B)
     virtual void Event_DecrementPlayerEnteredNoClip(CBasePlayer* pBasePlayer);  // slot 35 server.dll:0x860890 (44 B)
     virtual void Event_IncrementCountedStatistic(const Vector& vecAbsOrigin, const char* pszStatName, float flIncrementAmount); // slot 36 server.dll:0x8608c0 (58 B)
-    virtual void GsVSlot37(); virtual void GsVSlot38(); virtual void GsVSlot39();
+    virtual void GsVSlot37();
+    virtual void LoadCustomDataFromBuffer(CUtlBuffer& LoadBuffer); // slot 38 (+0x130): public SDK gamestats.h
+    virtual void LoadingEvent_PlayerIDDifferentThanLoadedStats();  // slot 39 (+0x138): public SDK gamestats.h
     virtual bool LoadFromFile();                              // slot 40 (+0x140): public SDK gamestats.h
     virtual void SaveToFileNOW(bool bForceSyncWrite = false); // slot 41 (+0x148): SDK name, Event_Credits (server.dll:0x860070)
     virtual bool UploadStatsFileNOW();                        // slot 42 (+0x150): SDK name, CBaseGameStats_Driver::Shutdown (server.dll:0x861280)
@@ -141,6 +164,8 @@ static_assert(offsetof(CBaseGameStats, m_bCyberCafe) == 0x61, "CBaseGameStats::m
 static_assert(offsetof(CBaseGameStats, m_nDXLevel) == 0x64, "CBaseGameStats::m_nDXLevel");
 
 extern CUtlStringOwned g_StatsCurrentMapName;    // src: server.dll:0x1285080
+extern int32_t g_iStatsLoadedVersion;            // src: server.dll:0x1285088
+extern char g_szStatsLoadedUserID[17];           // src: server.dll:0x128508c
 extern bool g_bStatsUploadEnabled;               // src: server.dll:0x128509d (CBGSDriver.m_bEnabled)
 extern bool g_bStatsInLevel;                     // src: server.dll:0x128509f
 extern float g_flStatsLevelStartTime;            // src: server.dll:0x12850b0 (SDK CBGSDriver.m_flLevelStartTime)
@@ -149,3 +174,4 @@ extern int64_t g_tStatsLastUpload;               // src: server.dll:0x12850a8 (S
 extern IGameStatsSteamCheck* g_pStatsSteamCheck; // src: server.dll:0x12545d0
 extern CBaseGameStats* gamestats;                // src: server.dll:0x11a4588 (SDK global; Event_LevelInit uses it for the map record)
 extern IGameStatsVideoInfo* g_pStatsVideoInfo;   // src: server.dll:0x1254420
+extern char g_szStatsPseudoUniqueID[20];         // src: server.dll:0x12b6098
