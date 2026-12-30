@@ -131,25 +131,7 @@ public:
 static_assert(sizeof(CUtlEventMap<const char*, int, int>::TreeNode_t) == 0x20, "CUtlEventMap Node size");
 static_assert(sizeof(CUtlEventMap<const char*, int, int>) == 0x30, "CUtlEventMap size");
 
-// ---- CUtlSymbolTableLarge (sizeof == 0x80) ----
-// src: gameeventmanager.cpp ~CGameEventManager `lea rcx, [rbx+0x38]; call 0x76b130`
-// Not the tier1 CUtlSymbolTable (tier1/utlsymbol.h, destructor server.dll:0xbe8da0, block allocator at +0x48): this
-// one has eight more bytes between the handle vector and the allocator (+0x50), the layout of the public Source 2
-// CUtlSymbolTableLargeBase (hash table, memory blocks, mutex, block allocator); leg2 / so5 REQUEST.
-// guess: name without template arguments. The members below are still the earlier RB-tree-shaped description of
-// the same 0x80 bytes (to be replaced by the real ones).
-class CUtlSymbolTableLarge {
-public:
-    ~CUtlSymbolTableLarge(); // src: server.dll:0x76b130 / client.dll:0x71d650 / host.dll:0x1e7270
-
-private:
-    CUtlEventMap<uint32_t, uint32_t, int> m_Lookup; // +0x00 (0x30 B) src: tier1/utlsymbol.h
-    CUtlVectorMemAlloc<void*> m_StringPools;        // +0x30 (0x18 B) src: tier1/utlsymbol.h
-    bool m_bInsensitive;                            // +0x48 src: tier1/utlsymbol.h
-    uint16_t m_nNextPool;                           // +0x4a src: guess: tier1/utlsymbol.h
-    CUtlEventMap<uint32_t, uint32_t, int> m_Tree2;  // +0x50 (0x30 B) src: server.dll:0x76b130 `add rcx, 0x50; call 0xbed040`
-};
-static_assert(sizeof(CUtlSymbolTableLarge) == 0x80, "CUtlSymbolTableLarge size");
+#include "tier1/utlsymbollarge.h"
 
 // ---- KeyValues: canonical declaration in tier1/keyvalues.h (i8, 2026-11-28) ----
 #include "tier1/keyvalues.h"

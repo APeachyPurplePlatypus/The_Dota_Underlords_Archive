@@ -8,6 +8,7 @@
 
 #include "panorama_panel2d.h"
 #include "tier1/functors.h"
+#include "tier1/utlbuffer.h"
 #include "tier1/utlstring.h"
 #include "tier1/utlvector.h"
 #include "panorama/file_open_dialog.h"
@@ -193,6 +194,22 @@ public:
     virtual void v00();
 };
 
+// Streaming texture interface used by CHTML / CTexturePanel (client.dll:0xb847d8, 0xb84a9b, 0xb84ab4).
+// guess: interface and uncalled slot names
+class IUIHTMLTexture : public IRefCounted {
+public:
+    virtual void GetTextureWidth() = 0;             // slot 2 (+0x10)
+    virtual void GetTextureHeight() = 0;            // slot 3 (+0x18)
+    virtual void GetTextureFormat() = 0;            // slot 4 (+0x20)
+    virtual void GetTextureFlags() = 0;             // slot 5 (+0x28)
+    virtual void LockTextureData() = 0;             // slot 6 (+0x30)
+    virtual void UnlockTextureData() = 0;           // slot 7 (+0x38)
+    virtual void ReleaseTextureResources() = 0;     // slot 8 (+0x40)
+    virtual bool BCanUploadTexture() = 0;           // slot 9 (+0x48): client.dll:0xb84a9b
+    virtual void ResetTextureState() = 0;           // slot 10 (+0x50)
+    virtual int UploadTextureData(const void* pData) = 0; // slot 11 (+0x58): client.dll:0xb84ab4
+};
+
 extern IHTMLUIEngine* g_pHTMLUIEngine; // src: client.dll:0x1121670
 
 class CHTML : public CPanel2D, public IHTMLResponses {
@@ -211,8 +228,9 @@ public:
     };
     static_assert(sizeof(CubicBezierPt_t) == 0x08, "CHTML::CubicBezierPt_t size");
 
-    IRefCounted* m_pTexture;         // +0x028 guess: name (Release() slot 1 in OpenURL 0xb847d8)
-    uint8_t m_Opaque30[0x10];        // +0x030..+0x040 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_nTextureID (+0x040)
+    IUIHTMLTexture* m_pTexture;      // +0x028 guess: name (Release() slot 1 in OpenURL 0xb847d8)
+    IUIHTMLTexture* m_pSecondaryTexture; // +0x030 guess: name
+    IUIHTMLTexture* m_pPopupTexture; // +0x038 guess: name (client.dll:0xb84a82)
     int32_t m_nTextureID;            // +0x040 guess: name
     uint8_t m_Opaque44[0x34d];       // +0x044..+0x391 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_bBrowserReady (+0x391)
     bool m_bBrowserReady;            // +0x391 guess: name
@@ -220,7 +238,9 @@ public:
     uint8_t m_Opaque3A0[8];          // +0x3a0..+0x3a8 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_nDesiredWidth (+0x3a8)
     int32_t m_nDesiredWidth;         // +0x3a8 guess: name
     int32_t m_nDesiredHeight;        // +0x3ac guess: name
-    uint8_t m_Opaque3B0[0x18];       // +0x3b0..+0x3c8 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_strPendingURL (+0x3c8)
+    int32_t m_nTextureWidth;         // +0x3b0 guess: name (client.dll:0xb84a29)
+    int32_t m_nTextureHeight;        // +0x3b4 guess: name (client.dll:0xb84a21)
+    uint8_t m_Opaque3B8[0x10];       // +0x3b8..+0x3c8 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_strPendingURL (+0x3c8)
     CUtlString m_strPendingURL;      // +0x3c8 guess: name
     CUtlString m_strPendingPostData; // +0x3d0 guess: name
     CUtlString m_strURL;             // +0x3d8 src: str "url" (client.dll:0xb7efc0)
@@ -249,7 +269,7 @@ public:
     float m_flMouseY;                // +0x484 guess: name
     double m_flIgnoreInputUntil;     // +0x488
     double m_flAnalogZoomStartTime;  // +0x490 guess: name (client.dll:0xb84ec0)
-    uint8_t m_Opaque498[1];          // +0x498 // RULE-EXCEPTION: filler-member, opaque byte before m_bCanGoBack (+0x499)
+    bool m_bShowPopup;               // +0x498 guess: name (client.dll:0xb84a75)
     bool m_bCanGoBack;               // +0x499 guess: name (HTML_CanGoBackAndForward_t::bCanGoBack, client.dll:0xb80c46)
     bool m_bCanGoForward;            // +0x49a guess: name (HTML_CanGoBackAndForward_t::bCanGoForward, client.dll:0xb80c58)
     int32_t m_nViewportWidth;        // +0x49c
@@ -278,7 +298,13 @@ public:
     uint8_t m_Opaque570[0x30];       // +0x570..+0x5a0 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_pFileOpenDialog (+0x5a0)
     CPanelPtr<CFileOpenDialog> m_pFileOpenDialog;   // +0x5a0 guess: name
     CUtlVector<uint32_t> m_vecPendingDestroyBrowsers; // +0x5a8 guess: name
-    uint8_t m_Opaque5C0[0x110];      // +0x5c0..+0x6d0 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_bUseCustomWheel (+0x6d0)
+    int32_t m_nPopupX;               // +0x5c0 guess: name (client.dll:0xb84af5)
+    int32_t m_nPopupY;               // +0x5c4 guess: name (client.dll:0xb84b00)
+    int32_t m_nPopupWidth;           // +0x5c8 guess: name (client.dll:0xb84b3a)
+    int32_t m_nPopupHeight;          // +0x5cc guess: name (client.dll:0xb84b32)
+    int32_t m_nPopupTextureID;       // +0x5d0 guess: name (client.dll:0xb84abb)
+    CUtlBuffer m_PopupImageBuffer;   // +0x5d8..+0x618 guess: name (client.dll:0xb84a8f..0xb84adf)
+    uint8_t m_Opaque618[0xb8];       // +0x618..+0x6d0 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_bUseCustomWheel (+0x6d0)
     bool m_bUseCustomWheel;          // +0x6d0 src: str "manualscroll" (client.dll:0xb7c766)
 
     static IHTMLPanelOps* PanelOps(CPanel2D* pPanel) {
@@ -342,6 +368,17 @@ static_assert(offsetof(CHTML, m_bZoomPending) == 0x55a, "CHTML::m_bZoomPending")
 static_assert(offsetof(CHTML, m_unBrowserHandle) == 0x56c, "CHTML::m_unBrowserHandle");
 static_assert(offsetof(CHTML, m_pFileOpenDialog) == 0x5a0, "CHTML::m_pFileOpenDialog");
 static_assert(offsetof(CHTML, m_vecPendingDestroyBrowsers) == 0x5a8, "CHTML::m_vecPendingDestroyBrowsers");
+static_assert(offsetof(CHTML, m_nPopupX) == 0x5c0, "CHTML::m_nPopupX");
+static_assert(offsetof(CHTML, m_PopupImageBuffer) == 0x5d8, "CHTML::m_PopupImageBuffer");
 static_assert(offsetof(CHTML, m_bUseCustomWheel) == 0x6d0, "CHTML::m_bUseCustomWheel");
 
 } // namespace panorama
+
+// src: RTTI (.?AVCTexturePanel@@ in client.dll, vtable client.dll:0xcd5168; child texture panel owned by panorama::CHTML)
+class CTexturePanel : public panorama::CPanel2D {
+public:
+    virtual void Paint() override; // slot 3; src: client.dll:0xb848f0
+
+    panorama::CHTML* m_pParentHTML; // +0x20 guess: name (client.dll:0xb84902)
+};
+static_assert(offsetof(CTexturePanel, m_pParentHTML) == 0x20, "CTexturePanel::m_pParentHTML");

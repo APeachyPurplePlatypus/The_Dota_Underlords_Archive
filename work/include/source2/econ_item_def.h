@@ -125,7 +125,7 @@ public:
     virtual const char* GetInventoryImage() const; // slot 5 (+0x28): public TF2 name; "image_inventory" (+0x78), server.dll:0x9a9730
     virtual const char* GetBasePlayerDisplayModel() const; // slot 6; guess: public TF2 IEconItemDefinition order
     virtual const char* GetPlayerDisplayModel(int iClass) const; // slot 7: server.dll:0x296ab0 (public TF2 name, guess: slot)
-    virtual const char* GetWorldDisplayModel() const;   // slot 8; guess: public TF2 IEconItemDefinition order
+    virtual int GetEquipSlot() const;                   // slot 8 (+0x40): server.dll:0x95270 stub; guess: name (compared to m_nRequiredSlot in CEconTool_StrangePart::CanApplyTo)
     virtual const char* GetExtraWearableModel() const;  // slot 9; guess: public TF2 IEconItemDefinition order
     virtual uint8_t GetRarity() const;                           // slot 10: passed to GetRarityName, server.dll:0x99ac4e
     virtual int GetLoadoutSlot() const;                 // slot 11; guess: public TF2 IEconItemDefinition order
@@ -149,8 +149,8 @@ public:
     virtual bool BInitFromKV(KeyValues* pKVItem, CEconItemSchema& schema, CUtlVector<CUtlString>* pVecErrors); // slot 24: server.dll:0x9a7f80
     virtual bool BInitFromTestItemKVs(int iNewDefIndex, KeyValues* pKVItem, CUtlVector<CUtlString>* pVecErrors); // slot 25: server.dll:0x9a5c50; guess: public TF2 name
     virtual void Precache(struct CEntityPrecacheContext* pContext) const; // slot 26: server.dll:0x9a7030 (242 B), client.dll:0x8ff6a0 guess: name; takes the context of an entity Precache (client.dll:0x93586e)
-    virtual bool HasCustomAnimation() const; // slot 27: server.dll:0x95270 stub; guess: name
-    virtual bool HasCustomSound() const;     // slot 28: server.dll:0x95270 stub; guess: name
+    virtual uint32_t GetNumSupportedHeroes() const; // slot 27 (+0xd8): server.dll:0x95270 stub; guess: name (CEconTool_StrangePart::CanApplyTo)
+    virtual int GetSupportedHero(uint32_t unIndex) const; // slot 28 (+0xe0): server.dll:0x95270 stub; guess: name (CEconTool_StrangePart::CanApplyTo)
     virtual bool HasCustomParticles() const; // slot 29: server.dll:0x951f0 stub; guess: name
     virtual const char* GetParticleFolder() const; // slot 30 (+0xf0): server.dll:0x2969f0, returns +0xf8 (KV "particle_folder"); guess: name
     // Merges the prefab of the item into its keys, then calls BInitFromKV. guess: name; server.dll:0x9a7e10
