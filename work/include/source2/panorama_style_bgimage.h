@@ -9,16 +9,20 @@
 #include <string.h>
 
 #include "panorama_style_border.h"
+#include "tier1/smartptr.h"
 #include "tier0_memalloc.h"
 #include "tier1/utlvector.h"
 
 namespace panorama {
 
 class IUIPanel;
+class IImageSourceRef;
+class CPanoramaVideoPlayer;
 
 struct CBackgroundImageUrl {
     const char* m_pString; // +0x00
 
+    const char* Get() const { return m_pString ? m_pString : ""; }
     bool operator==(const CBackgroundImageUrl& other) const; // src: client.dll:0xbf6610
     void CopyFrom(const CBackgroundImageUrl& other);         // src: client.dll:0xbf6490 guess: name
     void Set(const char* pszUrl);                            // src: client.dll:0xbf6550
@@ -65,7 +69,8 @@ struct CBackgroundImageLayer {
     CBackgroundImageRepeat m_Repeat;     // +0x38..+0x3a
     float m_flOpacity;                   // +0x3c
     bool m_bPendingRemoval;              // +0x40
-    uint8_t m_OpaqueTail[0x17];          // +0x41..+0x58 // RULE-EXCEPTION: filler-member, opaque CBackgroundImageLayer tail fields
+    mutable IImageSourceRef* m_pImage;
+    mutable CSmartPtr<CPanoramaVideoPlayer> m_pVideoPlayer;
 
     CBackgroundImageLayer();                         // src: client.dll:0xb538c0
     ~CBackgroundImageLayer();                        // src: client.dll:0xb53930
@@ -89,7 +94,8 @@ struct CBackgroundImageLayer {
                m_Repeat.m_eX == other.m_Repeat.m_eX && m_Repeat.m_eY == other.m_Repeat.m_eY &&
                m_bSizeCoverOrContain == other.m_bSizeCoverOrContain;
     }
-    void GetValueAsString(CStyleBufferString* pOut); // src: client.dll:0xb541a0
+    void GetValueAsString(CStyleBufferString* pOut);
+    void GetValueAsString(CFmtStrN<1024, false>* pOut) const; // src: client.dll:0xb541a0
 };
 static_assert(offsetof(CBackgroundImageLayer, m_Position) == 0x0c, "CBackgroundImageLayer::m_Position");
 static_assert(offsetof(CBackgroundImageLayer, m_bSizeCoverOrContain) == 0x24, "CBackgroundImageLayer::m_bSizeCoverOrContain");
@@ -98,6 +104,8 @@ static_assert(offsetof(CBackgroundImageLayer, m_Height) == 0x30, "CBackgroundIma
 static_assert(offsetof(CBackgroundImageLayer, m_Repeat) == 0x38, "CBackgroundImageLayer::m_Repeat");
 static_assert(offsetof(CBackgroundImageLayer, m_flOpacity) == 0x3c, "CBackgroundImageLayer::m_flOpacity");
 static_assert(offsetof(CBackgroundImageLayer, m_bPendingRemoval) == 0x40, "CBackgroundImageLayer::m_bPendingRemoval");
+static_assert(offsetof(CBackgroundImageLayer, m_pImage) == 0x48, "background image");
+static_assert(offsetof(CBackgroundImageLayer, m_pVideoPlayer) == 0x50, "background video");
 static_assert(sizeof(CBackgroundImageLayer) == 0x58, "CBackgroundImageLayer size");
 
 class CStylePropertyBackgroundImage : public CStyleProperty {

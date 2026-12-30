@@ -4,6 +4,7 @@
 //      .?AVCMoviePlayer@panorama@@ (vtable client.dll:0xccf8e0; bases CPanel2D, IUIPanelClient),
 //      .?AVCPanoramaVideoPlayer@panorama@@ (bases CRefCounted1<IVideoPlayer>, IVideoPlayer, CRefCountServiceBase<true,CRefMT>).
 #include "../../../src/client.dll/include/w252_refcount.h"
+#include "backgroundvideo.h"
 #include "../panorama_panel2d.h"
 #include "../tier1/utlbuffer.h"
 #include "iuirenderengine.h"
@@ -18,7 +19,7 @@ class IVideoPlayer {
 public:
     virtual ~IVideoPlayer() {}
     virtual void Unk_01() = 0;
-    virtual void Unk_02() = 0;
+    virtual bool Load(const char* url) = 0; // src: client.dll:0xbb17b0
     virtual void Play() = 0;                  // slot 3 (+0x18) guess: name (client.dll:0xb5b059)
     virtual void Unk_04() = 0;
     virtual void Unk_05() = 0;
@@ -40,25 +41,37 @@ namespace panorama {
 // Layout from ~CPanoramaVideoPlayer (client.dll:0xbb1260): +0x18 video64 player, +0x20 frame-sink subobject, +0x30 render texture.
 class CPanoramaVideoPlayer : public CRefCounted1<IVideoPlayer> {
 public:
-    struct FrameSink_t { // src: client.dll:0xbb141f (vtable 0xcdc2a8 at +0x20, pointer at +0x28); guess: name
-        void* m_pVTable;
-        void* m_pContext;
-    };
-
-    struct AudioSink_t { // src: client.dll:0xbb1274 (+0x38), 0xbb2770 SetVolume(float); guess: name
-        void SetVolume(float flVolume); // src: client.dll:0xbb2770 guess: name
-        void* m_pVTable;
-    };
+    explicit CPanoramaVideoPlayer(void* renderer); // src: client.dll:0xbb1050
+    ~CPanoramaVideoPlayer() override;
+    void Unk_01() override;
+    bool Load(const char* url) override;
+    void Play() override;
+    void Unk_04() override;
+    void Unk_05() override;
+    void SetPlaybackRate(float flRate) override;
+    void Unk_07() override;
+    void SetRepeat(bool repeat) override;
+    void Unk_09() override;
+    int GetPlaybackState() override;
+    void Unk_11() override;
+    float GetPlaybackRate() override;
+    void Unk_13() override;
+    void Unk_14() override;
+    EVideoPlayerPlaybackError GetPlaybackError() override;
 
     void GetVideoDimensions(uint32_t* punWidth, uint32_t* punHeight); // src: client.dll:0xbb2330 guess: name
 
-    IVideoPlayer* m_pVideoPlayer; // +0x18
-    FrameSink_t m_FrameSink;      // +0x20
-    void* m_pTexture;             // +0x30
-    AudioSink_t m_AudioSink;      // +0x38
+    void* m_pStream;
+    CVideoPlayerVideoRenderer m_VideoRenderer;
+    CVideoPlayerAudioRenderer m_AudioRenderer;
+    CVideoPlayerEventDispatcher m_Events;
 };
-static_assert(offsetof(CPanoramaVideoPlayer, m_pTexture) == 0x30, "CPanoramaVideoPlayer::m_pTexture");
-static_assert(offsetof(CPanoramaVideoPlayer, m_AudioSink) == 0x38, "CPanoramaVideoPlayer::m_AudioSink");
+static_assert(offsetof(CPanoramaVideoPlayer, m_pStream) == 0x18, "stream");
+static_assert(offsetof(CPanoramaVideoPlayer, m_VideoRenderer) == 0x20, "video renderer");
+static_assert(offsetof(CPanoramaVideoPlayer, m_VideoRenderer) + offsetof(CVideoPlayerVideoRenderer, m_pSurf) == 0x30, "video surface");
+static_assert(offsetof(CPanoramaVideoPlayer, m_AudioRenderer) == 0x38, "audio renderer");
+static_assert(offsetof(CPanoramaVideoPlayer, m_Events) == 0x4078, "event dispatcher");
+static_assert(sizeof(CPanoramaVideoPlayer) == 0x40c0, "background video allocation");
 
 class CMoviePanel : public CPanel2D {
 public:
@@ -78,7 +91,7 @@ public:
     void SetMuted(bool bMuted) { // src: client.dll:0xb56a3e (inlined); guess: name
         m_bMuted = bMuted;
         if (m_pVideoPlayer.IsValid()) {
-            m_pVideoPlayer->m_AudioSink.SetVolume(m_bMuted ? 0.0f : m_flVolume);
+            m_pVideoPlayer->m_AudioRenderer.SetVolume(m_bMuted ? 0.0f : m_flVolume);
         }
     }
 

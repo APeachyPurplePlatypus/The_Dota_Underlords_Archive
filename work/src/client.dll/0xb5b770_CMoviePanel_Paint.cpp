@@ -15,7 +15,7 @@ void CMoviePanel::Paint() {
     if (!m_pVideoPlayer.IsValid())
         return;
 
-    if (m_pVideoPlayer->m_pTexture) {
+    if (m_pVideoPlayer->m_VideoRenderer.m_pSurf) {
         float flLeft, flTop, flRight, flBottom;
         IUIPanelStyle* pStyle = m_pPanel->AccessIUIStyle();
         float flHeight = m_pPanel->GetActualLayoutHeight();
@@ -26,7 +26,7 @@ void CMoviePanel::Paint() {
         float flHeight2 = m_pPanel->GetActualLayoutHeight();
         float flWidth2 = m_pPanel->GetActualLayoutWidth();
         pRenderEngine->DrawTexturedRect(
-            m_pVideoPlayer->m_pTexture,
+            m_pVideoPlayer->m_VideoRenderer.m_pSurf,
             0,
             flLeft,
             flTop,

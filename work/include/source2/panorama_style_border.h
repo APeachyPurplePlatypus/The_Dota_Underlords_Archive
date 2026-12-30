@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+template <int SIZE_BUF, bool QUIET_TRUNCATION> class CFmtStrN;
 class CUtlString;
 template <class T, class I> class CUtlMemory;
 template <class T, class A> class CUtlVector;
@@ -154,6 +155,7 @@ public:
     bool m_bHasColor[4];          // +0x34..+0x38
     CStyleColor m_Color[4];       // +0x38..+0x48
 
+    void GetValueAsString(CFmtStrN<1024, false>* pOut) const; // src: client.dll:0xb3fc60
     bool BParseSingleBorder(int32_t nSide, const char* pszValue); // src: client.dll:0xb4f260
     inline bool BParseSingleBorderInline(int32_t nSide, const char* pszValue) {
         if (CStyleLength::BParseLength(&m_Width[nSide], pszValue, &pszValue, 1.0f)) {
