@@ -74,8 +74,11 @@ struct CResponseLibBuffer : public CUtlBuffer {
 
 class CResponseSystemLogger {
 public:
+    // src: server.dll:0x6eba04..0x6eba22 (calls ResponseWarning then ~CResourceBindingHandle and operator delete(p, 0x10))
+    CResourceBindingHandle m_Handle; // +0x00 (sizeof 0x10)
     void ResponseWarning(const char* pszFormat, ...);
 };
+static_assert(sizeof(CResponseSystemLogger) == 0x10, "CResponseSystemLogger size");
 
 // ---------------------------------------------------------------------------
 // 4. SchemaMetadataList_t, CSchemaClassInfo, CSchemaEnumInfo

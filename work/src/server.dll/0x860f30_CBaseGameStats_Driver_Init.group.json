@@ -1,0 +1,19 @@
+{
+  "src": "work/src/server.dll/0x860f30_CBaseGameStats_Driver_Init.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "exports": [
+    "?Init@CBaseGameStats_Driver@@UEAA_NXZ"
+  ],
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x860f30",
+      "cat": "engine",
+      "sym": "?Init@CBaseGameStats_Driver@@UEAA_NXZ",
+      "size": 714
+    }
+  ],
+  "note": "Single-function authentic /GL link: whole-program alias analysis on gamestats global (0x11a4588) allows MSVC to hoist mov rcx,[gamestats] above mov [rsi+0x1318],rbx (m_tLastUpload)."
+}

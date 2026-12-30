@@ -31,24 +31,7 @@ public:
 static_assert(offsetof(CPropData, m_pKV) == 0x18, "CPropData::m_pKV");
 
 // ---- CGameSystemStaticFactory<CDefaultResponseSystem, IResponseSystem> (44 B x2) ----
-class IResponseSystem {
-public:
-    virtual void Destroy() = 0; // slot 0 (+0x00)
-};
-
-class CDefaultResponseSystem;
-
-class IResponseSystemHost {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12();
-    virtual IResponseSystem* GetDefaultResponseSystem() = 0; // slot 13 (+0x68)
-};
-
-extern IResponseSystemHost* g_pResponseSystemHost;
-extern IResponseSystem* g_pResponseSystem;
+#include "iresponse_system.h"
 
 using DefaultResponseSystemStaticFactory = CGameSystemStaticFactory<CDefaultResponseSystem, IResponseSystem>;
 static_assert(offsetof(DefaultResponseSystemStaticFactory, m_pStaticSystem) == 0x18, "CGameSystemStaticFactory::m_pStaticSystem");
