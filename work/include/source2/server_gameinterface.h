@@ -9,7 +9,7 @@
 #include <stdint.h>
 
 #include "server_entities.h"
-#include "appsysteminfo.h"
+#include "appframework/tier_app_systems.h"
 
 extern int LOG_SPAWNGROUP_MGR; // src: server.dll:0x127ebec
 
@@ -103,24 +103,28 @@ static_assert(sizeof(CSource2GameEntities) == 0x30, "CSource2GameEntities size")
 // RTTI vtable server.dll:0xf2bcd0 (70 slots; bases CGameAppSystem<ISource2Server> ... CBaseAppSystem<ISource2Server>,
 // ISource2Server). Slots 0..10 are the public Source 2 IAppSystem methods (same order as IDACGameManager in
 // server_gamemodes.h); the remaining ISource2Server slots keep numbered placeholders until a body is reconstructed.
-enum InitReturnVal_t : int;
-enum AppSystemTier_t : int;
-enum BuildType_t : int;
 class CUtlString;
+class ISource2Server : public IAppSystem {};
 
-class CSource2Server {
+// src: RTTI at server.dll:0xf2bcc0 identifies the secondary base at +0x28.
+class IStreamEntitiesFromFileCompletion {
+public:
+    virtual void OnEntitiesStreamed(void* result) = 0; // src: guess - server.dll:0x84abd0 saves the second argument
+};
+
+class CSource2Server : public CGameAppSystem<ISource2Server>, public IStreamEntitiesFromFileCompletion {
 public:
     virtual bool Connect(CreateInterfaceFn factory);                     // slot 0 (+0x00): server.dll:0x84a040
     virtual void Disconnect();                                           // slot 1 (+0x08): 0x84a000
     virtual void* QueryInterface(const char* pszInterfaceName);          // slot 2 (+0x10): 0x95270 returns nullptr
-    virtual InitReturnVal_t Init();                                      // slot 3 (+0x18): 0x84a4c0
+    virtual int Init();                                      // slot 3 (+0x18): 0x84a4c0
     virtual void Shutdown();                                             // slot 4 (+0x20): 0x84a830
     virtual void PreShutdown();                                          // slot 5 (+0x28): 0x95180 empty
     virtual const AppSystemInfo_t* GetDependencies();                    // slot 6 (+0x30): server.dll:0x849da0 (str "SoundSystem001" ... "Source2ServerConfig001")
-    virtual AppSystemTier_t GetTier();                                   // slot 7 (+0x38): 0x1a4070
+    virtual int GetTier();                                   // slot 7 (+0x38): 0x1a4070
     virtual void Reconnect(CreateInterfaceFn factory, const char* pszInterfaceName); // slot 8 (+0x40): 0x769e10
     virtual bool IsSingleton();                                          // slot 9 (+0x48): 0x951f0 returns true
-    virtual BuildType_t GetBuildType();                                  // slot 10 (+0x50): 0xa2430
+    virtual int GetBuildType();                                  // slot 10 (+0x50): 0xa2430
     virtual bool Unk_11();                                               // slot 11 (+0x58): 0x95290 returns false
     virtual void Unk_12();                                               // slot 12 (+0x60): 0x84c1d0
     virtual void CreateNetworkStringTables();                            // slot 13 (+0x68): server.dll:0x84bb50 (168 B)
@@ -141,13 +145,20 @@ public:
     virtual bool QueryEntityKeyValues(void* pArg1, void* pArg2);         // slot 63 (+0x1f8): server.dll:0x84be00 (110 B)
     virtual void Unk_64(); virtual void Unk_65(); virtual void Unk_66(); virtual void Unk_67(); virtual void Unk_68(); virtual void Unk_69();
 
-    CUtlVectorRaw m_vecSchemaRegistrations; // +0x08..+0x20 (CTier1AppSystem base)
-    int32_t m_nConnectRefCount;             // +0x20 (server.dll:0x84a08f)
-    void* m_pConnectState;                  // +0x28; src: guess
-    CreateInterfaceFn m_Factory;            // +0x30 (server.dll:0x84a4aa)
+    void OnEntitiesStreamed(void* result) override;
+
+    void RecordSchemaConnection() { ++m_nSchemaConnectCount; }
+
+    CreateInterfaceFn m_Factory; // src: server.dll:0x84a4aa stores the Connect factory argument. Name inferred.
+    // src: InputSaveDangerous (0x8868b0) and Source SDK CServerGameDLL.
+    float m_flAutoSaveDangerousTime;
+    float m_flAutoSaveDangerousMinHealthToCommit;
 };
-static_assert(offsetof(CSource2Server, m_nConnectRefCount) == 0x20, "CSource2Server::m_nConnectRefCount");
-static_assert(offsetof(CSource2Server, m_Factory) == 0x30, "CSource2Server::m_Factory");
+static_assert(sizeof(CGameAppSystem<ISource2Server>) == 0x28, "primary server base size");
+static_assert(offsetof(CSource2Server, m_Factory) == 0x30, "Connect factory offset");
+static_assert(offsetof(CSource2Server, m_flAutoSaveDangerousTime) == 0x38, "dangerous autosave time");
+static_assert(offsetof(CSource2Server, m_flAutoSaveDangerousMinHealthToCommit) == 0x3c, "commit threshold");
+
 
 extern CSource2Server* g_pServerGameDLL;                           // src: server.dll:0x11a4580
 extern void* g_pNetworkStringTableEngine;                          // src: server.dll:0x12b62f0
