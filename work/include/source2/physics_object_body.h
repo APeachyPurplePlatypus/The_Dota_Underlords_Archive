@@ -5,12 +5,20 @@
 
 #include "mathlib_types.h"
 
+// src: server.dll:0x8a885f (slot 29, 0x40 B return value: inertia diagonal +0x00/+0x14/+0x28, COM +0x30, mass +0x3c)
+struct PhysBodyMassData_t {
+    matrix3x4_t m_mInertia; // +0x00
+    Vector m_vCenterOfMass; // +0x30
+    float m_flMass;         // +0x3c
+};
+static_assert(sizeof(PhysBodyMassData_t) == 0x40, "PhysBodyMassData_t size");
+
 class IPhysicsObjectBody {
 public:
     virtual void BodySlot0(); virtual void BodySlot1(); virtual void BodySlot2(); virtual void BodySlot3(); virtual int GetMotionType(); /* slot 4 (+0x20), 0x8a61b0: 0 for an object that never moves; guess: name */ virtual void BodySlot5(); virtual void BodySlot6(); virtual void BodySlot7();
     virtual void BodySlot8(); virtual void BodySlot9(); virtual void BodySlot10(); virtual void BodySlot11(); virtual void BodySlot12(); virtual void BodySlot13(); virtual void BodySlot14(); virtual void BodySlot15();
     virtual void BodySlot16(); virtual void BodySlot17(); virtual void BodySlot18(); virtual void BodySlot19(); virtual void BodySlot20(); virtual void BodySlot21(); virtual void BodySlot22(); virtual void BodySlot23();
-    virtual void BodySlot24(); virtual void BodySlot25(); virtual void SetMass(float mass); /* slot 26 (+0xd0), 0x842d90; public Source SDK vphysics_interface.h */ virtual float GetMass(); /* slot 27 (+0xd8), 0x8d1330; public Source SDK vphysics_interface.h */ virtual void BodySlot28(); virtual void BodySlot29(); virtual void BodySlot30(); virtual void BodySlot31();
+    virtual void BodySlot24(); virtual void BodySlot25(); virtual void SetMass(float mass); /* slot 26 (+0xd0), 0x842d90; public Source SDK vphysics_interface.h */ virtual float GetMass(); /* slot 27 (+0xd8), 0x8d1330; public Source SDK vphysics_interface.h */ virtual void BodySlot28(); virtual PhysBodyMassData_t GetMassData(); /* slot 29 (+0xe8), server.dll:0x8a885f; guess: name */ virtual void BodySlot30(); virtual void BodySlot31();
     virtual void BodySlot32(); virtual void BodySlot33(); virtual void BodySlot34(); virtual void BodySlot35(); virtual void BodySlot36(); virtual void BodySlot37(); virtual void BodySlot38(); virtual void BodySlot39();
     virtual void BodySlot40(); virtual void BodySlot41(); virtual void BodySlot42(); virtual void BodySlot43(); virtual void BodySlot44(); virtual void BodySlot45(); virtual void BodySlot46(); virtual void BodySlot47();
     virtual void BodySlot48(); virtual Vector GetPosition(); /* slot 49 (+0x188), 0x92d700; public Source SDK vphysics_interface.h, here by value */ virtual void BodySlot50(); virtual void BodySlot51(); virtual void BodySlot52(); virtual void BodySlot53(); virtual matrix3x4_t GetPositionMatrix(); /* slot 54 (+0x1b0), server.dll:0x8ab547, 0x8ac471; public Source SDK vphysics_interface.h, here by value */ virtual void BodySlot55();
@@ -23,7 +31,7 @@ public:
     virtual void BodySlot84(); virtual void BodySlot85(); virtual void BodySlot86(); virtual void BodySlot87(); virtual void BodySlot88(); virtual void BodySlot89(); virtual void BodySlot90(); virtual void BodySlot91();
     virtual void BodySlot92(); virtual void BodySlot93(); virtual void BodySlot94(); virtual void BodySlot95(); virtual void BodySlot96(); virtual void BodySlot97(); virtual void BodySlot98(); virtual void BodySlot99();
     virtual void BodySlot100(); virtual void SetAwake(bool bAwake); /* slot 101 (+0x328), 0x88db75 of client.dll; guess: name */ virtual void BodySlot102(); virtual void BodySlot103(); virtual void BodySlot104(); virtual void BodySlot105(); virtual void BodySlot106(); virtual void BodySlot107();
-    virtual void BodySlot108(); virtual void BodySlot109(); virtual void BodySlot110(); virtual void BodySlot111(); virtual void BodySlot112(); virtual void BodySlot113(); virtual void BodySlot114(); virtual void BodySlot115();
+    virtual void BodySlot108(); virtual void BodySlot109(); virtual void BodySlot110(); virtual Vector WorldToLocalPoint(const Vector& vecWorld) const; /* slot 111 (+0x378), server.dll:0x8a873b */ virtual void BodySlot112(); virtual void BodySlot113(); virtual void BodySlot114(); virtual void BodySlot115();
     virtual void BodySlot116(); virtual void BodySlot117(); virtual void BodySlot118(); virtual void BodySlot119(); virtual void BodySlot120(); virtual void BodySlot121(); virtual void BodySlot122(); virtual void* GetFrictionSnapshot(int nUnk1, int nUnk2); /* slot 123 (+0x3d8), 0x921974 passes 0 and 0 and only tests for null; guess: name, parameters */
     virtual void BodySlot124(); virtual void BodySlot125(); virtual void BodySlot126(); virtual void BodySlot127(); virtual void BodySlot128(); virtual void BodySlot129(); virtual void BodySlot130(); virtual void BodySlot131();
     virtual void BodySlot132(); virtual void BodySlot133(); virtual void BodySlot134(); virtual void BodySlot135();

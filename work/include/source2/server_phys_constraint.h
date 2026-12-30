@@ -66,12 +66,16 @@ public:
     virtual void Pc32();
     virtual void Disable(); // slot 33 (+0x108)
     virtual void Enable();  // slot 34 (+0x110)
-    virtual void Pc35(); virtual void Pc36(); virtual void Pc37(); virtual void Pc38();
+    virtual void Pc35(); virtual void Pc36();
+    virtual void DisableLinearConstraint(); // slot 37 (+0x128), server.dll:0x8aaf80; guess: name
+    virtual void Pc38();
     virtual void Pc39();
     virtual float GetAxisForce(int nAxis); // slot 40 (+0x140) guess: name; the force on one axis, compared with m_flNotifyForceX..Z (server.dll:0x8ae570)
     virtual void SetBreakForce(float flForce); // slot 41 (+0x148), server.dll:0x8ac603; guess: name
     virtual void Pc42();
-    virtual void Pc43(); virtual void Pc44(); virtual void Pc45(); virtual void Pc46();
+    virtual void Pc43();
+    virtual void DisableAngularConstraint(); // slot 44 (+0x160), server.dll:0x8aaf95; guess: name
+    virtual void Pc45(); virtual void Pc46();
     virtual void SetBreakTorque(float flTorque); // slot 47 (+0x178), server.dll:0x8ac612; guess: name
     virtual void Pc48();
     virtual void Break(); // slot 49 (+0x188) guess: name; called when a break time has run out (server.dll:0x8ae470)
@@ -81,7 +85,10 @@ public:
 struct constraint_lengthparams_t;
 struct constraint_pulleyparams_t;
 struct constraint_ragdollparams_t;
+struct PhysBallSocketJointDesc_t;
+struct PhysWeldJointDesc_t;
 class IPhysicsObjectBody;
+class VectorAligned;
 
 class IPhysConstraintWorld {
 public:
@@ -91,7 +98,7 @@ public:
     virtual void Pw12(); virtual void Pw13(); virtual void Pw14(); virtual void Pw15();
     virtual void Pw16(); virtual void Pw17(); virtual void Pw18(); virtual void Pw19();
     virtual void Pw20(); virtual void Pw21(); virtual void Pw22(); virtual void Pw23();
-    virtual void Pw24(); virtual void Pw25(); virtual void Pw26(); virtual void Pw27();
+    virtual void Pw24(); virtual const VectorAligned& GetGravity(); /* slot 25 (+0xc8), server.dll:0x8a88f7; guess: name */ virtual void Pw26(); virtual void Pw27();
     virtual void Pw28(); virtual void Pw29(); virtual void Pw30(); virtual void Pw31();
     virtual void Pw32(); virtual void Pw33(); virtual void Pw34(); virtual void Pw35();
     virtual void Pw36(); virtual void Pw37(); virtual void Pw38(); virtual void Pw39();
@@ -115,8 +122,10 @@ public:
     virtual void Pw96(); virtual void Pw97(); virtual void Pw98(); virtual void Pw99();
     virtual void Pw100(); virtual void Pw101(); virtual void Pw102(); virtual void Pw103();
     virtual void Pw104(); virtual void Pw105(); virtual void Pw106(); virtual void Pw107();
-    virtual void Pw108(); virtual void Pw109(); virtual void Pw110(); virtual void Pw111();
-    virtual void Pw112(); virtual void Pw113(); virtual void Pw114(); virtual void Pw115();
+    virtual IPhysConstraintHandle* AddBallSocketJoint(const PhysBallSocketJointDesc_t& desc); // slot 108 (+0x360), server.dll:0x8a87b3; guess: name
+    virtual void Pw109(); virtual void Pw110(); virtual void Pw111();
+    virtual IPhysConstraintHandle* AddWeldJoint(const PhysWeldJointDesc_t& desc); // slot 112 (+0x380), server.dll:0x8aaf57; guess: name
+    virtual void Pw113(); virtual void Pw114(); virtual void Pw115();
     virtual void DestroyConstraint(IPhysConstraintHandle* pConstraint); // slot 116 (+0x3a0)
 };
 

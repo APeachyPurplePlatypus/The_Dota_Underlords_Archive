@@ -233,8 +233,15 @@ bool CBaseScrollBar::OnDragScroll(int nPos, int nStart)
     return true;
 }
 
-// client.dll:0xbab890 (594 B). Not recorded, does not match: 625 B. The shipped code forms the pointer to the whole object before the three
-// flick steps, ours only for the event. The text has only calls that the shipped function makes. It matters for EventScrollFlickTimeout.
+// client.dll:0xbab890 (inline in OnDragScrollEnd).
+void CBaseScrollBar::StartFlick()
+{
+    m_pPanel->AddClass("Flick");
+    m_pPanel->ApplyStyles(true);
+    DispatchEventAsync(0.1f, ScrollFlickTimeout(), this);
+}
+
+// client.dll:0xbab890 (594 B, 5 chunks)
 bool CBaseScrollBar::OnDragScrollEnd(int nPos, float flVelocity)
 {
     int nCurrent = static_cast<int>(GetDisplayedScrollPos());
@@ -251,9 +258,7 @@ bool CBaseScrollBar::OnDragScrollEnd(int nPos, float flVelocity)
     flVelocity = clamp(flVelocity, -flMaxVelocity, flMaxVelocity);
     if (flVelocity > flMinVelocity || flVelocity < -flMinVelocity) {
         float flTarget = static_cast<float>(nCurrent);
-        m_pPanel->AddClass("Flick");
-        m_pPanel->ApplyStyles(true);
-        DispatchEventAsync(0.1f, ScrollFlickTimeout(), this);
+        StartFlick();
         flTarget = clamp(flTarget - flFlickTime * flVelocity, 0.0f, static_cast<float>(nMax));
         MoveTo(flTarget, false, false);
     }

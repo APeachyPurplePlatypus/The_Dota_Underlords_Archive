@@ -38,7 +38,7 @@ public:
     virtual void RegisterInputValue(void* pInputValue) = 0;                                // slot 43 (+0x158) // src: __PRETTY_FUNCTION__ macOS slot 44 -> Win slot 43
     virtual void UnregisterInputValue(void* pInputValue) = 0;                              // slot 44 (+0x160) // src: guess - macOS slot 45 clears map entry
     virtual void BindInputAction(void* pA, void* pB) = 0;                                  // slot 45 (+0x168) // src: guess - macOS slot 46
-    virtual void SetInputValueBinding(const char* pszKey, const char* pszCmd) = 0;         // slot 46 (+0x170) // src: guess - client.dll:0x111bf38 slot 46
+    virtual void SetRelativeMouseMode(bool bRelative) = 0;                                 // slot 46 (+0x170) // src: guess - client.dll:0x73b274 passes true
     virtual void InpSvcSlot47() = 0;
     virtual void InpSvcSlot48() = 0;
     virtual void InpSvcSlot49() = 0;

@@ -5,7 +5,9 @@
 // Only the slot client.dll:0x7cd137 calls is declared; the others are numbered placeholders.
 class INetworkGameClient {
 public:
-    virtual void Unk_00() = 0; virtual void Unk_01() = 0; virtual void Unk_02() = 0; virtual void Unk_03() = 0;
+    virtual void Unk_00() = 0; virtual void Unk_01() = 0;
+    virtual void OnLoopActivate() = 0; // slot 2 (+0x10) guess: name; client.dll:0x73b1ea
+    virtual void Unk_03() = 0;
     virtual void Unk_04() = 0;
     virtual int GetServerTick() = 0; // slot 5 (+0x28) guess: name
 };
