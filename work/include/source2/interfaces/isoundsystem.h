@@ -3,7 +3,7 @@
 //      + Windows call-site verification on server.dll:0x1254430 and client.dll:0x111bd30:
 //        slot 11 (+0x58): IsSoundDisabled (-nosound)
 //        slot 24 (+0xc0): UpdateSoundSystem(float, float, bool) (server.dll:0x4046be)
-//        slot 36 (+0x120): SetSoundMixParameters(int, float, float) (server.dll:0x7b5be9)
+//        slot 36 (+0x120): GetDistGainFromSoundLevel(int, float, float) (server.dll:0x7b5be9)
 //        slot 48 (+0x180): SetSoundEventParamHash(uint32_t, uint32_t) (client.dll:0x80a7e4)
 //        slot 50 (+0x190): GetSoundEventParam(int) (client.dll:0x80a7cf)
 //        slot 55 (+0x1b8): QuerySoundDeviceInfo(void*) (client.dll:0x209749)
@@ -50,7 +50,7 @@ public:
     virtual void SndSlot33() = 0;
     virtual void SndSlot34() = 0;
     virtual void SndSlot35() = 0;
-    virtual void SetSoundMixParameters(int nParam, float flArg1, float flArg2) = 0;       // slot 36 (+0x120) // src: guess - server.dll:0x7b5be9
+    virtual float GetDistGainFromSoundLevel(int soundlevel, float dist, float flFoliageDbLoss) = 0; // slot 36 (+0x120) // src: public Source SDK sound.cpp (server.dll:0x7b5be9)
     virtual void SndSlot37() = 0;
     virtual void SndSlot38() = 0;
     virtual void SndSlot39() = 0;
