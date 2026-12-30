@@ -8,6 +8,9 @@
 #include "tier1/utlmap.h"
 #include "tier1/utlvector.h"
 
+struct SaveRestoreDataHandle_t;
+struct SaveGameParams_t;
+
 // src: RTTI - server.dll 0xe35a10, 18 slots before the next COL.
 class IGameSpawnGroupMgr {
 public:
@@ -21,7 +24,7 @@ public:
     // guess: both names, from the caller server.dll:0x741db0; bodies 0x40cf50 and 0x40cf80 ask the spawn group
     virtual SpawnGroupHandle_t GetParentSpawnGroup(SpawnGroupHandle_t hSpawnGroup); // slot 9 (+0x48), 0 at the root
     virtual int GetChildSpawnGroupCount(SpawnGroupHandle_t hSpawnGroup);            // slot 10 (+0x50)
-    virtual void v11();
+    virtual SaveRestoreDataHandle_t* SaveGame_Start(const SaveGameParams_t& params); // slot 11 (+0x58): str "ET:  SaveGame_Start" (server.dll:0x40a930)
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17();
 };
@@ -33,6 +36,7 @@ public:
     void AllocateSpawnGroup(SpawnGroupHandle_t hSpawnGroup, IGameSpawnGroup* pSpawnGroup) override; // server.dll:0x407f50
     void SpawnGroupSpawnEntities(SpawnGroupHandle_t hSpawnGroup) override; // server.dll:0x408ba0
     void UnloadSpawnGroup(SpawnGroupHandle_t hSpawnGroup) override; // server.dll:0x40b870
+    SaveRestoreDataHandle_t* SaveGame_Start(const SaveGameParams_t& params) override; // server.dll:0x40a930
     void GameInit(const EventGameInit_t& msg) override;
     void GameShutdown(const EventGameShutdown_t& msg) override;
     void PreSpawnGroupLoad(const EventPreSpawnGroupLoad_t& msg) override;
