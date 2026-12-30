@@ -42,6 +42,7 @@ public:
     CSchemaClassBinding* Schema_DynamicBinding() override; // slot 0
     void UpdateOnRemove(); // server.dll:0x983c50 (93 B)
     void OnRestore() override; // slot 17, server.dll:0x983cb0 (52 B)
+    simresult_e Simulate(IPhysicsMotionController* pController, IPhysicsObjectBody* pObject, float deltaTime, Vector& linear, Vector& angular) override; // IMotionEvent slot 0, server.dll:0x984450 (1155 B)
 
     ITriggerPhysicsController* m_pController = nullptr; // +0x7e8 (null from the inline constructor in the schema class ops 0x9883e0)
     float m_gravityScale;                     // +0x7f0

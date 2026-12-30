@@ -272,7 +272,7 @@ public:
     virtual void v08();
     virtual void InsertCharacter(const uint32_t* pChar); // slot 9 (+0x48)
     virtual void InsertCharacters(const uint32_t* pchText, size_t nCount); // slot 10 (+0x50) guess: name; the paste command (client.dll:0xb6cbc0) calls it
-    virtual void v11();
+    virtual IUIPanelClient* GetPanel(); // slot 11 (+0x58) guess: name; client.dll:0xbba550 dispatches TextInputFinished to it
     virtual void SetTextInputHandler(CTextInputDaisyWheel* pHandler); // slot 12 (+0x60) guess: name; client.dll:0xbb3c70 gives it the new handler
 };
 

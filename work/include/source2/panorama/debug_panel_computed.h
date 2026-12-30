@@ -11,6 +11,7 @@ namespace panorama {
 class CPanelTimer {
 public:
     void Schedule(double flDelay); // src: client.dll:0xb63b30
+    void Cancel();                 // src: client.dll:0xb63aa0
 
     uint8_t m_Unk00[0x20]; // +0x00 RULE-EXCEPTION: filler-member, delegate and state not used by the bodies below
 };

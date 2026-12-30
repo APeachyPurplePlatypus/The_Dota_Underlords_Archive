@@ -38,6 +38,7 @@ static_assert(sizeof(CPhysSlideMotor) == 0x10, "CPhysSlideMotor size");
 class CPhysSlideConstraint : public CPhysConstraint, public IVPhysicsWatcher {
 public:
     void Activate(int nActivateType) override; // slot 9, server.dll:0x8aa040 (1010 B)
+    IPhysConstraintHandle* CreateConstraint(const hl_constraint_info_t& info) override; // slot 212, server.dll:0x8a99d0 (1322 B)
     void SoundThink();                         // server.dll:0x8a9f00 (data desc server.dll:0x8a92e0)
     void InputSetOffset(inputdata_t& inputdata);   // server.dll:0x8a8c80
     void InputSetVelocity(inputdata_t& inputdata); // server.dll:0x8a8df0
