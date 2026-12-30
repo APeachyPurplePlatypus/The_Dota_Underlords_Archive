@@ -1,0 +1,19 @@
+{
+  "src": "work/src/server.dll/0x860b40_CBaseGameStats_LoadFromFile.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "exports": [
+    "?LoadFromFile@CBaseGameStats@@UEAA_NXZ"
+  ],
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x860b40",
+      "cat": "engine",
+      "sym": "?LoadFromFile@CBaseGameStats@@UEAA_NXZ",
+      "size": 1002
+    }
+  ],
+  "note": "Single-function authentic /GL link: whole-program inlining expands all three BasicGameStats_t::Clear() sites cleanly, matching shipped register allocation and 7-chunk unwind layout."
+}
