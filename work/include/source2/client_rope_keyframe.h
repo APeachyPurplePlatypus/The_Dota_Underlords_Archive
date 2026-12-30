@@ -11,6 +11,7 @@
 class ISchemaSystemTypeScope;
 #include "client_dac_worldparticles.h"
 #include "client_dac_input.h"
+#include "tier1/bitvec.h"
 #include "tier1/utllinkedlist.h"
 
 class C_RopeKeyframe;
@@ -112,10 +113,10 @@ public:
     //      c_rope.h (`class CPhysicsDelegate : public CSimplePhysics::IHelper`: GetNodeForces, ApplyConstraints).
     class CPhysicsDelegate {
     public:
-        virtual void GetNodeForces(void* pNodes, int32_t nNode, Vector* pAccel);   // slot 0 guess: SDK IHelper order; arguments not checked
-        virtual void ApplyConstraints(void* pNodes, int32_t nNodes);               // slot 1 guess: SDK IHelper order; arguments not checked
-        virtual CSchemaClassBinding* Schema_DynamicBinding();                      // slot 2
-        static void Schema_RegisterFieldTypes(ISchemaSystemTypeScope* pScope);     // op 0 of the schema class ops (guess name)
+        virtual void GetNodeForces(CSimplePhysics::CNode* pNodes, int iNode, Vector* pAccel); // slot 0: client.dll:0x8000f0
+        virtual void ApplyConstraints(CSimplePhysics::CNode* pNodes, int nNodes);             // slot 1: client.dll:0x800a10
+        virtual CSchemaClassBinding* Schema_DynamicBinding();                                 // slot 2
+        static void Schema_RegisterFieldTypes(ISchemaSystemTypeScope* pScope);                // op 0 of the schema class ops (guess name)
 
         C_RopeKeyframe* m_pKeyframe; // +0x08
     };
@@ -123,7 +124,7 @@ public:
     static void Schema_RegisterFieldTypes(ISchemaSystemTypeScope* pScope); // op 0 of the schema class ops (guess name)
     CSchemaClassBinding* Schema_DynamicBinding() override; // slot 0
 
-    uint32_t m_LinksTouchingSomething;                  // +0x06e8 (1768)
+    CBitVec<10> m_LinksTouchingSomething;               // +0x06e8 (1768)
     int32_t m_nLinksTouchingSomething;                  // +0x06ec (1772)
     bool m_bApplyWind;                                  // +0x06f0 (1776)
     uint8_t m_nAlign6F1[3];                             // +0x06f1..+0x06f4

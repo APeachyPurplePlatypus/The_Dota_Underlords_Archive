@@ -89,6 +89,8 @@ static_assert(sizeof(SimpleConstraintSoundProfile) == 0x20, "SimpleConstraintSou
 struct ConstraintSoundInfo {
     virtual ~ConstraintSoundInfo();
 
+    void OnActivate(CBaseEntity* pEntity); // server.dll:0x8af280; guess: name (initializes sound profile & sampler on entity activation)
+
     VelocitySampler m_vSampler;                 // +0x08 (0x14 B)
     uint32_t m_nSamplerAlign;                   // +0x1c
     SimpleConstraintSoundProfile m_soundProfile;// +0x20 (0x20 B)
