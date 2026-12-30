@@ -1,0 +1,15 @@
+{
+ "src": "work/src/tus/client_te_fizz.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /DCLIENT_DLL /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x8c1980",
+   "size": 204,
+   "sym": "?Fizz@C_TempEntsSystem@@UEAAXAEAVIRecipientFilter@@MPEAVC_BaseEntity@@IH@Z"
+  }
+ ],
+ "note": "C_TempEntsSystem::Fizz (client.dll:0x8c1980, slot 16) linked with its real callee DispatchParticleEffect (client.dll:0x868420) and real neighbour CTempEnts::MuzzleFlash_Shotgun_NPC (client.dll:0x8c57c0) so /GL dead-arg eliminates only the unused bResetAllParticlesOnEntity parameter while keeping pszParticleName, iAttachType, and nAttachmentIndex."
+}

@@ -16,6 +16,7 @@
 #include "tier0_fastmutex.h" // CThreadFastMutex
 #include "pose_data.h"
 #include "anim_tag_listener_helper.h"
+#include "gameeventlistener.h"
 
 extern "C" __declspec(dllimport) void DevWarning(int level, const char* fmt, ...);
 
@@ -1935,6 +1936,8 @@ public:
     virtual C_BaseEntity* FindEntityForward(bool fHull); // slot 414 (+0xcf0) client.dll:0x7b5b50, public SDK player.cpp name (fHull picks the trace mask)
     virtual C_BaseEntity* FindPickerEntityClass(const char* pszClassname); // slot 415 (+0xcf8) client.dll:0x7b5d70, public SDK player.cpp name; slots 413..416 stand in its order
     virtual C_BaseEntity* FindPickerEntity(); // slot 416 (+0xd00): GetNextCommandEntity tail-calls it after dynamic_cast to C_BasePlayer (client.dll:0x79ed4e); server twin slot 561 // guess: name of the member
+    virtual C_BaseEntity* FindEntityTypeForward(const CSchemaClassBinding* pClassBinding); // slot 417 (+0xd08): called by FindPickerEntityType (client.dll:0x7b6274) // guess: name
+    virtual C_BaseEntity* FindPickerEntityType(const CSchemaClassBinding* pClassBinding);  // slot 418 (+0xd10): client.dll:0x7b6260 // guess: name
 
     bool BasePlayerShouldPredict(); // src: client.dll:0x7c7f90
     void RefreshLocalPlayer();      // src: client.dll:0x7e02f0
@@ -2284,10 +2287,12 @@ static_assert(offsetof(C_BaseCombatWeapon, m_bJustRestored) == 0x95c, "C_BaseCom
 static_assert(offsetof(C_BaseCombatWeapon, m_pWorldModelClone) == 0x968, "C_BaseCombatWeapon::m_pWorldModelClone offset");
 static_assert(sizeof(C_BaseCombatWeapon) == 0x980, "C_BaseCombatWeapon size");
 
-class C_PlayerResource : public C_BaseEntity, public IGameResources {
+class C_PlayerResource : public C_BaseEntity, public IGameResources, public CGameEventListener {
 public:
     void BaseResourceInit(); // src: client.dll:0x7c5380
     void ResetResource();    // src: client.dll:0x7fea30
+    void FireGameEvent(IGameEvent* event) override; // src: client.dll:0x7fec90 (434 B, 4 chunks)
+    void UpdatePlayer(int slot, IGameEvent* event); // src: str "C_PlayerResource::UpdatePlayer"
 
     void OnResourceCreated();
     const Color& GetPlayerColor(int iIndex) override;
@@ -2298,9 +2303,6 @@ public:
     int GetPing(int iIndex) override;
     int GetDeaths(int iIndex) override;
     int GetHealth(int iIndex) override;
-
-    void* m_pResourceListNext; // +0x4e0
-    void* m_pResourceListPrev; // +0x4e8
 
     CUtlSymbolLarge m_szName[34]; // +0x04f0 (ctor client.dll:0x7fe520 stores AllocSymbol("unconnected") 34 times; MAX_PLAYERS + 1)
     Color m_Colors[32]; // +0x0600
