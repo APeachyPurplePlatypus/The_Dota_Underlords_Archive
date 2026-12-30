@@ -116,6 +116,19 @@ public:
     }
 
     static I InvalidIndex() { return static_cast<I>(-1); }
+    I Find(const K& key) const {
+        I node = m_Root;
+        while (node != InvalidIndex()) {
+            if (m_LessFunc(key, Key(node)))
+                node = m_Elements[node].m_Left;
+            else if (m_LessFunc(Key(node), key))
+                node = m_Elements[node].m_Right;
+            else
+                break;
+        }
+        return node;
+    }
+
     const K& Key(I i) const { return m_Elements[i].m_Data.key; }
     T& Element(I i) { return m_Elements[i].m_Data.elem; }
     const T& Element(I i) const { return m_Elements[i].m_Data.elem; }
@@ -289,6 +302,7 @@ public:
 
     enum { SERVERSIDE = 0, CLIENTSIDE = 1 }; // src: public SDK igameevents.h listener types (0x74cf10 passes bServerSide ^ 1)
     int AddListener(IGameEventListener2* listener, CGameEventDescriptor* descriptor, int nListenerType); // src: server.dll:0x74d0b0
+    bool ParseEventList(const class CMsgSource1LegacyGameEventList& message); // src: guess - client.dll:0x709760, gameeventmanager.cpp line 347
     CGameEventDescriptor* GetEventDescriptor(const char* name, int* pCookie);            // src: server.dll:0x74d900, client.dll:0x70bf80 (287B)
     void DebugMsg(IGameEvent* event);                                                    // src: server.dll:0x74ba10, client.dll:0x70a090 (315B)
     void DebugMsg(IGameEvent* event, class CUtlString& out);                             // src: server.dll:0x74bb50, client.dll:0x70a1d0 (488B x2, 7ch); guess: name
