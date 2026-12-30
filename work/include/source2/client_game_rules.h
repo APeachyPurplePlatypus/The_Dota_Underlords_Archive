@@ -122,13 +122,15 @@ class C_GameRules {
 public:
     C_GameRules(); // expanded into the C_MultiplayRules factory 0x867400
     virtual void* Unk_00();   // slot 0: 0x8618f0
-    virtual void Unk_01();  virtual void Unk_02();  virtual void Unk_03();  virtual void Unk_04();  virtual void Unk_05();  // 1..21: 0x74100 (empty game-system hooks)
+    virtual void Unk_01();
+    virtual void GameInit(const struct EventGameInit_t& msg); // slot 2 (+0x10): CGameRulesGameSystem::GameInit (client.dll:0x861940) passes its own argument
+    virtual void Unk_03();  virtual void Unk_04();  virtual void Unk_05();  // 1..21: 0x74100 (empty game-system hooks)
     virtual void Unk_06();  virtual void Unk_07();  virtual void Unk_08();  virtual void Unk_09();  virtual void Unk_10();
     virtual void Unk_11();  virtual void Unk_12();  virtual void Unk_13();  virtual void Unk_14();  virtual void Unk_15();
     virtual void Unk_16();  virtual void Unk_17();  virtual void Unk_18();  virtual void Unk_19();  virtual void Unk_20();
     virtual void Unk_21();
     virtual ~C_GameRules();   // slot 22: 0x861e10 (deleting destructor, str "%s:  CGameRules::CGameRules destructed\n")
-    virtual bool Unk_23();    // slot 23: 0x74430
+    virtual bool Init();      // slot 23 (+0xb8): 0x74430 (called by CGameRulesGameSystem::GameInit client.dll:0x861ac2)
     virtual void Unk_24();    // slot 24: 0x74100
     // 25..34: pure here; Source SDK gamerules.h names and order (C_MultiplayRules bodies: 0x867500, 0x867520, 0x867540,
     // 0x867560, 0x867580 test the masks of slots 30..34)
@@ -142,7 +144,7 @@ public:
     virtual int Damage_GetShowOnHud() = 0;
     virtual int Damage_GetNoPhysicsForce() = 0;
     virtual int Damage_GetShouldNotBleed() = 0;
-    virtual bool SwitchToNextBestWeapon(class C_BaseCombatCharacter* pPlayer, class C_BaseCombatWeapon* pCurrentWeapon); // slot 35 (+0x118): 0x74440 base, C_MultiplayRules override; public Source SDK gamerules.h
+    virtual bool Unk_35();    // slot 35: 0x74440
     virtual int Unk_36();     // slot 36: 0x742a0
     virtual void Unk_37();    // slot 37: 0x74100
     virtual float Unk_38();   // slot 38: 0x6673c0

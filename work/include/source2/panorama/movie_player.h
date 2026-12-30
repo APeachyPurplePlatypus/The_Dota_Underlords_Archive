@@ -51,6 +51,8 @@ public:
         void* m_pContext;
     };
 
+    void GetVideoDimensions(uint32_t* punWidth, uint32_t* punHeight); // src: client.dll:0xbb2330 guess: name
+
     IVideoPlayer* m_pVideoPlayer; // +0x18
     FrameSink_t m_FrameSink;      // +0x20
     void* m_pTexture;             // +0x30
@@ -60,6 +62,7 @@ static_assert(offsetof(CPanoramaVideoPlayer, m_pTexture) == 0x30, "CPanoramaVide
 class CMoviePanel : public CPanel2D {
 public:
     virtual void Paint() override; // slot 3; src: str "CMoviePanel::Paint" (client.dll:0xb5b770)
+    virtual void OnContentSizeTraverse(float* pflWidth, float* pflHeight, float flMaxWidth, float flMaxHeight, bool bFinalDimensions) override; // slot 6; src: client.dll:0xb5ad80
 
     // Called by client.dll:0xb5b4f0, expanded in 0xb59cd0 and 0xb59c30: a source that expands it defines it itself.
     CSmartPtr<CPanoramaVideoPlayer> GetVideoPlayer(); // src: client.dll:0xb5a0f0

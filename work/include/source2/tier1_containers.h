@@ -140,6 +140,7 @@ public:
     // guess: name and parameter. client.dll:0xa6a710 (138 B): frees the per-identity allocations; the second one is
     // kept when the flag is set.
     void ReleaseAttachedData(bool bKeepSecond);
+    void FindOutputs(const char* pszOutputName, CUtlVector<class CEntityIOOutput*>* pOutputs); // src: server.dll:0xb153d0
 };
 static_assert(offsetof(CEntityIdentity, m_EHandle) == 0x10, "CEntityIdentity::m_EHandle offset mismatch");
 static_assert(offsetof(CEntityIdentity, m_name) == 0x18, "CEntityIdentity::m_name offset mismatch");
