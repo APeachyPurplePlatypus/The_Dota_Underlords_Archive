@@ -49,6 +49,7 @@ extern void* g_pPhysMotorMgr; // src: server.dll:0x125e688
 
 CPhysMotorWorld* Server_PhysMotorGetWorld(void* pMgr, int32_t nWorldId, uint32_t nSpawnGroup); // src: server.dll:0x3f7e90
 void Server_PhysMotorBaseUpdateOnRemove(CBaseEntity* pSelf);                                   // src: server.dll:0x7d5ab0
+const char* Server_PhysMotorIdentityDebugName(const CEntityIdentity* pIdentity);               // src: server.dll:0xb155d0
 
 struct CEntityInputData;
 
@@ -67,6 +68,7 @@ static_assert(sizeof(CMotorController) == 0x20, "CMotorController size");
 // ---- CPhysMotor (schema server.dll.json: sizeof 0x490, 7 fields, base CLogicalEntity) ----
 class CPhysMotor : public CLogicalEntity {
 public:
+    void Spawn(const CEntityKeyValues* pKeyValues) override; // src: server.dll:0x8a0510 (518 B; public Source SDK CPhysMotor::Spawn)
     void UpdateOnRemove(); // server.dll:0x8a0490 (116 B)
     void Think() override; // src: server.dll:0x8a0e70 (422 B; public Source SDK CPhysMotor::Think)
     void CalculateAcceleration();

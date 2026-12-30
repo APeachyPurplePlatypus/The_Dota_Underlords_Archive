@@ -5,6 +5,7 @@
 //      reads frozen source2/server_entities.h read-only.
 // Canonical Source 2 CInfoData header (server.dll).
 
+#include <emmintrin.h>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -12,10 +13,28 @@
 
 template <typename T>
 struct CInfoDataBucket {
-    uint32_t m_aKeys[16];      // +0x00 (64 B, 4x16B SSE2 lookup)
+    struct Overflow_t {
+        Overflow_t* m_pNext;
+        __m128 m_Keys[4];
+        T m_aValues[16];
+    };
+
+    ~CInfoDataBucket() {
+        while (m_pOverflow) {
+            Overflow_t* pNext = m_pOverflow->m_pNext;
+            delete m_pOverflow;
+            m_pOverflow = pNext;
+        }
+        for (int i = 0; i < 4; ++i) {
+            m_Keys[i] = _mm_setzero_ps();
+        }
+        m_pNext = nullptr;
+    }
+
+    __m128 m_Keys[4];          // +0x00 (64 B, 4x16B SSE2 lookup)
     T m_aValues[16];           // +0x40
     CInfoDataBucket* m_pNext;
-    void* m_pOverflow;
+    Overflow_t* m_pOverflow;
 
     T QueryValue(uint32_t tok, T defaultVal); // Vector specialization: server.dll:0x3c0b60
 };

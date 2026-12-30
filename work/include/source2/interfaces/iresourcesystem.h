@@ -25,6 +25,19 @@ struct ResourceIdValue_t {
     ResourceId_t m_nId;
 };
 
+// src: client.dll:0x850187..0x8501cf (56-byte request passed to IResourceSystem slot 24 +0xc0); guess: struct & field names
+struct ResourceManifestLoadRequest_t {
+    int m_nResourceCount;            // +0x00
+    const char* const* m_pResources; // +0x08
+    int m_nLoadFlags;                // +0x10
+    int m_nLoadMode;                 // +0x14
+    const char* m_pszDebugName;      // +0x18
+    int m_nPriority;                 // +0x20
+    void* m_pCallback;               // +0x28 guess: completion callback pointer
+    int m_nCallbackFlags;            // +0x30 guess: callback flags (zeroed with m_nGroupId)
+    int m_nGroupId;                  // +0x34 guess: group id
+};
+
 class IResourceSystem : public IAppSystem {
 public:
     virtual void InstallResourceTypeManager(void* pMgr, uint64_t nType, const char* pszExt, void* pDesc) = 0; // slot 11 (+0x58)
@@ -41,7 +54,7 @@ public:
     virtual HResourceManifest CreateResourceManifestGroup(const char* pszName, void* pDesc, int nFlags, const char* pszDebug) = 0; // slot 22 (+0xb0) // src: guess - "vrgrp"
     // slot 23 (+0xb8) src: guess - "vrnmd"; arguments: client.dll:0x83dbbd, 0x2b6da0, 0x64dae0 (flags 1), server.dll:0x3f67d0, 0x75ff80, all with -1 last
     virtual HResourceManifest CreateNamedResourceManifest(const char* pszName, int nFlags, const char* pszDebug, int nUnknown = -1) = 0;
-    virtual void UpdateResourceManifests() = 0;                                                               // slot 24 (+0xc0) // src: guess - tail-calls update with bFlag=1
+    virtual HResourceManifest CreateResourceManifestFromList(const ResourceManifestLoadRequest_t& req) = 0;   // slot 24 (+0xc0) // src: client.dll:0x8501cf guess: name
     virtual void ResSlot25() = 0;
     virtual void ResSlot26() = 0;
     virtual void DestroyResourceManifest(HResourceManifest hManifest) = 0;                                    // slot 27 (+0xd8) // src: client.dll:0x850a94, client.dll:0x84fee6, host.dll:0x1e4630
@@ -92,6 +105,21 @@ public:
     virtual void ResSlot72() = 0;
     virtual void ResSlot73() = 0;
     virtual int GetResourceBindingState(const ResourceBinding_t* pBinding) = 0;                               // slot 74 (+0x250) // src: guess - returns 0/1/2/3 from flags+0x10/data+0x18
+
+    // src: client.dll:0x850187..0x8501d5; guess: inline convenience overload building ResourceManifestLoadRequest_t
+    HResourceManifest CreateResourceManifestFromList(int nCount, const char* const* ppResources, const char* pszDebugName, int nLoadMode = 1, int nPriority = -1, int nLoadFlags = 0) {
+        ResourceManifestLoadRequest_t req;
+        req.m_nResourceCount = nCount;
+        req.m_pResources = ppResources;
+        req.m_pszDebugName = pszDebugName;
+        req.m_pCallback = nullptr;
+        req.m_nCallbackFlags = 0;
+        req.m_nGroupId = 0;
+        req.m_nLoadMode = nLoadMode;
+        req.m_nPriority = nPriority;
+        req.m_nLoadFlags = nLoadFlags;
+        return CreateResourceManifestFromList(req);
+    }
 };
 
 extern IResourceSystem* g_pResourceSystem; // src: client.dll:0x111bc60, server.dll:0x1254360, host.dll:0x03a7da0

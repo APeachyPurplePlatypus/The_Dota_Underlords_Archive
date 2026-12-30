@@ -55,6 +55,7 @@ public:
     CDebugOverlayGameSystem()
         : m_pChannelA(nullptr), m_pChannelB(nullptr), m_pFrameTimer(nullptr), m_bOverlayEnabled(true), m_bOverlayPaused(false) {}
 
+    void GameDeactivate(const EventGameDeactivate_t& msg) override;                                 // client.dll:0x6d9830
     void SetGameSystemGlobal(IGameSystem* pSystem) override;                                        // client.dll:0x6d9200
     void OnUpdate(float flTime, bool bPaused) override;                                             // client.dll:0x6d9da0
     void OnSetActiveOverlays(const void* pUnused, const void* pContext, float flDuration) override; // client.dll:0x6d9ed0
