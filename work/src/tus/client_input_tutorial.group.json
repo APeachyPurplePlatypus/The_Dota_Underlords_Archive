@@ -1,0 +1,30 @@
+{
+  "src": "work/src/tus/client_input_tutorial.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/protos/gen",
+  "protobuf_obj": "dac_gamemessages@CMsgPlayerOrder",
+  "members": [
+    {
+      "module": "client.dll",
+      "rva": "0x654280",
+      "size": 910,
+      "cat": "game",
+      "sym": "?RequestTutorialState@CDACInput@@QEAAXPEBUDACTutorialDef_State@@@Z"
+    },
+    {
+      "module": "client.dll",
+      "rva": "0x654980",
+      "size": 297,
+      "cat": "game",
+      "sym": "?SendPlayerOrder@CDACInput@@QEAAXAEAVCMsgPlayerOrder@@_N@Z"
+    },
+    {
+      "module": "client.dll",
+      "rva": "0x654ab0",
+      "size": 532,
+      "cat": "game",
+      "sym": "?SendPlayerOrder@CDACInput@@QEAAXW4EPlayerOrder@@_NHHHHHHH@Z"
+    }
+  ]
+}
