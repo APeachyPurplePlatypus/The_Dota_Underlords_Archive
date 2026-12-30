@@ -29,6 +29,7 @@ public:
     PAGE* EnsurePage();
     void ShowPage(CUI_Page* pPage, panorama::IUIEvent* pShowEvent, int32_t nTransitionMode); // src: client.dll:0x93d8c0
 
+    bool OnShowMapPropEditor(); // src: client.dll:0xeb020 event DACShowMapPropEditor
     bool OnShowCreditsPage();
     bool OnShowPostGame();
     bool OnShowPatchNotesPage();

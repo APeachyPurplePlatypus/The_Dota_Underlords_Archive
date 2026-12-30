@@ -220,6 +220,7 @@ public:
             pPropListContainer ? static_cast<panorama::CPanel2D*>(pPropListContainer->ClientPtr()) : nullptr;
     }
 
+    void RefreshProps(); // src: guess - client.dll:0x183b00 rebuilds MapPropItem children
     bool OnAssignMapProp(); // src: client.dll:0x184430 (the body uses no argument; guess: no event arguments)
 
     panorama::CPanel2D* m_pPropListContainer; // +0x20 child "PropListContainer"
