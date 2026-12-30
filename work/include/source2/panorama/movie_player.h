@@ -23,7 +23,7 @@ public:
     virtual void Unk_07() = 0;
     virtual void Unk_08() = 0;
     virtual void Unk_09() = 0;
-    virtual void Unk_10() = 0;
+    virtual int GetPlaybackState() = 0; // slot 10 (+0x50) guess: name; 2 = playing (client.dll:0xb5b90a)
     virtual void Unk_11() = 0;
     virtual float GetPlaybackRate() = 0;      // slot 12 (+0x60) guess: name (client.dll:0xb5b00f)
     virtual void Unk_13() = 0;
@@ -33,12 +33,34 @@ public:
 
 namespace panorama {
 
-// src: RTTI .?AVCPanoramaVideoPlayer@panorama@@ (sizeof 0x40c0 from its deleting destructor client.dll:0xbb1680)
-class CPanoramaVideoPlayer : public CRefCounted1<IVideoPlayer> {
+class IUIRenderEngine {
+public:
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    // slot 2 (+0x10) client.dll:0xb5b8f2; guess: method and parameter names
+    virtual void DrawTexturedRect(void* pTexture, uint32_t unFlags, float flLeft, float flTop, float flRight, float flBottom,
+                                  float flU0, float flV0, float flU1, float flV1) = 0;
 };
+
+// src: RTTI .?AVCPanoramaVideoPlayer@panorama@@ (sizeof 0x40c0 from its deleting destructor client.dll:0xbb1680)
+// Layout from ~CPanoramaVideoPlayer (client.dll:0xbb1260): +0x18 video64 player, +0x20 frame-sink subobject, +0x30 render texture.
+class CPanoramaVideoPlayer : public CRefCounted1<IVideoPlayer> {
+public:
+    struct FrameSink_t { // src: client.dll:0xbb141f (vtable 0xcdc2a8 at +0x20, pointer at +0x28); guess: name
+        void* m_pVTable;
+        void* m_pContext;
+    };
+
+    IVideoPlayer* m_pVideoPlayer; // +0x18
+    FrameSink_t m_FrameSink;      // +0x20
+    void* m_pTexture;             // +0x30
+};
+static_assert(offsetof(CPanoramaVideoPlayer, m_pTexture) == 0x30, "CPanoramaVideoPlayer::m_pTexture");
 
 class CMoviePanel : public CPanel2D {
 public:
+    virtual void Paint() override; // slot 3; src: str "CMoviePanel::Paint" (client.dll:0xb5b770)
+
     // Called by client.dll:0xb5b4f0, expanded in 0xb59cd0 and 0xb59c30: a source that expands it defines it itself.
     CSmartPtr<CPanoramaVideoPlayer> GetVideoPlayer(); // src: client.dll:0xb5a0f0
 

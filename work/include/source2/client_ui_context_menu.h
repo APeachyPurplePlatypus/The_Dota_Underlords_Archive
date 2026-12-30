@@ -15,6 +15,7 @@ class CContextMenu : public CPanel2D {
 public:
     CContextMenu(CPanel2D* pManager, const char* pchPanelID, CPanel2D* pTarget); // src: client.dll:0xb64840; guess: parameter names
     virtual ~CContextMenu() override;                                         // src: client.dll:0xb64900
+    virtual void OnLayoutTraverse(float flFinalWidth, float flFinalHeight) override; // slot 7; src: client.dll:0xb65880
     virtual void OnDismissMenu();                                             // slot 79 (+0x278); guess: name
 
     void SetTarget(const CPanelPtr<IUIPanel>& hTarget); // src: client.dll:0xb65a50; guess: name

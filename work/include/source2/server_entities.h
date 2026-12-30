@@ -1746,6 +1746,7 @@ struct CNavAreaReference
 class CBaseCombatCharacter : public CBaseFlex {
 public:
     typedef CBaseCombatCharacter ThisClass;
+    ~CBaseCombatCharacter(); // src: server.dll:0x7ba4f0; public Source SDK basecombatcharacter.cpp
     static datamap_t m_DataMap; // src: server.dll:0x118d3c0 (the map the recorded data description of CBaseCombatCharacter fills; named by its entity class info)
     void InputKilledNPC(inputdata_t& inputdata); // server.dll:0x7c1a80 (str "InputKilledNPC" / "KilledNPC" in the class data description; Source SDK basecombatcharacter.cpp)
     // own vtable slots start at 275 (261..274 are CBaseFlex's, see there)
