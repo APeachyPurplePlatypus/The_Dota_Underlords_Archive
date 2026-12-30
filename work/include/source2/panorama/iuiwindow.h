@@ -85,7 +85,7 @@ public:
     virtual const CUtlLinkedList<IUIPanel*, unsigned short>& GetPanels() = 0; // slot 24 (+0xc0)
     virtual void Unk_25() = 0; // slot 25
     virtual void SetMouseCursor(int32_t eCursor) = 0; // slot 26 (+0xd0) client.dll:0xb8363b, 1 = arrow, 5 = hand (EMouseCursors)
-    virtual void Unk_27() = 0; // slot 27
+    virtual void RecordTextInputUsage(float flDuration, int nWordCount, bool bUnk1, bool bUnk2) = 0; // slot 27 (+0xd8) guess: name; client.dll:0xbba550
     virtual void Unk_28() = 0; // slot 28
     virtual bool Unk_29() = 0; // slot 29
     virtual void Unk_30() = 0; // slot 30

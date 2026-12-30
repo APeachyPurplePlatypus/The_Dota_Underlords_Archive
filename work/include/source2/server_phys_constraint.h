@@ -88,7 +88,9 @@ public:
 struct constraint_lengthparams_t;
 struct constraint_pulleyparams_t;
 struct constraint_ragdollparams_t;
+struct constraint_slidingparams_t;
 struct PhysBallSocketJointDesc_t;
+struct PhysPrismaticJointDesc_t;
 struct PhysWeldJointDesc_t;
 class IPhysicsObjectBody;
 class VectorAligned;
@@ -109,7 +111,8 @@ public:
     virtual IPhysConstraintHandle* CreateRagdollConstraint(IPhysicsObjectBody* pRef, IPhysicsObjectBody* pAttached, const matrix3x4_t& entityToWorld, const constraint_ragdollparams_t& params); // slot 41 (+0x148) src: server.dll:0x8ac5cd; public SDK IPhysicsEnvironment::CreateRagdollConstraint
     virtual IPhysConstraintHandle* CreatePulleyConstraint(IPhysicsObjectBody* pRef, IPhysicsObjectBody* pAttached, const constraint_pulleyparams_t& params); // slot 42 (+0x150) src: server.dll:0x8ab6f8; public SDK IPhysicsEnvironment::CreatePulleyConstraint
     virtual IPhysConstraintHandle* CreateLengthConstraint(IPhysicsObjectBody* pRef, IPhysicsObjectBody* pAttached, const constraint_lengthparams_t& params); // slot 43 (+0x158) src: server.dll:0x8abbcd; public SDK IPhysicsEnvironment::CreateLengthConstraint
-    virtual void Pw44(); virtual void Pw45(); virtual void Pw46(); virtual void Pw47();
+    virtual IPhysConstraintHandle* CreateSlidingConstraint(IPhysicsObjectBody* pRef, IPhysicsObjectBody* pAttached, const constraint_slidingparams_t& params, bool bUseBlockSolver); // slot 44 (+0x160) src: server.dll:0x8a9e2e; public SDK IPhysicsEnvironment::CreateSlidingConstraint
+    virtual void Pw45(); virtual void Pw46(); virtual void Pw47();
     virtual void Pw48(); virtual void Pw49(); virtual void Pw50(); virtual void Pw51();
     virtual void Pw52(); virtual void Pw53(); virtual void Pw54(); virtual void Pw55();
     virtual void Pw56(); virtual void Pw57(); virtual void Pw58(); virtual void Pw59();
@@ -126,7 +129,9 @@ public:
     virtual void Pw100(); virtual void Pw101(); virtual void Pw102(); virtual void Pw103();
     virtual void Pw104(); virtual void Pw105(); virtual void Pw106(); virtual void Pw107();
     virtual IPhysConstraintHandle* AddBallSocketJoint(const PhysBallSocketJointDesc_t& desc); // slot 108 (+0x360), server.dll:0x8a87b3; guess: name
-    virtual void Pw109(); virtual void Pw110(); virtual void Pw111();
+    virtual void Pw109();
+    virtual IPhysConstraintHandle* AddPrismaticJoint(const PhysPrismaticJointDesc_t& desc); // slot 110 (+0x370), server.dll:0x8a9e01; guess: name
+    virtual void Pw111();
     virtual IPhysConstraintHandle* AddWeldJoint(const PhysWeldJointDesc_t& desc); // slot 112 (+0x380), server.dll:0x8aaf57; guess: name
     virtual void Pw113(); virtual void Pw114(); virtual void Pw115();
     virtual void DestroyConstraint(IPhysConstraintHandle* pConstraint); // slot 116 (+0x3a0)
