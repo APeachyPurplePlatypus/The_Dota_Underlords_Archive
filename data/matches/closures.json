@@ -162188,6 +162188,13 @@
     "work/include/source2/dac_modifier.h",
     "work/src/server.dll/0x175b40_CDAC_Modifier_Dazzle_3star.cpp"
   ],
+  "a773edacede769b5": [
+    "work/include/source2/kv3_transfer_load_context.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstack.h",
+    "work/src/server.dll/0xb63a40_CKV3TransferLoadContext_PushValue.cpp"
+  ],
   "a7884201f43d5f8c": [
     "work/include/source2/protobuf_binding.h",
     "work/include/source2/protobuf_binding_clone.h",
