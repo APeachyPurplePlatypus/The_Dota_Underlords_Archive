@@ -6,12 +6,12 @@
 extern panorama::CPanoramaSymbol g_symPageManagerHistoryChanged; // src: str client.dll:0x060410, symbol 0x10c9bd0
 
 inline void CUI_PageManager::GoToHistoryEntry(int nIndex) {
-    if (nIndex < 0 || nIndex >= m_Sub28.m_nCount)
+    if (nIndex < 0 || nIndex >= m_Sub28.m_vecEntries.Count())
         return;
     m_Sub28.m_bRestoring = true;
     m_Sub28.m_nCurrent = nIndex;
-    m_strB = m_Sub28.m_pEntries[nIndex].m_strPage;
-    panorama::IUIEvent* pEvent = m_Sub28.m_pEntries[nIndex].m_pEvent->Clone();
+    m_strB = m_Sub28.m_vecEntries[nIndex].m_strPage;
+    panorama::IUIEvent* pEvent = m_Sub28.m_vecEntries[nIndex].m_pEvent->Clone();
     panorama::UIEngine()->DispatchEvent(pEvent);
     m_strB.Set(nullptr);
     panorama::IUIEngine* pUIEngine = panorama::UIEngine();

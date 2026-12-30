@@ -13,6 +13,7 @@
 #include "tier1/utlstring.h"
 
 struct CPageMgrUtlString {
+    CPageMgrUtlString() : m_pString(nullptr) {}
     char* m_pString; // +0x00
 
     CPageMgrUtlString& operator=(const CPageMgrUtlString&); // src: client.dll:0xbf6490
@@ -28,6 +29,7 @@ static_assert(sizeof(CPageMgrUtlString) == 0x08, "CPageMgrUtlString size");
 
 class CPageMgrPanelBase : public panorama::CPanel2D {
 public:
+    using panorama::CPanel2D::CPanel2D;
     virtual ~CPageMgrPanelBase(); // src: client.dll:0xaf5df0
 };
 static_assert(sizeof(CPageMgrPanelBase) == 0x20, "CPageMgrPanelBase size");
@@ -39,17 +41,19 @@ struct PageHistoryEntry_t {
 };
 
 struct CPageMgrSub28 {
-    int m_nCount;
-    PageHistoryEntry_t* m_pEntries;
-    int m_nAllocationCount;
-    int m_nGrowSize;
+    CUtlVector<PageHistoryEntry_t> m_vecEntries;
     int m_nCurrent;
     bool m_bRestoring;
     int m_nNavigationLocks; // guess: name (no history step while it is positive, client.dll:0x182cea)
-    int m_nUnk24;
+    unsigned int m_nClearRequest; // src: guess - 0x93ec20 ignores stale clear requests.
+
+    CPageMgrSub28()
+        : m_nCurrent(-1), m_bRestoring(false), m_nNavigationLocks(0), m_nClearRequest(1) {}
 
     ~CPageMgrSub28(); // src: client.dll:0x948560
 };
+static_assert(offsetof(CPageMgrSub28, m_vecEntries) == 0x00, "history storage");
+static_assert(offsetof(CPageMgrSub28, m_nClearRequest) == 0x24, "clear request");
 static_assert(sizeof(CPageMgrSub28) == 0x28, "CPageMgrSub28 size");
 
 // What the page manager keeps for each page name. src: client.dll:0x947f40 deletes it through slot 0, so it is no panel (their
@@ -72,11 +76,14 @@ class CUI_PageManager : public CPageMgrPanelBase {
 public:
     CUI_PageManager(panorama::CPanel2D* pParent, const char* pchPanelID); // src: client.dll:0x93d5a0
 
+    bool OnWindowVisibilityChanged(panorama::IUIWindow* pWindow); // src: guess - client.dll:0x93e9c0
+    bool OnClearHiddenPagesReadyForDisplay(unsigned int request); // src: guess - client.dll:0x93ec20
+
     // Inline in client.dll:0x182c60; guess: names (the active page may keep a history of its own: slots 88 to 91).
     bool CanGoForward() const {
         if (m_pActivePage && m_pActivePage->BHasOwnHistory())
             return m_pActivePage->BCanGoForward();
-        return m_Sub28.m_nCurrent < m_Sub28.m_nCount - 1;
+        return m_Sub28.m_nCurrent < m_Sub28.m_vecEntries.Count() - 1;
     }
     void GoForward() {
         if (m_pActivePage && m_pActivePage->BBlocksNavigation())

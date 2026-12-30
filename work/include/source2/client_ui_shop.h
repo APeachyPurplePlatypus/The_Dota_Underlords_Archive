@@ -57,7 +57,7 @@ public:
     panorama::CPanel2D* m_pPlayerXPDividers;                // +0x118
     panorama::CPanel2D* m_pPlayerEXPGraph;                  // +0x120
     panorama::CPanel2D* m_pPlayerEXPGraphPreview;           // +0x128
-    CUtlVector<void*> m_vecShopItems;                       // +0x130..+0x148
+    CUtlVector<panorama::CPanel2D*> m_vecXPDividers;                       // +0x130..+0x148
     CUtlVector<void*> m_vecLockedItems;                     // +0x148..+0x160
     CUtlReference<CNewParticleEffect> m_hHoverEffect;       // +0x160..+0x178
     void* m_pHoverEffectSelf;                               // +0x178
@@ -68,6 +68,8 @@ public:
 static_assert(offsetof(CDAC_UI_Shop, m_pGameStatePanel) == 0x58, "CDAC_UI_Shop::m_pGameStatePanel");
 static_assert(offsetof(CDAC_UI_Shop, m_pLevelUpText) == 0x78, "CDAC_UI_Shop::m_pLevelUpText");
 static_assert(offsetof(CDAC_UI_Shop, m_pShopSlots) == 0x90, "CDAC_UI_Shop::m_pShopSlots");
+static_assert(offsetof(CDAC_UI_Shop, m_pPlayerXPDividers) == 0x118, "CDAC_UI_Shop::m_pPlayerXPDividers");
+static_assert(offsetof(CDAC_UI_Shop, m_vecXPDividers) == 0x130, "CDAC_UI_Shop::m_vecXPDividers");
 static_assert(offsetof(CDAC_UI_Shop, m_hHoverEffect) == 0x160, "CDAC_UI_Shop::m_hHoverEffect");
 static_assert(offsetof(CDAC_UI_Shop, m_bUnk188) == 0x188, "CDAC_UI_Shop::m_bUnk188");
 static_assert(sizeof(CDAC_UI_Shop) == 0x190, "CDAC_UI_Shop size");

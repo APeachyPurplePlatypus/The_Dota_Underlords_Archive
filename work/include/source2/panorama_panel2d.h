@@ -199,21 +199,28 @@ struct LabelTextRange_t {
 static_assert(offsetof(LabelTextRange_t, m_unFlags) == 0x40, "LabelTextRange_t::m_unFlags offset");
 static_assert(sizeof(LabelTextRange_t) == 0x70, "LabelTextRange_t size");
 
+// src: guess - the layout returns 28-byte records for a selection (client.dll:0xb0efb2, 0xb0f0a0).
+struct LabelSelectionRect_t {
+    LabelRangeRect_t m_bounds;
+    uint32_t m_layoutData[3]; // The label only translates and paints the bounds.
+};
+static_assert(sizeof(LabelSelectionRect_t) == 0x1c, "Selection rectangle stride");
+
 class CLabel : public CPanel2D, public ILocalizationStringSizeResolver {
 public:
     // guess: member names
     bool m_bTextChanged;             // +0x28 set whenever the text is replaced or extended (client.dll:0xb0a05f)
-    uint8_t m_OpaqueLabel29[0x13];   // +0x29..+0x3c // RULE-EXCEPTION: filler-member, opaque CLabel state before m_bMouseDown (+0x3c)
+    float m_flContentWidth, m_flContentHeight; // +0x2c, +0x30 client.dll:0xb0d473
+    float m_flUIScaleX, m_flUIScaleY;       // +0x34, +0x38 client.dll:0xb0d48e
     bool m_bMouseDown;               // +0x3c the left button went down on the label (client.dll:0xb0e2fc)
     float m_flMouseX;                // +0x40 last mouse position, in the coordinates of the text (client.dll:0xb0b3ea)
     float m_flMouseY;                // +0x44
     bool m_bSelectionDirty;          // +0x48 (client.dll:0xb0d770)
     int32_t m_nSelectionStart;       // +0x4c
     int32_t m_nSelectionEnd;         // +0x50, -1 for no selection
-    uint8_t m_OpaqueLabel54[0x1c];   // +0x54..+0x70 // RULE-EXCEPTION: filler-member, opaque CLabel state before m_bUnk70 (+0x70)
+    CUtlVector<LabelSelectionRect_t> m_vecSelectionRects; // +0x58 client.dll:0xb0efa3
     bool m_bUnk70;                   // +0x70 client.dll:0xb0ca23
     bool m_bAllowTextSelection;      // +0x71 str "allowtextselection" (client.dll:0xb0a080)
-    uint8_t m_OpaqueLabel72[0x06];   // +0x72..+0x78 // RULE-EXCEPTION: filler-member, opaque CLabel state before m_Text (+0x78)
     LabelTextBufferRef_t m_Text;     // +0x78 the text without markup (client.dll:0xb0b6c0, 0xb0d770)
     LabelTextBufferRef_t m_HTML;     // +0x88 the text with markup, for the text type 3
     int32_t m_nMaxTextLength;        // +0x98 client.dll:0xb12c50
@@ -270,6 +277,8 @@ public:
         return eTextType == 3;
     }
     ILabelTextBuffer* GetWritableBuffer(int32_t eTextType);
+    bool OnSelectionMenu(const CPanelPtr<IUIPanel>& panel); // src: guess - client.dll:0xb0d5c0, "#UI_Paste_Selection"
+    bool OnFindLongestStringForLocVariable(const CPanelPtr<IUIPanel>& panel); // src: guess - client.dll:0xb0d6c0
     bool OnMouseLeft();                                           // src: client.dll:0xb0b360
     bool FireRangeEvent(CUtlVector<CUtlString>* pvecEvents, int nEvent); // src: client.dll:0xb0c8b0 str "event:", "javascript:"
     // Range under the last mouse position, or -1; inline in client.dll:0xb0b3c0. guess: name
@@ -303,6 +312,7 @@ public:
     virtual bool Unk_82();                                        // slot 82 (+0x290) [L] returns false (placeholder)
     virtual void Unk_83(const char* pchText);                     // slot 83 (+0x298) [L] SetText(pchText, current type == 3 ? 3 : 2) (placeholder)
 };
+static_assert(offsetof(CLabel, m_vecSelectionRects) == 0x58, "CLabel selection rectangles");
 static_assert(offsetof(CLabel, m_Text) == 0x78, "CLabel::m_Text offset");
 static_assert(offsetof(CLabel, m_vecRanges) == 0xa0, "CLabel::m_vecRanges offset");
 static_assert(offsetof(CLabel, m_pHoverRange) == 0xd8, "CLabel::m_pHoverRange offset");
@@ -764,6 +774,8 @@ public:
     float GetCurrentScrollPos();                   // src: client.dll:0xb9bd30
     bool OnWindowCursorHidden(IUIWindow* pWindow); // src: client.dll:0xb9bc90 guess: names, as in CCarousel
     bool OnWindowCursorShown(IUIWindow* pWindow);  // src: client.dll:0xb9bce0
+    CPanel2D* GetVisibleChild(int32_t nIndex);     // src: str "CGrid::GetVisibleChild"
+    void CalculateScrollPosition(float flDistance, int32_t& nItem, float& flOffset); // src: guess - client.dll:0xb9fc50 splits the distance into an item and offset
     void RefreshGridLayout();                      // src: client.dll:0xba0830
     void ResetDragState(int nMode);                // src: client.dll:0xba0ce0
     bool BaseOnMouseEvent(CGridMouseEvent* pEv);   // src: client.dll:0x074440
@@ -819,11 +831,16 @@ public:
     int32_t m_nLayoutVersion;      // +0xa0
     bool m_bDragging;              // +0xa4
     float m_flScrollOffset;        // +0xa8
-    uint16_t m_nUnk_ac;            // +0xac (zeroed by the constructor client.dll:0xb996f0)
+    bool m_bScrolling;             // +0xac guess: cleared by RefreshGridLayout
+    bool m_bScrollPositionDirty;   // +0xad guess: set before position invalidation
     uint32_t m_nVisibleChildOffset; // +0xb0 (names from panorama_grid_scroll_p18.h)
     uint32_t m_nVisibleChildCap;   // +0xb4
     int32_t m_nVisibleChildCount;  // +0xb8
+    CPanel2D** m_pVisibleChildren; // +0xc0 guess: indexed by GetVisibleChild
 };
+static_assert(offsetof(CGrid, m_bScrolling) == 0xac, "CGrid::m_bScrolling offset");
+static_assert(offsetof(CGrid, m_bScrollPositionDirty) == 0xad, "CGrid::m_bScrollPositionDirty offset");
+static_assert(offsetof(CGrid, m_pVisibleChildren) == 0xc0, "CGrid::m_pVisibleChildren offset");
 static_assert(offsetof(CGrid, m_pPanel) == 0x08, "CGrid::m_pPanel offset");
 static_assert(offsetof(CGrid, m_nScrollAxis) == 0x24, "CGrid::m_nScrollAxis offset");
 static_assert(offsetof(CGrid, m_nItemCount) == 0x50, "CGrid::m_nItemCount offset");

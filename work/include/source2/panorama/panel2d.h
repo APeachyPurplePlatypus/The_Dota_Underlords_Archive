@@ -293,6 +293,7 @@ public:
     void SetDialogVariable(const char* pszName, const ILocalizedVar& val);
     void SetDialogVariable(const char* pchName, const char* pchValue);          // src: str "CPanel2D::SetDialogVariable - char *" (client.dll:0xafe340)
     void SetDialogVariable(const char* pchName, int nValue);                    // src: str "CPanel2D::SetDialogVariable - int" (client.dll:0xafe4b0)
+    void SetDialogVariableTime(const char* pszVar, int64_t nTime);              // src: str CPanel2D::SetDialogVariableTime (client.dll:0xafe560)
     void SetDialogVariableInt(const char* pchName, int64_t nValue);             // src: str "CPanel2D::SetDialogVariableInt" (client.dll:0xafe6d0)
     // guess: name. client.dll:0xafe780 localizes pchToken for this panel, then runs the "SetDialogVariable - char *" body with the result
     void SetDialogVariableLocString(const char* pchName, const char* pchToken);
