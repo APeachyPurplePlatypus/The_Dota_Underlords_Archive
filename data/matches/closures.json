@@ -171686,6 +171686,14 @@
     "work/include/source2/tier1/utlvector.h",
     "work/src/server.dll/utlvec_batch25_8269f0.cpp"
   ],
+  "af90d96b832f6afa": [
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/p4.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0xc23120_CollectP4FileUsers.cpp"
+  ],
   "af963ceeaad81803": [
     "work/include/source2/client_entities.h",
     "work/include/source2/entity_common.h",
