@@ -778,16 +778,20 @@ static_assert(sizeof(CLogicalEntity) == 0x440, "CLogicalEntity size");
 // ---- CAmbientGeneric (schema server.dll.json: sizeof 0x4d8, 11 fields) ----
 class CAmbientGeneric : public CPointEntity {
 public:
+    void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x7b55b0 (2287 B); public Source SDK sound.cpp
+    void RampThink();                                        // server.dll:0x7b45e0; data description name
+    void InitModulationParms();                              // server.dll:0x7b4b20; public Source SDK sound.cpp
+
     // CPointEntity has 210 slots
     virtual void AmbientSlot210();
     virtual void RestartSound(); // slot 211 (+0x698): server.dll:0x7b4e10 guess: name (Source SDK UTIL_RestartAmbientSounds calls SendSound(SND_CHANGE_VOL) here)
 
-    uint32_t m_radius;              // +0x440
+    float m_radius;                 // +0x440
     float m_flMaxRadius;            // +0x444
     int32_t m_iSoundLevel;          // +0x448
     uint8_t m_dpv[100];             // +0x44c
     uint8_t m_fActive;              // +0x4b0
-    uint8_t m_fLooping[7];          // +0x4b1
+    bool m_fLooping;                // +0x4b1
     CUtlSymbolLarge m_iszSound;     // +0x4b8
     uint64_t m_sSourceEntName;      // +0x4c0
     CBaseHandle m_hSoundSource;     // +0x4c8
@@ -795,6 +799,7 @@ public:
     int64_t m_nGUID;                // +0x4d0
 };
 static_assert(offsetof(CAmbientGeneric, m_fActive) == 0x4b0, "CAmbientGeneric::m_fActive");
+static_assert(offsetof(CAmbientGeneric, m_iszSound) == 0x4b8, "CAmbientGeneric::m_iszSound");
 static_assert(sizeof(CAmbientGeneric) == 0x4d8, "CAmbientGeneric size");
 
 // ---- CInfoDynamicShadowHint (schema server.dll.json: sizeof 0x458, 5 fields) ----

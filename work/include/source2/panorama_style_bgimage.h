@@ -21,6 +21,8 @@ struct CBackgroundImageUrl {
 
     bool operator==(const CBackgroundImageUrl& other) const; // src: client.dll:0xbf6610
     void CopyFrom(const CBackgroundImageUrl& other);         // src: client.dll:0xbf6490 guess: name
+    void Set(const char* pszUrl);                            // src: client.dll:0xbf6550
+    void Purge();                                            // src: client.dll:0xbf6cc0
 };
 static_assert(sizeof(CBackgroundImageUrl) == 0x08, "CBackgroundImageUrl size");
 
@@ -29,20 +31,35 @@ struct CBackgroundImagePosition {
     CStyleLength m_PosX;   // +0x04 (+0x10 in layer)
     uint8_t m_ePosYOrigin; // +0x0c (+0x18 in layer)
     CStyleLength m_PosY;   // +0x10 (+0x1c in layer)
+
+    CBackgroundImagePosition(); // src: client.dll:0xb53910
+    bool BParse(const char* pszText, const char** ppEnd); // src: client.dll:0xb33c60 guess: name
+    bool BIsSet() const {
+        return m_ePosXOrigin != 0 && m_PosX.m_eUnits != 0 && m_ePosYOrigin != 0 && m_PosY.m_eUnits != 0;
+    }
 };
 static_assert(sizeof(CBackgroundImagePosition) == 0x18, "CBackgroundImagePosition size");
 
 struct CBackgroundImageRepeat {
     uint8_t m_eX; // +0x00 (+0x38 in layer)
     uint8_t m_eY; // +0x01 (+0x39 in layer)
+
+    bool BParse(const char* pszText, const char** ppEnd); // src: client.dll:0xb341a0 guess: name
+    bool BIsSet() const { return m_eX != 0 && m_eY != 0; }
 };
 static_assert(sizeof(CBackgroundImageRepeat) == 0x02, "CBackgroundImageRepeat size");
+
+extern CStyleSymbol g_SymBackgroundImage;    // src: client.dll:0x1122b0a
+extern CStyleSymbol g_SymBackgroundPosition; // src: client.dll:0x1122b09
+extern CStyleSymbol g_SymBackgroundSize;     // src: client.dll:0x11228c7
+extern CStyleSymbol g_SymBackgroundRepeat;   // src: client.dll:0x1122586
+extern bool BSkipStyleComma(const char* pchText, const char** ppchEnd); // src: client.dll:0xb3c810
 
 struct CBackgroundImageLayer {
     CBackgroundImageUrl m_strUrl;        // +0x00..+0x08
     int32_t m_nLoadState;                // +0x08
     CBackgroundImagePosition m_Position; // +0x0c..+0x24
-    bool m_bSizeCoverOrContain;          // +0x24
+    uint8_t m_bSizeCoverOrContain;       // +0x24 (0=explicit, 1=contain, 2=cover)
     CStyleLength m_Width;                // +0x28..+0x30
     CStyleLength m_Height;               // +0x30..+0x38
     CBackgroundImageRepeat m_Repeat;     // +0x38..+0x3a
@@ -94,6 +111,8 @@ public:
 
     void Interpolate(IUIPanel* pPanel, const CStyleProperty* pTargetProperty, float flProgress); // src: client.dll:0xb41320 (slot 3)
     void MergeForTransition(const CStyleProperty* pSourceProperty); // src: client.dll:0xb41820 (slot 4) guess: name
+    bool BSetFromString(CStyleSymbol symParsedName, const char* pchString) override; // src: client.dll:0xb41dd0 (slot 6)
+    void AddLayer(); // src: client.dll:0xb4e3d0 guess: name
     void ClearPendingRemovals();
     void GetValueAsString(CStyleBufferString* pOut);
 };
