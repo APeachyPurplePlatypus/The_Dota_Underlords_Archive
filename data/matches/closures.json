@@ -94960,6 +94960,30 @@
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x67c130_CDACCS_Combat_OnAttackEvaded.cpp"
   ],
+  "64f7a137b51e2993": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuiimagemanager.h",
+    "work/include/source2/panorama/iuiinputengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama/scroll_bar.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event0.h",
+    "work/include/source2/panorama_event_arglist.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/panorama_panel2d.h",
+    "work/include/source2/panorama_tooltip_base.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0xb763d0_CTooltip_SetVisible.cpp"
+  ],
   "6501b39c181640d3": [
     "work/src/server.dll/0x841c20_CBreakable_VFunc_5.cpp"
   ],
@@ -112796,6 +112820,24 @@
     "work/include/source2/vscript/hscript.h",
     "work/include/source2/vscript/script_scope.h",
     "work/src/server.dll/0xb3c8e0_CScriptComponent_FindOutputs.cpp"
+  ],
+  "7935cabc5b966900": [
+    "work/include/source2/client_panorama_html_events.h",
+    "work/include/source2/panorama/countdown.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0xba7320_CCountdown_OnCountdownPropertyChanged.cpp"
   ],
   "794375a362c4f14c": [
     "work/include/source2/anim_tag_listener.h",
