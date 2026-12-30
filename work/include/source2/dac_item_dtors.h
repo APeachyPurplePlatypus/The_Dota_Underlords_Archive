@@ -20,6 +20,7 @@
 class CDAC_Item : public CDAC_Ability {
 public:
     void Precache(struct CItemPrecacheContext* pContext); // slot 5: server.dll:0x220b60
+    void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x2208a0
     KeyValues3* GetAbilityKeyValues() override; // slot 262 (+0x830): server.dll:0x220c60
 
     // own vtable slots 271..278 (RTTI vtable server.dll:0xc9c6d8, 279 slots; work/notes/dac-vtable-and-type-map.md 1.3)

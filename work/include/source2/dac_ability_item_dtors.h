@@ -58,6 +58,7 @@ class CDAC_Item_ForceStaff : public CDAC_Item {
 public:
     CDAC_Item_ForceStaff();
     virtual ~CDAC_Item_ForceStaff() override;
+    void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7: server.dll:0x25f1c0
     CUtlVectorRaw m_vecSpecial[6]; // +0x578..+0x608
     uint8_t m_vPushPosition[16];   // +0x608 (schema: m_vPushPosition)
 };

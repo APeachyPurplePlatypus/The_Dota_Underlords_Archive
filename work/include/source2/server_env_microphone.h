@@ -8,6 +8,9 @@
 #include <stdint.h>
 
 #include "server_entities.h"
+#include "entity_io.h"
+
+class CSound;
 
 namespace EnvMicrophoneDetail {
 
@@ -18,6 +21,8 @@ void BaseEntityActivate(CBaseEntity* pSelf); // src: server.dll:0x7d8a60
 // ---- CEnvMicrophone (schema server.dll.json: sizeof 0x600, 17 fields, base CPointEntity 0x440) ----
 class CEnvMicrophone : public CPointEntity {
 public:
+    void Think() override;                      // server.dll:0x831160 (753 B, chained)
+    bool CanHearSound(CSound* pSound, float& flVolume); // server.dll:0x830ef0; public Source SDK envmicrophone.cpp
     void Activate();     // server.dll:0x830a60 (27 B)
     void Activate(int nActivateType); // server.dll:0x830820 (562 B, slot 9)
     void ActivateImpl(); // src: server.dll:0x830a80
@@ -35,7 +40,7 @@ public:
     CUtlSymbolLarge m_iszListenFilter;// +0x470
     CBaseHandle m_hListenFilter;     // +0x478
     uint32_t m_nListenFilterAlign;   // +0x47c
-    CEntityOutput m_SoundLevel;      // +0x480
+    CEntityOutputTemplate<float> m_SoundLevel; // +0x480
     CEntityOutput m_OnRoutedSound;   // +0x4a8
     CEntityOutput m_OnHeardSound;    // +0x4d0
     char m_szLastSound[256];         // +0x4f8
