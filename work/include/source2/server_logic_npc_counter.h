@@ -29,7 +29,7 @@ class CLogicNPCCounter : public CBaseEntity {
 public:
     // own vtable slots from 210 (RTTI vtable 213 slots; CBaseEntity has 210)
     virtual void Unk_210(); // slot 210 (+0x690): server.dll:0x87be30; no name evidence
-    virtual void Unk_211(); // slot 211 (+0x698): server.dll:0x87be80; no name evidence
+    virtual void DebugDraw(int nCountAll, float flFactorAll, int nCount1, float flFactor1, int nCount2, float flFactor2, int nCount3, float flFactor3); // slot 211 (+0x698): server.dll:0x87be80; guess: name (str "logic_npc_counter_debug", "Count All: %i")
 
     void Spawn(CEntityKeyValues* pKV); // server.dll:0x87bc70 (152 B)
 
@@ -112,6 +112,7 @@ public:
     virtual void NPCCounterSlot212(); // slot 212 (+0x6a0)
     virtual void ComputeOuterBounds(Vector* pDistMins, Vector* pDistMaxs, Vector* pOuterMins, Vector* pOuterMaxs); // slot 213 (+0x6a8)
 
+    void DebugDraw(int nCountAll, float flFactorAll, int nCount1, float flFactor1, int nCount2, float flFactor2, int nCount3, float flFactor3) override; // server.dll:0x87c550 (689 B)
     void Spawn(CEntityKeyValues* pKV); // server.dll:0x87c2a0 (198 B)
 
     Vector m_vDistanceOuterMins; // +0x780
@@ -128,6 +129,7 @@ static_assert(sizeof(CLogicNPCCounterAABB) == 0x7b0, "CLogicNPCCounterAABB size"
 // ---- CLogicNPCCounterOBB (schema server.dll.json: sizeof 0x7b0, 0 fields, base CLogicNPCCounterAABB 0x7b0) ----
 class CLogicNPCCounterOBB : public CLogicNPCCounterAABB {
 public:
+    void DebugDraw(int nCountAll, float flFactorAll, int nCount1, float flFactor1, int nCount2, float flFactor2, int nCount3, float flFactor3) override; // server.dll:0x87c940 (690 B)
     bool IsPointInOuterBox(const Vector* pPoint); // server.dll:0x87c830 (156 B)
 };
 static_assert(sizeof(CLogicNPCCounterOBB) == 0x7b0, "CLogicNPCCounterOBB size");
