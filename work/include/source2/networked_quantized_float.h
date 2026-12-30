@@ -85,6 +85,9 @@ extern "C" __declspec(dllimport) uint16_t FindOrCreateQuantizedFloatEncoder(bool
                                                                             int nFlags, float flLow, float flHigh);
 
 struct CNetworkedQuantizedFloat {
+    // src: server.dll:0x772210 (CUtlVectorFixedGrowable<CNetworkedQuantizedFloat, 16>::InsertMultipleBefore)
+    CNetworkedQuantizedFloat() : m_flValue(0.0f), m_pszName(nullptr), m_nEncoder(0xffff), m_bRegistered(false) {}
+
     // The constructor registers (or finds) the encoder by name and brings the initial value into its range. Stores in
     // shipped order: value, encoder index, flag, then the name (server.dll:0x44ca80).
     CNetworkedQuantizedFloat(const char* pszName, int nBits, int nFlags, float flLow, float flHigh)
