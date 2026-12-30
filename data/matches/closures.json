@@ -170531,6 +170531,24 @@
     "work/include/source2/vscript/hscript.h",
     "work/src/tus/econ_item_def_find_attribute.cpp"
   ],
+  "aeb7ff0bd91728a4": [
+    "work/include/source2/appframework/iappsystem.h",
+    "work/include/source2/appsysteminfo.h",
+    "work/include/source2/client_hud.h",
+    "work/include/source2/client_video_modes.h",
+    "work/include/source2/entityindex.h",
+    "work/include/source2/interfaces/iapp_system.h",
+    "work/include/source2/interfaces/ivengineclient2.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/numstr.h",
+    "work/include/source2/tier1/utldict.h",
+    "work/include/source2/tier1/utlmap.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/include/source2/tier1/utlstack.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0x8b7140_CClientHud_TakeVideoModeScreenshots.cpp"
+  ],
   "aeba4013fede543e": [
     "work/include/source2/panorama/iuiengine.h",
     "work/include/source2/panorama/iuipanel.h",
