@@ -12,7 +12,7 @@ public:
     virtual void HostUtilsSlot15() = 0;
     virtual void FixupGenderedStringForActor(const char* pszModel, const char* pszIn, char* pszOut, int nOutLen) = 0; // slot 16 (+0x80), host.dll:0x1e67d0
     virtual void FixupGenderedString(uint8_t eGender, const char* pszIn, char* pszOut, int nOutLen) = 0;              // slot 17 (+0x88), host.dll:0x1e6690
-    virtual void HostUtilsSlot18() = 0;
+    virtual void* GetSharedSymbolTable() = 0;                                                                  // slot 18 (+0x90); src: guess - server.dll:0x84a0ae -> 0x12bdab8
     virtual void UpdateFootstepSurfaceProperties(class ISurfacePropertiesMgrHost* pMgr) = 0; // slot 19 (+0x98), host.dll:0x1e6f00
     virtual void* GetFootstepSurfaceData(const char* pszName) = 0;                           // slot 20 (+0xa0), host.dll:0x1e71b0
 };

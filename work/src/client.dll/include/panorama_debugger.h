@@ -21,14 +21,17 @@ class CDefaultInputCapture : public IInputCapture {};
 
 class CDebugger : public CPanel2D, public CDefaultInputCapture {
 public:
+    CDebugger(IUIWindow* pParent, const char* pchPanelID);           // src: client.dll:0xb01840
     bool OnSetDebugTarget(const CPanelPtr<CPanel2D>& hPanel);        // src: client.dll:0xb03e50
     bool OnJSConsoleOutput(const CPanelPtr<IUIPanel>& hContextPanel, const char* pchText); // src: client.dll:0xb042b0
     bool OnNextSearch();                                             // src: client.dll:0xb04bd0
+    bool OnOpenFileForEdit(const char* pchFile, int nLine, int nCol, int nArg3); // src: client.dll:0xb04c10
     bool OnButtonActivated(const CPanelPtr<IUIPanel>& pPanel);       // src: client.dll:0xb04f70 (event Activated)
     bool OnPrevSearch();                                             // src: client.dll:0xb052d0
     bool OnRebuildDebugLayout();                                     // src: client.dll:0xb05310
     bool OnReloadStyleFile();                                        // src: client.dll:0xb053c0
     bool OnTextEntryChanged(const CPanelPtr<IUIPanel>& hTextEntry);  // src: client.dll:0xb05440
+    bool OnTextEntrySubmit(const CPanelPtr<IUIPanel>& hTextEntry, const char* pchText); // src: client.dll:0xb05560 guess: parameter types
     bool OnUpdateJSConsoleNextHistory();                             // src: client.dll:0xb05a10
     bool OnUpdateJSConsolePriorHistory();                            // src: client.dll:0xb05ad0
     virtual ~CDebugger();                                            // src: client.dll:0xb01f70

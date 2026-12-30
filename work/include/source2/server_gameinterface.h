@@ -140,7 +140,14 @@ public:
     virtual bool GetSaveFilePath(const char* pszSaveName, CUtlString* pOutPath); // slot 62 (+0x1f0): server.dll:0x84bd60; guess: name
     virtual bool QueryEntityKeyValues(void* pArg1, void* pArg2);         // slot 63 (+0x1f8): server.dll:0x84be00 (110 B)
     virtual void Unk_64(); virtual void Unk_65(); virtual void Unk_66(); virtual void Unk_67(); virtual void Unk_68(); virtual void Unk_69();
+
+    CUtlVectorRaw m_vecSchemaRegistrations; // +0x08..+0x20 (CTier1AppSystem base)
+    int32_t m_nConnectRefCount;             // +0x20 (server.dll:0x84a08f)
+    void* m_pConnectState;                  // +0x28; src: guess
+    CreateInterfaceFn m_Factory;            // +0x30 (server.dll:0x84a4aa)
 };
+static_assert(offsetof(CSource2Server, m_nConnectRefCount) == 0x20, "CSource2Server::m_nConnectRefCount");
+static_assert(offsetof(CSource2Server, m_Factory) == 0x30, "CSource2Server::m_Factory");
 
 extern CSource2Server* g_pServerGameDLL;                           // src: server.dll:0x11a4580
 extern void* g_pNetworkStringTableEngine;                          // src: server.dll:0x12b62f0

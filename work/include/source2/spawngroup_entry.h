@@ -8,14 +8,22 @@ typedef uint32_t SpawnGroupHandle_t; // src: public Source 2 name (IGameSpawnGro
 
 struct CSpawnGroupDesc; // client_fake_spawn_group.h
 
+// guess: name; returned by IGameSpawnGroup slot 9 (+0x48), queried for count (slot 0) and array pointer (slot 1) at server.dll:0x408675
+class ISpawnGroupEntityList {
+public:
+    virtual int GetCount() const = 0;            // slot 0 (+0x00)
+    virtual const void* GetElements() const = 0; // slot 1 (+0x08)
+};
+
 // The object behind a spawn group, as far as the manager calls it. guess: class and method names, from the calls
 class IGameSpawnGroup {
 public:
     virtual const char* GetName() = 0;                 // slot 0: compared with V_AreFileNamesEqual (server.dll:0x40a657, client.dll:0x2cad7f)
-    virtual void v01() = 0; virtual void v02() = 0; virtual void v03() = 0; virtual void v04() = 0; virtual void v05() = 0;
+    virtual const char* GetEntityLumpName() = 0;       // slot 1 (+0x08): server.dll:0x4085e8
+    virtual void v02() = 0; virtual void v03() = 0; virtual void v04() = 0; virtual void v05() = 0;
     virtual void v06() = 0; virtual void v07() = 0;
     virtual int VFunc_8() = 0;                          // slot 8 (+0x40): server.dll:0x4018e9
-    virtual void v09() = 0;
+    virtual ISpawnGroupEntityList* GetEntityList() = 0; // slot 9 (+0x48): server.dll:0x4085b8
     virtual void VFunc_10(void* pArgument) = 0;         // slot 10 (+0x50): server.dll:0x408b89
     virtual void v11() = 0;
     virtual CUtlString GetDescription() const = 0;     // slot 12 (+0x60): server.dll:0x408d61 (sret CUtlString; matches ISpawnGroup::GetDescription)
