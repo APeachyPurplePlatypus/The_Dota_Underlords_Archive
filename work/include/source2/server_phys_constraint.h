@@ -49,6 +49,7 @@ public:
 };
 
 struct CPhysConstraintNotifyDelegate;
+class Quaternion;
 
 class IPhysConstraintHandle {
 public:
@@ -61,9 +62,18 @@ public:
     virtual IPhysConstraintBody* GetReferenceObject(); // slot 15 (+0x78)
     virtual void Pc16();
     virtual IPhysConstraintBody* GetAttachedObject();  // slot 17 (+0x88)
-    virtual void Pc18(); virtual void Pc19(); virtual void Pc20(); virtual void Pc21();
-    virtual void Pc22(); virtual void Pc23(); virtual void Pc24(); virtual void Pc25();
-    virtual void Pc26(); virtual void Pc27(); virtual void Pc28(); virtual void Pc29();
+    virtual Vector GetAnchorPositionA(); // slot 18 (+0x90) guess: name; server.dll:0x8a5207
+    virtual void Pc19();
+    virtual void SetLocalAnchorPositionA(const Vector& vecPos); // slot 20 (+0xa0) guess: name; server.dll:0x8a5256
+    virtual Vector GetAnchorPositionB(); // slot 21 (+0xa8) guess: name; server.dll:0x8a5370
+    virtual void Pc22();
+    virtual void SetLocalAnchorPositionB(const Vector& vecPos); // slot 23 (+0xb8) guess: name; server.dll:0x8a53bf
+    virtual Quaternion GetAnchorOrientationA(); // slot 24 (+0xc0) guess: name; server.dll:0x8a50fd
+    virtual void Pc25();
+    virtual void SetLocalAnchorOrientationA(const Quaternion& qRot); // slot 26 (+0xd0) guess: name; server.dll:0x8a51f3
+    virtual Quaternion GetAnchorOrientationB(); // slot 27 (+0xd8) guess: name; server.dll:0x8a5261
+    virtual void Pc28();
+    virtual void SetLocalAnchorOrientationB(const Quaternion& qRot); // slot 29 (+0xe8) guess: name; server.dll:0x8a535c
     virtual void Pc30();
     virtual void Deactivate(); // slot 31 (+0xf8) guess: public SDK IPhysicsConstraint::Deactivate, called first by server.dll:0x8a2b90
     virtual void Pc32();
@@ -184,6 +194,7 @@ public:
 
     bool ActivateConstraint(); // server.dll:0x8a4b20; public Source SDK physconstraint.cpp
     void OnRestore() override; // slot 17, server.dll:0x8a3750
+    void NotifySystemEvent(CBaseEntity* pNotify, notify_system_event_t eventType, const notify_system_event_params_t& params) override; // slot 133, server.dll:0x8a4c40 (2033 B); public Source SDK physconstraint.cpp
     void OnNotifyForceReached(); // src: guess - server.dll:0x8a2c40, same callback as CGenericConstraint
     void DrawDebugGeometryOverlays(uint64_t nDebugBits); // server.dll:0x8a36c0 (138 B)
     void InputSetMotorTargetVelocity(inputdata_t& inputdata); // server.dll:0x8a35f0

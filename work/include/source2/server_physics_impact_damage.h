@@ -25,10 +25,8 @@ public:
     virtual void GetContactSpeed(Vector& out) = 0;
 };
 
-// src: public Source SDK vphysics_interface.h vphysics_objectstress_t
+// src: public Source SDK vphysics_interface.h vphysics_objectstress_t (POD; server.dll:0x9289b0 passes it uninitialized to CalculateObjectStress)
 struct vphysics_objectstress_t {
-    vphysics_objectstress_t() : exertedStress(0), receivedStress(0), hasNonStaticStress(false), hasLargeObjectContact(false) {}
-
     float exertedStress;
     float receivedStress;
     bool hasNonStaticStress;

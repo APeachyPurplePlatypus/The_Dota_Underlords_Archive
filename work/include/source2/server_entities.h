@@ -2775,6 +2775,7 @@ static_assert(sizeof(INavObstacle) == 0x08, "INavObstacle size");
 class CPhysicsProp : public CBreakableProp, public INavObstacle {
 public:
     void DrawDebugGeometryOverlays(uint64_t nDebugBits) override; // slot 13, server.dll:0x9287b0; public Source SDK props.cpp
+    int32_t DrawDebugTextOverlays(uint64_t nDebugBits, uint32_t nFlags); // slot 84, server.dll:0x9289b0; public Source SDK props.cpp
     void UseInput(void* pInputData) override; // slot 115, server.dll:0x926ae0 (366 B); public Source SDK props.cpp CPhysicsProp::Use
     void UpdateOnRemove() override; // slot 10, server.dll:0x924750
     void OnRestore() override; // slot 17, server.dll:0x925250
