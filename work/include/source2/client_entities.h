@@ -242,7 +242,9 @@ public:
     virtual void RemoveAllLayers(); // slot 7 (+0x38) guess: name; purges the overlays (client.dll:0x5fb470, server.dll:0x700140)
     virtual void v08();
     virtual void PreDataUpdate(class C_BaseEntity* pOwner, int32_t nUpdateType); // slot 9 (+0x48) guess: name; client.dll:0x8e0bad
-    virtual void v10(); virtual void v11(); virtual void v12();
+    // src: guess - pairs with PreDataUpdate. Server slot 10 consumes the network change flags and tests r8d at 0x6fb299.
+    virtual void PostDataUpdate(class C_BaseEntity* pOwner, int32_t nUpdateType);
+    virtual void v11(); virtual void v12();
     virtual void DispatchAnimEvents(float flAnimTime, class C_BaseEntity* pOwner); // slot 13 (+0x68) client.dll:0x5f8670 str "DispatchAnimEvents"
     virtual void v14();
     virtual void v15();

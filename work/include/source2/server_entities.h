@@ -528,7 +528,7 @@ public:
     virtual bool IsWorld(); // slot 150 (+0x4b0): 0x951f0 returns true in CWorld, 0x95290 returns false in every other entity; public Source SDK baseentity.h
     virtual bool ShouldDisplayInActorNames(); /* slot 151 (+0x4b8): tested by the console command ent_actornames (0x3ef5b9); guess: name */ virtual void EntSlot152(); virtual void EntSlot153(); virtual void EntSlot154(); virtual void EntSlot155();
     virtual CBasePlayer* MyCombatCharacterPointer(); // slot 156 (+0x4e0)
-    virtual void EntSlot157(); virtual void EntSlot158(); virtual void EntSlot159(); virtual void EntSlot160(); virtual void* MyNextBotPointer(); /* slot 161 (+0x508): public Source SDK baseentity.h */ virtual void EntSlot162(); virtual void EntSlot163();
+    virtual void EntSlot157(); virtual void* EntSlot158(); /* slot 158 (+0x4f0): server.dll:0x7c42cd tests the returned pointer */ virtual void EntSlot159(); virtual void EntSlot160(); virtual void* MyNextBotPointer(); /* slot 161 (+0x508): public Source SDK baseentity.h */ virtual void EntSlot162(); virtual void EntSlot163();
     virtual int GetMaxHealth() const; // slot 164 (+0x520): base server.dll:0x7e0670 `return m_iMaxHealth` (+0x204)
     virtual void SetHealth(int nHealth); // slot 165 (+0x528)
     virtual void EntSlot166(); virtual void EntSlot167(); virtual void EntSlot168(); virtual int GetDamageType() const; /* slot 169 (+0x548): 0x8b8350 (Physics_TraceEntity); public Source SDK baseentity.h */ virtual void EntSlot170(); virtual void EntSlot171();
@@ -573,6 +573,11 @@ public:
     void AddEFlags(int nEFlagMask);    // public Source SDK baseentity_shared.h
     void RemoveEFlags(int nEFlagMask); // public Source SDK
     bool IsEFlagSet(int nEFlagMask) const { return (m_iEFlags & nEFlagMask) != 0; } // public Source SDK
+    bool BlocksLOS() const // public Source SDK baseentity.h, const.h
+    {
+        constexpr int EFL_DONTBLOCKLOS = 1 << 25;
+        return !IsEFlagSet(EFL_DONTBLOCKLOS);
+    }
     void OnThinkChanged();                                          // server.dll:0x3a5ca0 guess: name
     void RunScriptThink(int nContextIndex);                         // server.dll:0x3a5da0 guess: name
     void ScriptThink(); // server.dll:0x95180 (empty body shared by the linker) guess: name
@@ -597,6 +602,7 @@ public:
     // src: Source SDK 2013 game/server/baseentity.h accessors; in this build the local angles live in the scene node
     //      (server.dll:0x7f9363 reads node+0xf8, 0x7f9418 passes the node to 0x7598b0)
     const QAngle& GetLocalAngles() const { return m_pGameSceneNode->m_angRotation; }
+    void ScriptSetLocalAngularVelocity(float pitch, float yaw, float roll); // VScript binding, server.dll:0x42ad88
     const QAngle& GetLocalAngularVelocity() const { return m_vecAngVelocity; }
     void SetLocalAngles(const QAngle& angles) { m_pGameSceneNode->SetLocalAngles(angles); }
     void SetMoveDoneTime(float flDelay) {
@@ -1501,6 +1507,9 @@ public:
     float GetGroundSpeed();                                                // server.dll:0x6f6960 (49 B)
     float GetSequenceGroundSpeed(HSequence hSequence);                     // server.dll:0x6f69c0 (219 B); public Source SDK baseanimating.h
     void InputSetBodyGroup(CBaseEntity* pActivator, CBaseEntity* pCaller, int nOutputID, const CVariant& value); // src: server.dll:0x6f4170 (str "CBaseAnimating::InputSetBodyGroup")
+    const char* Script_GetSequence(); // VScript binding, server.dll:0x425ad7
+    void Script_SetSequence(const char* pszName); // VScript binding, server.dll:0x425c24
+    void Script_ResetSequence(const char* pszName); // VScript binding, server.dll:0x425d91
     void InputSetSequence(CBaseEntity* pActivator, CBaseEntity* pCaller, int nOutputID, const CVariant& value);  // server.dll:0x6f4050 (281 B)
     int LookupAttachment(const char* pszAttachmentName);                    // server.dll:0x6f43c0 (242 B); public Source SDK baseanimating.h
     float GetFadeScale() override;                                         // server.dll:0x6f32f0 (56 B), CBaseModelEntity slot 210
@@ -2784,6 +2793,7 @@ public:
     void ClearFlagsThink(); // server.dll:0x927810 (data description 0x9231c0); public Source SDK props.cpp
     bool OnPlayerPickup(CBasePlayer* pPlayer) override; // server.dll:0x926c50, secondary vtable 0xf6d1f0 slot 10
     void SetSpawnFlag8() override; // server.dll:0x925b10
+    void InputDisablePickup(inputdata_t& inputdata); // server.dll:0x925ca0 (data description name)
     void InputSetAutoConvertBackFromDebris(inputdata_t& inputdata); // server.dll:0x925930 (data description name)
     CPhysicsProp(); // server.dll:0x924330 (schema class ops 0x92b310, 0x92b400)
     // src: script binding names in the class description builder server.dll:0x445e00 (#func strings)
