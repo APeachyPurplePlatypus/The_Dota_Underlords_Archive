@@ -43,7 +43,9 @@ extern CSteamGameServerAPIContext g_SteamGameServerAPIContext; // src: server.dl
 class ISteamUserStats {
 public:
     virtual void StatsSlot0() = 0; virtual void StatsSlot1() = 0; virtual void StatsSlot2() = 0;
-    virtual void StatsSlot3() = 0; virtual void StatsSlot4() = 0; virtual void StatsSlot5() = 0;
+    virtual void StatsSlot3() = 0;
+    virtual bool SetStat(const char* pchName, int32_t nData) = 0; // slot 4 (+0x20) SDK isteamuserstats.h
+    virtual void StatsSlot5() = 0;
     virtual bool GetAchievement(const char* pchName, bool* pbAchieved) = 0; // slot 6 (+0x30)
 };
 

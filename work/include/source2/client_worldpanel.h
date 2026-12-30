@@ -9,6 +9,7 @@
 
 namespace panorama {
 class CPanel2D;
+class IUIPanel;
 }
 
 extern bool* GetWorldPanelReadyFlag(); // src: client.dll:0x0766c0
@@ -43,7 +44,7 @@ static_assert(sizeof(WorldPanelButtonState_t) == 0x14, "WorldPanelButtonState_t 
 struct WorldPanelPointerState_t {
     void* m_pField00 = nullptr;                                        // +0x00
     void* m_pField08 = nullptr;                                        // +0x08
-    void* m_pField10 = nullptr;                                        // +0x10
+    panorama::IUIPanel* m_pTouchPanel = nullptr;                       // +0x10
     void* m_pCapture = nullptr;                                        // +0x18
     WorldPanelVec2_t m_vecCapturePosition = g_vecInvalidPanelPosition; // +0x20
 };
@@ -164,6 +165,8 @@ public:
     void UpdateControllerClass();                              // src: client.dll:0x7a000 guess: name
     // vtable slot 7: client.dll:0x07ad90 guess: name
     void OnPointerHover(int32_t nSlot);
+    // vtable slot 8: client.dll:0x07af30 guess: name
+    void OnPointerUnhover(int32_t nSlot);
     // vtable slot 9: client.dll:0x7b3c0 guess: names of the method and its parameters
     void OnPointerEvent(int32_t nSlot, int32_t nButtons, bool bTouched, float flValue, const WorldPanelVec2_t& vecPosition,
                         float flUnused, const WorldPanelVec2_t& vecDelta);
