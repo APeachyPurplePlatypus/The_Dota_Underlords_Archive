@@ -38,8 +38,16 @@ inline void Triangle(const Vector& p1, const Vector& p2, const Vector& p3, int r
         g_pDebugOverlay->AddTriangleOverlayRGB(p1, p2, p3, r, g, b, a, noDepthTest, flDuration);
     }
 }
+// src: public Source SDK game/server/ndebugoverlay.cpp, server.dll:0x814c60 (442 B)
+void Cross3D(const Vector& position, float size, int r, int g, int b, bool noDepthTest, float flDuration);
+// src: public Source SDK game/server/ndebugoverlay.cpp, server.dll:0x814e20 (1354 B)
+void VertArrow(const Vector& startPos, const Vector& endPos, float width, int r, int g, int b, int a, bool noDepthTest, float flDuration);
 // src: server.dll:0x815370 (1405 B); generalized HorzArrow/VertArrow overlay taking an explicit up axis; guess: name
 void Arrow(const Vector& startPos, const Vector& endPos, const Vector& up, float width, int r, int g, int b, int a, bool noDepthTest, float flDuration);
+// src: public Source SDK game/shared/debugoverlay_shared.cpp, server.dll:0x815ea0 (517 B) / client.dll:0x83c3d0
+void Circle(const Vector& position, const Vector& xAxis, const Vector& yAxis, float radius, int r, int g, int b, int a, bool bNoDepthTest, float flDuration);
+// src: public Source SDK game/shared/debugoverlay_shared.cpp, server.dll:0x8160b0 (333 B)
+void Sphere(const Vector& vCenter, const QAngle& angles, float flRadius, int r, int g, int b, int a, bool bNoDepthTest, float flDuration);
 } // namespace NDebugOverlay
 
 // public Source SDK game/server/nav_colors.cpp
