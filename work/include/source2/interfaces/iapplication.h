@@ -18,7 +18,7 @@ class IApplication : public IAppSystem {
 public:
     virtual void AppSlot11() = 0;
     virtual void AppSlot12() = 0;
-    virtual void InitAppSystems() = 0;                  // slot 13 (+0x68) // src: guess - delegates to [this+8]
+    virtual void* AddSystem(const char* pszDllName, const char* pszInterfaceName) = 0; // slot 13 (+0x68) // src: client.dll:0x64db38 ("p4lib", "VP4003"); delegates to [this+8]
     virtual void AppSlot14() = 0;
     virtual void AppSlot15() = 0;
     virtual void AppSlot16() = 0;

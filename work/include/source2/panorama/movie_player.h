@@ -40,6 +40,20 @@ public:
     // slot 2 (+0x10) client.dll:0xb5b8f2; guess: method and parameter names
     virtual void DrawTexturedRect(void* pTexture, uint32_t unFlags, float flLeft, float flTop, float flRight, float flBottom,
                                   float flU0, float flV0, float flU1, float flV1) = 0;
+    // slots 3..11 (+0x18..+0x58) uncalled render primitives; guess: names
+    virtual void DrawTexturedRectEx() = 0;    // slot 3 (+0x18)
+    virtual void DrawColoredRect() = 0;       // slot 4 (+0x20)
+    virtual void DrawGradientRect() = 0;      // slot 5 (+0x28)
+    virtual void DrawBorder() = 0;            // slot 6 (+0x30)
+    virtual void DrawBoxShadow() = 0;         // slot 7 (+0x38)
+    virtual void DrawTextLayout() = 0;        // slot 8 (+0x40)
+    virtual void PushClipRect() = 0;          // slot 9 (+0x48)
+    virtual void PopClipRect() = 0;           // slot 10 (+0x50)
+    virtual void FlushDrawCommands() = 0;     // slot 11 (+0x58)
+    // slot 12 (+0x60) client.dll:0xb612a2 (CRenderPanel::Paint); guess: method and parameter names
+    virtual void DrawRenderTexture(void* pRenderTexture, float flLeft, float flTop, float flRight, float flBottom,
+                                   float flPadLeft, float flPadRight, float flPadTop, float flPadBottom,
+                                   uint8_t unFlags) = 0;
 };
 
 // src: RTTI .?AVCPanoramaVideoPlayer@panorama@@ (sizeof 0x40c0 from its deleting destructor client.dll:0xbb1680)

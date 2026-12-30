@@ -80,6 +80,8 @@ public:
     void OnKeybindChanged(int nKey, const char* pszBinding) override; // src: client.dll:0x6bc580
     void FireGameEvent(IGameEvent* pEvent) override;                  // src: client.dll:0x6ba800
 
+    void LoadKeyBindings();                                                              // src: client.dll:0x6ba8d0; guess: name (loads cfg/dackeys.lst)
+    void ApplyKeyBindings();                                                             // src: client.dll:0x6bb260; guess: name
     void SetBinding(int nBind, const char* pszKey, const char* pszModifier, bool bPrint); // src: client.dll:0x6bc070
     void LoadCommands(KeyValues* pCommands);                                             // src: client.dll:0x6bae00
     bool AddMissingKey(KeyValues* pKeys, KeyValues* pExisting, KeyValues* pDefault);     // src: client.dll:0x6bba10

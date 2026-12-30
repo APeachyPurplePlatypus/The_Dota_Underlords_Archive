@@ -72,8 +72,10 @@ namespace panorama {
 class CRenderPanel : public CPanel2D {
 public:
     virtual ~CRenderPanel(); // src: client.dll:0xb60f60
-    void* m_pRenderField20;  // +0x20
-    void* m_pRenderField28;  // +0x28
+    virtual void Paint() override; // slot 3; src: client.dll:0xb61070
+    virtual bool IsSceneReady(); // slot 79 (+0x278); guess: name (overridden by CDAC_UI_ScenePanel::IsSceneReady, called in client.dll:0xb61120)
+    void* m_pRenderTexture;  // +0x20 guess: name (client.dll:0xb61081, 0xb61284)
+    uint8_t m_unRenderFlags; // +0x28 guess: name (client.dll:0xb610e1)
 };
 static_assert(sizeof(CRenderPanel) == 0x30, "panorama::CRenderPanel size");
 

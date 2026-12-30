@@ -53,6 +53,7 @@ extern bool g_bDacCoreStatusFlag;                      // src: client.dll:0x1158
 
 class CDACClientCore {
 public:
+    void Init();             // src: client.dll:0x64dae0
     void UpdateStatusFlag(); // src: client.dll:0x64e0a0
     // guess: names
     void ReleaseRenderTarget(); // src: client.dll:0x64dd70 (slot 2)

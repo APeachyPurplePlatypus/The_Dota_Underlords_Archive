@@ -1233,7 +1233,9 @@ public:
     virtual C_BaseAnimating* GetBaseAnimating(); // slot 39 (+0x138) public SDK name; returns this in C_BaseAnimating (vtable client.dll:0xe20598), null here; client.dll:0x5f6d10
     virtual void v040();
     virtual C_BaseAnimatingOverlay* GetBaseAnimatingOverlay(); // src: guess - slot 41, client.dll:0x62c0f0
-    virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047();
+    virtual void v042(); virtual void v043(); virtual void v044();
+    virtual bool CreateVPhysics(); // slot 45 (+0x168) public SDK name; overrides client.dll:0x7f7ca0, 0x7f7150
+    virtual void v046(); virtual void v047();
     virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054();
     virtual void* DrawEconModel(void* pA, int32_t nB, void* pC, void* pD); // slot 55 (+0x1b8)
     virtual void v056(); virtual void v057();
