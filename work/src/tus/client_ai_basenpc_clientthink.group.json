@@ -1,0 +1,18 @@
+{
+ "src": "work/src/tus/client_ai_basenpc_clientthink.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+ "exports": [
+  "?ClientThink@C_AI_BaseNPC@@UEAAXXZ"
+ ],
+ "members": [
+  {
+   "module": "client.dll",
+   "rva": "0x7bef90",
+   "size": 310,
+   "cat": "game",
+   "sym": "?ClientThink@C_AI_BaseNPC@@UEAAXXZ"
+  }
+ ]
+}

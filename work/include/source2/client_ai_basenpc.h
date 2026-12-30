@@ -53,8 +53,10 @@ public:
     uint8_t m_nAlignC0A[6];                   // +0x0c0a..+0x0c10
 
     int OnSceneObjectCreated(class CSceneObject* pSceneObj) override; // slot 133: client.dll:0x7c0260
-    void OnDataChanged(int32_t nUpdateType);                       // src: client.dll:0x7bf0d0
-    int32_t ComputeBoneBufferSize(const CNpcSkeletonState* pSkel); // src: client.dll:0x7bf330
+    void ClientThink() override;                                       // slot 126: client.dll:0x7bef90
+    void OnDataChanged(int32_t nUpdateType);                           // src: client.dll:0x7bf0d0
+    int32_t ComputeBoneBufferSize(const CNpcSkeletonState* pSkel);     // src: client.dll:0x7bf330
+    void UpdateTempRagdollTransition();                                // src: client.dll:0x7bf9e0; guess: name
 };
 static_assert(offsetof(C_AI_BaseNPC, m_flTempRagdollTransitionTime) == 0xba8, "C_AI_BaseNPC::m_flTempRagdollTransitionTime");
 static_assert(offsetof(C_AI_BaseNPC, m_RagdollTransform) == 0xbb0, "C_AI_BaseNPC::m_RagdollTransform");

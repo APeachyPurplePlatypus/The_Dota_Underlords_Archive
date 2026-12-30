@@ -14,9 +14,9 @@ class C_RopeKeyframe;
 class IRopeManager {
 public:
     virtual ~IRopeManager() {}
-    virtual void ResetRenderCache() = 0; // slot 1; guess: name by the SDK's order
-    virtual void DrawRenderCache() = 0;  // slot 2; guess: name by the SDK's order
-    virtual void OnRenderStart() = 0;    // slot 3; guess: name by the SDK's order
+    virtual void ResetRenderCache() = 0;                       // slot 1; guess: name by the SDK's order
+    virtual void AddToRenderCache(C_RopeKeyframe* pRope) = 0;  // slot 2; src: str "CRopeManager::AddToRenderCache count to large for cache!\n" at client.dll:0x7ffae0
+    virtual void OnRenderStart() = 0;                          // slot 3; guess: name by the SDK's order
 };
 
 enum { MAX_ROPE_RENDERCACHE = 128 };
@@ -39,9 +39,9 @@ class CRopeManager : public IRopeManager {
 public:
     CRopeManager();           // expanded in the initialiser client.dll:0x45050
     ~CRopeManager() override; // slot 0; body client.dll:0x7ff9b0
-    void ResetRenderCache() override; // slot 1: client.dll:0x7ffab0
-    void DrawRenderCache() override;  // slot 2: client.dll:0x7ffae0
-    void OnRenderStart() override;    // slot 3: empty
+    void ResetRenderCache() override;                      // slot 1: client.dll:0x7ffab0
+    void AddToRenderCache(C_RopeKeyframe* pRope) override; // slot 2: client.dll:0x7ffae0
+    void OnRenderStart() override;                         // slot 3: empty
 
     void RemoveRopeFromQueuedRenderCaches(C_RopeKeyframe* pRope); // client.dll:0x7ffd10 public SDK name
 
