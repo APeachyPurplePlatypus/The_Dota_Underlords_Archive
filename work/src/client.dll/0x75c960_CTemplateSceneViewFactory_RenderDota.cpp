@@ -10,7 +10,7 @@ int32_t CTemplateSceneViewFactory_RenderDotaReflectionStencils::Init() {
         return 1;
     }
     SceneViewFactoryCallbacks_t cb;
-    cb.m_pfnDestroy = &DestroyView_RenderDotaCommon;
+    cb.m_pfnInvoke = &InvokeView_RenderDotaCommon;
     cb.m_pfnCreate = &CreateView_RenderDotaReflectionStencils;
     g_pSceneSystem->InstallTemplateViewFactory("ReflectionStencil", &cb);
     return 0;
@@ -21,7 +21,7 @@ int32_t CTemplateSceneViewFactory_RenderDotaReflections::Init() {
         return 1;
     }
     SceneViewFactoryCallbacks_t cb;
-    cb.m_pfnDestroy = &DestroyView_RenderDotaCommon;
+    cb.m_pfnInvoke = &InvokeView_RenderDotaCommon;
     cb.m_pfnCreate = &CreateView_RenderDotaReflections;
     g_pSceneSystem->InstallTemplateViewFactory("Reflection", &cb);
     return 0;
@@ -32,7 +32,7 @@ int32_t CTemplateSceneViewFactory_RenderDotaRefractions::Init() {
         return 1;
     }
     SceneViewFactoryCallbacks_t cb;
-    cb.m_pfnDestroy = &DestroyView_RenderDotaCommon;
+    cb.m_pfnInvoke = &InvokeView_RenderDotaCommon;
     cb.m_pfnCreate = &CreateView_RenderDotaRefractions;
     g_pSceneSystem->InstallTemplateViewFactory("Refraction", &cb);
     return 0;

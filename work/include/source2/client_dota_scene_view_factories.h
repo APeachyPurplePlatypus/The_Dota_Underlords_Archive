@@ -11,10 +11,10 @@
 #include "post_connect_callback.h"
 #include "interfaces/iscenesystem.h"
 
-extern void* CreateView_RenderDotaReflectionStencils(); // src: client.dll:0x75c7f0
-extern void* CreateView_RenderDotaReflections();        // src: client.dll:0x75c9b0
-extern void* CreateView_RenderDotaRefractions();        // src: client.dll:0x75cb70
-extern void DestroyView_RenderDotaCommon(void* pView);  // src: client.dll:0x778920
+extern void CreateView_RenderDotaReflectionStencils(ISceneView* context, CRenderAttributes* parent); // src: client.dll:0x75c7f0
+extern void CreateView_RenderDotaReflections(ISceneView* context, CRenderAttributes* parent);        // src: client.dll:0x75c9b0
+extern void CreateView_RenderDotaRefractions(ISceneView* context, CRenderAttributes* parent);        // src: client.dll:0x75cb70
+extern void InvokeView_RenderDotaCommon(SceneViewFactoryFn create, ISceneView* context, CRenderAttributes* parent);  // src: client.dll:0x778920
 
 class CTemplateSceneViewFactory_RenderDotaReflectionStencils : public CPostConnectCallback {
 public:

@@ -1,11 +1,12 @@
 #pragma once
+#include "scene_view.h"
 // src: guess - scene view layer layout from client.dll:0x748f30 and the portrait view builder at 0x74aab6.
 #include <stddef.h>
 #include <stdint.h>
 
 #include "source2/interfaces/iscenesystem.h"
 #include "source2/simd_token_map.h"
-#include "source2/tier1/kv3.h"
+#include "source2/mathlib/vector4d.h"
 
 struct SceneBufferBinding_t {
     void* m_pBuffer;
@@ -130,12 +131,6 @@ static_assert(offsetof(CSceneLayer, m_nObjectFlags460) == 0x460, "m_nObjectFlags
 static_assert(offsetof(CSceneLayer, m_TargetAttrs) == 0x4b0, "m_TargetAttrs offset");
 static_assert(offsetof(CSceneLayer, m_nLayerToken) == 0x6d8, "m_nLayerToken offset");
 static_assert(offsetof(CSceneLayer, m_bHasDepthTarget) == 0x7f8, "m_bHasDepthTarget offset");
-
-class ISceneView {
-public:
-    virtual ~ISceneView();
-    virtual CSceneLayer* AddLayer(const char* pszName, const void* pDesc, const uint32_t* pLayerType, void* pUnused) = 0;
-};
 
 struct SceneLayerSetupParams_t {
     ISceneView* m_pView;        // +0x00
