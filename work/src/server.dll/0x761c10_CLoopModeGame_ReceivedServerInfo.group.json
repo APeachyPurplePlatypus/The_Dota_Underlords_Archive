@@ -1,0 +1,18 @@
+{
+ "src": "work/src/server.dll/0x761c10_CLoopModeGame_ReceivedServerInfo.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include /Iwork/protos/gen /Iwork/vendor/protobuf-3.5.1/src",
+ "exports": [
+  "?ReceivedServerInfo@CLoopModeGame@@UEAA_NAEBVCSVCMsg_GameSessionConfiguration@@PEAVIPrerequisiteRegistry@@@Z"
+ ],
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x761c10",
+   "size": 600,
+   "cat": "game",
+   "sym": "?ReceivedServerInfo@CLoopModeGame@@UEAA_NAEBVCSVCMsg_GameSessionConfiguration@@PEAVIPrerequisiteRegistry@@@Z"
+  }
+ ]
+}

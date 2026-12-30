@@ -13,7 +13,9 @@ public:
     virtual void AllocateSpawnGroup(SpawnGroupHandle_t hSpawnGroup, ISpawnGroup* pSpawnGroup); // name: str at client.dll:0xd7e220
     virtual void ReleaseSpawnGroup(SpawnGroupHandle_t hSpawnGroup);                            // name: str at client.dll:0xd7e280
     virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v04();
+    virtual void SpawnGroupSpawnEntities(SpawnGroupHandle_t hSpawnGroup); // slot 5 (+0x28): str "%s:  SpawnGroupSpawnEntities\n" (client.dll:0x2c8ab0)
+    virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17();
@@ -36,6 +38,8 @@ public:
     CSpawnGroupMgrGameSystem();
     void AllocateSpawnGroup(SpawnGroupHandle_t hSpawnGroup, ISpawnGroup* pSpawnGroup) override; // client.dll:0x2c7f80
     void ReleaseSpawnGroup(SpawnGroupHandle_t hSpawnGroup) override;                            // client.dll:0x2c81c0
+    void SpawnGroupSpawnEntities(SpawnGroupHandle_t hSpawnGroup) override;                      // client.dll:0x2c8ab0
+    void SpawnGroupSpawnEntitiesInternal(SpawnGroupHandle_t hSpawnGroup);                       // client.dll:0x2c8d20; guess: name
     void GameShutdown(const EventGameShutdown_t& msg) override;
     void v29() override;
     void SetGameSystemGlobal(IGameSystem*) override;
@@ -51,9 +55,11 @@ public:
     // Works on g_pSpawnGroupMgr and does not read `this`: slot 8 of the group, 0 without a group.
     int GetSpawnGroupWorldType(SpawnGroupHandle_t hSpawnGroup); // client.dll:0x2cc2b0; guess: name
 
-    ClientSpawnGroupEntry_t* FindSpawnGroup(SpawnGroupHandle_t hSpawnGroup) const { // expanded in client.dll:0x2cabb6, 0x2c8976; server twin 0x40a500
+    ClientSpawnGroupEntry_t* FindSpawnGroup(SpawnGroupHandle_t hSpawnGroup) const { // expanded in client.dll:0x2cabb6, 0x2c8976, 0x2c8ab0; server twin 0x40a500
         int i = m_Groups.FindKey(hSpawnGroup);
-        return i != m_Groups.InvalidIndex() ? m_Groups[i] : nullptr;
+        if (i == m_Groups.InvalidIndex())
+            return nullptr;
+        return m_Groups[i];
     }
 
     // src: guess - client.dll 0x2cf13e..0x2cf198, unsigned key comparator.
@@ -61,7 +67,7 @@ public:
     CUtlMap<SpawnGroupHandle_t, ClientSpawnGroupEntry_t*> m_Groups; // client.dll:0x2cacf0
     SpawnGroupMgrLock_t m_Lock; // +0x48
     CUtlVector<void*> m_vecPendingGroups;
-    CUtlVector<void*> m_vecQueueA;
+    CUtlVector<SpawnGroupHandle_t> m_vecQueueA;
     CUtlVector<void*> m_vecQueueB;
 };
 static_assert(offsetof(CSpawnGroupMgrGameSystem, m_Groups) == 0x20, "group tree");

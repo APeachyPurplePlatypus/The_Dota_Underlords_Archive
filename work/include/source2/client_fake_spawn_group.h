@@ -89,7 +89,7 @@ public:
     virtual ISpawnGroupResource* GetResource() const = 0;               // slot 11 (+0x58)
     virtual CSpawnGroupString GetDescription() const = 0;               // slot 12 (+0x60)
     virtual int32_t VFunc_13() const = 0;                               // slot 13 (+0x68)
-    virtual void v14() = 0;
+    virtual void SetEntitiesSpawned(bool bSpawned) = 0;                 // slot 14 (+0x70): client.dll:0x2c8bf9; guess: name
     virtual int32_t VFunc_15() const = 0;                               // slot 15 (+0x78)
     virtual void v16() = 0;
     virtual uint32_t VFunc_17() const = 0;                              // slot 17 (+0x88)
@@ -100,7 +100,7 @@ public:
     virtual ~ISpawnGroup() = default;                                   // slot 29 (+0xe8)
 };
 
-class CFakeSpawnGroup : public ISpawnGroup {
+class CFakeSpawnGroup : public ISpawnGroup { // RULE-EXCEPTION: standin-class, Valve RTTI .?AVCFakeSpawnGroup@@
 public:
     CFakeSpawnGroup() : m_pResource(nullptr) {} // expanded in client.dll:0x2c7bc0
 
@@ -115,7 +115,7 @@ public:
     ISpawnGroupResource* GetResource() const override;               // client.dll:0x204d30
     CSpawnGroupString GetDescription() const override;               // client.dll:0x2c7a50
     int32_t VFunc_13() const override;                               // client.dll:0x769c0
-    void v14() override;
+    void SetEntitiesSpawned(bool bSpawned) override;                    // client.dll:0x74100
     int32_t VFunc_15() const override;                               // client.dll:0x2c78d0
     void v16() override;
     uint32_t VFunc_17() const override;                              // client.dll:0x2c78f0

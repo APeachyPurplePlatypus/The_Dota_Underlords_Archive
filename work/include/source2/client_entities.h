@@ -474,7 +474,12 @@ struct CModelState {
     CPoseData m_Pose;                       // +0x010 guess: name; starts as the bind pose (server.dll:0x78a850), like the next one
     uint8_t m_OpaquePoseGap[0x18];          // +0x028..+0x040 // RULE-EXCEPTION: filler-member, opaque non-schema span
     CPoseData m_SecondPose;                 // +0x040 guess: name
-    uint8_t m_OpaquePoseTail[0x48];         // +0x058..+0x0a0 // RULE-EXCEPTION: filler-member, opaque non-schema span
+    uint8_t m_OpaquePoseTail[0x28];         // +0x058..+0x080 // RULE-EXCEPTION: filler-member, opaque non-schema span
+    matrix3x4_t* m_pWorldSpaceBoneTransforms; // +0x080 guess: name; world-space bone matrix array (client.dll:0x2f6df0, 0x5f0380)
+    uint32_t* m_pWorldSpaceBoneValidBits;     // +0x088 guess: name; computed-bone bitmask (client.dll:0x2f6df0, 0x5f0380)
+    uint32_t m_nWorldSpaceBoneFlags;          // +0x090 guess: name (client.dll:0x2f6df0)
+    uint16_t m_nWorldSpaceBoneCount;          // +0x094 guess: name; bone count for m_pWorldSpaceBoneTransforms (client.dll:0x2f6df0, 0x5f0380)
+    uint8_t m_OpaquePoseTailEnd[0x0a];      // +0x096..+0x0a0 // RULE-EXCEPTION: filler-member, opaque non-schema span
     void* m_hModel;                         // +0x0a0
     CUtlSymbolLarge m_ModelName;            // +0x0a8
     uint8_t m_OpaqueClothHeader[0x08];      // +0x0b0..+0x0b8 // RULE-EXCEPTION: filler-member, opaque non-schema span
@@ -537,8 +542,11 @@ inline void RemoveBoneFlags(volatile uint32_t& nFlags, uint32_t nMask) {
 }
 
 template <class T> class CWeakHandle; // resource_strong_handle.h
+template <typename T> struct BonePoseCache; // space_agnostic_bone_accessor.h
 class CSkeletonInstance : public CGameSceneNode {
 public:
+    void CalcWorldSpaceBones(uint32_t boneMask); // src: str skeletoninstance.cpp, client.dll:0x76c600
+    int ComputeBonesAtTime(float flTime, BonePoseCache<matrix3x4_t>& outBones); // src: client.dll:0x76ba40 guess: name
     void SetModel(CWeakHandle<struct InfoForResourceTypeCModel> hModel);                             // client.dll:0x76fbc0 guess: name
     bool GetAttachmentOrigin(uint8_t nAttachment, Vector* pOut);                                     // client.dll:0x770b70 guess: name
     bool GetAttachment(uint8_t nAttachment, struct matrix3x4_t& attachmentToWorld);                  // server.dll:0x78b7f0 guess: name
@@ -1674,6 +1682,8 @@ public:
     bool ShouldUpdateAnimGraph();
     void OnPostAnimUpdate();
     void OnEntitySpawned();
+    void GetRagdollInitBoneArrays(BonePoseCache<matrix3x4_t>& deltaBones0, BonePoseCache<matrix3x4_t>& deltaBones1,
+                                  BonePoseCache<matrix3x4_t>& currentBones, float boneDt); // src: SDK c_baseanimating.h, client.dll:0x5f0380
 
     CHitboxComponent m_CHitboxComponent; // +0x06e8
     Vector m_vecForce; // +0x0700

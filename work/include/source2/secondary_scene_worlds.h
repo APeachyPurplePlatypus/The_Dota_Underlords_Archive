@@ -22,8 +22,14 @@ public:
     }
 };
 // src: server.dll:0x11f4088, client.dll:0x10abae8. Other source files reach it only through a lookup that
-//      the link expands (e.g. server.dll:0x7f1ac0, client.dll:0x7f1b0). It has internal linkage: CUtlRBTree::Unlink (server.dll:0x415090, client.dll:0x2d83c0) addresses its nodes that way only for a static map.
+//      the link expands (e.g. server.dll:0x7f1ac0, client.dll:0x7f1b0). It has internal linkage in the LTCG group
+//      (CUtlRBTree::Unlink server.dll:0x415090, client.dll:0x2d83c0 addresses its nodes that way only for a static map),
+//      while standalone COFF users (e.g. CRenderGameSystem::GameShutdown server.dll:0x401640) declare it extern.
+#ifdef SOURCE2_SECONDARY_SCENE_WORLDS_EXTERN
+extern CSecondarySceneWorldMap g_SecondarySceneWorlds;
+#else
 static CSecondarySceneWorldMap g_SecondarySceneWorlds;
+#endif
 
 inline int FindSecondarySceneWorld(WorldGroupId_t worldGroupId) { return g_SecondarySceneWorlds.FindKey(worldGroupId); }
 
