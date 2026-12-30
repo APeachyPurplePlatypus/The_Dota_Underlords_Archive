@@ -32,18 +32,31 @@ struct surfacedata_t {
 static_assert(offsetof(surfacedata_t, m_flWorldImpactVolume) == 0x98, "surfacedata_t::m_flWorldImpactVolume");
 static_assert(offsetof(surfacedata_t, m_nGamePropsIndex) == 0x10, "surfacedata_t::m_nGamePropsIndex");
 
-// guess: class name. The object that owns the table of game properties.
-class CSurfaceGamePropsTable {
+// src: server.dll:0xbce930 (non-virtual base destructor resetting vtable and unlinking from global list);
+//      size 0x20 inferred from CSurfaceGamePropsTable::m_vecProps at +0x20 and operator delete(this, 0x38).
+// guess: class and member names.
+class CSurfaceGamePropsBase {
 public:
-    // RULE-EXCEPTION: filler-member, 40 bytes no recorded function reads
-    unsigned char m_Unknown00[0x28];
-    surfacegameprops_t* m_pProps; // +0x28
+    virtual void BaseSlot0() {}
+    ~CSurfaceGamePropsBase(); // src: server.dll:0xbce930
+
+    void* m_pNext;        // +0x08
+    void* m_pUnk10;       // +0x10
+    void* m_pUnk18;       // +0x18
 };
-static_assert(offsetof(CSurfaceGamePropsTable, m_pProps) == 0x28, "CSurfaceGamePropsTable::m_pProps");
+static_assert(sizeof(CSurfaceGamePropsBase) == 0x20, "CSurfaceGamePropsBase size");
+
+// guess: class name. The object that owns the table of game properties.
+class CSurfaceGamePropsTable : public CSurfaceGamePropsBase {
+public:
+    CUtlVector<surfacegameprops_t> m_vecProps; // +0x20 (m_pMemory at +0x28)
+};
+static_assert(offsetof(CSurfaceGamePropsTable, m_vecProps) == 0x20, "CSurfaceGamePropsTable::m_vecProps");
+static_assert(sizeof(CSurfaceGamePropsTable) == 0x38, "CSurfaceGamePropsTable size");
 
 extern CSurfaceGamePropsTable* g_pSurfaceGameProps; // src: client.dll:0x118d650, server.dll:0x12b3820 // guess: name
 
 inline const surfacegameprops_t& GetSurfaceGameProps(const surfacedata_t* pSurface)
 {
-    return g_pSurfaceGameProps->m_pProps[pSurface->m_nGamePropsIndex];
+    return g_pSurfaceGameProps->m_vecProps[pSurface->m_nGamePropsIndex];
 }

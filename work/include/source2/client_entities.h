@@ -360,6 +360,13 @@ struct matrix3x4_t;
 void SetIdentityMatrix(matrix3x4_t& matrix); // src: public/mathlib/mathlib.h; server.dll:0xb8e9b0, client.dll:0xb57de0
 void AngleMatrix(const QAngle& angles, const Vector& vecPosition, float flScale, matrix3x4_t& matrix); // src: server.dll:0xb889f0, client.dll:0xb519d0; guess: scale overload
 
+// src: guess - base with virtual deleting destructor for CGameSceneNode interpolated vars (+0x68, +0x70);
+//      distinct from IInterpolatedVar (interpolated_var.h) so both headers can coexist (client.dll:0x618380).
+class CGameSceneNodeInterpVar {
+public:
+    virtual ~CGameSceneNodeInterpVar() {}
+};
+
 class CGameSceneNode {
 public:
     virtual void v0(); virtual ~CGameSceneNode(); // slot 1, server.dll:0x0afa30
@@ -427,8 +434,8 @@ public:
     // pointers one by one, so the tail holds members of its own.
     CGameSceneNode* m_pNextSibling; // +0x0058, server.dll:0x75b310
     void* m_pAlignedData;           // +0x0060, src: guess - tagged allocation released by the destructor
-    uint8_t m_Unk0068[8];           // +0x0068 // RULE-EXCEPTION: filler-member, no schema field and no reader found
-    void* m_pInterpState;           // +0x0070 guess: name (passed to EvalInterpolatedNodeTransform in client.dll:0x764dd0)
+    CGameSceneNodeInterpVar* m_pInterpVar;   // +0x0068 guess: name (unregistered from owner's VarMap and deleted in CGameSceneNode::DetachFromEntity)
+    CGameSceneNodeInterpVar* m_pInterpState; // +0x0070 guess: name (passed to EvalInterpolatedNodeTransform in client.dll:0x764dd0)
     CGameSceneNodeHandle m_hParent; // +0x0078
     CNetworkOriginCellCoordQuantizedVector m_vecOrigin; // +0x0088 (104 B)
     uint64_t m_vecOriginState; // +0x00f0 (schema m_vecOrigin span 112 B)
@@ -1132,6 +1139,45 @@ class C_BaseAnimating;
 class C_BaseAnimatingOverlay;
 class CVariantDefaultAllocator;
 template <typename CValueAllocator> class CVariantBase; // source2/variant.h
+// src: public Source SDK VarMapping_t / VarMapEntry_t + client.dll:0x5f4e10, 0x717130
+struct VarMapEntry_t {
+    void* m_pWatcher; // +0x00
+    void* m_pData;    // +0x08
+};
+static_assert(sizeof(VarMapEntry_t) == 0x10, "VarMapEntry_t size");
+
+struct VarMapBucket_t {
+    CUtlVector<VarMapEntry_t> m_Entries;      // +0x00
+    CUtlVector<VarMapEntry_t> m_ExtraEntries; // +0x18
+    bool m_bNeedsToInterpolate;               // +0x30
+    bool m_bActive;                           // +0x31
+    bool m_bEnabled;                          // +0x32
+    uint8_t m_nAlign33;                       // +0x33
+    uint32_t m_nAlign34;                      // +0x34
+    uint64_t m_nExtra38;                      // +0x38
+};
+static_assert(sizeof(VarMapBucket_t) == 0x40, "VarMapBucket_t size");
+
+struct VarMapping_t {
+    void RemoveVar(void* pWatcher) {
+        VarMapBucket_t* pBucket = m_Buckets;
+        for (uint32_t iBucket = 0; iBucket < 3; ++iBucket) {
+            CUtlVector<VarMapEntry_t>& vec = pBucket[iBucket].m_Entries;
+            for (int i = 0; i < vec.Count(); ++i) {
+                if (vec[i].m_pWatcher == pWatcher) {
+                    vec.Remove(i);
+                    return;
+                }
+            }
+        }
+    }
+
+    void* m_pOwner;              // +0x00
+    VarMapBucket_t m_Buckets[3]; // +0x08
+    void* m_pExtra;              // +0xc8
+};
+static_assert(offsetof(VarMapping_t, m_Buckets) == 0x08, "VarMapping_t::m_Buckets");
+
 template <typename T> class CWrappedInterpolatedVarStorage; // client_wrapped_interpolated_var.h
 struct CNetworkViewOffsetVector;                            // client_wrapped_interpolated_var.h
 class C_BaseEntity : public CEntityInstance, public IPredictionCopyable, public IParticlePropertyOuter {
@@ -1360,13 +1406,23 @@ public:
     uint16_t GetThinkHandle(struct CUtlStringToken nContextToken) const;           // guess: name. src: client.dll:0x7ca460
     void SetThinkHandle(struct CUtlStringToken nContextToken, uint16_t hThink);    // guess: name. src: client.dll:0x7ca550
 
+    void RemoveFromVarMap(void* pWatcher) {
+        m_VarMap.RemoveVar(pWatcher);
+    }
+
     struct CBodyComponentPtr {
         void* m_pVtable;
         CGameSceneNode* m_pSceneNode;
         CUtlVector<CGameSceneNode*> m_vecSceneNodes; // +0x10 guess: name; every node of the body (client.dll:0x25b520, 0x7c68d0 walk it)
     };
     CBodyComponentPtr* m_CBodyComponent; // +0x0048
-    uint8_t m_NetworkTransmitComponent[536]; // +0x0050
+    union {
+        uint8_t m_NetworkTransmitComponent[536]; // +0x0050 (schema span 0x50..0x268; legacy byte view)
+        struct {
+            uint8_t m_NetworkTransmitComponentHead[0x140]; // +0x0050 (CNetworkTransmitComponent span 0x140) // RULE-EXCEPTION: filler-member, CNetworkTransmitComponent defined in server_entities.h
+            VarMapping_t m_VarMap;                         // +0x0190
+        };
+    };
     CUtlString m_sPredictionCopyComment; // +0x0268 (the constructor client.dll:0x7c4302 clears one pointer; the destructor purges it, 0x7c4f46)
     void (*m_pfnTouch)(C_BaseEntity* pThis, C_BaseEntity* pOther); // +0x0270 public SDK name; cleared at client.dll:0x632630 and 0x7a925b; order of the server's m_pfnTouch
     void (*m_pfnThink)(C_BaseEntity* pThis); // +0x0278 public SDK name; ThinkSet client.dll:0x25ba60 stores it, compared at 0x605a65
