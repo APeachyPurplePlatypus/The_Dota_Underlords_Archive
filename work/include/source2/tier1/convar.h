@@ -230,8 +230,9 @@ public:
 
     // src: public/tier1/convar.h inline value accessors (shipped inline at every game caller: `mov rax,[cvar+0x38]; mov eax,[rax+0x58]`,
     //      str "FCVAR_NEVER_AS_STRING")
-    // src: public/tier1/convar.h (CS:GO-era): adds a change callback, optionally calling it at once
+    // src: public/tier1/convar.h (CS:GO-era): adds/removes a change callback
     void InstallChangeCallback(FnChangeCallback_t callback, bool bInvoke = true);
+    void RemoveChangeCallback(FnChangeCallback_t callback);
 
     const char* GetString() const;
     const char* GetDefault() const { return m_pParent->m_pszDefaultValue; }

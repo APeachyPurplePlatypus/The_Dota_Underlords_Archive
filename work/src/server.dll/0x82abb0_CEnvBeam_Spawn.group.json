@@ -1,0 +1,25 @@
+{
+  "src": "work/src/server.dll/0x82abb0_CEnvBeam_Spawn.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "units": [
+    {
+      "src": "work/src/server.dll/0x757960_CGameSceneNode_ReapplyParent.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+      "area": "game"
+    }
+  ],
+  "exports": [
+    "?Spawn@CEnvBeam@@UEAAXPEBVCEntityKeyValues@@@Z"
+  ],
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x82abb0",
+      "cat": "game",
+      "sym": "?Spawn@CEnvBeam@@UEAAXPEBVCEntityKeyValues@@@Z",
+      "size": 1418
+    }
+  ]
+}

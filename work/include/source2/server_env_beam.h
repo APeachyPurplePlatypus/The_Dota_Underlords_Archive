@@ -14,6 +14,8 @@
 
 #include "server_entities.h"
 #include "entity_io.h" // CEntityIOOutput
+#include "networkvar_plain_member.h"
+#include "resource_strong_handle.h"
 
 extern "C" {
 __declspec(dllimport) void _V_strncpy(char* pDest, const char* pSrc, int maxLen);
@@ -58,6 +60,11 @@ public:
     virtual const char* GetDecalName(); // slot 215, the last of CBeam (server.dll:0x7f31f0); CEnvBeam has its own (0x829f10)
     void RelinkBeam();                  // server.dll:0x7f5120
     void BeamDamage(class CGameTrace* ptr); // server.dll:0x7f5280
+    void BeamInitBounds();              // server.dll:0x7f4480 (guess: name; called by CBeam::Spawn)
+
+    float GetWidth() const { return m_fWidth; }
+    void SetWidth(float width);
+    void SetEndWidth(float endWidth);
 
     float m_flFrameRate;            // +0x638
     float m_flHDRColorScale;        // +0x63c
@@ -89,6 +96,17 @@ public:
 static_assert(offsetof(CBeam, m_vecEndPos) == 0x6c4, "CBeam::m_vecEndPos");
 static_assert(sizeof(CBeam) == 0x6d8, "CBeam size");
 
+NETWORK_VAR_CHANGER(CBeam, m_fWidth)
+NETWORK_VAR_CHANGER(CBeam, m_fEndWidth)
+
+inline void CBeam::SetWidth(float width) {
+    SetNetworkVar<CBeam_NetworkVar_m_fWidth>(m_fWidth, (width < 102.3f) ? width : 102.3f);
+}
+
+inline void CBeam::SetEndWidth(float endWidth) {
+    SetNetworkVar<CBeam_NetworkVar_m_fEndWidth>(m_fEndWidth, (endWidth < 102.3f) ? endWidth : 102.3f);
+}
+
 // ---- CEnvBeam (schema server.dll.json: sizeof 0x780, 19 fields, base CBeam 0x6d8) ----
 class CEnvBeam : public CBeam {
 public:
@@ -96,15 +114,18 @@ public:
     CSchemaClassBinding* Schema_DynamicBinding() override;                 // slot 0
     static void Schema_RegisterFieldTypes(ISchemaSystemTypeScope* pScope); // inlined into the class ops 0x82d9d0 (op 0)
 
+    void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7, server.dll:0x82abb0 (1418 B, chained)
     void MarkForTransmit(void* pInfo, bool bForce) override; // slot 69, server.dll:0x7f58b0
     void Precache(CBeamPrecacheContext* pCtx);      // server.dll:0x82b140 (316 B)
     void Activate(int nActivateType);               // server.dll:0x82b280 (272 B, slot 9)
     void BeamUpdateVars();                          // src: server.dll:0x82d330; guess: name (Source SDK CEnvBeam::Activate calls it here)
+    void StrikeThink();                             // src: server.dll:0x82b710 (datamap)
+    void UpdateThink();                             // src: server.dll:0x82c400 (datamap)
 
     // defaults = the stores of the inline constructor in the schema class ops server.dll:0x82d9d0
     int32_t m_active;                       // +0x6d8
     uint32_t m_nActiveRest;                 // +0x6dc
-    uint64_t m_spriteTexture = 0;           // +0x6e0
+    CStrongHandle<InfoForResourceTypeIMaterial2> m_spriteTexture; // +0x6e0
     CUtlSymbolLarge m_iszStartEntity;       // +0x6e8
     CUtlSymbolLarge m_iszEndEntity;         // +0x6f0
     float m_life;                           // +0x6f8
