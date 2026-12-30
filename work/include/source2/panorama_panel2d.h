@@ -46,15 +46,15 @@ static_assert(offsetof(MouseData_t, m_nDelta) == 0x10, "MouseData_t::m_nDelta of
 struct KeyData_t {
     uint32_t m_nEventType;         // +0x00
     int32_t m_nKeyCode;            // +0x04 guess: name (public SDK ButtonCode_t value, escape = 70: client.dll:0x1ad3d0, 0x1bd6c0; converted at 0xb82ecc)
-    bool m_bUnk08;                 // +0x08 guess: no reader found (zeroed with +0x09 by CHTML::OnKeyTyped client.dll:0xb82cd0)
+    uint8_t m_nRepeats;            // +0x08 guess: name (key repeat count read in CHTML::OnKeyDown client.dll:0xb82828, same as MouseData_t::m_nRepeats)
     bool m_bFromHTML;              // +0x09
     uint32_t m_unCode;             // +0x0c
     uint32_t m_unModifiers;        // +0x10 left/right pairs: 0x03, 0x0c, 0x30 (client.dll:0xb82e9e)
 
     // guess: names. The three tests are made one by one in CTextEntry::OnKeyDown (client.dll:0xb6dc79).
-    bool IsControlDown() const { return (m_unModifiers & 0x03) != 0; }
-    bool IsAltDown() const { return (m_unModifiers & 0x0c) != 0; }
-    bool IsShiftDown() const { return (m_unModifiers & 0x30) != 0; }
+    bool IsControlDown() const { return (m_unModifiers & 0x01) || (m_unModifiers & 0x02); }
+    bool IsAltDown() const { return (m_unModifiers & 0x04) || (m_unModifiers & 0x08); }
+    bool IsShiftDown() const { return (m_unModifiers & 0x10) || (m_unModifiers & 0x20); }
 };
 static_assert(offsetof(KeyData_t, m_nKeyCode) == 0x04, "KeyData_t::m_nKeyCode offset");
 static_assert(offsetof(KeyData_t, m_unCode) == 0x0c, "KeyData_t::m_unCode offset");
@@ -130,6 +130,21 @@ struct LabelRangeRect_t {
     bool Contains(float x, float y) const { return x >= m_flLeft && x <= m_flRight && y >= m_flTop && y <= m_flBottom; }
 };
 
+// 4-byte RGBA colour for LabelTextRange_t (+0x44, avoids colliding with global Color redefinitions across entity headers).
+struct LabelColor_t {
+    uint8_t m_rgba[4];
+    LabelColor_t() { *((int*)this) = 0; }
+    LabelColor_t(uint8_t r, uint8_t g, uint8_t b, uint8_t a) {
+        m_rgba[0] = r;
+        m_rgba[1] = g;
+        m_rgba[2] = b;
+        m_rgba[3] = a;
+    }
+};
+static_assert(sizeof(LabelColor_t) == 4, "LabelColor_t size");
+
+extern LabelColor_t g_DefaultTextRangeColor; // client.dll:0x104ba70 (127, 127, 127, 0); guess: name
+
 // A range of the text with its own style, link or mouse state; the label markup parser client.dll:0xb10d10 fills it, the
 // destructor is expanded in client.dll:0xb10670. guess: names
 struct LabelTextRange_t {
@@ -143,10 +158,43 @@ struct LabelTextRange_t {
     int32_t m_nContextMenuEvent;            // +0x34
     IUIPanelStyle* m_pStyle;                // +0x38 client.dll:0xb107f7
     uint32_t m_unFlags;                     // +0x40 bit 0: the mouse is over it
-    int32_t m_nUnk44;                       // +0x44
+    LabelColor_t m_ColorHover;              // +0x44 client.dll:0xb0cc14 (initialized from 0x104ba70)
     CUtlString m_strInlinePanelID;          // +0x48 child panel shown in the text (client.dll:0xb10818)
     bool m_bOwnsInlinePanel;                // +0x50 made from the markup, so the label deletes it
     CUtlVector<LabelRangeRect_t> m_vecRects; // +0x58
+
+    LabelTextRange_t() {
+        m_nStart = -1;
+        m_nEnd = -1;
+        m_unColor = 0;
+        m_nLinkEvent = -1;
+        m_nMouseOverEvent = -1;
+        m_nMouseOutEvent = -1;
+        m_nContextMenuEvent = -1;
+        m_pStyle = nullptr;
+        m_unFlags = 0;
+        m_ColorHover = g_DefaultTextRangeColor;
+        m_bOwnsInlinePanel = false;
+    }
+
+    LabelTextRange_t& operator=(const LabelTextRange_t& rhs) {
+        m_nStart = rhs.m_nStart;
+        m_nEnd = rhs.m_nEnd;
+        m_unColor = rhs.m_unColor;
+        m_vecClasses.RemoveAll();
+        m_vecClasses.AddVectorToTail(rhs.m_vecClasses);
+        m_nLinkEvent = rhs.m_nLinkEvent;
+        m_unFlags = rhs.m_unFlags;
+        m_ColorHover = rhs.m_ColorHover;
+        m_strInlinePanelID = rhs.m_strInlinePanelID;
+        m_bOwnsInlinePanel = rhs.m_bOwnsInlinePanel;
+        if (m_pStyle) {
+            UIEngine()->FreePanelStyle(m_pStyle);
+            m_pStyle = nullptr;
+        }
+        m_vecRects.RemoveAll();
+        return *this;
+    }
 };
 static_assert(offsetof(LabelTextRange_t, m_unFlags) == 0x40, "LabelTextRange_t::m_unFlags offset");
 static_assert(sizeof(LabelTextRange_t) == 0x70, "LabelTextRange_t size");
@@ -162,7 +210,8 @@ public:
     bool m_bSelectionDirty;          // +0x48 (client.dll:0xb0d770)
     int32_t m_nSelectionStart;       // +0x4c
     int32_t m_nSelectionEnd;         // +0x50, -1 for no selection
-    uint8_t m_OpaqueLabel54[0x1d];   // +0x54..+0x71 // RULE-EXCEPTION: filler-member, opaque CLabel state before m_bAllowTextSelection (+0x71)
+    uint8_t m_OpaqueLabel54[0x1c];   // +0x54..+0x70 // RULE-EXCEPTION: filler-member, opaque CLabel state before m_bUnk70 (+0x70)
+    bool m_bUnk70;                   // +0x70 client.dll:0xb0ca23
     bool m_bAllowTextSelection;      // +0x71 str "allowtextselection" (client.dll:0xb0a080)
     uint8_t m_OpaqueLabel72[0x06];   // +0x72..+0x78 // RULE-EXCEPTION: filler-member, opaque CLabel state before m_Text (+0x78)
     LabelTextBufferRef_t m_Text;     // +0x78 the text without markup (client.dll:0xb0b6c0, 0xb0d770)
@@ -235,6 +284,7 @@ public:
         return -1;
     }
     virtual bool GetContextUIBounds(float* px, float* py, float* pflWidth, float* pflHeight) override; // slot 58: client.dll:0xb0b3c0
+    virtual void InitClonedPanel(CPanel2D* pOther) override;                                           // slot 76: client.dll:0xb0ca00
     virtual bool OnMouseButtonDown(const MouseData_t& code) override;                   // slot 14: client.dll:0xb0e2d0
     virtual void OnMouseMove(float x, float y) override;                                // slot 19: client.dll:0xb0e9d0
     void SetTextInternal(const char* pchText, int32_t eTextType, bool bUnk3);           // src: client.dll:0xb13030 guess: name

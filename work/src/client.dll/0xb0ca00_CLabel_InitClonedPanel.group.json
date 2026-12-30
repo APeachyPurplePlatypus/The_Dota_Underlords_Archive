@@ -1,0 +1,19 @@
+{
+  "src": "work/src/client.dll/0xb0ca00_CLabel_InitClonedPanel.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /fp:fast /Iwork/include",
+  "exports": [
+    "?InitClonedPanel@CLabel@panorama@@UEAAXPEAVCPanel2D@2@@Z"
+  ],
+  "members": [
+    {
+      "module": "client.dll",
+      "rva": "0xb0ca00",
+      "size": 1190,
+      "cat": "panorama",
+      "sym": "?InitClonedPanel@CLabel@panorama@@UEAAXPEAVCPanel2D@2@@Z"
+    }
+  ],
+  "note": "Authentic single-TU /GL link of CLabel::InitClonedPanel (client.dll:0xb0ca00, 1,190 B across 5 chained unwind chunks). Under /GL, CUtlVector<LabelTextRange_t>::AddToTail inlines into the range copy loop identically to shipped."
+}

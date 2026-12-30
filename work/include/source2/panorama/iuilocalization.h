@@ -26,8 +26,8 @@ public:
     virtual ILabelTextBuffer* MakeString(const IUIPanel* pPanel, const char* pchText, int nMaxLength, int eLimitMode, int eTextType, bool bUnk6,
                                          bool bUnk7) = 0;
     virtual void Unk_05() = 0;                               // slot 5 (+0x28) (placeholder)
-    // slot 6 (+0x30) client.dll:0xb09fbd (makes a string of its own out of a shared one). guess: names
-    virtual ILabelTextBuffer* CloneString(const IUIPanel* pPanel, ILabelTextBuffer* pString, void* pUnk3, bool bUnk4) = 0;
+    // slot 6 (+0x30) client.dll:0xb09fbd, 0xb0ce44 (makes a string of its own out of a shared one). guess: names
+    virtual ILabelTextBuffer* CloneString(const IUIPanel* pPanel, ILabelTextBuffer* pString, bool bRawText, bool bUnk4) = 0;
     virtual const char* FindToken(const char* pchToken) = 0; // slot 7 (+0x38) guess: name; "#" token lookup, result null-tested by 9 client call sites
     virtual void Unk_08() = 0;                               // slot 8 (+0x40) (placeholder; dialog-variable setter, type 5)
     virtual void SetDialogVariable(const IUIPanel* pPanel, const char* pchKey, int nValue) = 0;           // slot 9 (+0x48) [H] client.dll:0xafe4b0
