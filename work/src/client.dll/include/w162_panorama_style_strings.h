@@ -35,38 +35,10 @@ static_assert(offsetof(CStylePropertyClip, m_flSweepAngle) == 0x4c, "CStylePrope
 
 } // namespace panorama
 
-// src: RTTI (.?AVCStylePropertyBackgroundImage@panorama@@); one background-image layer, layout as asserted in the
-//      frozen work/include/source2/panorama_style_bgimage.h (declared here only up to the last member the string
-//      method reads; do not include together with that header).
+#include "../../../include/source2/panorama_style_bgimage.h"
+#include "../../../include/source2/panorama_style_exit_sound.h"
+
 namespace panorama {
-
-struct CBackgroundImagePosition {
-    uint8_t m_ePosXOrigin; // +0x00
-    CStyleLength m_PosX;   // +0x04
-    uint8_t m_ePosYOrigin; // +0x0c
-    CStyleLength m_PosY;   // +0x10
-};
-static_assert(sizeof(CBackgroundImagePosition) == 0x18, "CBackgroundImagePosition size");
-
-struct CBackgroundImageRepeat {
-    uint8_t m_eX; // +0x00
-    uint8_t m_eY; // +0x01
-};
-
-struct CBackgroundImageLayer {
-    const char* m_pszUrl;                // +0x00
-    int32_t m_nLoadState;                // +0x08 (0 unset, 1 none, else url)
-    CBackgroundImagePosition m_Position; // +0x0c..+0x24
-    bool m_bSizeCoverOrContain;          // +0x24
-    CStyleLength m_Width;                // +0x28
-    CStyleLength m_Height;               // +0x30
-    CBackgroundImageRepeat m_Repeat;     // +0x38
-
-    void GetValueAsString(CFmtStr1024* pOut) const; // src: client.dll:0xb541a0
-};
-static_assert(offsetof(CBackgroundImageLayer, m_Position) == 0x0c, "CBackgroundImageLayer::m_Position");
-static_assert(offsetof(CBackgroundImageLayer, m_Width) == 0x28, "CBackgroundImageLayer::m_Width");
-static_assert(offsetof(CBackgroundImageLayer, m_Repeat) == 0x38, "CBackgroundImageLayer::m_Repeat");
 
 // Background helpers (names unknown).
 extern void FUN_00b339e0(CFmtStr1024* pOut, const char* pszUrl);                                 // src: client.dll:0xb339e0
@@ -128,14 +100,6 @@ public:
 };
 static_assert(offsetof(CStylePropertyContextMenuPosition, m_ePosition) == 0x10, "CStylePropertyContextMenuPosition::m_ePosition");
 
-class CStylePropertyExitSound : public CStyleProperty {
-public:
-    CUtlVector<CUtlString> m_vecSounds; // +0x10..+0x28
-
-    void GetValueAsString(CFmtStr1024* pOut) const; // vtable slot 7, src: client.dll:0xb4a0d0
-};
-static_assert(offsetof(CStylePropertyExitSound, m_vecSounds) == 0x10, "CStylePropertyExitSound::m_vecSounds");
-
 } // namespace panorama
 
 // src: RTTI (.?AVCStylePropertyAnimationProperties@panorama@@); layout from GetValueAsString (client.dll:0xb45620)
@@ -143,7 +107,6 @@ static_assert(offsetof(CStylePropertyExitSound, m_vecSounds) == 0x10, "CStylePro
 //      four bezier points, iteration count, direction, delay).
 namespace panorama {
 
-// The four control points of a timing function; the points of a cubic-bezier( ) are given by the style itself. guess: name
 inline void GetTimingFunctionControlPoints(uint8_t eTimingFunction, Vector2D* pPoints) {
     switch (eTimingFunction) {
     case k_EAnimationTimingFunctionEase:

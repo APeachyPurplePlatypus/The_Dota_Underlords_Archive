@@ -6,8 +6,8 @@
 namespace panorama {
 
 void CStylePropertyExitSound::GetValueAsString(CFmtStr1024* pOut) const {
-    const CUtlString* pEnd = m_vecSounds.Base() + m_vecSounds.Count();
-    for (const CUtlString* pSound = m_vecSounds.Base(); pSound != pEnd; ++pSound) {
+    const CStyleUtlString* pEnd = m_vecSounds.Base() + m_vecSounds.Count();
+    for (const CStyleUtlString* pSound = m_vecSounds.Base(); pSound != pEnd; ++pSound) {
         if (pOut->Length())
             pOut->Append(", ");
         pOut->AppendFormat("\"%s\"", pSound->Get());

@@ -12,7 +12,7 @@ void CBackgroundImageLayer::GetValueAsString(CFmtStr1024* pOut) const {
         if (m_nLoadState == 1) {
             pOut->Append("none");
         } else {
-            FUN_00b339e0(pOut, m_pszUrl ? m_pszUrl : "");
+            FUN_00b339e0(pOut, m_strUrl.Get());
         }
         pOut->Append(" ");
         FUN_00b54430(&m_Position, pOut);

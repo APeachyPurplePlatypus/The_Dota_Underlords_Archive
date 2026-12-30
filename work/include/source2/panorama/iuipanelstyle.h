@@ -5,7 +5,7 @@
 #include "iuiengine.h"
 #include "panorama_types.h"
 #include "../panorama_fillcolor_p17.h"
-#include "../panorama_style_border.h"
+#include "../panorama_style_bgimage.h"
 #include "../tier1/utlvector.h"
 
 struct VMatrix;
@@ -14,14 +14,6 @@ namespace panorama {
 
 class IImageSourceRef;
 struct TransitionProperties_t; // transition_properties.h
-
-// guess: names. One layer of a "background-image" style. Partial: only the image is known (client.dll:0xaf7730).
-class CBackgroundImageLayer {
-public:
-    uint8_t m_Opaque00[0x48]; // +0x00..+0x48 // RULE-EXCEPTION: filler-member, opaque layer state before the image (+0x48)
-    IImageSourceRef* m_pImage;   // +0x48
-};
-static_assert(offsetof(CBackgroundImageLayer, m_pImage) == 0x48, "CBackgroundImageLayer::m_pImage");
 
 class IUIPanelStyle {
 public:
@@ -81,7 +73,8 @@ public:
     virtual void GetMargin(CUILength* pLeft, CUILength* pTop, CUILength* pRight, CUILength* pBottom) = 0; // slot 95 (+0x2f8) client.dll:0xb18b27
     virtual void Slot96() = 0;
     virtual CUtlVector<CBackgroundImageLayer*>* GetBackgroundImageLayers() = 0; // slot 97 (+0x308) client.dll:0xaf777e
-    virtual void Slot98() = 0; virtual void Slot99() = 0; virtual void Slot100() = 0; virtual void Slot101() = 0;
+    virtual void SetBackgroundImageLayers(CUtlVector<CBackgroundImageLayer*>& layers) = 0; // slot 98 (+0x310) client.dll:0x23c230
+    virtual void Slot99() = 0; virtual void Slot100() = 0; virtual void Slot101() = 0;
     virtual void Slot102() = 0; virtual void Slot103() = 0; virtual void Slot104() = 0; virtual void Slot105() = 0;
     virtual void Slot106() = 0;
     virtual bool GetContextMenuPosition(uint8_t* pOrder) = 0; // slot 107 (+0x358) client.dll:0xb659eb; guess: name

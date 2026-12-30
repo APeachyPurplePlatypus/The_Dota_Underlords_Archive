@@ -258,7 +258,7 @@ public:
     virtual IUIPanel* GetJavaScriptContextParent() = 0;                                              // slot 228 (+0x720) [M] guess: public listing name; returns +0x268, result passed on as a pointer (client 0xaf8800)
     virtual IUIImageManager* UIImageManager() = 0;                                                   // slot 229 (+0x728) [M]
     virtual IUIRenderEngine* UIRenderEngine() = 0;                                                   // slot 230 (+0x730) [M]
-    virtual void Unk_231() = 0;                                                                      // slot 231 (+0x738) [L] forwards to window slot 7 (placeholder)
+    virtual void* GetVideoRenderer() = 0;                                                            // slot 231 (+0x738) guess: window slot 7 supplies client.dll:0xbb1050
     virtual void PaintTraverse() = 0;                                                                // slot 232 (+0x740) [L] arguments not mapped
     virtual void SetTabIndex(float flTabIndex) = 0;                                                  // slot 233 (+0x748) [H]
     virtual float GetTabIndex() = 0;                                                                 // slot 234 (+0x750) [H]
