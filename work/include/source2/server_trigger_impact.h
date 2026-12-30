@@ -22,6 +22,7 @@ int32_t Server_TriggerImpactBaseDrawOverlays(CBaseTrigger* pSelf, uint64_t nOver
 class CTriggerImpact : public CBaseTrigger {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override;               // slot 7: server.dll:0x9812a0 (205 B)
+    void StartTouch(CBaseEntity* pOther) override;                         // slot 117: server.dll:0x9814e0 (744 B)
     int32_t DrawDebugTextOverlays(uint64_t nOverlayBits, uint32_t nFlags); // server.dll:0x981800 (181 B)
     void InputImpact(inputdata_t& inputdata);                              // server.dll:0x981370 (data description 0x980ed0)
 
