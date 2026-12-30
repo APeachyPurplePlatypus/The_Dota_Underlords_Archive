@@ -48,6 +48,10 @@ public:
     virtual ISteamNetworkingSockets* NsSlot60() = 0;                                     // slot 60 (+0x1e0): connects (client.dll:0x6c0b30)
     virtual void NsSlot61() = 0;
     virtual ISteamNetworkingSockets* GetSteamNetworkingSockets() = 0;                    // slot 62 (+0x1f0): sends and closes (client.dll:0x6be1e0, 0x6c0950) guess: name
+    virtual void ShutdownSteamNetworkingSockets() = 0;                                   // slot 63 (+0x1f8) // src: guess - libnetworksystem.dylib CNetworkSystem
+    virtual void ResetSteamNetworkingState() = 0;                                        // slot 64 (+0x200) // src: guess - libnetworksystem.dylib CNetworkSystem
+    virtual void ConfigureSteamNetworking(void* pArg1, void* pArg2) = 0;                 // slot 65 (+0x208) // src: guess - libnetworksystem.dylib CNetworkSystem
+    virtual void InitSteamNetworking() = 0;                                              // slot 66 (+0x210) // src: guess - client.dll:0x64daf3, libnetworksystem.dylib CNetworkSystem
 };
 
 extern INetworkSystem* g_pNetworkSystem; // src: server.dll:0x12544e0, client.dll:0x111bde0

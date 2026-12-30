@@ -102,10 +102,14 @@ inline void CollisionProp_CollisionGroupChanged(CCollisionProperty* pCollision) 
     CollisionProp_RulesChanged(pCollision);
 }
 
-// public Source SDK CBaseEntity::SetCollisionGroup
+// public Source SDK CBaseEntity::SetCollisionGroup: outer int check, then CNetworkVariableBase::Set compares the stored byte
+// before assigning (client.dll:0x7f7ca0, 0x7f7150).
 inline void CollisionProp_SetCollisionGroup(CCollisionProperty* pCollision, int nCollisionGroup) {
     if (static_cast<int>(pCollision->m_CollisionGroup) != nCollisionGroup) {
-        pCollision->m_CollisionGroup = static_cast<uint8_t>(nCollisionGroup);
+        const uint8_t nByte = static_cast<uint8_t>(nCollisionGroup);
+        if (pCollision->m_CollisionGroup != nByte) {
+            pCollision->m_CollisionGroup = nByte;
+        }
         CollisionProp_CollisionGroupChanged(pCollision);
     }
 }
