@@ -117,7 +117,9 @@ public:
     virtual void WorldSlot86() = 0; virtual void WorldSlot87() = 0; virtual void WorldSlot88() = 0; virtual void WorldSlot89() = 0;
     virtual void WorldSlot90() = 0; virtual void WorldSlot91() = 0;
     virtual void VFunc_92(void* pObject) = 0; // slot 92 (+0x2e0): server.dll:0x4011c9
-    virtual void WorldSlot93() = 0; virtual void WorldSlot94() = 0; virtual void WorldSlot95() = 0; virtual void WorldSlot96() = 0;
+    virtual void WorldSlot93() = 0;
+    virtual void DestroyCloth(class IModelStateSkeletonSource* pCloth) = 0; // slot 94, client.dll:0x7706e7 guess: name
+    virtual void WorldSlot95() = 0; virtual void WorldSlot96() = 0;
     virtual void WorldSlot97() = 0; virtual void WorldSlot98() = 0; virtual void WorldSlot99() = 0; virtual void WorldSlot100() = 0;
     virtual void WorldSlot101() = 0; virtual void WorldSlot102() = 0; virtual void WorldSlot103() = 0; virtual void WorldSlot104() = 0;
     virtual void WorldSlot105() = 0; virtual void WorldSlot106() = 0; virtual void WorldSlot107() = 0; virtual void WorldSlot108() = 0;
@@ -266,6 +268,11 @@ public:
 
     void OnWorldFlagChanged(IPhysicsSpawnGroupWorld* pWorld, bool bFlag) override; // server.dll:0x3fde10, client.dll:0x2bebe0
 
+    void RemoveClothUpdater(CSkeletonInstance* pOwner) // src: guess - client.dll:0x7705ab
+    {
+        m_vecClothUpdaters.FindAndFastRemove(pOwner);
+    }
+
     PhysicsWorld_t* FindSpawnGroupWorld(const CUtlStringToken& hSpawnGroup) // guess: name; expanded in server.dll:0x3f9f50, 0x4010f0
     {
         int i = m_mapSpawnGroupWorlds.FindKey(hSpawnGroup);
@@ -309,7 +316,7 @@ private:
     CUtlHashtable<CSkeletonInstance*, void*> m_mapHierarchyConstraints; // +0xd0
     CUtlVector<CSkeletonInstance*> m_vecUpdaters;             // +0xf0 server.dll:0x3fcc40 appends here
     CUtlVector<CSkeletonInstance*> m_vecHierarchyUpdaters;    // +0x108
-    CUtlVector<void*> m_vecUnk120;                            // +0x120 guess: element type of the four vectors
+    CUtlVector<CSkeletonInstance*> m_vecClothUpdaters;        // +0x120 (client +0x138) guess: name
     CUtlVector<impactsound_t> m_impactSounds;                 // +0x138 impact sounds of this frame; public SDK soundlist_t::impactSounds
     CUtlVector<void*> m_vecUnk150;                            // +0x150
     CUtlVector<void*> m_vecUnk168;                            // +0x168

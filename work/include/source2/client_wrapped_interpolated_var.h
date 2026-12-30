@@ -75,7 +75,8 @@ public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual void Reset();                                                     // slot 5  (+0x28)
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12();
+    virtual void v10(); virtual void v11();
+    virtual void SetInActiveList(int32_t nSlot, bool bActive);               // slot 12 (+0x60)
     virtual bool HasHistory(int32_t nSlot);                                   // slot 13 (+0x68)
     virtual bool CopyFrom(CWrappedInterpolatedVarCore* pOther);               // slot 14 (+0x70)
     virtual CInterpHistoryHandle GetDebugSymbol();                            // slot 15 (+0x78)

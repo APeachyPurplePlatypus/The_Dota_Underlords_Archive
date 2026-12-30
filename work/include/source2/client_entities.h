@@ -247,7 +247,8 @@ public:
     virtual void v14();
     virtual void v15();
     virtual void UpdateAnimationInterval(CAnimSequenceArg a, CAnimSequenceArg b); // slot 16 (+0x80) guess: name; client.dll:0x5fbc60, server.dll:0x700470
-    virtual void v17(); virtual void v18();
+    virtual void SetAnimationListFlag4(bool enabled); // src: guess - slot 17, client.dll:0x5f5420 toggles bit 0x4
+    virtual void v18();
     virtual bool IsSequenceFinished(); // slot 19 (+0x98), client.dll:0x5df440 returns m_bSequenceFinished
     virtual void v20();
     virtual float SequenceDuration(HSequence hSequence); // slot 21 (+0xa8) guess: name (public SDK); client.dll:0x5fd290 divides its result by the gesture duration
@@ -1624,6 +1625,7 @@ class C_BaseCombatWeapon;
 
 class C_BaseAnimating : public C_BaseModelEntity {
 public:
+    void StopTaggedAnimEffects(int nTag); // src: guess - client.dll:0x5ea1f0
     void StudioFrameAdvance(int nMode); // src: str - client.dll:0x5e6fe0 BaseAnimating::StudioFrameAdvance
     class CStudioHdr* GetModelPtr() const; // client.dll:0x5e6a50; public Source SDK C_BaseAnimating::GetModelPtr
     void RemoveAllGestures(); // src: guess - client.dll:0x5faa40 fades every active overlay
@@ -1702,7 +1704,8 @@ public:
     bool m_bIsStaticProp; // +0x073a
     uint8_t m_nOldMuzzleFlashParity; // +0x073b
     uint32_t m_nOldMuzzleFlashParityAlign; // +0x073c (schema span 5 B)
-    uint8_t m_Ropes[56]; // +0x0740
+    uint8_t m_Ropes[48]; // +0x0740
+    struct TaggedAnimEffect_t* m_pTaggedAnimEffects; // +0x0770, client.dll:0x5e9087
     uint8_t m_ejectBrassEffect[32]; // +0x0778
     int32_t m_iEjectBrassAttachment; // +0x0798
     uint8_t m_bSuppressAnimEventSounds[196]; // +0x079c
@@ -1710,6 +1713,7 @@ public:
 };
 static_assert(offsetof(C_BaseAnimating, m_nMuzzleFlashParity) == 0x72b, "C_BaseAnimating::m_nMuzzleFlashParity offset");
 static_assert(offsetof(C_BaseAnimating, m_nOldMuzzleFlashParity) == 0x73b, "C_BaseAnimating::m_nOldMuzzleFlashParity offset");
+static_assert(offsetof(C_BaseAnimating, m_pTaggedAnimEffects) == 0x770, "tagged animation effects");
 static_assert(sizeof(C_BaseAnimating) == 0x898, "C_BaseAnimating size");
 
 class C_BaseAnimatingOverlay : public C_BaseAnimating {
