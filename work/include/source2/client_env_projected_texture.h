@@ -7,16 +7,7 @@
 #include <stdint.h>
 
 #include "client_entities.h"
-
-class IProjectedTexSceneWorld {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18();
-    virtual void DestroySceneLight(void* pLight); // slot 19 (+0x98)
-};
+#include "projected_tex_scene_world.h"
 
 struct CProjectedTexResourceBinding {
     uint8_t m_Opaque00[0x10]; // +0x00..+0x10 // RULE-EXCEPTION: filler-member, opaque ResourceBinding_t prefix before flags (+0x10)
@@ -37,7 +28,6 @@ public:
     virtual void NotifyResourceUnbind(CProjectedTexResourceBinding* pBinding, int32_t nReason, CProjectedTexResourceBinding** ppSlot); // slot 4 (+0x20)
 };
 
-extern IProjectedTexSceneWorld* g_pProjectedTexSceneWorld;         // src: client.dll:0x111bd50
 extern IProjectedTexResourceSystem* g_pProjectedTexResourceSystem; // src: client.dll:0x111bc68
 extern long g_nActiveProjectedTextureCount;                        // src: client.dll:0x1158738
 
