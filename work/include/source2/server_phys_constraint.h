@@ -20,8 +20,11 @@ struct PhysMassProperties_t {
     Vector m_vInertia; // +0x28
 };
 
+class IPhysicsObjectBody;
+
 class IPhysConstraintBody {
 public:
+    IPhysicsObjectBody* AsPhysicsObjectBody() { return reinterpret_cast<IPhysicsObjectBody*>(this); }
     virtual void Pb0(); virtual void Pb1(); virtual void Pb2(); virtual void Pb3();
     virtual int GetMotionType(); // slot 4 (+0x20) guess: name; compared with 2 by server.dll:0x8a5689
     virtual void Pb5(); virtual void Pb6(); virtual void Pb7(); virtual void Pb8(); virtual void Pb9(); virtual void Pb10(); virtual void Pb11(); virtual void Pb12();
@@ -174,6 +177,7 @@ public:
     virtual void OnConstraintSetup(hl_constraint_info_t& info); // slot 211 (+0x698): server.dll:0x8a4760; public Source SDK physconstraint.cpp
     virtual IPhysConstraintHandle* CreateConstraint(const hl_constraint_info_t& info); // slot 212 (+0x6a0): _purecall in CPhysConstraint; public Source SDK physconstraint.cpp
 
+    bool ActivateConstraint(); // server.dll:0x8a4b20; public Source SDK physconstraint.cpp
     void OnRestore() override; // slot 17, server.dll:0x8a3750
     void OnNotifyForceReached(); // src: guess - server.dll:0x8a2c40, same callback as CGenericConstraint
     void DrawDebugGeometryOverlays(uint64_t nDebugBits); // server.dll:0x8a36c0 (138 B)

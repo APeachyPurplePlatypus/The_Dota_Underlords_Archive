@@ -19,8 +19,13 @@ public:
     virtual void SetMotorTargetVelocity(float flVelocity);  // slot 15 (+0x78)
     virtual void Sm16(); virtual void Sm17(); virtual void Sm18();
     virtual void ApplyFriction(float flFriction);           // slot 19 (+0x98)
-    virtual void Sm20(); virtual void Sm21(); virtual void Sm22(); virtual void Sm23();
+    virtual void Sm20(); virtual void Sm21();
+    virtual bool IsSlideActive();                           // slot 22 (+0xb0), server.dll:0x8aa31d; guess: name
+    virtual void Sm23();
     virtual void GetLimits(PhysJointLimits_t& limits);      // slot 24 (+0xc0)
+    virtual void GetSlideOrigin();                          // slot 25 (+0xc8); guess: unused vtable slot
+    virtual void GetSlideVelocity();                        // slot 26 (+0xd0); guess: unused vtable slot
+    virtual Vector GetWorldAxis();                          // slot 27 (+0xd8), server.dll:0x8aa39e; guess: name
 };
 
 struct CPhysSlideMotor : public IPhysSlideMotor {
@@ -32,6 +37,8 @@ static_assert(sizeof(CPhysSlideMotor) == 0x10, "CPhysSlideMotor size");
 
 class CPhysSlideConstraint : public CPhysConstraint, public IVPhysicsWatcher {
 public:
+    void Activate(int nActivateType) override; // slot 9, server.dll:0x8aa040 (1010 B)
+    void SoundThink();                         // server.dll:0x8a9f00 (data desc server.dll:0x8a92e0)
     void InputSetOffset(inputdata_t& inputdata);   // server.dll:0x8a8c80
     void InputSetVelocity(inputdata_t& inputdata); // server.dll:0x8a8df0
     void InputSetSlideFriction(inputdata_t& inputdata); // server.dll:0x8a8eb0

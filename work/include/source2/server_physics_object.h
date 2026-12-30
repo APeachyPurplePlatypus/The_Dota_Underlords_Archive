@@ -32,7 +32,8 @@ public:
     virtual IPhysicsObjectBody* GetBody(int nBody); // slot 14 (+0x70)
     virtual void AggregateSlot15(); virtual void AggregateSlot16(); virtual void AggregateSlot17(); virtual void AggregateSlot18(); virtual void AggregateSlot19(); virtual void AggregateSlot20(); virtual void AggregateSlot21();
     virtual void AggregateSlot22(); virtual void AggregateSlot23(); virtual void AggregateSlot24(); virtual void AggregateSlot25(); virtual void AggregateSlot26(); virtual void AggregateSlot27(); virtual void AggregateSlot28();
-    virtual void AggregateSlot29(); virtual void AggregateSlot30(); virtual void AggregateSlot31(); virtual void AggregateSlot32(); virtual void AggregateSlot33(); virtual void AggregateSlot34(); virtual void AggregateSlot35();
+    virtual void AggregateSlot29(); virtual void AggregateSlot30(); virtual void AggregateSlot31(); virtual void AggregateSlot32(); virtual void AggregateSlot33(); virtual void AggregateSlot34();
+    virtual void Wake(); // slot 35 (+0x118), server.dll:0x8d5c03; guess: name (wakes aggregate bodies)
     virtual void AggregateSlot36(); virtual void AggregateSlot37(); virtual void AggregateSlot38(); virtual void AggregateSlot39(); virtual void AggregateSlot40(); virtual void AggregateSlot41(); virtual void AggregateSlot42();
     virtual void AggregateSlot43(); virtual void AggregateSlot44(); virtual void AggregateSlot45(); virtual void AggregateSlot46(); virtual void AggregateSlot47(); virtual void AggregateSlot48(); virtual void AggregateSlot49();
     virtual void AggregateSlot50(); virtual void AggregateSlot51(); virtual void AggregateSlot52(); virtual void AggregateSlot53(); virtual void AggregateSlot54(); virtual void AggregateSlot55();

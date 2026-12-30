@@ -50,6 +50,7 @@ public:
     // slot 253 (+0x7e8) GetParticleEffectName is a CBaseAnimating slot (server_entities.h)
 
     void Precache(CPhysMagnetPrecacheContext* pCtx); // server.dll:0x8c0340 (187 B)
+    void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7, server.dll:0x8d5a10 (747 B)
     void UpdateOnRemove();                           // server.dll:0x8d59d0 (57 B)
 
     CEntityOutput m_OnMagnetAttach;   // +0x7a0
