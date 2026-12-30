@@ -10,14 +10,19 @@
 #include "server_entities.h"
 #include "snd_op_event_guid.h"
 
+bool VariantToFloat(const CEntityKeyValues::KeyValueInfo_t* pValue, float* pOut); // src: server.dll:0x3c2130
+void BaseModelEntityApplySpawnKeyValues(CBaseModelEntity* pSelf, const CEntityKeyValues* pKV); // src: server.dll:0x704540; guess: name
+
 // ---- CFuncRotating (schema server.dll.json: sizeof 0x6a0, 14 fields, base CBaseModelEntity 0x638) ----
 class CFuncRotating : public CBaseModelEntity {
 public:
+    void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7, server.dll:0x7f7de0 (1574 B, 8 chained chunks)
     uint32_t GetHierarchyTransmitFlags() override; // server.dll:0x7f8410 (205 B)
     // src: Source SDK 2013 game/server/bmodels.cpp (class CFuncRotating); input names from the data description
     //      server.dll:0x7f6f40
     void Blocked(CBaseEntity* pOther) override;         // slot 121 (+0x3c8), server.dll:0x7f9830
     void HurtTouch(CBaseEntity* pOther);                // server.dll:0x7f85a0
+    void RotatingUse(CBaseEntity* pActivator, CBaseEntity* pCaller, int useType, float value); // server.dll:0x7f9530
     void RampPitchVol();                                // server.dll:0x7f87a0
     void UpdateSpeed(float flNewSpeed);                 // server.dll:0x7f8b20
     void SpinUpMove();                                  // server.dll:0x7f8f90

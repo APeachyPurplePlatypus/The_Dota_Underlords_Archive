@@ -11,7 +11,10 @@ namespace panorama {
 
 struct DelayLoadMetric {
     DelayLoadMetric() : m_nValue(0x800000), m_nUnit(0) {}
-    int32_t m_nValue; // 0x800000 sentinel (guess)
+    union {
+        int32_t m_nValue; // 0x800000 sentinel (guess)
+        float m_flValue;
+    };
     int32_t m_nUnit;
 };
 
@@ -28,9 +31,13 @@ public:
 
     void OnVisibleRectChanged(const PanelRect_t& rect) override; // slot 4: client.dll:0xb63330
     void Unk_05() override; // slot 5: client.dll:0xb63930 (placeholder name of panel2d.h; empties the list)
+    void OnContentSizeTraverse(float* pflWidth, float* pflHeight, float flMaxWidth, float flMaxHeight, bool bFinalDimensions) override; // slot 6: client.dll:0xb62a60
+    void OnLayoutTraverse(float flFinalWidth, float flFinalHeight) override; // slot 7: client.dll:0xb62ec0
 
     // src: client.dll:0xb619a0 guess: name
     void GetVisibleRange(const PanelRect_t& rect, float flContainerWidth, float flContainerHeight, int* pnFirst, int* pnCount);
+    // src: client.dll:0xb628c0 guess: name
+    float GetGroupMargin(float flContainerWidth, float flContainerHeight);
 
     static bool OnEventA(IUIPanel* pPanel, void* pEvent); // src: guess - client.dll:0x0f4920
     bool OnReload(const CPanelPtr<IUIPanel>& pPanel);    // src: client.dll:0xb626f0 guess: name
