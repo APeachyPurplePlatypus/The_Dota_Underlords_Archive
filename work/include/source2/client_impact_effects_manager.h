@@ -9,6 +9,8 @@
 #include "impact_effects_list.h"
 #include "interfaces/iresourcesystem.h"
 
+class ISurfacePropsRegistry;
+
 // src: RTTI (.?AVCImpactEffectsList@@ vtable client.dll:0xe84068, sizeof 0x40)
 class CImpactEffectsList : public CSurfacePropReloadableDataTable<CImpactEffectElement> {
 public:
@@ -20,6 +22,7 @@ public:
         }
     }
 
+    void LoadFromFile(ISurfacePropsRegistry* pRegistry); // src: client.dll:0x850090
     void PrepareSurface(int nIdx, int nBaseIdx) override;
     void ApplySurfaceKV3(int nIdx, KeyValues3* pKV) override;
 

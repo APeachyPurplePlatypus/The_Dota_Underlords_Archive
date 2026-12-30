@@ -23,3 +23,11 @@ public:
     void FilterEntities(void* pSpawnGroup, void* pContext, const CUtlVector<const CEntityKeyValues*>* pSource,
                         CUtlVector<const CEntityKeyValues*>* pResult) override;
 };
+
+// Keeps only physics prop entities (prop_physics_clientside, prop_physics_multiplayer, prop_physics).
+// src: RTTI .?AVCPhysPropEntitySpawnFilter@@ (vtable client.dll:0xe91810 slot 1: client.dll:0x875680)
+class CPhysPropEntitySpawnFilter : public ISpawnGroupEntityFilter {
+public:
+    void FilterEntities(void* pSpawnGroup, void* pContext, const CUtlVector<const CEntityKeyValues*>* pSource,
+                        CUtlVector<const CEntityKeyValues*>* pResult) override;
+};
