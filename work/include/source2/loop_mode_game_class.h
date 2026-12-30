@@ -15,8 +15,11 @@ extern int LOG_LOOPMODE_GAME; // src: server.dll:0x127ebec, client.dll:0x115ac8c
 
 class IWorldSession {
 public:
-    virtual void AddRef(const char* pszContext) = 0;  // slot 0 (+0x00, str "++CLoopModeGame::SetWorldSession")
-    virtual void Release(const char* pszContext) = 0; // slot 1 (+0x08, str "--CLoopModeGame::~CLoopModeGame")
+    virtual void AddRef(const char* pszContext) = 0;                       // slot 0 (+0x00, str "++CLoopModeGame::SetWorldSession")
+    virtual void Release(const char* pszContext) = 0;                      // slot 1 (+0x08, str "--CLoopModeGame::~CLoopModeGame")
+    virtual int GetWorldGroupId() const = 0;                               // slot 2 (+0x10) guess: name
+    virtual void* GetWorld() = 0;                                          // slot 3 (+0x18) guess: name
+    virtual void Activate(void* pEvent, void* pContext, bool bServer) = 0; // slot 4 (+0x20, server.dll:0x761683) guess: name
 };
 
 class IResourceManifestPrerequisite {
