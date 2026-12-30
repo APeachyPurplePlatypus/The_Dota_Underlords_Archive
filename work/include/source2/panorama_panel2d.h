@@ -718,6 +718,8 @@ public:
     virtual bool OnKeyDown(const KeyData_t& code) override;         // slot 8 (vtable client.dll:0xcd87a0): 0xb9dee0
     virtual bool OnGamePadDown(const GamePadData_t& code) override; // slot 11: 0xb9dc30
     virtual bool OnMouseWheel(const MouseData_t& code) override;   // slot 18: 0xb9e9b0
+    virtual bool BSetProperty(CPanoramaSymbol symName, const char* pchValue) override; // src: client.dll:0xb9a0e0
+    void SetScrollDirection(int32_t nScrollAxis);  // src: client.dll:0xba0110 guess: name
     void ResetScrollState();                       // src: client.dll:0xba0b00 guess: name
     void RebuildVisibleChildren();                 // src: client.dll:0xba1da0 (name from panorama_grid_scroll_p18.h)
     int32_t GetVisibleChildCount();                // src: str "CGrid::GetVisibleChildCount"; inline, panorama_grid_visible_children.h

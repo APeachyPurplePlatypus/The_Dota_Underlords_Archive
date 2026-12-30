@@ -17,6 +17,7 @@
 #include "source2/panorama_style_border.h"
 #include "source2/panorama_style_props_p19.h"
 #include "source2/panorama_style_p18.h"
+#include "source2/tier1/utlstring.h"
 
 namespace panorama {
 
@@ -89,15 +90,8 @@ static_assert(offsetof(CStylePropertyTextShadow, m_Color) == 0x30, "CStyleProper
 static_assert(sizeof(CStylePropertyTextShadow) == 0x38, "CStylePropertyTextShadow size");
 
 // ---------------------------------------------------------------------------
-// 3. CStylePropertyFont (client.dll:0xb51b90 Create)
+// 3. CStylePropertyFont (client.dll:0xb51b90 Create, 0xb4b8e0 BSetFromString)
 // ---------------------------------------------------------------------------
-struct CStyleFontFamilyString {
-    char* m_pString; // +0x00
-
-    CStyleFontFamilyString() : m_pString(nullptr) {}
-};
-static_assert(sizeof(CStyleFontFamilyString) == 0x08, "CStyleFontFamilyString size");
-
 class CStylePropertyFont : public CStyleProperty {
 public:
     CStylePropertyFont() : CStyleProperty(MakeStylePropertyBase(g_SymFont)) {
@@ -108,8 +102,9 @@ public:
     }
 
     static CStyleProperty* Create(); // src: client.dll:0xb51b90 (78 B)
+    bool BSetFromString(CStyleSymbol symParsedName, const char* pchString) override; // src: client.dll:0xb4b8e0 (805 B)
 
-    CStyleFontFamilyString m_strFontFamily; // +0x10
+    ::CUtlString m_strFontFamily;           // +0x10
     float m_flFontSize;                     // +0x18
     int8_t m_eFontStyle;                    // +0x1c
     int8_t m_eFontWeight;                   // +0x1d
