@@ -125,7 +125,11 @@ public:
     int32_t ReadFunction(EmptyDatamap_t* pRootMap, void* pValue, int32_t nCount, int32_t nBytes) override; // server:0x7409b0 / client:0x700000 (288 B, 4ch)
     int32_t ReadEntityPtr(const char* pname, void* pValue, int32_t nCount, int32_t nBytes) override; // server:0x73f920 / client:0x6fef70 (273 B)
     int32_t ReadMatrix3x4Worldspace(const char* pname, void* pValue, int32_t nCount, int32_t nBytes) override; // server:0x73e7e0 / client:0x6fde30 (293 B, 3ch)
+    int32_t ReadNetworkedOriginQuantizedVector(const char* pname, void* pValue, int32_t nCount, int32_t nBytes) override; // server:0x73f1c0 / client:0x6fe810 (1874 B)
+    int32_t ReadNetworkedQuantizedFloat(const char* pname, void* pValue, int32_t nCount, int32_t nBytes) override; // server:0x73eb40 / client:0x6fe190 (1660 B)
     int32_t ReadQAngleWorldspace(const char* pname, void* pValue, int32_t nCount, int32_t nBytes) override; // server:0x740890 / client:0x6ffee0 (288 B, 3ch)
     void ReadField(const CRestoreBlockHeader& header, void* pDest, EmptyDatamap_t* pRootMap, EmptyFieldDesc_t* pField); // server:0x73fbc0 / client:0x6ff210 (2400 B)
+    template <typename T>
+    int32_t ReadBasicArray(T* pValue, int32_t nCount, int32_t nBytes);
 };
 static_assert(offsetof(CRestore, m_BlockStack) == 0x48, "CRestore::m_BlockStack");

@@ -1412,6 +1412,7 @@ public:
     enum LatchTickType_t { LATCH_TICK_ANIMATION = 0, LATCH_TICK_SIMULATION = 1, LATCH_TICK_SERVER = 2 };
     int GetLatchTick(int nUseLatchType, int nLatchType);
     void SetAbsVelocity(const Vector& vecAbsVelocity); // public SDK name. src: client.dll:0x261b40
+    void FollowEntity(C_BaseEntity* pBaseEntity);      // public SDK name. src: client.dll:0x261700
     void CollisionRulesChanged();                      // public SDK name; the solid flag setters call it. src: client.dll:0x261ef0
     uint16_t GetThinkHandle(struct CUtlStringToken nContextToken) const;           // guess: name. src: client.dll:0x7ca460
     void SetThinkHandle(struct CUtlStringToken nContextToken, uint16_t hThink);    // guess: name. src: client.dll:0x7ca550
@@ -2034,6 +2035,7 @@ public:
     virtual bool IsNotActiveWeapon(void* pWeapon);
     const QAngle& EyeAngles() override; // slot 170, client.dll:0x7b1430
     const QAngle& LocalEyeAngles() override; // slot 171, client.dll:0x7b15e0
+    Vector EyePosition(); // slot 169 (+0x548), client.dll:0x7b15f0; public SDK name
     virtual QAngle GetEyeAnglesCopy();
     virtual void SelectItem(const char* pszName);
     virtual bool IsLocalClientPlayer();
@@ -2196,7 +2198,7 @@ class C_BaseCombatWeapon : public C_BaseAnimating, public IAttachmentOverride {
 public:
 
     virtual bool IsPredicted(); // slot 260 (+0x820) guess: name (Source SDK C_BaseCombatWeapon; C_BasePlayer::ItemPreFrame client.dll:0x7b0f25)
-    virtual void v261(); virtual void v262(); virtual void v263(); virtual void v264(); virtual void v265(); virtual void v266();
+    virtual void v261(); virtual void v262(); virtual void v263(); virtual void v264(); virtual void Equip(C_BaseCombatCharacter* pOwner); /* slot 265 (+0x848) client.dll:0x7a8fd0; public SDK name */ virtual void v266();
     virtual void OnPlayerWeaponUpdate(C_BasePlayer* pPlayer); // slot 267 (+0x858)
     virtual void v268();
     virtual bool CanBeSelected(); // slot 269 (+0x868)
