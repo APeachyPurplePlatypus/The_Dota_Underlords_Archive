@@ -9,6 +9,8 @@
 #include "tier1/utlmap.h"
 #include "tier1_containers.h"
 
+namespace google { namespace protobuf { class Message; } }
+
 namespace GCSDK {
 struct CSOID;                     // gcsdk_shared_object_cache.h
 class CSharedObject;              // econ_item.h
@@ -69,6 +71,8 @@ public:
     // guess: name. False when the caller has nothing to parse: the message was kept for later or is out of date.
     bool BCheckSOCacheVersion(GCSDK::CSOID owner, uint64_t ulVersion, uint32_t unServiceID, uint64_t ulSyncVersion, int32_t nServices,
                               const uint32_t* punServices, const CMsgSOCacheSubscribed* pMsg); // server.dll:0xb48d70 / client.dll:0xa91160
+    // src: guess - the four shared object jobs defer updates while a subscription is incomplete.
+    bool BShouldProcessSOMessage(GCSDK::CSOID owner, uint32_t unServiceID, int32_t nMsgType, const google::protobuf::Message& msg);
     GCSDK::CGCClientSharedObjectCache* FindSOCache(const GCSDK::CSOID& owner);     // inline
     GCSDK::CGCClientSharedObjectCache* FindOrAddSOCache(GCSDK::CSOID owner);       // server.dll:0xb46480 / client.dll:0xa8e5f0
     // Records the version of one service for the owner of the cache; a negative count leaves the service count alone.
@@ -82,6 +86,7 @@ public:
     // True when the version known of every service equals the one the parts reported as up to date. guess: name
     bool BIsSOCacheUpToDate(GCSDK::CGCClientSharedObjectCache* pCache, const PartialSOCache_t& partial); // server.dll:0xb497a0
 
+    bool AddSOCacheListener(GCSDK::ISharedObjectListener* pListener); // client.dll:0xa8bd30 / server.dll:0xb43bc0 guess: name
     // Tells the listener that every initialized cache is gone, then forgets it. False when it was not registered.
     bool RemoveSOCacheListener(GCSDK::ISharedObjectListener* pListener); // server.dll:0xb4b090 / client.dll:0xa938d0 guess: name
 
