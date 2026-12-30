@@ -127519,6 +127519,21 @@
     "work/include/source2/vscript/hscript.h",
     "work/src/server.dll/0x44b780_CNetworkedIKProceduralTargetContext_VecAssign.cpp"
   ],
+  "86b6be92cb05618d": [
+    "work/include/source2/panorama/debug_panel_style.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0xb91cd0_CDebugPanelStyle_Dtor.cpp"
+  ],
   "86c9acede6fedc54": [
     "work/src/server.dll/0x25b240_CDAC_Modifier_Desolator.cpp"
   ],
