@@ -43,6 +43,15 @@ protected:
 };
 static_assert(sizeof(C_DAC_NPC_AnimState) == 0x10, "C_DAC_NPC_AnimState size");
 
+// src: RTTI - client.dll:0xe2ab08
+class C_DAC_NPC_AnimState_Idle : public C_DAC_NPC_AnimState {
+public:
+    using C_DAC_NPC_AnimState::C_DAC_NPC_AnimState;
+    C_DAC_NPC_AnimState* Update() override; // client.dll:0x62d0b0
+    void OnEnter() override;               // client.dll:0x62d040
+};
+static_assert(sizeof(C_DAC_NPC_AnimState_Idle) == 0x10, "idle state size");
+
 class C_DAC_NPC_AnimState_ModifierActivity : public C_DAC_NPC_AnimState { // vtable 0xe2a980
 public:
     C_DAC_NPC_AnimState* Update() override; // client.dll:0x62b9d0

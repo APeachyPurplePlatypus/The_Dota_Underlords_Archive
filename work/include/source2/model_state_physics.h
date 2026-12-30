@@ -65,4 +65,19 @@ public:
     virtual const void* GetSkeletonNames(); // slot 6 (+0x30) server.dll:0x78797b guess: name
     virtual void SourceSlot7(); virtual void SourceSlot8(); virtual void SourceSlot9(); virtual void SourceSlot10(); virtual void SourceSlot11(); virtual void SourceSlot12(); virtual void SourceSlot13(); virtual void SourceSlot14(); virtual void SourceSlot15(); virtual void SourceSlot16(); virtual void SourceSlot17(); virtual void SourceSlot18(); virtual void SourceSlot19(); virtual void SourceSlot20(); virtual void SourceSlot21(); virtual void SourceSlot22(); virtual void SourceSlot23(); virtual void SourceSlot24(); virtual void SourceSlot25(); virtual void SourceSlot26(); virtual void SourceSlot27(); virtual void SourceSlot28(); virtual void SourceSlot29(); virtual void SourceSlot30(); virtual void SourceSlot31(); virtual void SourceSlot32(); virtual void SourceSlot33(); virtual void SourceSlot34(); virtual void SourceSlot35(); virtual void SourceSlot36(); virtual void SourceSlot37(); virtual void SourceSlot38(); virtual void SourceSlot39(); virtual void SourceSlot40(); virtual void SourceSlot41(); virtual void SourceSlot42(); virtual void SourceSlot43(); virtual void SourceSlot44(); virtual void SourceSlot45(); virtual void SourceSlot46(); virtual void SourceSlot47(); virtual void SourceSlot48(); virtual void SourceSlot49(); virtual void SourceSlot50(); virtual void SourceSlot51(); virtual void SourceSlot52(); virtual void SourceSlot53(); virtual void SourceSlot54(); virtual void SourceSlot55(); virtual void SourceSlot56(); virtual void SourceSlot57(); virtual void SourceSlot58(); virtual void SourceSlot59(); virtual void SourceSlot60(); virtual void SourceSlot61(); virtual void SourceSlot62(); virtual void SourceSlot63(); virtual void SourceSlot64(); virtual void SourceSlot65(); virtual void SourceSlot66(); virtual void SourceSlot67(); virtual void SourceSlot68(); virtual void SourceSlot69(); virtual void SourceSlot70(); virtual void SourceSlot71(); virtual void SourceSlot72(); virtual void SourceSlot73();
     virtual void OnTeleported(); // slot 74 (+0x250) server.dll:0x78c4de guess: name
+    virtual void SourceSlot75(); virtual void SourceSlot76(); virtual void SourceSlot77(); virtual void SourceSlot78();
+    virtual void SourceSlot79(); virtual void SourceSlot80(); virtual void SourceSlot81(); virtual void SourceSlot82();
+    virtual void SourceSlot83(); virtual void SourceSlot84(); virtual void SourceSlot85(); virtual void SourceSlot86();
+    virtual void SourceSlot87(); virtual void SourceSlot88(); virtual void SourceSlot89(); virtual void SourceSlot90();
+    virtual void SourceSlot91(); virtual void SourceSlot92(); virtual void SourceSlot93(); virtual void SourceSlot94();
+    virtual void SourceSlot95(); virtual void SourceSlot96(); virtual void SourceSlot97(); virtual void SourceSlot98();
+    virtual void SourceSlot99(); virtual void SourceSlot100(); virtual void SourceSlot101(); virtual void SourceSlot102();
+    virtual void SourceSlot103(); virtual void SourceSlot104(); virtual void SourceSlot105(); virtual void SourceSlot106();
+    virtual void SourceSlot107(); virtual void SourceSlot108(); virtual void SourceSlot109(); virtual void SourceSlot110();
+    virtual void SourceSlot111(); virtual void SourceSlot112(); virtual void SourceSlot113(); virtual void SourceSlot114();
+    virtual void SourceSlot115(); virtual void SourceSlot116(); virtual void SourceSlot117(); virtual void SourceSlot118();
+    virtual void SourceSlot119(); virtual void SourceSlot120(); virtual void SourceSlot121(); virtual void SourceSlot122();
+    virtual void SourceSlot123(); virtual void SourceSlot124(); virtual void SourceSlot125(); virtual void SourceSlot126();
+    // src: guess - client.dll:0x770623 clears both arguments before the world destroys the cloth.
+    virtual void SetClothBinding(void* pBinding, int nFlags); // slot 127
 };

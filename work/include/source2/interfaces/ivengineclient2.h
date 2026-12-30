@@ -9,6 +9,7 @@
 #include "source2/entityindex.h"
 
 class CEntityIndex; // entityindex.h
+class CMsgPlayerInfo; // networkbasetypes.proto
 class IWorldSession;  // client_loopmodegame.h
 class IPrerequisite;  // client_loopmodegame.h
 
@@ -23,7 +24,7 @@ public:
     virtual void EcSlot17() = 0;
     virtual void SetClientCommandBuffer(int nSplitSlot, const char* pszCmd) = 0;                         // slot 18  (+0x90) // src: guess - client.dll:0x6e92ae
     virtual void ClientCmd_Unrestricted(int nSplitSlot, const char* pszCmd) = 0;                         // slot 19  (+0x98) // src: guess - client.dll:0xaf077 "event_add_currency 1 1"
-    virtual void ExecuteClientCmd(int nSplitSlot, const char* pszCmd) = 0;                               // slot 20  (+0xa0) // src: guess - client.dll:0x7defcb
+    virtual bool GetPlayerInfo(int entityIndex, CMsgPlayerInfo* info) = 0;                               // slot 20  (+0xa0) // src: guess - client.dll:0x7defcb
     virtual void EcSlot21() = 0;
     virtual CEntityIndex GetLocalPlayer(int nSplitScreenSlot = 0) = 0;                                   // slot 22  (+0xb0) // src: guess - client.dll:0x2630ce (40 callers); returned through a hidden pointer, 0x26335c..0x26336e
     virtual void ForceClientFrameUpdate() = 0;                                                           // slot 23  (+0xb8) // src: guess - client.dll:0x5e6639

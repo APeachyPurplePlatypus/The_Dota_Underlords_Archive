@@ -27,8 +27,20 @@ public:
     virtual CEntityIndex GetRecipientIndex(int slot) const = 0;
 };
 
+// src: client.dll:0x5ea262 checks the inline array. The server filter checks the memory object at server.dll:0x3c7086.
+template <>
+inline CUtlMemoryFixedGrowable<CEntityIndex, 33>::CUtlMemoryFixedGrowable(int, int)
+    : BaseClass(static_cast<const CEntityIndex*>(nullptr), 33) {
+    if ((reinterpret_cast<uintptr_t>(m_pFixedMemory) & (alignof(CEntityIndex) - 1)) != 0 && Plat_IsInDebugSession(0))
+        __debugbreak();
+    m_pMemory = reinterpret_cast<CEntityIndex*>(m_pFixedMemory);
+}
+
 class CRecipientFilter : public IRecipientFilter {
 public:
+    CRecipientFilter() { Reset(); }
+    ~CRecipientFilter() override {}
+    void Reset();
     int GetNetworkBufType() const override;
     bool IsInitMessage() const override;
     int GetRecipientCount() const override;
@@ -73,3 +85,25 @@ inline void CRecipientFilter::RemoveRecipient(const C_BasePlayer* pPlayer) {
     CEntityIndex index = EntityIndexOf(pPlayer);
     m_Recipients.FindAndRemove(index);
 }
+
+// src: public Source SDK c_recipientfilter.cpp; client.dll:0x897bb7..0x897be3
+inline void CRecipientFilter::Reset() {
+    m_nNetworkBufType = -1;
+    m_bInitMessage = false;
+    m_Recipients.RemoveAll();
+    m_bUsingPredictionRules = false;
+    m_bIgnorePredictionCull = false;
+}
+
+extern C_BasePlayer* g_pLocalPlayer; // src: client.dll:0x11622d8
+
+// src: RTTI .?AVCLocalPlayerFilter@@ (vtable client.dll:0xe585c8); public Source SDK c_recipientfilter.h
+class CLocalPlayerFilter : public CRecipientFilter {
+public:
+    CLocalPlayerFilter() {
+        C_BasePlayer* player = g_pLocalPlayer;
+        if (!player)
+            return;
+        AddRecipient(player);
+    }
+};

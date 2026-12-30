@@ -179,6 +179,7 @@ public:
     }
 
     bool HasKey(uint32_t nKeyHash) const;
+    QAngle GetQAngle(uint32_t keyHash, const QAngle& defaultAngles) const; // src: guess - client.dll:0x5d5a80
     void SetEHandle(CUtlStringToken key, const CBaseHandle& handle); // src: guess - server.dll:0x1fc8a0
     void SetString(uint32_t nKeyHash, const char* pszValue);
     void SetVector(CUtlStringToken key, const Vector& value);        // src: guess - server.dll:0x208b50, client.dll:0x089570

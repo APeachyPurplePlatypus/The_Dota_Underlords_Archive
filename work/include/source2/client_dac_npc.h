@@ -122,7 +122,8 @@ public:
     bool m_bOverPopulation;                       // +0x0963
     bool m_bUnderPopulation;                      // +0x0964
     uint8_t m_bUnitKeywordHighlight[3];           // +0x0965
-    uint8_t m_flDeathStateChangeTime[16];         // +0x0968
+    float m_flDeathStateChangeTime;               // +0x0968
+    class C_DAC_NPC_AnimState* m_pAnimState;      // +0x0970 inferred from client.dll:0x625827
     uint32_t m_bSuppressPostCombatCelebration;    // +0x0978
     int32_t m_nHealth;                            // +0x097c
     int32_t m_nArmor;                             // +0x0980
@@ -145,7 +146,7 @@ public:
     float m_flCooldownMultiplier;                 // +0x09c4
     bool m_bPlayPlacedOnBoardAnim;                // +0x09c8
     bool m_bPlaySpawnAnim;                        // +0x09c9
-    uint16_t m_bPlayTeleportIn;                   // +0x09ca
+    bool m_bPlayTeleportIn;                       // +0x09ca
     float m_flZOffset;                            // +0x09cc
     float m_flLastAttackEndTime;                  // +0x09d0
     float m_flPreviousLastAttackEndTime;          // +0x09d4
@@ -245,6 +246,8 @@ public:
 static_assert(offsetof(C_DAC_NPC, m_nServerEntIndex) == 0x0898, "C_DAC_NPC::m_nServerEntIndex");
 static_assert(offsetof(C_DAC_NPC, m_vecAttachmentEntities) == 0x08f0, "C_DAC_NPC::m_vecAttachmentEntities");
 static_assert(offsetof(C_DAC_NPC, m_bIsSetupSnapshot) == 0x0960, "C_DAC_NPC::m_bIsSetupSnapshot");
+static_assert(offsetof(C_DAC_NPC, m_pAnimState) == 0x0970, "C_DAC_NPC::m_pAnimState");
+static_assert(offsetof(C_DAC_NPC, m_bPlayTeleportIn) == 0x09ca, "C_DAC_NPC::m_bPlayTeleportIn");
 static_assert(offsetof(C_DAC_NPC, m_vecAbilityCooldowns) == 0x0a00, "C_DAC_NPC::m_vecAbilityCooldowns");
 static_assert(offsetof(C_DAC_NPC, m_mapAbilityCastTime) == 0x0a18, "C_DAC_NPC::m_mapAbilityCastTime");
 static_assert(offsetof(C_DAC_NPC, m_vecSnapshotPosition) == 0x0a70, "C_DAC_NPC::m_vecSnapshotPosition");

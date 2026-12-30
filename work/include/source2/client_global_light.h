@@ -6,19 +6,47 @@
 #include "itoolobject.h"
 #include "tier1/utldict.h"
 
+extern QAngle vec3_angle; // src: client.dll:0x111d0c0
+void AngleVectors(const QAngle& angles, Vector* forward, Vector* right, Vector* up); // src: client.dll:0xad5b70
+bool EntityKeyValueToVector(const CEntityKeyValues::KeyValueInfo_t* value, Vector* result); // src: guess - client.dll:0x2802f0, "%g %g %g"
+
 class CGlobalLightBase : public IToolObject {
 public:
     void InitFromKeyValues(CEntityKeyValues* pKeyValues); // client.dll:0x5d1f40; guess: name
 
-    uint8_t m_Opaque08[0x60];     // +0x008 // RULE-EXCEPTION: filler-member, schema members that the functions here do not read
-    bool m_bStartDisabled;        // +0x068
-    bool m_bEnabled;              // +0x069
-    uint8_t m_Opaque6a[0x1a];     // +0x06a // RULE-EXCEPTION: filler-member, as above
-    float m_flSunDistance;        // +0x084
-    uint8_t m_Opaque88[0x0c];     // +0x088 // RULE-EXCEPTION: filler-member, as above
-    bool m_bEnableShadows;        // +0x094
-    bool m_bOldEnableShadows;     // +0x095
-    uint8_t m_Opaque96[0x66];     // +0x096 // RULE-EXCEPTION: filler-member, as above
+    uint8_t m_Opaque08[8]; // +0x008 // RULE-EXCEPTION: filler-member, no schema fields until m_bSpotLight
+    bool m_bSpotLight;
+    Vector m_SpotLightOrigin;
+    QAngle m_SpotLightAngles;
+    Vector m_ShadowDirection;
+    Vector m_AmbientDirection;
+    Vector m_SpecularDirection;
+    Vector m_InspectorSpecularDirection;
+    float m_flSpecularPower;
+    float m_flSpecularIndependence;
+    Color m_SpecularColor;
+    bool m_bStartDisabled;
+    bool m_bEnabled;
+    Color m_LightColor;
+    Color m_HeroLightColor;
+    Color m_AOGradientBottomColor;
+    bool m_bEnableRainFx;
+    Color m_AmbientColor1;
+    Color m_AmbientColor2;
+    Color m_AmbientColor3;
+    float m_flSunDistance;
+    float m_flFOV;
+    float m_flNearZ;
+    float m_flFarZ;
+    bool m_bEnableShadows;
+    bool m_bOldEnableShadows;
+    bool m_bBackgroundClearNotRequired;
+    float m_flCloudScale;
+    float m_flCloud1Speed;
+    float m_flCloud1Direction;
+    float m_flCloud2Speed;
+    float m_flCloud2Direction;
+    uint8_t m_Opaqueac[0x50]; // +0x0ac // RULE-EXCEPTION: filler-member, remaining schema settings before frustum corners
     Vector m_WorldPoints[8];      // +0x0fc
     uint8_t m_Opaque15c[4];       // +0x15c // RULE-EXCEPTION: filler-member, no evidence yet
     Vector m_vecLastPosition;     // +0x160 guess: name; far outside the world at the start
@@ -46,6 +74,10 @@ public:
     CEntityHandle m_hEnvSky;      // +0x4fc
     uint8_t m_Opaque500[0x58];    // +0x500 // RULE-EXCEPTION: filler-member, the rest of the schema class
 };
+static_assert(offsetof(CGlobalLightBase, m_SpotLightOrigin) == 0x14, "m_SpotLightOrigin");
+static_assert(offsetof(CGlobalLightBase, m_ShadowDirection) == 0x2c, "m_ShadowDirection");
+static_assert(offsetof(CGlobalLightBase, m_AmbientColor3) == 0x7f, "m_AmbientColor3");
+static_assert(offsetof(CGlobalLightBase, m_flCloud2Direction) == 0xa8, "m_flCloud2Direction");
 static_assert(offsetof(CGlobalLightBase, m_WorldPoints) == 0xfc, "m_WorldPoints");
 static_assert(offsetof(CGlobalLightBase, m_vecLastPosition) == 0x160, "m_vecLastPosition");
 static_assert(offsetof(CGlobalLightBase, m_nUnk224) == 0x224, "m_nUnk224");
