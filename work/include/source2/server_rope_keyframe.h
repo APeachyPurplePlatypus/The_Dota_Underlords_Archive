@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "server_entities.h"
+#include "entity_precache_context.h"
 
 struct CRopeCheckTransmitInfo {
     void* m_pEdictInfo;      // +0x00
@@ -16,8 +17,10 @@ struct CRopeCheckTransmitInfo {
 static_assert(offsetof(CRopeCheckTransmitInfo, m_pTransmitBits) == 0x08, "CRopeCheckTransmitInfo::m_pTransmitBits");
 
 struct CRopeEntityChunkSystem {
-    uint64_t m_aHeader[3];          // +0x00..+0x18 // RULE-EXCEPTION: filler-member, pre-existing opaque CConcreteEntityList prefix before m_pChunks (+0x18)
-    CEntityIdentity* m_pChunks[64]; // +0x18
+    uint64_t m_nHeader00;                       // +0x00
+    IEntityResourceManifest* m_pDefaultManifest; // +0x08
+    uint64_t m_nHeader10;                       // +0x10
+    CEntityIdentity* m_pChunks[64];             // +0x18
 };
 static_assert(offsetof(CRopeEntityChunkSystem, m_pChunks) == 0x18, "CRopeEntityChunkSystem::m_pChunks");
 
@@ -54,6 +57,7 @@ public:
 class CRopeKeyframe : public CBaseModelEntity, public IPositionWatcher {
 public:
     CRopeKeyframe(); // server.dll:0x930ff0
+    void Precache(CEntityPrecacheContext* pContext); // slot 5 (+0x28): server.dll:0x932c70 (782 B)
     void Activate(int nActivateType) override; // slot 9 (+0x48): server.dll:0x931ba0 (579 B)
     virtual void EndpointsChanged(); // slot 215 (+0x6b8): server.dll:0x931710 (1166 B); Source SDK rope.cpp
     void NotifyPositionChanged(CBaseEntity* pEntity) override; // IPositionWatcher slot 0: server.dll:0x932a40 (522 B)

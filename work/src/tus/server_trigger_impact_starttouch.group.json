@@ -1,0 +1,32 @@
+{
+  "src": "work/src/tus/server_trigger_impact_starttouch.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "note": "Inlines CBasePlayer::ViewPunch (0x7edb30) from matched server_player_viewpunch.cpp and cross-FP QAngle::operator!= (0x0b4970) from mathlib_vec_compare_precise.cpp via LTCG.",
+  "exports": [
+    "?StartTouch@CTriggerImpact@@UEAAXPEAVCBaseEntity@@@Z",
+    "?ViewPunch@CBasePlayer@@UEAAXAEBVQAngle@@@Z"
+  ],
+  "units": [
+    {
+      "src": "work/src/tus/server_player_viewpunch.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+      "area": "game"
+    },
+    {
+      "src": "work/src/tus/mathlib_vec_compare_precise.cpp",
+      "flags": "/Ob3 /d2OptimizeMagicStatics- /Iwork/include",
+      "area": "game"
+    }
+  ],
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x9814e0",
+      "size": 744,
+      "cat": "game",
+      "sym": "?StartTouch@CTriggerImpact@@UEAAXPEAVCBaseEntity@@@Z"
+    }
+  ]
+}

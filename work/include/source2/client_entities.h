@@ -1800,6 +1800,7 @@ public:
     void SetFlexWeight(int iController, float flWeight);
     void BaseFlexPostDataA(); // src: client.dll:0x7d3740
     void BaseFlexPostDataB(); // src: client.dll:0x7d6300
+    void OnNewModel(WearableModelArg_t a, WearableModelArg_t b); // src: client.dll:0x7d3890 (vtable slot 205)
     void OnFlexPostDataChanged(uint32_t nUpdateType);
 
     struct Emphasized_Phoneme {
