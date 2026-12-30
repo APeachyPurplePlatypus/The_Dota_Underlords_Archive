@@ -45,20 +45,26 @@ extern CRopeEntityChunkSystem* g_pRopeEntitySystem; // src: server.dll:0x12538a0
 int32_t* Server_GetEntityEntIndex(CBaseEntity* pSelf, int32_t* pOutIndex);                  // src: server.dll:0xb18d20
 void Server_BaseEntitySetTransmit(CBaseEntity* pSelf, CRopeCheckTransmitInfo* pInfo, bool bAlways); // src: server.dll:0x7d9630
 
+class IPositionWatcher {
+public:
+    virtual void NotifyPositionChanged(CBaseEntity* pEntity) = 0; // slot 0 (+0x00)
+};
+
 // ---- CRopeKeyframe (schema server.dll.json: sizeof 0x690, 21 fields, base CBaseModelEntity 0x638) ----
-class CRopeKeyframe : public CBaseModelEntity {
+class CRopeKeyframe : public CBaseModelEntity, public IPositionWatcher {
 public:
     CRopeKeyframe(); // server.dll:0x930ff0
     void Activate(int nActivateType) override; // slot 9 (+0x48): server.dll:0x931ba0 (579 B)
     virtual void EndpointsChanged(); // slot 215 (+0x6b8): server.dll:0x931710 (1166 B); Source SDK rope.cpp
+    void NotifyPositionChanged(CBaseEntity* pEntity) override; // IPositionWatcher slot 0: server.dll:0x932a40 (522 B)
     void SetAttachmentPoint(CBaseHandle& hPoint, int16_t& iAttachment, CBaseEntity* pTarget); // server.dll:0x9315e0 (303 B)
     void UpdatePositionWatchers(); // server.dll:0x931df0 (311 B)
     void SetTransmit(CRopeCheckTransmitInfo* pInfo, bool bAlways); // server.dll:0x9320f0 (335 B)
+    void UpdateBBox(); // src: guess - server.dll:0x932240 (1026 B, recomputes rope endpoint bounds)
 
-    uint64_t m_nRopeBasePad;           // +0x638
     uint16_t m_RopeFlags;              // +0x640
     CUtlSymbolLarge m_iNextLinkName;   // +0x648
-    int32_t m_Slack;                   // +0x650
+    int16_t m_Slack;                   // +0x650
     float m_Width;                     // +0x654
     float m_TextureScale;              // +0x658
     int8_t m_nSegments;                // +0x65c
@@ -68,7 +74,7 @@ public:
     int64_t m_iRopeMaterialModelIndex; // +0x668
     uint8_t m_Subdiv;                  // +0x670
     int8_t m_nChangeCount;             // +0x671
-    uint16_t m_RopeLength;             // +0x672
+    int16_t m_RopeLength;              // +0x672
     uint8_t m_fLockedPoints;           // +0x674
     bool m_bCreatedFromMapFile;        // +0x675
     uint16_t m_nCreatedFromMapPad;     // +0x676
