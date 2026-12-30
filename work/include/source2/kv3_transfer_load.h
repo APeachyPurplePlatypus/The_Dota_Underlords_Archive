@@ -101,10 +101,10 @@ struct KV3LoadArrayIterator {
 template <class T> struct KV3LoadStructHelper {
     static void LoadValue(CKV3TransferLoadContext* pContext, T& out, const KeyValues3* pValue) {
         pContext->PushValue(reinterpret_cast<CDAC_KV3Value*>(const_cast<KeyValues3*>(pValue)));
-        if (pContext->m_nStackDepth < MAX_KV3_LOAD_DEPTH)
+        if (pContext->m_Stack.Count() < MAX_KV3_LOAD_DEPTH)
             out.KV3TransferLoad(pContext);
         else
-            pContext->SetError("Stack depth limit hit (%d)", pContext->m_nStackDepth);
+            pContext->SetError("Stack depth limit hit (%d)", pContext->m_Stack.Count());
         pContext->PopValue();
     }
 };
