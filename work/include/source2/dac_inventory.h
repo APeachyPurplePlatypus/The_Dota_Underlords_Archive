@@ -21,7 +21,6 @@ using GCSDK::SOID_t;
 class CEconItem;     // econ_item.h
 class CEconItemView; // server_econ_item_view.h
 
-typedef uint64_t itemid_t; // public SDK
 class KeyValues;
 
 // src: public SDK econ_item_constants.h; client.dll:0x8f57cd (bt eax, 0x1e)
@@ -39,6 +38,8 @@ public:
 //      econ_item_inventory.h unless marked guess.
 class CPlayerInventory : public GCSDK::ISharedObjectListener {
 public:
+    using itemid_t = uint64_t;
+
     CPlayerInventory(); // client.dll:0x8f4640
     void SOCreated(SOID_t owner, const GCSDK::CSharedObject* pObject, int32_t eEvent) override;   // slot 0: client.dll:0x8f4c70
     void SOUpdated(SOID_t owner, const GCSDK::CSharedObject* pObject, int32_t eEvent) override;   // slot 1: server.dll:0x99b4f0
@@ -142,14 +143,19 @@ struct InvSubMember70 {
     ~InvSubMember70();                      // src: client.dll:0x6af2e0
 };
 static_assert(sizeof(InvSubMember70) == 0x38, "InvSubMember70 size");
+// src: client.dll:0x344c90 constructs the message. 0x8f33e4 checks the next byte before appending positions.
 struct InvSubMemberA8 {
-    uint8_t m_OpaqueData[0x40]; // RULE-EXCEPTION: filler-member, opaque subobject at +0xa8 destroyed by 0x344d80
-    ~InvSubMemberA8();          // src: client.dll:0x344d80
+    InvSubMemberA8();
+    ~InvSubMemberA8();
+    InvSubMemberA8(const InvSubMemberA8&) = delete;
+    InvSubMemberA8& operator=(const InvSubMemberA8&) = delete;
+
+    alignas(8) unsigned char m_ItemPositionMessage[0x30];
+    bool m_bBatchingPositions;
+    uint8_t m_OpaqueData[0x0f]; // RULE-EXCEPTION: filler-member, unknown inventory state at +0xd9..+0xe7
 };
-struct InvSubMemberE8 {
-    uint8_t m_OpaqueData[0xa8]; // RULE-EXCEPTION: filler-member, opaque subobject at +0xe8 destroyed by 0x8f47b0
-    ~InvSubMemberE8();          // src: client.dll:0x8f47b0
-};
+static_assert(offsetof(InvSubMemberA8, m_bBatchingPositions) == 0x30, "batching flag offset");
+static_assert(sizeof(InvSubMemberA8) == 0x40, "item position state size");
 
 struct CInvUtlString {
     char* m_pString;
@@ -197,6 +203,7 @@ public:
     const char* GetName() override;
     void SetGameSystemGlobal(IGameSystem* pSystem) override;
     void v36() override; void v37() override;
+    CInventoryManager();
     ~CInventoryManager() override {}
     virtual void v39(); virtual void v40(); virtual void v41();
     virtual void OnPostSchemaReloaded();           // slot 42 (+0x150)
@@ -229,7 +236,7 @@ public:
     uint8_t m_nAlign19[7];                             // +0x19..+0x20 (the opaque member below has alignment 1)
     InvSubMember20 m_Sub20;                            // +0x20
     CUtlVector<CPlayerInventory*> m_vecInventories;    // +0x50
-    uint8_t m_OpaqueGap68[0x08];                       // +0x68 // RULE-EXCEPTION: filler-member, opaque alignment/tail field before +0x70
+    int m_nPendingRequests;                            // +0x68 guess: cleared at 0x038428, decremented at 0x8f521e
     InvSubMember70 m_Sub70;                            // +0x70
     InvSubMemberA8 m_SubA8;                            // +0xa8
 };
@@ -242,7 +249,7 @@ static_assert(sizeof(CInventoryManager) == 0xe8, "CInventoryManager size");
 
 class CDACInventoryManager : public CInventoryManager {
 public:
-    InvSubMemberE8 m_SubE8; // +0xe8
+    CPlayerInventory m_LocalInventory; // +0xe8 ctor 0x8f4640, dtor 0x8f47b0
 
     CDACInventoryManager();
     CPlayerInventory* GetInventoryForAccount(uint32_t unAccountID, bool bCheckLocal);
@@ -252,4 +259,5 @@ public:
     void ResetItemSchema();
     CInvUtlString FormatPanoramaIconPath(const char* pszIconPath);
 };
+static_assert(offsetof(CDACInventoryManager, m_LocalInventory) == 0xe8, "local inventory offset");
 static_assert(sizeof(CDACInventoryManager) == 0x190, "CDACInventoryManager size");
