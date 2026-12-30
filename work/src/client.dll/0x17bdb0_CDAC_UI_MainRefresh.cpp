@@ -19,10 +19,10 @@ void CDAC_UI_MainRefresh::RefreshPages()
 
     auto& history = manager->m_Sub28;
     int index = history.m_nCurrent;
-    if (index >= 0 && index < history.m_nCount) {
+    if (index >= 0 && index < history.m_vecEntries.Count()) {
         history.m_bRestoring = true;
-        manager->m_strB = history.m_pEntries[index].m_strPage;
-        auto* event = history.m_pEntries[index].m_pEvent->Clone();
+        manager->m_strB = history.m_vecEntries[index].m_strPage;
+        auto* event = history.m_vecEntries[index].m_pEvent->Clone();
         panorama::UIEngine()->DispatchEvent(event);
         manager->m_strB.Set(nullptr);
         auto* engine = panorama::UIEngine();

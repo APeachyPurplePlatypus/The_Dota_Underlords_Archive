@@ -71,8 +71,8 @@ public:
     virtual bool BCursorVisible() = 0; // slot 10 (+0x50) guess: name; client.dll:0xb17a70 gives the panel the class "CursorVisible" for it
     virtual uint32_t GetSurfaceWidth() = 0; // slot 11 (+0x58) guess: name; the percent basis of a style without a parent, client.dll:0xb45e10
     virtual uint32_t GetSurfaceHeight() = 0; // slot 12 (+0x60) guess: name
-    virtual void Unk_13() = 0; // slot 13
-    virtual void Unk_14() = 0; // slot 14
+    virtual uint32_t GetWindowWidth() = 0; // slot 13 (+0x68) guess: window aspect ratio in client.dll:0x164030
+    virtual uint32_t GetWindowHeight() = 0; // slot 14 (+0x70)
     virtual void Unk_15() = 0; // slot 15
     virtual void Unk_16() = 0; // slot 16
     virtual void Unk_17() = 0; // slot 17

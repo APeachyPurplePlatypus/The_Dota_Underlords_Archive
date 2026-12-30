@@ -22,9 +22,11 @@ struct PersonaStateChange_t { // public Steamworks SDK steam/isteamfriends.h
 
 // guess: name. A panel whose dialog variable must be written again when the text changes.
 struct DialogVariablePanel_t {
-    panorama::CPanelPtr<panorama::IUIPanel> m_pPanel; // +0x00
-    CUtlString m_strVariable;                         // +0x08
+    panorama::CPanelPtr<panorama::IUIPanelClient> m_pPanel;
+    CUtlString m_strVariable;
 };
+static_assert(offsetof(DialogVariablePanel_t, m_strVariable) == 0x08, "Dialog variable name offset");
+static_assert(sizeof(DialogVariablePanel_t) == 0x10, "Dialog variable panel size");
 typedef CUtlVector<DialogVariablePanel_t> DialogVariablePanelVector_t;
 
 class CDACDialogVariableHandlers : public CGameEventListener, public GCSDK::ISharedObjectListener {

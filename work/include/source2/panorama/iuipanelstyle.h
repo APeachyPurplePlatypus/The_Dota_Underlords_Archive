@@ -11,6 +11,7 @@
 struct VMatrix;
 
 namespace panorama {
+struct PanelVec3_t;
 
 class IImageSourceRef;
 struct TransitionProperties_t; // transition_properties.h
@@ -42,7 +43,9 @@ public:
     virtual void GetOpacity(float* pflOpacity) = 0; // slot 21 (+0xa8) guess: name (compared with 0.1 at client.dll:0x1d20bc)
     virtual void SetOpacity(float flOpacity) = 0;   // slot 22 (+0xb0) client.dll:0xafef40
     virtual void Slot23() = 0;
-    virtual void Slot24() = 0; virtual void Slot25() = 0; virtual void Slot26() = 0; virtual void Slot27() = 0;
+    virtual void Slot24() = 0; virtual void Slot25() = 0;
+    virtual void SetRotation(float flDegrees) = 0; // src: guess - slot 26, client.dll:0x2190b0 positions XP dividers around a circle
+    virtual void Slot27() = 0;
     virtual void Slot28() = 0; virtual void Slot29() = 0; virtual void Slot30() = 0; virtual void Slot31() = 0;
     virtual void Slot32() = 0; virtual void Slot33() = 0; virtual void Slot34() = 0; virtual void Slot35() = 0;
     virtual void Slot36() = 0; virtual void Slot37() = 0; virtual void Slot38() = 0; virtual void Slot39() = 0;
@@ -69,8 +72,9 @@ public:
     virtual void Slot69() = 0; virtual void Slot70() = 0; virtual void Slot71() = 0; virtual void Slot72() = 0;
     virtual void Slot73() = 0; virtual void Slot74() = 0; virtual void Slot75() = 0; virtual void Slot76() = 0;
     virtual void Slot77() = 0; virtual void Slot78() = 0; virtual void Slot79() = 0; virtual void Slot80() = 0;
-    virtual void Slot81() = 0; virtual void Slot82() = 0; virtual void Slot83() = 0; virtual void Slot84() = 0;
-    virtual void Slot85() = 0;
+    virtual void SetScale(const PanelVec3_t& scale) = 0; // slot 81, src: guess - narrow window adjustment at client.dll:0x943e4e
+    virtual void Slot82() = 0; virtual void Slot83() = 0; virtual void Slot84() = 0;
+    virtual void SetVisible(bool bVisible) = 0; // src: guess - slot 85, client.dll:0x2190b0 hides excess XP dividers
     virtual void GetFlowChildren(uint8_t* peFlow) = 0;     // slot 86 (+0x2b0) client.dll:0xb1b6d5 guess: name
     virtual void Slot87() = 0; virtual void Slot88() = 0;
     virtual void GetTextWrap(bool* pbWrap) = 0;            // slot 89 (+0x2c8)
@@ -99,6 +103,8 @@ public:
     virtual void Slot126() = 0; virtual void Slot127() = 0;
     virtual bool BHasOwnProperty(CStyleSymbol symProperty) = 0; // slot 128 (+0x400) client.dll:0xaf63a0 guess: name
     virtual void ClearProperty(CStyleSymbol symProperty) = 0;   // slot 129 (+0x408) client.dll:0xaf63a0 guess: name
+    // src: guess - slot 130 (+0x410), client.dll:0xba09d7 applies this to the position property before reading its current value.
+    virtual void FinishPropertyTransition(CStyleSymbol property, bool bImmediate) = 0;
 };
 
 } // namespace panorama

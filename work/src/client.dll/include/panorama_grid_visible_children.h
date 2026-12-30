@@ -12,4 +12,13 @@ inline int32_t CGrid::GetVisibleChildCount() {
     return m_nVisibleChildCount;
 }
 
+inline CPanel2D* CGrid::GetVisibleChild(int32_t nIndex) {
+    VPROF_BUDGET("CGrid::GetVisibleChild", "PanoramaUI");
+    if (m_bVisibleChildrenDirty)
+        RebuildVisibleChildren();
+    if (nIndex < 0 || nIndex >= m_nVisibleChildCount)
+        return nullptr;
+    return m_pVisibleChildren[nIndex];
+}
+
 } // namespace panorama
