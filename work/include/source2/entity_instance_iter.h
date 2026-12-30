@@ -120,6 +120,9 @@ public:
     EntityInstanceByNameIter_t(const CUtlSymbolLarge& iszName, CEntityInstance* pSearchingEntity, CEntityInstance* pActivator,
                                CEntityInstance* pCaller, IEntityFindFilter* pFilter, EntityIterType_t eIterType);
     // Goes on from pStart. src: server.dll:0xb1ca70, whose callers go straight on to Next (0xb2a500)
+    EntityInstanceByNameIter_t(CEntityInstance* pStart, const char* pszName, CEntityInstance* pSearchingEntity,
+                               CEntityInstance* pActivator, CEntityInstance* pCaller, IEntityFindFilter* pFilter,
+                               EntityIterType_t eIterType); // src: client.dll:0xa4af20
     EntityInstanceByNameIter_t(CEntityInstance* pStart, const CUtlSymbolLarge& iszName, CEntityInstance* pSearchingEntity,
                                CEntityInstance* pActivator, CEntityInstance* pCaller, IEntityFindFilter* pFilter,
                                EntityIterType_t eIterType);

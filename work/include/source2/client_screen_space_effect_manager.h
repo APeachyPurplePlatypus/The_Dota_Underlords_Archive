@@ -38,4 +38,11 @@ public:
     virtual void EnableScreenSpaceEffect(IScreenSpaceEffect* pEffect, void* pContext);     // slot 3 (+0x18)
     virtual void EnableScreenSpaceEffectByName(const char* pszEffectName, void* pContext); // slot 4 (+0x20) src: client.dll:0x890630
     virtual void DisableAllScreenSpaceEffects();                                           // slot 5 (+0x28) src: client.dll:0x890730
+    virtual void StartScreenSpaceEffect(const char* pszEffectName); // slot 6
+    // MSVC lays out virtual overloads in reverse declaration order.
+    virtual void DisableScreenSpaceEffect(const char* pszEffectName); // slot 8, client.dll:0x8906e0
+    virtual void DisableScreenSpaceEffect(IScreenSpaceEffect* pEffect); // slot 7, client.dll:0x890710
 };
+
+// src: guess - client.dll:0x7f6450 dispatches through the object at 0x109b190.
+extern CScreenSpaceEffectManager g_ScreenSpaceEffectManager;

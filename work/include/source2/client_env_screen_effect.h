@@ -7,11 +7,12 @@
 #include <stdint.h>
 
 #include "client_entities.h"
+#include "tier1/utldelegate.h"
 
-struct CScreenEffectDelegate {
-    void* m_pObj;
-    void (*m_pfnCallback)();
-};
+class CEntityMessageScreenOverlay;
+
+using CScreenEffectDelegate = CUtlDelegate<bool(const CEntityMessageScreenOverlay&)>;
+static_assert(sizeof(CScreenEffectDelegate) == 0x10, "screen effect delegate");
 
 class IScreenEffectManager {
 public:
@@ -25,14 +26,13 @@ public:
 extern IScreenEffectManager* g_pScreenEffectMgr; // src: client.dll:0x118f6e0
 extern void* g_pScreenEffectCtx;                 // src: client.dll:0x118d868
 extern void ScreenEffect_BaseUpdateOnRemove(C_BaseEntity* pEnt); // src: client.dll:0x7c56c0
-extern void* ScreenEffect_GetDelegateTarget(C_BaseEntity* pEnt); // src: client.dll:0x074420
-extern void ScreenEffect_OnCallback();                           // src: client.dll:0x7f6450
 
 class C_EnvScreenEffect : public C_BaseEntity {
 public:
     float m_flDuration; // +0x4d8
     int32_t m_nType;    // +0x4dc
 
+    bool OnScreenOverlay(const CEntityMessageScreenOverlay& message); // src: guess - client.dll:0x7f6450
     void UpdateOnRemove(); // src: client.dll:0x7f6400
 };
 static_assert(offsetof(C_EnvScreenEffect, m_flDuration) == 0x4d8, "C_EnvScreenEffect::m_flDuration");

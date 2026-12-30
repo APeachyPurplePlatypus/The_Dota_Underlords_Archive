@@ -9,7 +9,7 @@
 #include "tier1/mempool_mt.h"
 #include "tier1/utldict.h"
 
-extern "C" __declspec(dllimport) void _V_strncpy(char* pDest, const char* pSrc, int maxLen); // src: imp:tier0.dll!_V_strncpy
+#include "tier1/strtools.h"
 
 // src: public Source SDK vgui_controls / game/shared wrect_t
 struct wrect_t {
