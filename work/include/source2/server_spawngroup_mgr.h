@@ -15,7 +15,9 @@ struct SaveGameParams_t;
 class IGameSpawnGroupMgr {
 public:
     virtual void AllocateSpawnGroup(SpawnGroupHandle_t hSpawnGroup, IGameSpawnGroup* pSpawnGroup); // name: str at server.dll:0xe324b0
-    virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v01();
+    virtual void SpawnGroupInit(SpawnGroupHandle_t hSpawnGroup, IEntityResourceManifest* pManifest, void* pPrerequisites, void* pConfig); // slot 2 (+0x10): str "%s:  SpawnGroupInit\n" (server.dll:0x408470)
+    virtual void v03();
     virtual void v04();
     virtual void SpawnGroupSpawnEntities(SpawnGroupHandle_t hSpawnGroup); // slot 5 (+0x28): str "%s:  SpawnGroupSpawnEntities\n" (server.dll:0x408ba0)
     virtual void v06(); 
@@ -34,6 +36,7 @@ class CSpawnGroupMgrGameSystem : public IGameSpawnGroupMgr, public CAutoGameSyst
 public:
     CSpawnGroupMgrGameSystem(); // 0x407990
     void AllocateSpawnGroup(SpawnGroupHandle_t hSpawnGroup, IGameSpawnGroup* pSpawnGroup) override; // server.dll:0x407f50
+    void SpawnGroupInit(SpawnGroupHandle_t hSpawnGroup, IEntityResourceManifest* pManifest, void* pPrerequisites, void* pConfig) override; // server.dll:0x408470
     void SpawnGroupSpawnEntities(SpawnGroupHandle_t hSpawnGroup) override; // server.dll:0x408ba0
     void UnloadSpawnGroup(SpawnGroupHandle_t hSpawnGroup) override; // server.dll:0x40b870
     SaveRestoreDataHandle_t* SaveGame_Start(const SaveGameParams_t& params) override; // server.dll:0x40a930

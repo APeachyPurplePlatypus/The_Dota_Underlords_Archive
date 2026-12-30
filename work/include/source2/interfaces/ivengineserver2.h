@@ -94,9 +94,9 @@ public:
     virtual void EngSrvSlot74() = 0;
     virtual void EngSrvSlot75() = 0;
     virtual void EngSrvSlot76() = 0;
-    virtual void EngSrvSlot77() = 0;
+    virtual struct CGlobalVarsBase* GetGlobalVars() = 0;                                                       // slot 77 (+0x268); src: server.dll:0x84a137 -> gpGlobals
     virtual void EngSrvSlot78() = 0;
-    virtual void EngSrvSlot79() = 0;
+    virtual void* GetFieldChangeCallbackMgr() = 0;                                                             // slot 79 (+0x278); src: guess - server.dll:0x84a49b -> 0x12b6370
     virtual void EngSrvSlot80() = 0;
     virtual void EngSrvSlot81() = 0;
     virtual void EngSrvSlot82() = 0;

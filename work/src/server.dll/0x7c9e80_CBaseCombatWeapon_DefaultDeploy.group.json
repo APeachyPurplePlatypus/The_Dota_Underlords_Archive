@@ -1,0 +1,19 @@
+{
+  "src": "work/src/server.dll/0x7c9e80_CBaseCombatWeapon_DefaultDeploy.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "note": "Under /GL, whole-program alias analysis proves gpGlobals is not address-taken so mov rbx, [gpGlobals] schedules 2 instructions earlier above the m_flHudHintMinDisplayTime and hud-hint bool stores.",
+  "exports": [
+    "?DefaultDeploy@CBaseCombatWeapon@@UEAA_NPEBD0H0@Z"
+  ],
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x7c9e80",
+      "cat": "engine",
+      "sym": "?DefaultDeploy@CBaseCombatWeapon@@UEAA_NPEBD0H0@Z",
+      "size": 1129
+    }
+  ]
+}
