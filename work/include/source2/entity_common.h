@@ -571,8 +571,7 @@ public:
     CUtlRBTreeRaw m_entityNames;              // +0xcf0..+0xd18 CUtlMap<CUtlSymbolLarge, CUtlVector<CEntityHandle>*, unsigned short>
     // The event queue. src: server.dll:0xb21020 locks +0xd18 with CThreadMutex::Lock and walks the list from +0xd88,
     // which is m_Events.m_pNext; public Source SDK 2013 CEventQueue::m_Events (the head is an event of its own).
-    CThreadMutex m_EventQueueMutex;           // +0xd18..+0xd48 guess: name
-    void* m_pEventQueueMutexName;             // +0xd48 guess: last word of the mutex (0x38 bytes at +0x1eb8 as well)
+    CThreadMutex m_EventQueueMutex;
     EventQueuePrioritizedEvent_t m_Events;    // +0xd50..+0xd98
     void* m_pDefaultFactory;                  // +0xd98
     void* m_pWorldEntity;                     // +0xda0

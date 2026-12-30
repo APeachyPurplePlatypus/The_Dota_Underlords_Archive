@@ -55,7 +55,8 @@ public:
     virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
     virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
     virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
-    virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
+    virtual void v49(); virtual void v50(); virtual void v51();
+    virtual void RemoveAndDeleteChildren() = 0; // slot 52 (+0x1a0), panorama::IUIPanel
     virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
     virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
     virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
@@ -138,7 +139,7 @@ public:
     virtual void v56(); virtual void v57();
     virtual void SetFlag1D0(bool bVal) = 0; // slot 58 (+0x1d0)
     virtual void v59();
-    virtual void SetFlag1E0(bool bVal) = 0; // slot 60 (+0x1e0)
+    virtual void SetFlag1E0(uint8_t mode) = 0; // slot 60 (+0x1e0), CreateHUD passes 2 in dl
     virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
     virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68();
     virtual void v69(); virtual void v70();
@@ -390,6 +391,8 @@ public:
     int32_t Init();
     void Shutdown();
     void CreateDashboard();
+    static void CreateHUD(); // src: str at client.dll:0xe38d48, called without this at 0x67b78c
+    static IDACDashboardWindow* m_pWindowHUD; // src: str at client.dll:0xe38ce8, stored at 0x10aed98
     void ActivateUI();
     void SetStateDisconnected();
     void DeactivateUI();

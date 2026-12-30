@@ -38,7 +38,6 @@ static_assert(sizeof(CAnimGraphPendingList) == 0x10, "CAnimGraphPendingList size
 
 } // namespace AnimGraphGameSystemDetail
 
-// ---- CAnimGraphGameSystem (sizeof 0x60, inherits frozen CBaseGameSystem 0x18 & CThreadMutex 0x30) ----
 class CAnimGraphGameSystem : public CBaseGameSystem {
 public:
     bool Init() override;
@@ -69,8 +68,7 @@ public:
     ~CAnimGraphGameSystem() override = default; // server.dll:0x7b60c0 (118 B, ??_GCAnimGraphGameSystem)
 
     AnimGraphGameSystemDetail::CAnimGraphPendingList m_vecPending; // +0x18..+0x28
-    CThreadMutex m_Mutex;                                          // +0x28..+0x58
-    uint64_t m_nMutexExtraFlags;                                   // +0x58..+0x60 (tail of tier0 0x38-byte mutex storage)
+    CThreadMutex m_Mutex;
 };
 static_assert(offsetof(CAnimGraphGameSystem, m_vecPending) == 0x18, "CAnimGraphGameSystem::m_vecPending");
 static_assert(offsetof(CAnimGraphGameSystem, m_Mutex) == 0x28, "CAnimGraphGameSystem::m_Mutex");

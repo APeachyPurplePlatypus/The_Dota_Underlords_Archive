@@ -166,7 +166,7 @@ public:
     virtual void InitiateAsyncJSONWebAPIRequest2() = 0;                                              // slot 131 (+0x418) [M]
     virtual void CancelAsyncJSONWebAPIRequest(uint32_t nRequest) = 0;                                // slot 132 (+0x420) [L]
     virtual CUtlString ResolvePath(const char* pchPath) = 0;                                         // slot 133 (+0x428) [M] returns a string: client.dll:0xbb17f1
-    virtual void RegisterEventWithEngine(CPanoramaSymbol& symEvent, UIEventFactory* pFactory) = 0;   // slot 134 (+0x430) [L]
+    virtual void RegisterEventWithEngine(CPanoramaSymbol symEvent, UIEventFactory factory) = 0;   // slot 134 (+0x430) [L]
     virtual bool IsValidEventName(CPanoramaSymbol symEvent) = 0;                                     // slot 135 (+0x438) [L]
     virtual bool IsValidPanelEvent(CPanoramaSymbol symEvent, int* pnArgs) = 0;                       // slot 136 (+0x440) [L]
     virtual void CreateInputEventFromSymbol(CPanoramaSymbol symEvent, IUIPanel* pPanel, EPanelEventSource_t eSource, int nRepeats) = 0; // slot 137 (+0x448) [L]

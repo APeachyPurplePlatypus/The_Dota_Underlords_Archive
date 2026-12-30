@@ -20,8 +20,7 @@ public:
     ~CTrackedControllerManagerClient() override = default;
 
     void* m_pState;                             // +0x10
-    CThreadMutex m_Mutex;                       // +0x18..+0x48
-    uint64_t m_nMutexExtraFlags;                // +0x48..+0x50
+    CThreadMutex m_Mutex;
     CTrackedControllerEntry m_Controllers[4];   // +0x50..+0x83b0
     float m_flScale;                            // +0x83b0
     int32_t m_nHardwareType;                    // +0x83b4

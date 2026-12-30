@@ -31,8 +31,12 @@ public:
     char m_CriticalSection[0x28]; // +0x00..+0x28 (Win64 CRITICAL_SECTION)
     uint32_t m_nOwner;     // +0x28
     uint16_t m_nLockCount; // +0x2c
+    // src: guess - the constructor takes a debug name. The three locks at
+    // client.dll:0x1009b5, 0x1009c4 and 0x1009d3 establish the stride.
+    const char* m_pszDebugName;
 };
-static_assert(sizeof(CThreadMutex) == 0x30, "CThreadMutex size");
+static_assert(offsetof(CThreadMutex, m_pszDebugName) == 0x30, "mutex name");
+static_assert(sizeof(CThreadMutex) == 0x38, "CThreadMutex size");
 
 // src: imp:tier0.dll!??0CThread@@QEAA@XZ, ?Start@CThread@@UEAA_NIW4ThreadPriorityEnum_t@@@Z, ?Init@CThread@@MEAA_NXZ,
 //      ?WaitForCreateComplete@CThread@@MEAA_NPEAVCThreadEvent@@@Z, ?IsThreadRunning@CThread@@MEAA_NXZ; slots in the vtable of

@@ -65,8 +65,7 @@ public:
 
     uint8_t m_OpaqueHeader[0x08];           // +0x10..+0x18 // RULE-EXCEPTION: filler-member, opaque base game-system state before m_vecPortraits (+0x18)
     CUtlVectorMemAlloc<void*> m_vecPortraits; // +0x18..+0x30
-    CThreadMutex m_Mutex;                   // +0x30..+0x60
-    uint8_t m_OpaqueTail[0x08];             // +0x60..+0x68 // RULE-EXCEPTION: filler-member, opaque portrait world tail state (sizeof 0x68)
+    CThreadMutex m_Mutex;
 };
 static_assert(offsetof(CDACPortraitWorldSystem, m_vecPortraits) == 0x18, "m_vecPortraits offset");
 static_assert(offsetof(CDACPortraitWorldSystem, m_Mutex) == 0x30, "m_Mutex offset");

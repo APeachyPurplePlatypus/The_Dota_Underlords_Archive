@@ -129,8 +129,7 @@ public:
     uint64_t m_nReserved280;                                          // +0x280
     CUtlVector<void*> m_vec288;                                       // +0x288..+0x29f
     uint64_t m_nReserved2a0;                                          // +0x2a0
-    CThreadMutex m_Mutex;                                             // +0x2a8..+0x2d7
-    uint64_t m_nReserved2d8;                                          // +0x2d8
+    CThreadMutex m_Mutex;
 
     ~CLightDescriptorSetManager();
 };
