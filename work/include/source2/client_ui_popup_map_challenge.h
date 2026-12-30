@@ -2,6 +2,7 @@
 // src: RTTI .?AVCDAC_UI_Popup_Map_Challenge@@, constructor client.dll:0x1c5e40 (id "PopupMapChallenge", layout
 //      dac_ui_popup_map_challenge.xml); child names from the ids the constructor looks up.
 #include "client_dac_streetfight_id.h"
+#include "panorama_event_arglist_types.h"
 #include <stddef.h>
 #include <stdint.h>
 
@@ -10,10 +11,11 @@
 
 class CDAC_UI_Popup_Map_Challenge : public CUI_Popup {
 public:
+    bool OnLaunchSelectedPuzzle(); // src: guess - registered at client.dll:0x1c5f0d
     bool OnLaunchSelectedStreetfight(); // src: client.dll:0x1c8740 event "DACLaunchSelectedChallengeStreetFight"
 
     uint16_t m_nChallengeID;                    // +0x58 guess: name (0x1c61e0 stores the shown challenge)
-    int32_t m_nPuzzleID;                        // +0x5c guess: name
+    DACPuzzleID_t m_nPuzzleID;                  // +0x5c guess: name
     UnderlordID_t m_nUnderlordID;               // +0x60 second argument of the "DACLaunchStreetfight" event
     DACStreetfightID_t m_nStreetfightID;        // +0x64 first argument of the "DACLaunchStreetfight" event
     void* m_pUnk68;                             // +0x68 not read yet

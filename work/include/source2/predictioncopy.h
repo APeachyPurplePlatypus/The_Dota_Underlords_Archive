@@ -27,6 +27,18 @@ class C_BaseAnimatingOverlayController;
 
 // src: schema - CNetworkedSequenceOperation (0x40), embedded at +0x18 in CAnimationLayer.
 struct CNetworkedSequenceOperation {
+    CNetworkedSequenceOperation(const CNetworkedSequenceOperation& src)
+        : m_flWeight(src.m_flWeight) {
+        m_pVtable = src.m_pVtable;
+        m_hSequence = src.m_hSequence;
+        m_flPrevCycle = src.m_flPrevCycle;
+        m_flCycle = src.m_flCycle;
+        m_bSequenceChangeNetworked = src.m_bSequenceChangeNetworked;
+        m_bDiscontinuity = src.m_bDiscontinuity;
+        m_flPrevCycleFromDiscontinuity = src.m_flPrevCycleFromDiscontinuity;
+        m_flPrevCycleForAnimEventDetection = src.m_flPrevCycleForAnimEventDetection;
+    }
+
     void* m_pVtable;
     int32_t m_hSequence;
     float m_flPrevCycle;
