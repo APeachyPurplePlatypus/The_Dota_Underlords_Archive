@@ -62,7 +62,7 @@ static bool ConnectTier2Base(CSource2Server* pSelf, CreateInterfaceFn factory) {
         return false;
     }
     ConnectSchemaModuleBase(&factory, 1);
-    ++pSelf->m_nConnectRefCount;
+    pSelf->RecordSchemaConnection();
     return true;
 }
 
