@@ -44,7 +44,7 @@ public:
     virtual AABB_t GetWorldBounds(); /* slot 47 (+0x178) server.dll:0x805d20 guess: name */ virtual void PaSlot48(); virtual void PaSlot49(); virtual void PaSlot50(); virtual void PaSlot51(); virtual void PaSlot52();
     virtual void PaSlot53(); virtual void PaSlot54(); virtual void PaSlot55(); virtual void PaSlot56(); virtual void PaSlot57(); virtual void PaSlot58();
     virtual void PaSlot59(); virtual void SetLinearDamping(float flDamping); /* slot 60 (+0x1e0): called by server.dll:0x870550; guess: name */ virtual void PaSlot61(); virtual void SetAngularDamping(float flDamping); /* slot 62 (+0x1f0): called by server.dll:0x870550; guess: name */ virtual void PaSlot63(); virtual void PaSlot64();
-    virtual void PaSlot65(); virtual void PaSlot66(); virtual void PaSlot67(); virtual void PaSlot68(); virtual void PaSlot69(); virtual void PaSlot70();
+    virtual void PaSlot65(); virtual void PaSlot66(); virtual float GetScale(); /* slot 67 (+0x218) client.dll:0x876930; guess: name */ virtual void PaSlot68(); virtual void PaSlot69(); virtual void PaSlot70();
     virtual void PaSlot71(); virtual void PaSlot72(); virtual void PaSlot73(); virtual void PaSlot74(); virtual void PaSlot75(); virtual void PaSlot76();
     virtual void PaSlot77(); virtual void PaSlot78(); virtual void PaSlot79(); virtual void PaSlot80(); virtual void PaSlot81(); virtual void PaSlot82();
     virtual void PaSlot83(); virtual void PaSlot84(); virtual void PaSlot85(); virtual void PaSlot86(); virtual void PaSlot87(); virtual void PaSlot88();

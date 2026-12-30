@@ -1,7 +1,11 @@
 #pragma once
 // Attributes of a server entity: a dictionary in its identity, made on first use.
 // src: server.dll:0x7d1c30 and 0x843fc0 (CBaseEntity and CBreakable Event_Killed); the dictionary is saverestore_ops_p20.h.
+#ifdef CLIENT_DLL
+#include "source2/client_entities.h"
+#else
 #include "source2/server_entities.h"
+#endif
 #include "source2/saverestore_ops_p20.h"
 
 // guess: name and layout. The dictionary key is the low 27 bits of the attribute's hash.

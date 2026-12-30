@@ -6,11 +6,15 @@
 #include <stdint.h>
 
 #include "resource_strong_handle.h"
+#include "mathlib_types.h"
+#include "mathlib_vecmat.h"
 #include "tier1/utlstring.h"
 #include "tier1/utlvector.h"
 
 class CBaseEntity;
+class C_BaseEntity;
 class IPhysAggregateInstance;
+class IPhysicsBody;
 struct InfoForResourceTypeCModel;
 struct breakablepropparams_t; // public SDK name
 
