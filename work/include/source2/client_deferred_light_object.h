@@ -6,6 +6,7 @@
 
 #include "interfaces/irendercontext.h"
 #include "interfaces/irenderdevice.h"
+#include "mathlib_vmatrix.h"
 #include "scene_object_desc.h"
 
 // The parameters of the light (read by client.dll:0x5c4b90, which fills the shader constants).
@@ -13,9 +14,9 @@ struct DeferredLightParams_t {
     float m_flRadius;           // +0x00
     float m_flSpotFoV;          // +0x04 in degrees
     uint32_t m_nUnk08;          // +0x08
-    float m_vecForward[3];      // +0x0c
-    float m_vecLeft[3];         // +0x18
-    float m_vecUp[3];           // +0x24
+    Vector m_vecForward;        // +0x0c
+    Vector m_vecLeft;           // +0x18
+    Vector m_vecUp;             // +0x24
     float m_flStartFalloff;     // +0x30
     float m_flDistanceFalloff;  // +0x34
     float m_flRotation;         // +0x38 in radians
@@ -31,10 +32,13 @@ struct DeferredLightParams_t {
     uint32_t m_nUnkBits : 25;
     uint32_t m_nUnk4C;          // +0x4c
 };
+static_assert(offsetof(DeferredLightParams_t, m_vecForward) == 0x0c, "Light direction offset");
+static_assert(offsetof(DeferredLightParams_t, m_vecLeft) == 0x18, "Light left axis offset");
+static_assert(offsetof(DeferredLightParams_t, m_vecUp) == 0x24, "Light up axis offset");
 static_assert(sizeof(DeferredLightParams_t) == 0x50, "DeferredLightParams_t size");
 
 struct DeferredLightState_t {
-    float m_vecOrigin[3];           // +0x00
+    Vector m_vecOrigin;             // +0x00
     float m_flColor[4];             // +0x0c
     uint32_t m_nUnk1C;              // +0x1c
     DeferredLightParams_t m_Params; // +0x20
@@ -45,19 +49,22 @@ static_assert(sizeof(DeferredLightState_t) == 0x80, "DeferredLightState_t size")
 
 // What the light shader reads (filled by client.dll:0x5c4b90).
 struct DeferredLightConstants_t {
-    float m_vecOrigin[3];         // +0x00
+    Vector m_vecOrigin;           // +0x00
     float m_flRadius;             // +0x0c
     float m_flColor[4];           // +0x10
     uint32_t m_nUnk20;            // +0x20
-    float m_flUnk24;              // +0x24 the sine of half the spot angle, times the radius
+    float m_flSpotRadius;              // +0x24
     float m_flOneMinusStartFalloff;    // +0x28
     float m_flOneMinusDistanceFalloff; // +0x2c
-    float m_vecForward[3];        // +0x30
+    Vector m_vecForward;          // +0x30
     float m_flCosRotation;        // +0x3c
     float m_flSinRotation;        // +0x40
     uint32_t m_nUnk44[3];         // +0x44 // RULE-EXCEPTION: filler-member, not written by the constructor or the update, role unresolved
-    float m_matWorldToLight[4][4]; // +0x50 only for a spot light with a texture
+    VMatrix m_matWorldToLight;    // +0x50 only for a spot light with a texture
 };
+static_assert(offsetof(DeferredLightConstants_t, m_flSpotRadius) == 0x24, "Spot radius offset");
+static_assert(offsetof(DeferredLightConstants_t, m_vecForward) == 0x30, "Shader direction offset");
+static_assert(offsetof(DeferredLightConstants_t, m_matWorldToLight) == 0x50, "World-to-light matrix offset");
 static_assert(sizeof(DeferredLightConstants_t) == 0x90, "DeferredLightConstants_t size");
 
 // guess: names. The static combos of the light shader.

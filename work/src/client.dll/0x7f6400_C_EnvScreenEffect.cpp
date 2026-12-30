@@ -5,8 +5,6 @@
 
 void C_EnvScreenEffect::UpdateOnRemove() {
     ScreenEffect_BaseUpdateOnRemove(this);
-    CScreenEffectDelegate del;
-    del.m_pfnCallback = &ScreenEffect_OnCallback;
-    del.m_pObj = ScreenEffect_GetDelegateTarget(this);
-    g_pScreenEffectMgr->UnregisterEffect(0, &del, g_pScreenEffectCtx);
+    const CScreenEffectDelegate handler(this, &C_EnvScreenEffect::OnScreenOverlay);
+    g_pScreenEffectMgr->UnregisterEffect(0, &handler, g_pScreenEffectCtx);
 }

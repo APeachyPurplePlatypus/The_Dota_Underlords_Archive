@@ -7,6 +7,7 @@
 #include "source2/mathlib_types.h"
 
 extern "C" {
+__declspec(dllimport) float V_sinf(float x); // src: imp:tier0.dll!V_sinf
 __declspec(dllimport) float V_cosf(float x); // src: imp:tier0.dll!V_cosf
 }
 
@@ -27,6 +28,7 @@ struct VMatrix {
     const float* operator[](int i) const { return m[i]; }
     VMatrix& operator=(const VMatrix& other); // src: client.dll:0xadd830
 
+    VMatrix Transpose() const; // src: client.dll:0xadf350
     VMatrix operator*(const VMatrix& other) const; // src: client.dll:0xadd860
 
     // src: public/mathlib/vmatrix.h
@@ -49,3 +51,8 @@ float CosineInterpolate(float x);
 
 // src: client.dll:0xade040 (229 B, exact-refs; public/mathlib/vmatrix.h MatrixBuildOrtho)
 void MatrixBuildOrtho(VMatrix& dst, double left, double top, double right, double bottom, double zNear, double zFar);
+
+// src: guess - mathlib names inferred from client.dll:0xadf3c0, 0xade130 and 0xadead0
+void Vector3DMultiply(const VMatrix& matrix, const Vector& input, Vector& output);
+void MatrixBuildPerspective(VMatrix& dst, float fovX, float fovY, float zNear, float zFar);
+void MatrixMultiply(const VMatrix& left, const VMatrix& right, VMatrix& result);

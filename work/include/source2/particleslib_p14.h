@@ -15,7 +15,7 @@
 #include "source2/particleslib_prop.h"
 #include "source2/particleslib_p12.h"
 
-extern void SetIdentityMatrix(matrix3x4_t& mat);                                               // src: client.dll:0xadc700
+#include "source2/mathlib/matrix3x4.h"
 extern void AngleMatrix(const QAngle& angles, const Vector& position, matrix3x4_t& matrix);    // src: client.dll:0xad5770
 
 // ---- 1) CParticlePropertyDetach::RemoveControlPoint (client.dll:0xbc3f40, 306 B, 3ch) ----

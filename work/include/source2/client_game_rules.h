@@ -165,7 +165,9 @@ public:
     virtual bool Unk_55();    // slot 55: 0x74430
     virtual bool Unk_56();    // slot 56: 0x74430
     virtual C_BasePlayer* PlayerFromEntity(C_BaseEntity* pEntity); // slot 57 (+0x1c8): 0x861ea0 (dynamic_cast), called at 0x7c49a; guess: name
-    virtual int Unk_58();     // slot 58: 0x742a0
+    // src: guess - slot 58 resolves targets after name and class searches fail (client.dll:0x73ebf8).
+    virtual CEntityInstance* FindEntityByName(CEntityInstance* start, const char* name, CEntityInstance* searchingEntity,
+                                              CEntityInstance* activator, CEntityInstance* caller);
     virtual int Unk_59();     // slot 59: 0x742a0
     virtual int Unk_60();     // slot 60: 0x742a0
     virtual CUtlString GetSaveComment(); // slot 61 (+0x1e8): client.dll:0x861f70

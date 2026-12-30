@@ -8,7 +8,6 @@
 #include "panorama/panel2d.h"
 #include "particleslib_prop.h"
 
-extern QAngle vec3_angle;            // src: client.dll:0x104a860
 extern ISceneSystem* g_pSceneSystem; // src: client.dll:0x111bd68
 
 enum { PATTACH_CUSTOMORIGIN = 2 }; // public SDK particle_parse.h
@@ -36,7 +35,7 @@ inline bool CanAttachParticles(panorama::CPanel2D* pPanel) {
     return pPanel && pPanel->m_pPanel->BReadyForDisplay() && pPanel->HasBeenLayedOut();
 }
 
-// The rest of the collection interface up to the scene object. guess: names of the class and of slot 85
+// src: guess - SetFreeze is slot 73 in client.dll:0x742920 and 0x6e8610. Slot 85 returns the scene object.
 class IParticleCollectionSceneObject : public IParticleCollection {
 public:
     virtual void Unk035() = 0; virtual void Unk036() = 0; virtual void Unk037() = 0; virtual void Unk038() = 0; virtual void Unk039() = 0;
@@ -46,7 +45,7 @@ public:
     virtual void Unk055() = 0; virtual void Unk056() = 0; virtual void Unk057() = 0; virtual void Unk058() = 0; virtual void Unk059() = 0;
     virtual void Unk060() = 0; virtual void Unk061() = 0; virtual void Unk062() = 0; virtual void Unk063() = 0; virtual void Unk064() = 0;
     virtual void Unk065() = 0; virtual void Unk066() = 0; virtual void Unk067() = 0; virtual void Unk068() = 0; virtual void Unk069() = 0;
-    virtual void Unk070() = 0; virtual void Unk071() = 0; virtual void Unk072() = 0; virtual void Unk073() = 0; virtual void Unk074() = 0;
+    virtual void Unk070() = 0; virtual void Unk071() = 0; virtual void Unk072() = 0; virtual void SetFreeze(bool frozen) = 0; virtual void Unk074() = 0;
     virtual void Unk075() = 0; virtual void Unk076() = 0; virtual void Unk077() = 0; virtual void Unk078() = 0; virtual void Unk079() = 0;
     virtual void Unk080() = 0; virtual void Unk081() = 0; virtual void Unk082() = 0; virtual void Unk083() = 0; virtual void Unk084() = 0;
     virtual CSceneObject* GetSceneObject() = 0; // slot 85 (+0x2a8)

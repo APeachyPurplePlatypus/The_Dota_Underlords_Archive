@@ -7,7 +7,6 @@
 
 extern void SequenceOp_OnSpawn(void* pBaseLayer, void* pContext, void* pModel, CEntityKeyValues* pKV); // src: client.dll:0x7629b0 guess: name
 extern void AnimCtrl_InitPoseParameters(C_BaseAnimatingController* pCtrl);                             // src: client.dll:0x5f6610 guess: name
-extern void AnimCtrl_OnClientSideAnimationChanged(C_BaseAnimatingController* pCtrl);                   // src: client.dll:0x5f4f40 guess: name
 extern void SkeletonInstance_InitIK(CSkeletonInstance* pSkeleton);                                     // src: client.dll:0x775a20 guess: name
 
 struct C_BaseAnimatingControllerSpawn : C_BaseAnimatingController {
@@ -34,7 +33,7 @@ void C_BaseAnimatingControllerSpawn::OnSpawn(void* pContext, CEntityKeyValues* p
             if (kv.m_nType != 0 && EntityKeyValueToBool(&kv, &bClientSideAnim)) {
                 if (m_bClientSideAnimation != bClientSideAnim) {
                     m_bClientSideAnimation = bClientSideAnim;
-                    AnimCtrl_OnClientSideAnimationChanged(this);
+                    OnClientSideAnimationChanged();
                 }
             }
         }
