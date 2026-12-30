@@ -2849,6 +2849,7 @@ public:
     void DrawDebugGeometryOverlays(uint64_t nDebugBits) override; // slot 13, server.dll:0x8c3ef0; public Source SDK physics_prop_ragdoll.cpp
     int32_t DrawDebugTextOverlays(uint64_t nDebugBits, uint32_t nFlags); // slot 84, server.dll:0x8c3d70; public Source SDK physics_prop_ragdoll.cpp
     int OnTakeDamage(const CTakeDamageInfo& info) override; // slot 96, server.dll:0x8c1f80; public Source SDK physics_prop_ragdoll.cpp
+    void Teleport(const Vector* newPosition, const QAngle* newAngles, const Vector* newVelocity) override; // slot 134, server.dll:0x8c2140; public Source SDK physics_prop_ragdoll.cpp
     CSchemaClassBinding* Schema_DynamicBinding() override; // slot 0
     static void Schema_RegisterFieldTypes(ISchemaSystemTypeScope* pScope); // guess: name (inlined into op 0 of the class ops)
     void UpdateOnRemove() override;               // server.dll:0x8bfd40

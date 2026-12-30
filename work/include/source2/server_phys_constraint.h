@@ -69,14 +69,18 @@ public:
     virtual void Pc35(); virtual void Pc36(); virtual void Pc37(); virtual void Pc38();
     virtual void Pc39();
     virtual float GetAxisForce(int nAxis); // slot 40 (+0x140) guess: name; the force on one axis, compared with m_flNotifyForceX..Z (server.dll:0x8ae570)
-    virtual void Pc41(); virtual void Pc42();
+    virtual void SetBreakForce(float flForce); // slot 41 (+0x148), server.dll:0x8ac603; guess: name
+    virtual void Pc42();
     virtual void Pc43(); virtual void Pc44(); virtual void Pc45(); virtual void Pc46();
-    virtual void Pc47(); virtual void Pc48();
+    virtual void SetBreakTorque(float flTorque); // slot 47 (+0x178), server.dll:0x8ac612; guess: name
+    virtual void Pc48();
     virtual void Break(); // slot 49 (+0x188) guess: name; called when a break time has run out (server.dll:0x8ae470)
     virtual void SetNotifyDelegate(const CPhysConstraintNotifyDelegate& cb); // slot 50 (+0x190)
 };
 
 struct constraint_lengthparams_t;
+struct constraint_pulleyparams_t;
+struct constraint_ragdollparams_t;
 class IPhysicsObjectBody;
 
 class IPhysConstraintWorld {
@@ -91,7 +95,9 @@ public:
     virtual void Pw28(); virtual void Pw29(); virtual void Pw30(); virtual void Pw31();
     virtual void Pw32(); virtual void Pw33(); virtual void Pw34(); virtual void Pw35();
     virtual void Pw36(); virtual void Pw37(); virtual void Pw38(); virtual void Pw39();
-    virtual void Pw40(); virtual void Pw41(); virtual void Pw42();
+    virtual void Pw40();
+    virtual IPhysConstraintHandle* CreateRagdollConstraint(IPhysicsObjectBody* pRef, IPhysicsObjectBody* pAttached, const matrix3x4_t& entityToWorld, const constraint_ragdollparams_t& params); // slot 41 (+0x148) src: server.dll:0x8ac5cd; public SDK IPhysicsEnvironment::CreateRagdollConstraint
+    virtual IPhysConstraintHandle* CreatePulleyConstraint(IPhysicsObjectBody* pRef, IPhysicsObjectBody* pAttached, const constraint_pulleyparams_t& params); // slot 42 (+0x150) src: server.dll:0x8ab6f8; public SDK IPhysicsEnvironment::CreatePulleyConstraint
     virtual IPhysConstraintHandle* CreateLengthConstraint(IPhysicsObjectBody* pRef, IPhysicsObjectBody* pAttached, const constraint_lengthparams_t& params); // slot 43 (+0x158) src: server.dll:0x8abbcd; public SDK IPhysicsEnvironment::CreateLengthConstraint
     virtual void Pw44(); virtual void Pw45(); virtual void Pw46(); virtual void Pw47();
     virtual void Pw48(); virtual void Pw49(); virtual void Pw50(); virtual void Pw51();
@@ -144,7 +150,7 @@ struct inputdata_t;
 class IPhysicsObjectBody; // source2/server_physics_object.h
 // src: public Source SDK physconstraint.cpp hl_constraint_info_t; the objects are read by server.dll:0x8a4760 and 0x8a61b0
 struct hl_constraint_info_t {
-    uint8_t m_Opaque00[0x18];         // +0x00 // RULE-EXCEPTION: filler-member, no reader found; the SDK struct starts with pObjects
+    Vector objectPosition[2];         // +0x00 (src: server.dll:0x8ab551, 0x8ab574; local attachment positions)
     IPhysicsObjectBody* pObjects[2];  // +0x18
     float massScale[2];               // +0x28 (public Source SDK physconstraint.cpp hl_constraint_info_t)
     bool swapped;                     // +0x30 (public Source SDK physconstraint.cpp hl_constraint_info_t)
