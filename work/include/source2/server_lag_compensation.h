@@ -13,17 +13,42 @@
 
 uint16_t Server_LagCompTreeInsert(CUtlRBTree<CBaseHandle, uint16_t>* pTree, const CBaseHandle& hEntity); // src: server.dll:0x907170
 
-// Slots 0..3 and 6 keep placeholder names; public SDK order starts with StartLagCompensation / FinishLagCompensation.
+// src: public Source SDK ilagcompensationmanager.h LagCompensationType
+enum LagCompensationType {
+    LAG_COMPENSATE_BOUNDS = 0,
+    LAG_COMPENSATE_HITBOXES,
+    LAG_COMPENSATE_HITBOXES_ALONG_RAY,
+};
+
+// src: RTTI (.?AVILagCompensation@@ in server.dll, base of CDefaultLagCompensation)
+class ILagCompensation {
+public:
+    virtual bool ShouldLagCompensateEntity(CBaseEntity* pEntity) = 0; // slot 0: server.dll:0x8f8660
+    virtual float GetTargetTime() = 0;                                // slot 2 in shipped vtable (server.dll:0x8f87c0)
+};
+
+// public Source SDK ilagcompensationmanager.h; MSVC places same-name virtual overloads in reverse order in vtable,
+// so the 5-arg StartLagCompensation is slot 1 (0x8f87d0) and the 3-arg ILagCompensation* overload is slot 0 (0x8f8980).
 class ILagCompensationManager {
 public:
-    virtual void LagSlot0() = 0;                              // server.dll:0x8f8980
-    virtual void LagSlot1() = 0;                              // server.dll:0x8f87d0
-    virtual void LagSlot2() = 0;                              // server.dll:0x8fabe0 (returns at once unless m_bNeedToRestore)
-    virtual void LagSlot3() = 0;                              // server.dll:0x8f8520
+    virtual void StartLagCompensation(
+        CBasePlayer* player,
+        LagCompensationType lagCompensationType,
+        const Vector& weaponPos,
+        const QAngle& weaponAngles,
+        float weaponRange) = 0;                                    // slot 1: server.dll:0x8f87d0
+    virtual void StartLagCompensation(
+        CBasePlayer* player,
+        LagCompensationType lagCompensationType,
+        ILagCompensation* pLagComp) = 0;                           // slot 0: server.dll:0x8f8980
+    virtual void FinishLagCompensation(CBasePlayer* player) = 0;   // slot 2: server.dll:0x8fabe0 (returns at once unless m_bNeedToRestore)
+    virtual float GetTargetTime(CBasePlayer* player) = 0;          // slot 3: server.dll:0x8f8520
     virtual void AddAdditionalEntity(CBaseEntity* pEntity) = 0;    // slot 4: server.dll:0x8f74f0
     virtual void RemoveAdditionalEntity(CBaseEntity* pEntity) = 0; // slot 5: server.dll:0x8f75e0
     virtual bool IsCurrentlyDoingLagCompensation() const = 0;      // slot 6: server.dll:0x721a00 (reads +0x68)
 };
+
+extern ILagCompensationManager* lagcompensation; // src: server.dll:0x11cc0e0, public SDK ilagcompensationmanager.h
 
 // guess: name. Lag history of one entity: 0xf00 bytes in the shipped module (delete size in server.dll:0x8f6e70); the
 //        members are not declared yet, so sizeof is wrong here.
@@ -40,10 +65,18 @@ public:
     void SetGameSystemGlobal(IGameSystem* pSystem) override;  // slot 35: server.dll:0x8f6e40
     void v37() override;                                      // slot 37: server.dll:0x8f6e20
 
-    void LagSlot0() override;
-    void LagSlot1() override;
-    void LagSlot2() override;
-    void LagSlot3() override;
+    void StartLagCompensation(
+        CBasePlayer* player,
+        LagCompensationType lagCompensationType,
+        const Vector& weaponPos,
+        const QAngle& weaponAngles,
+        float weaponRange) override;
+    void StartLagCompensation(
+        CBasePlayer* player,
+        LagCompensationType lagCompensationType,
+        ILagCompensation* pLagComp) override;
+    void FinishLagCompensation(CBasePlayer* player) override;
+    float GetTargetTime(CBasePlayer* player) override;
     void AddAdditionalEntity(CBaseEntity* pEntity) override;
     void RemoveAdditionalEntity(CBaseEntity* pEntity) override;
     bool IsCurrentlyDoingLagCompensation() const override;

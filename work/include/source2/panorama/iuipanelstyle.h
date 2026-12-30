@@ -83,8 +83,12 @@ public:
     virtual CUtlVector<CBackgroundImageLayer*>* GetBackgroundImageLayers() = 0; // slot 97 (+0x308) client.dll:0xaf777e
     virtual void Slot98() = 0; virtual void Slot99() = 0; virtual void Slot100() = 0; virtual void Slot101() = 0;
     virtual void Slot102() = 0; virtual void Slot103() = 0; virtual void Slot104() = 0; virtual void Slot105() = 0;
-    virtual void Slot106() = 0; virtual void Slot107() = 0; virtual void Slot108() = 0; virtual void Slot109() = 0;
-    virtual void Slot110() = 0; virtual void Slot111() = 0;
+    virtual void Slot106() = 0;
+    virtual bool GetContextMenuPosition(uint8_t* pOrder) = 0; // slot 107 (+0x358) client.dll:0xb659eb; guess: name
+    virtual void Slot108() = 0;
+    virtual bool GetContextMenuArrowPosition(CUILength* pX, CUILength* pY) = 0; // slot 109 (+0x368) client.dll:0xb65a01; guess: name
+    virtual void Slot110() = 0;
+    virtual bool GetContextMenuBodyPosition(CUILength* pX, CUILength* pY) = 0; // slot 111 (+0x378) client.dll:0xb65a17; guess: name
     // slot 112 (+0x380) client.dll:0xb65eb1: the style "clip: radial( x y, start, angle )". guess: names
     virtual void SetClipRadial(bool bUnk, const CUILength& centerX, const CUILength& centerY, float flStartAngle, float flAngle) = 0;
     virtual void Slot113() = 0; virtual void Slot114() = 0; virtual void Slot115() = 0; virtual void Slot116() = 0;
