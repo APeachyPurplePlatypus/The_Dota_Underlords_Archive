@@ -9,8 +9,11 @@
 
 #include "dac_gamemessages.pb.h"
 #include "source2/tier1/utlvector.h"
-
+extern "C" __declspec(dllimport) int LoggingSystem_Log(int channelID, LoggingSeverity_t severity, const char* pMessageFormat, ...); // src: imp:tier0.dll!LoggingSystem_Log
 extern int g_nLogChannelGameRules; // src: client.dll:0x115ac8c (as in client_game_rules.h)
+
+class CDACGameConstants;
+const CDACGameConstants* DACGameConstants(); // src: str assertion site client.dll:0xe41918
 
 // guess: member names, from the message fields 0x69a590 copies
 class CDACGameConstants {
@@ -23,23 +26,21 @@ public:
     ~CDACGameConstants(); // src: client.dll:0x69a450
 
     static void OnClientConnectionStarted(const CMsgClientConnectionStarted_GameConstants& msg); // src: client.dll:0x69a590
-    // guess: name. The constants of the running match, or the built-in ones with an assert.
-    static const CDACGameConstants* Get(); // src: client.dll:0x69a270 str "DACGameConstants is being called before the actual game constants have"...
     static void DestroyConstants(); // expanded in client.dll:0x66d650 and 0x6c0950
 
     CMsgGameModeSettings m_GameModeSettings;          // +0x00
     CUtlVector<int32_t> m_vecPlayerExperienceTable;   // +0x28
     CUtlVector<UnitTierChances_t> m_vecUnitTierChances; // +0x40
-    int32_t m_nExperiencePurchaseGoldCost;            // +0x58
-    int32_t m_nExperiencePurchaseAmount;              // +0x5c
-    int32_t m_nMaxInterestGold;                       // +0x60
-    int32_t m_nInterestGoldDivisor;                   // +0x64 initial value 1
-    bool m_bWinMattersForItemRewards;                 // +0x68
-    bool m_bHasNeutralRounds;                         // +0x69
+    int32_t m_nExperiencePurchaseGoldCost = 0;        // +0x58
+    int32_t m_nExperiencePurchaseAmount = 0;          // +0x5c
+    int32_t m_nMaxInterestGold = 0;                   // +0x60
+    int32_t m_nInterestGoldDivisor = 1;               // +0x64
+    bool m_bWinMattersForItemRewards = false;         // +0x68
+    bool m_bHasNeutralRounds = false;                 // +0x69
     CUtlVector<int32_t> m_vecLootRoundNumbers;        // +0x70
     int32_t m_nUnderlordSelectionRound;               // +0x88
-    float m_flKillMultiplier;                         // +0x8c initial value 1.0f
-    uint32_t m_unPrestigeLevel;                       // +0x90
+    float m_flKillMultiplier = 1.0f;                  // +0x8c
+    uint32_t m_unPrestigeLevel = 0;                   // +0x90
 };
 static_assert(offsetof(CDACGameConstants, m_vecPlayerExperienceTable) == 0x28, "CDACGameConstants::m_vecPlayerExperienceTable");
 static_assert(offsetof(CDACGameConstants, m_vecLootRoundNumbers) == 0x70, "CDACGameConstants::m_vecLootRoundNumbers");

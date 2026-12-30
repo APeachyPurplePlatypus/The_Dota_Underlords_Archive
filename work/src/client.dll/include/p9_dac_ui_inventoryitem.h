@@ -1,9 +1,9 @@
 #pragma once
-// CDAC_UI_InventoryItem (client.dll game UI panel), laid out by workers p8 / p9 for its single-source link-time constructor and
-// factory rows.  Conventions as in p5_dac_ui_panels.h (registration helpers: p8_event_registration.h): size from the factory
-// allocation, event names from the registrar stubs of the event-type globals, child-pointer names from the ids the
-// constructor looks up.  A source that includes this header defines PANORAMA_GAME_INLINE_NEW first.
+// The constructor uses the inline allocation profile and registers events.
+// Other users include generated game messages that define the Duos enums.
+#ifdef PANORAMA_GAME_INLINE_NEW
 #include "p8_event_registration.h"
+#endif
 #include "p3_panorama_button.h"
 
 extern panorama::CPanoramaSymbol g_Event_DACInventoryMouseOver; // src: client.dll:0x10a8de8
@@ -31,6 +31,7 @@ public:
     CDAC_UI_InventoryItem(panorama::CPanel2D* pParent, const char* pchPanelID); // src: client.dll:0x169040
     virtual ~CDAC_UI_InventoryItem();
 
+    void SetItem(int itemID, bool smallItem, int playerSlot); // src: guess - client.dll:0x16a620 sets SlotContents and SmallItem
     bool OnInventoryMouseOver(); // src: client.dll:0x16aa60
     bool OnInventoryMouseOut(); // src: client.dll:0x16ab50
     bool OnInventoryDigitalNavigateOver(); // src: client.dll:0x16ac70
