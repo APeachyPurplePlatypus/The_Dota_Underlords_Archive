@@ -8,6 +8,7 @@
 #include "client_dac_ui_underlord_scene_panel.h" // CDAC_UI_ScenePanel
 #include "client_dac_challenge_map_camera.h"
 #include "client_entities.h"
+#include "tier1/utlmap.h"
 #include "client_sound_guid.h"
 #include "client_ui_page.h"
 #include "tier0_memalloc.h"
@@ -45,7 +46,9 @@ public:
     uint8_t m_Opaque95[0x19f];     // +0x095..+0x234 // RULE-EXCEPTION: filler-member, opaque page fields
     bool m_bUnk234;                // +0x234 set when the scene is loaded
     bool m_bCurrencyChanged;       // +0x235 guess: name (set when the event currency changes)
-    uint8_t m_Opaque236[0xaa];     // +0x236..+0x2e0 // RULE-EXCEPTION: filler-member, opaque page fields before the camera (+0x2e0)
+    uint8_t m_Opaque236[0x5a];     // RULE-EXCEPTION: filler-member, opaque page fields before the node map
+    CUtlMap<unsigned, CEntityHandle> m_NodeEntities; // guess: client.dll:0xac0b0
+    uint8_t m_Opaque2B8[0x28];     // RULE-EXCEPTION: filler-member, opaque page fields before the camera
     CChallengeMapCamera* m_pCamera; // +0x2e0 made when the scene is loaded
     CWorldMapSoundGuid m_hSound;   // +0x2e8
     uint32_t m_nReserved2EC;       // +0x2ec
@@ -78,3 +81,4 @@ static_assert(offsetof(CDAC_DB_Page_Challenge_World_Map, m_hSound) == 0x2e8, "m_
 static_assert(offsetof(CDAC_DB_Page_Challenge_World_Map, m_nActiveZone) == 0x2f8, "m_nActiveZone");
 static_assert(offsetof(CDAC_DB_Page_Challenge_World_Map, m_nHoverStateFlags) == 0x310, "m_nHoverStateFlags");
 static_assert(offsetof(CDAC_DB_Page_Challenge_World_Map, m_bAudioActive) == 0x313, "m_bAudioActive");
+static_assert(offsetof(CDAC_DB_Page_Challenge_World_Map, m_NodeEntities) == 0x290, "m_NodeEntities");

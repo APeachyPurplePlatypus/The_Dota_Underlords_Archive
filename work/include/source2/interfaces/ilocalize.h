@@ -9,7 +9,7 @@
 //        slot 20 (+0xa0): virtual const wchar_t* CLocalize::FindSafeAsWString(const char*)
 //        slot 24 (+0xc0): FindIndex(const char*) -> LocalizeStringIndex_t (0xFFFFFFFF if not found)
 //        slot 47 (+0x178): FormatNumber ("<invalid precision %d>", "LOC_Number_NegativeSign")
-//        slot 48 (+0x180): FormatOrdinal ("LOC_Ordinal_Prefix_%u")
+//        slot 48 (+0x180): FormatCurrencyToBuffer (Windows client.dll:0x0e61fd)
 //        slot 49 (+0x188): FormatCurrency ("<invalid currency %d>")
 //        slot 53 (+0x1a8): GetLanguageName ("-textlanguage", "english")
 
@@ -60,7 +60,8 @@ public:
     virtual void LocSlot45() = 0;
     virtual void LocSlot46() = 0;
     virtual void FormatNumber(char* pOut, int nOutBytes, double flVal, int nPrecision, bool bGroup) = 0;           // slot 47 (+0x178) // src: guess - "<invalid precision %d>"
-    virtual void FormatOrdinal(char* pOut, int nOutBytes, uint32_t nVal, int nGender) = 0;                         // slot 48 (+0x180) // src: guess - "LOC_Ordinal_Prefix_%u"
+    // src: guess - Windows slot 48 formats an item price in the wallet currency at client.dll:0x0e61fd.
+    virtual void FormatCurrencyToBuffer(CBufferString* pOut, uint32_t unAmount, int eCurrency, int nPrecision, bool bGroup) = 0;
     virtual void FormatCurrency(char* pOut, int nOutBytes, int64_t nAmount, int nCurrency, bool bUnk) = 0;         // slot 49 (+0x188) // src: guess - "<invalid currency %d>"
     virtual void LocSlot50() = 0;
     virtual void LocSlot51() = 0;

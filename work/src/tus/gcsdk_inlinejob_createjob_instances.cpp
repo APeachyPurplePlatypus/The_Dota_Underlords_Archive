@@ -6,14 +6,10 @@
 
 #include "source2/gcsdk_job.h"
 
-#define DEFINE_GC_INLINE_JOB_FACTORY(JobClass) \
+#include "source2/client_gc_backpack_sort_finished.h"
+
+#define IMPLEMENT_GC_JOB_FACTORY(JobClass) \
     extern const JobType_t g_JobType_##JobClass; \
-    class JobClass : public CGCClientJob { \
-    public: \
-        JobClass(CGCClient* pGCClient) : CGCClientJob(pGCClient) {} \
-        virtual ~JobClass(); \
-        static CJob* CreateJob(CGCClient* pGCClient); \
-    }; \
     CJob* JobClass::CreateJob(CGCClient* pGCClient) { \
         JobClass* pJob = new JobClass(pGCClient); \
         if (pJob) { \
@@ -21,6 +17,15 @@
         } \
         return pJob; \
     }
+
+#define DEFINE_GC_INLINE_JOB_FACTORY(JobClass) \
+    class JobClass : public CGCClientJob { \
+    public: \
+        JobClass(CGCClient* pGCClient) : CGCClientJob(pGCClient) {} \
+        virtual ~JobClass(); \
+        static CJob* CreateJob(CGCClient* pGCClient); \
+    }; \
+    IMPLEMENT_GC_JOB_FACTORY(JobClass)
 
 // client.dll (19 authentic RTTI job factories)
 DEFINE_GC_INLINE_JOB_FACTORY(CInlineJob_CMsgGCToClientMatchmakingStopped)       // src: RTTI (client.dll:0x0f6b00)
@@ -36,7 +41,7 @@ DEFINE_GC_INLINE_JOB_FACTORY(CInlineJob_CMsgGCClientVersionUpdated)             
 DEFINE_GC_INLINE_JOB_FACTORY(CInlineJob_CMsgGCToClientCurrencyPricePoints)      // src: RTTI (client.dll:0x649c50)
 DEFINE_GC_INLINE_JOB_FACTORY(CInlineJob_CMsgGCToClientGameModifiersUpdated)     // src: RTTI (client.dll:0x649d90)
 DEFINE_GC_INLINE_JOB_FACTORY(CInlineJob_CMsgGCToClientCanRejoinParty)           // src: RTTI (client.dll:0x64a290)
-DEFINE_GC_INLINE_JOB_FACTORY(CGBackpackSortFinished)                            // src: RTTI (client.dll:0x8f31d0)
+IMPLEMENT_GC_JOB_FACTORY(CGBackpackSortFinished)                            // src: RTTI (client.dll:0x8f31d0)
 DEFINE_GC_INLINE_JOB_FACTORY(CGCLookupAccountNameResponse)                      // src: RTTI (client.dll:0x8f3df0)
 DEFINE_GC_INLINE_JOB_FACTORY(CGCToClientPollFileJob)                            // src: RTTI (client.dll:0x937940)
 DEFINE_GC_INLINE_JOB_FACTORY(CGCReplicateConVars)                               // src: RTTI (client.dll:0x937c50)

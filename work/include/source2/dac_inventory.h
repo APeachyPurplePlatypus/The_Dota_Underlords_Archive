@@ -126,6 +126,8 @@ struct InvSubMember20 {
 // src: assert text of its NewNode (client.dll:0x92b830): CUtlRBTree<CUtlMap<unsigned int, CUtlString, int, ...>::Node_t, ...>
 class CPersonaNameMap : public CUtlMap<unsigned int, CUtlString, int> {
 public:
+    ~CPersonaNameMap();
+
     // src: public SDK CUtlMap::InsertOrReplace, with the search form of these modules (client.dll:0x8f4520)
     int InsertOrReplace(const unsigned int& unAccountID, const CUtlString& strPersonaName) {
         int i = FindKey(unAccountID);
@@ -136,12 +138,6 @@ public:
         return Insert(unAccountID, strPersonaName);
     }
 };
-struct InvSubMember70 {
-    CPersonaNameMap m_mapPersonaNamesCache; // +0x00 (+0x70 of CInventoryManager) public SDK name
-    bool m_bSortInProgress;                 // +0x30 (+0xa0 of CInventoryManager); set in SortBackpackBy (0x8f2ec0), cleared in CGBackpackSortFinished (0x8f3190)
-    ~InvSubMember70();                      // src: client.dll:0x6af2e0
-};
-static_assert(sizeof(InvSubMember70) == 0x38, "InvSubMember70 size");
 struct InvSubMemberA8 {
     uint8_t m_OpaqueData[0x40]; // RULE-EXCEPTION: filler-member, opaque subobject at +0xa8 destroyed by 0x344d80
     ~InvSubMemberA8();          // src: client.dll:0x344d80
@@ -230,13 +226,15 @@ public:
     InvSubMember20 m_Sub20;                            // +0x20
     CUtlVector<CPlayerInventory*> m_vecInventories;    // +0x50
     uint8_t m_OpaqueGap68[0x08];                       // +0x68 // RULE-EXCEPTION: filler-member, opaque alignment/tail field before +0x70
-    InvSubMember70 m_Sub70;                            // +0x70
-    InvSubMemberA8 m_SubA8;                            // +0xa8
+    CPersonaNameMap m_mapPersonaNamesCache;            // +0x70
+    bool m_bSortInProgress;                            // +0xa0
+    alignas(8) InvSubMemberA8 m_SubA8;                            // +0xa8
 };
 static_assert(offsetof(CInventoryManager, m_pkvItemClientAckFile) == 0x10, "m_pkvItemClientAckFile offset");
 static_assert(offsetof(CInventoryManager, m_Sub20) == 0x20, "m_Sub20 offset");
 static_assert(offsetof(CInventoryManager, m_vecInventories) == 0x50, "m_vecInventories offset");
-static_assert(offsetof(CInventoryManager, m_Sub70) == 0x70, "m_Sub70 offset");
+static_assert(offsetof(CInventoryManager, m_mapPersonaNamesCache) == 0x70, "persona cache");
+static_assert(offsetof(CInventoryManager, m_bSortInProgress) == 0xa0, "sort state");
 static_assert(offsetof(CInventoryManager, m_SubA8) == 0xa8, "m_SubA8 offset");
 static_assert(sizeof(CInventoryManager) == 0xe8, "CInventoryManager size");
 
