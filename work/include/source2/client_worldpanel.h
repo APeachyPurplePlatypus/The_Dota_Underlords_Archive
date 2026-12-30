@@ -6,6 +6,9 @@
 #include <stdint.h>
 
 #include "tier1/utlmap.h"
+#include "resource_strong_handle.h"
+
+class CSceneObject;
 
 namespace panorama {
 class CPanel2D;
@@ -52,6 +55,8 @@ static_assert(sizeof(WorldPanelPointerState_t) == 0x28, "WorldPanelPointerState_
 
 typedef CUtlMap<int32_t, WorldPanelButtonState_t> WorldPanelButtonMap_t;
 typedef CUtlMap<int32_t, WorldPanelPointerState_t> WorldPanelPointerMap_t;
+template <> WorldPanelButtonMap_t::CTree::~CUtlRBTree();  // src: client.dll:0x087430
+template <> WorldPanelPointerMap_t::CTree::~CUtlRBTree(); // src: client.dll:0x0876a0
 static_assert(sizeof(WorldPanelPointerMap_t) == 0x28, "WorldPanelPointerMap_t size");
 
 // The out-of-line CUtlRBTree::Insert instantiations of the two maps (the tree is the map's only member).
@@ -66,9 +71,16 @@ inline uint16_t WorldPanelMapInsertKey(Map& map, const typename Map::KeyType_t& 
     return WorldPanelMapInsert(&map, node);
 }
 
+// src: guess - owns the scene object released after the button map at client.dll:0x077aeb.
+struct WorldPanelSceneObjectHandle {
+    ~WorldPanelSceneObjectHandle();
+    CSceneObject* m_pSceneObject;
+};
+
 class CBaseWorldPanel {
 public:
     virtual ~CBaseWorldPanel();
+    void Unregister(); // src: client.dll:0x075550 guess: removes this panel from the active list
 
     // src: guess - slot 16 constructs a keyed input record (client.dll:0x076800).
     void AddInputState(int32_t slot);
@@ -76,8 +88,9 @@ public:
 
     bool m_bActive;               // +0x08
     bool m_bDisabled;             // +0x09
-    uint8_t m_OpaqueHead[0x6e];   // +0x0a..+0x78 // RULE-EXCEPTION: filler-member, opaque CBaseWorldPanel fields before m_pRenderUserData (+0x78)
-    void* m_pRenderUserData;      // +0x78 guess: passed to render callback registration at client.dll:0x07f455
+    uint8_t m_OpaqueHead[0x66];   // +0x0a..+0x70 // RULE-EXCEPTION: filler-member, opaque CBaseWorldPanel fields before m_hTexture (+0x70)
+    CStrongHandle<InfoForResourceTypeCTextureBase> m_hTexture; // +0x70 guess: resource type
+    WorldPanelSceneObjectHandle m_hSceneObject; // +0x78
     WorldPanelButtonMap_t m_ButtonStates; // +0x80 guess: name
     int32_t m_nOwnerSlot;         // +0xa8
     bool m_bAutoOwner;            // +0xac guess: name (set to 1 in client.dll:0x07ade8)
@@ -126,7 +139,8 @@ public:
 
 class IWorldPanelWindow {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void Destroy(); // slot 4 (+0x20) guess: name
     virtual IWorldPanelInputSink* GetInputSink(); // slot 5 (+0x28)
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
     virtual uint32_t GetWidth();  // slot 11 (+0x58) guess: name (client.dll:0x07ae99, 0x07b329)
@@ -145,6 +159,7 @@ public:
 
 class CPanoramaWorldPanel : public CBaseWorldPanel {
 public:
+    ~CPanoramaWorldPanel() override;
     virtual void SetVisible(bool bVisible); // slot 1 (+0x08): client.dll:0x7ba30, passed on to the window; guess: name
     virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();

@@ -11,5 +11,5 @@ void C_PointClientUIWorldPanel::RegisterRenderCallback()
         return;
 
     WorldPanelRenderDelegate callback(this, &C_PointClientUIWorldPanel::OnRender);
-    m_hRenderCallback = ::RegisterRenderCallback(pRender, callback, m_WorldPanel.m_pRenderUserData);
+    m_hRenderCallback = ::RegisterRenderCallback(pRender, callback, m_WorldPanel.m_hSceneObject.m_pSceneObject);
 }
