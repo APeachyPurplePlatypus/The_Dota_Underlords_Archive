@@ -58,6 +58,7 @@ class CRopeKeyframe : public CBaseModelEntity, public IPositionWatcher {
 public:
     CRopeKeyframe(); // server.dll:0x930ff0
     void Precache(CEntityPrecacheContext* pContext); // slot 5 (+0x28): server.dll:0x932c70 (782 B)
+    void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7 (+0x38): server.dll:0x932f80 (1887 B)
     void Activate(int nActivateType) override; // slot 9 (+0x48): server.dll:0x931ba0 (579 B)
     virtual void EndpointsChanged(); // slot 215 (+0x6b8): server.dll:0x931710 (1166 B); Source SDK rope.cpp
     void NotifyPositionChanged(CBaseEntity* pEntity) override; // IPositionWatcher slot 0: server.dll:0x932a40 (522 B)

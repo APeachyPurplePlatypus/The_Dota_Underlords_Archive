@@ -98,6 +98,24 @@ public:
         int nAttachmentPoint,
         Vector vOriginOffset,
         void* pOwnerOverride); // src: client.dll:0xbc38d0 (675 B)
+    CNewParticleEffect* Create(
+        const char* pszParticleName,
+        int iAttachType,
+        int iAttachmentPoint,
+        int nFlags,
+        Vector vecOriginOffset,
+        void* pExtra); // src: client.dll:0xbc3600
+    void AddControlPoint(
+        CNewParticleEffect* pEffect,
+        int iPoint,
+        void* pEntity,
+        int iAttachType,
+        uint8_t nAttachment,
+        int nParentPoint,
+        Vector vecOriginOffset,
+        void* pExtra,
+        Vector vecAngleOffset); // src: client.dll:0xbc1e60
+    void UpdateParticleEffect(CNewParticleEffect* pEffect, float flTimeDelta); // src: client.dll:0xbc3d80
     void ReplaceParticleEffectAttachment(void* pEntity, int nOldAttachment, int nNewAttachment);
     void SetControlPointOffset(CNewParticleEffect* pEffect, int nControlPoint, const Vector& vOffset);
     bool IsValidEffect(const CNewParticleEffect* pEffect); // src: client.dll:0xbc3cc0 (public SDK CParticleProperty::IsValidEffect)

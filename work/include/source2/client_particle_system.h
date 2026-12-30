@@ -78,6 +78,8 @@ public:
     CParticleStrongHandle m_hSnapshot;              // +0x0b70 (2928, inside m_bOldActive schema span)
 
     C_ParticleSystem();
+    void ClientThink() override; // vtable slot 126 (+0x3f0), src: client.dll:0x73f330
+    virtual const CParticleStrongHandle& GetEffectIndex() const; // vtable slot 212 (+0x6a0), src: client.dll:0x73d3c0
     void PreDataUpdate(int32_t nUpdateType); // src: client.dll:0x73f0c0
     void PostDataUpdate(DataUpdateType_t updateType); // vtable slot 8 (+0x40), src: client.dll:0x73f140
     void Precache(CEntityPrecacheContext* pContext); // vtable slot 5 (+0x28), client.dll:0x73e2f0
