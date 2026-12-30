@@ -10,9 +10,13 @@
 #include "client_entities.h"
 
 class ISchemaSystemTypeScope;
+struct KeyValues3;
 
 extern void ServerRagdoll_BaseAnimatingSetModel(C_BaseAnimating* pEnt, WearableModelArg_t a, WearableModelArg_t b); // src: client.dll:0x5e6cf0
 extern int32_t ServerRagdoll_GetModelFlexCount(void* pModel);                                                       // src: client.dll:0xaee530
+extern void ServerRagdoll_BaseOnPostDataChanged(C_BaseModelEntity* pEnt, uint32_t nUpdateType);                     // src: client.dll:0x5ff350
+extern uint32_t ServerRagdoll_GetModelFlags(void* pModel);                                                          // src: client.dll:0xaef220
+extern const KeyValues3* ServerRagdoll_GetModelKeyValues(void* pModel);                                             // src: client.dll:0x8db6c0
 
 class C_ServerRagdoll : public C_BaseAnimating {
 public:
@@ -33,6 +37,7 @@ public:
     void BuildRagdollBoneOrder(); // src: client.dll:0x892780
 
     void GetRenderBounds(Vector& mins, Vector& maxs) override; // slot 195, client.dll:0x892c20 (public SDK name)
+    void OnPostDataChanged(uint32_t nUpdateType);              // slot 9 (+0x48), client.dll:0x8929c0
     void OnNewModel(WearableModelArg_t a, WearableModelArg_t b); // src: client.dll:0x892960
     void SetupWeights(const void* pBoneToWorld, int32_t nFlexWeightCount, float* pFlexWeights, float* pFlexDelayedWeights); // src: client.dll:0x892bc0
 };

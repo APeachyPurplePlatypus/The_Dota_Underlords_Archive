@@ -37,7 +37,8 @@ public:
     virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114();
     virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119();
     virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124();
-    virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129();
+    virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128();
+    virtual void SetSoftbodyStiffness(bool bEnable, float flStiffness, float flRate, uint32_t nToken); // slot 129 (+0x408) src: guess - client.dll:0x892ab8
     virtual void SetSoftbodyAttr(uint8_t nAttrType, float flParamA, float flParamB, float flParamC, uint32_t nToken); // slot 130 (+0x410)
 };
 

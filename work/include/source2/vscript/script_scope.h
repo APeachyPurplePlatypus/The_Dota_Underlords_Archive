@@ -48,8 +48,10 @@ public:
     // slot 26 (+0xd0)
     virtual void* GetInstanceValue(HSCRIPT hInstance, ScriptClassDesc_t* pExpectedType) = 0;
     virtual void Slot27() = 0; virtual void Slot28() = 0; virtual void Slot29() = 0;
+    // slot 31 (+0xf8): overloads stand in the vtable in reverse order. src: client.dll:0x2cc885, server.dll:0x40d4b5, public SDK vscript/ivscript.h
+    virtual bool SetValue(HSCRIPT hScope, const char* pszKey, const char* pszValue) = 0;
     virtual bool SetValue(HSCRIPT hScope, const char* pszKey, const CVariant& value) = 0; // slot 30 (+0xf0) src: server.dll:0xb19b90
-    virtual void Slot31() = 0; virtual void Slot32() = 0;
+    virtual void Slot32() = 0;
     virtual void CreateTable(CVariant& table) = 0; // slot 33 (+0x108) public SDK name; src: client.dll:0xa688a0
     virtual void Slot34() = 0; virtual void Slot35() = 0;
     virtual int GetNumElements(HSCRIPT hTable) = 0; // slot 36 (+0x120) public SDK name; src: client.dll:0x27b290

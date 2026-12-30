@@ -1,0 +1,34 @@
+{
+ "src": "work/src/tus/server_logic_npc_counter_debugdraw_ltcg.cpp",
+ "toolset": "14.29.30148",
+ "profile": "valve",
+ "flags": "/GL /Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include /Iwork/include/source2",
+ "exports": [
+  "?DebugDraw@CLogicNPCCounter@@UEAAXHMHMHMHM@Z",
+  "?DebugDraw@CLogicNPCCounterAABB@@UEAAXHMHMHMHM@Z",
+  "?DebugDraw@CLogicNPCCounterOBB@@UEAAXHMHMHMHM@Z"
+ ],
+ "members": [
+  {
+   "module": "server.dll",
+   "rva": "0x87be80",
+   "size": 695,
+   "sym": "?DebugDraw@CLogicNPCCounter@@UEAAXHMHMHMHM@Z",
+   "cat": "game"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x87c550",
+   "size": 689,
+   "sym": "?DebugDraw@CLogicNPCCounterAABB@@UEAAXHMHMHMHM@Z",
+   "cat": "game"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x87c940",
+   "size": 690,
+   "sym": "?DebugDraw@CLogicNPCCounterOBB@@UEAAXHMHMHMHM@Z",
+   "cat": "game"
+  }
+ ]
+}
