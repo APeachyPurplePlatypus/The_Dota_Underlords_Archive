@@ -62,7 +62,11 @@ public:
 
 class CConsoleTable {
 public:
+    CConsoleTable(); // client.dll:0xa9d650
     ~CConsoleTable(); // server.dll:0xb4de10, client.dll:0xa9d760
+    void SetTitle(const char* pszTitle); // src: guess - client.dll:0xaa00f0 assigns the string at +0x48
+    void SortByColumn(int nColumn); // client.dll:0xaa0110
+    void Print(int nLimit, bool bShowHeader); // client.dll:0xa9fed0
 
     bool AddStringColumn(const char* pszName, int nWidth);             // server.dll:0xb4e1b0, client.dll:0xa9db00
     bool AddIntColumn(const char* pszName, int nWidth, int eUnit);     // server.dll:0xb4e120, client.dll:0xa9da70

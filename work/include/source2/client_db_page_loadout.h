@@ -10,6 +10,7 @@
 #include "client_dac_ui_underlord_scene_panel.h"
 #include "econ_item_definition_index.h"
 #include "tier1/utlvector.h"
+#include "tier1/utlhashmap.h"
 
 extern const item_definition_index_t INVALID_ITEM_DEF_INDEX; // src: client.dll:0xd167e8; public TF2 name
 
@@ -17,7 +18,7 @@ struct CDacLoadoutSubState {
     void Shutdown(); // src: client.dll:0x0e7bd0
     ~CDacLoadoutSubState(); // src: client.dll:0x0b8bc0
 
-    uint64_t m_aFields[11]; // +0x00..+0x58
+    CUtlHashMap<int, CUtlVector<int>*> m_slotLists; // src: guess - key and element types inferred from client.dll:0x0e7bd0
 };
 static_assert(sizeof(CDacLoadoutSubState) == 0x58, "CDacLoadoutSubState size");
 
