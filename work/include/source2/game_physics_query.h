@@ -123,10 +123,10 @@ public:
     virtual void PbSlot30(); virtual void PbSlot31(); virtual void PbSlot32(); virtual void PbSlot33(); virtual void PbSlot34(); virtual void PbSlot35();
     virtual void PbSlot36(); virtual void PbSlot37(); virtual void PbSlot38(); virtual void PbSlot39(); virtual void PbSlot40(); virtual void PbSlot41();
     virtual void PbSlot42(); virtual void PbSlot43(); virtual void PbSlot44(); virtual void PbSlot45(); virtual void PbSlot46(); virtual void PbSlot47();
-    virtual void SetPosition(const Vector& vPos); /* slot 48 (+0x180) server.dll:0x92020f; guess: name */ virtual void PbSlot49(); virtual void SetOrientation(const Quaternion& qOrient); /* slot 50 (+0x190) server.dll:0x920280; guess: name */ virtual void PbSlot51(); virtual void PbSlot52(); virtual void PbSlot53();
+    virtual void SetPosition(const Vector& vPos); /* slot 48 (+0x180) server.dll:0x92020f; guess: name */ virtual Vector GetPosition(); /* slot 49 (+0x188) client.dll:0x8768ba; guess: name */ virtual void SetOrientation(const Quaternion& qOrient); /* slot 50 (+0x190) server.dll:0x920280; guess: name */ virtual Quaternion GetOrientation(); /* slot 51 (+0x198) client.dll:0x8768ea; guess: name */ virtual void PbSlot52(); virtual void PbSlot53();
     virtual void PbSlot54(); virtual void PbSlot55(); virtual void PbSlot56(); virtual void PbSlot57(); virtual void PbSlot58(); virtual void PbSlot59();
     virtual void PbSlot60(); virtual void PbSlot61(); virtual void PbSlot62(); virtual void PbSlot63(); virtual void PbSlot64(); virtual void PbSlot65();
-    virtual void PbSlot66(); virtual void PbSlot67(); virtual void PbSlot68(); virtual void PbSlot69(); virtual void PbSlot70(); virtual void PbSlot71();
+    virtual void PbSlot66(); virtual Vector GetAngularVelocity(); /* slot 67 (+0x218) client.dll:0x876898; public Source SDK IPhysicsObject name */ virtual void PbSlot68(); virtual void PbSlot69(); virtual void PbSlot70(); virtual void PbSlot71();
     virtual void ApplyForceCenter(const Vector& vecForce); /* slot 72 (+0x240): called at server.dll:0x81b64a; name: guess, IPhysicsObject of the public Source SDK */ virtual void PbSlot73(); virtual void PbSlot74(); virtual void PbSlot75(); virtual void PbSlot76(); virtual void PbSlot77();
     virtual void PbSlot78(); virtual void PbSlot79(); virtual void PbSlot80(); virtual void PbSlot81(); virtual void PbSlot82(); virtual void PbSlot83();
     virtual void PbSlot84(); virtual void PbSlot85(); virtual void PbSlot86(); virtual void PbSlot87(); virtual void PbSlot88(); virtual void PbSlot89();

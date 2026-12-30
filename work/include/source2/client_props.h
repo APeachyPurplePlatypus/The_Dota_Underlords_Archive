@@ -194,7 +194,7 @@ class C_PhysPropClientside : public C_BreakableProp {
 public:
     float m_flTouchDelta;                      // +0x09e8
     float m_fDeathTime;                        // +0x09ec
-    int32_t m_impactEnergyScale;               // +0x09f0
+    float m_impactEnergyScale;                 // +0x09f0 (DataDesc FIELD_FLOAT "physdamagescale" client.dll:0x874fe0)
     uint32_t m_spawnflags;                     // +0x09f4
     int32_t m_inertiaScale;                    // +0x09f8
     float m_flDmgModBullet;                    // +0x09fc

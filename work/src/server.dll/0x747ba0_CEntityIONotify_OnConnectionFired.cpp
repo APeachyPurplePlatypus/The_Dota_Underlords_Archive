@@ -43,7 +43,7 @@ inline void AddDebugHistoryLine(int nCategory, const char* pszLine) {
 class CEntityIONotify : public IEntityIONotify {
 public:
     void OnConnectionFired(CEntityInstance* pActivator, CEntityInstance* pCaller, EntityIOConnection_t* pConnection) override;
-    void EntityIONotifySlot1() override;
+    void OnInputFired(CEntityInstance* pTarget, const char* pszInputName, CEntityInstance* pActivator, CEntityInstance* pCaller, const CVariant& value) override;
     void OnConnectionRemoved(CEntityInstance* pActivator, CEntityInstance* pCaller, EntityIOConnection_t* pConnection) override;
     void OnOutputFired(CEntityInstance* pActivator, CEntityInstance* pCaller, EntityIOOutputDesc_t* pOutput) override;
 };

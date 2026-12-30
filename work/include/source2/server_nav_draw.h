@@ -58,6 +58,7 @@ extern Vector g_NavAxisY;                    // src: server.dll:0x1134cc0
 extern Vector g_NavAxisZ;                    // src: server.dll:0x1134cd0
 
 void Server_NavSetIdentityMatrix(NavDrawMatrix3x4& mat); // src: server.dll:0xb8e9b0
+float AngleNormalizePositive(float angle);               // src: public Source SDK mathlib.h; server.dll:0xb88b00
 
 // ---- CNavDraw (server.dll engine navigation debug draw adapter) ----
 class CNavDraw {
@@ -67,4 +68,5 @@ public:
     virtual void DrawSphere(const Vector& center, float flRadius, uint8_t r, uint8_t g, uint8_t b, uint8_t a, bool bNoDepthTest, float flDuration); // server.dll:0x9e2db0 (201 B)
     virtual void DrawArrow(const Vector& pos, const Vector& dir, float flWidth, const NavDrawColor& color, bool bNoDepthTest, float flDuration);    // src: guess - server.dll:0x9e7490 (604 B, vtable slot 5; draws a 4-line chevron arrow)
     virtual void DrawAxes(const Vector& pos, float flSize, const NavDrawColor& color, bool bNoDepthTest, double flDuration);                        // server.dll:0x9e2ea0 (105 B)
+    virtual void DrawArc(const Vector& center, const Vector& normal, float flRadius, float flStartAngle, float flEndAngle, const NavDrawColor& color, bool bNoDepthTest, float flDuration); // src: guess - server.dll:0x9e70b0 (983 B, vtable slot 4; draws a circular arc in 10-degree segments)
 };
