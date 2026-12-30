@@ -24,13 +24,12 @@ inline int FindModifierNameIndex(int nID) {
         return names.InvalidIndex();
 
     int hash = int(names.m_HashFunc(nID));
-    int count = names.m_vecHashBuckets.Count();
-    ptrdiff_t bucket = hash & (ptrdiff_t(count) - 1);
+    ptrdiff_t bucket = hash & (ptrdiff_t(names.m_vecHashBuckets.Count()) - 1);
     int node = FindModifierInBucket(bucket, nID);
     if (node != names.InvalidIndex())
         return node;
 
-    for (count >>= 1; count >= names.m_nMinRehashedBucket; count >>= 1) {
+    for (int count = names.m_vecHashBuckets.Count() >> 1; count >= names.m_nMinRehashedBucket; count >>= 1) {
         int oldBucket = hash & (count - 1);
         if (names.m_bitsMigratedBuckets.Get(oldBucket))
             continue;
