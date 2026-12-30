@@ -51,7 +51,8 @@ class IGameStatsSteamCheck {
 public:
     virtual void GsSlot0(); virtual void GsSlot1(); virtual void GsSlot2(); virtual void GsSlot3();
     virtual void GsSlot4(); virtual void GsSlot5(); virtual void GsSlot6(); virtual void GsSlot7();
-    virtual void GsSlot8(); virtual void GsSlot9(); virtual void GsSlot10(); virtual void GsSlot11();
+    virtual void GsSlot8(); virtual void GsSlot9(); virtual void GsSlot10();
+    virtual bool UploadGameStats(const char* mapname, unsigned int blobversion, unsigned int blobsize, const void* pvBlobData); // slot 11 (+0x58): public SDK igamestatsuploader.h
     virtual void GsSlot12(); virtual void GsSlot13(); virtual void GsSlot14(); virtual void GsSlot15();
     virtual bool IsCyberCafe(); // slot 16 (+0x80)
     virtual bool IsHDREnabled(); // slot 17 (+0x88): called by CBaseGameStats::Event_LevelInit (server.dll:0x85fc80) for SetHDRStatistic; guess: name from the SDK statistic it feeds
@@ -81,8 +82,12 @@ public:
     virtual void Event_LevelShutdown(float flElapsed);     // slot 8  server.dll:0x85fe80 (144 B)
     virtual void Event_SaveGame();                         // slot 9  server.dll:0x85ff10; guess: SDK order
     virtual void Event_LoadGame();                         // slot 10 server.dll:0x85ff40; guess: SDK order
-    virtual void GsVSlot11(); virtual void GsVSlot12(); virtual void GsVSlot13(); virtual void GsVSlot14();
-    virtual void GsVSlot15(); virtual void GsVSlot16(); virtual void GsVSlot17();
+    virtual void GsVSlot11(); virtual void GsVSlot12();
+    virtual bool HaveValidData();                           // slot 13 (+0x68): public SDK gamestats.h
+    virtual bool ShouldTrackStandardStats();                // slot 14 (+0x70): public SDK gamestats.h
+    virtual void GsVSlot15();
+    virtual const char* GetStatSaveFileName();              // slot 16 (+0x80): public SDK gamestats.h
+    virtual const char* GetStatUploadRegistryKeyName();     // slot 17 (+0x88): public SDK gamestats.h
     virtual bool UserPlayedAllTheMaps();                   // slot 18 (+0x90): SDK name, tested by Event_Credits (server.dll:0x860070)
     virtual void Event_PlayerKilled(CBasePlayer* pPlayer, const CTakeDamageInfo& info); // slot 19 server.dll:0x85ff70 (172 B)
     virtual void Event_PlayerConnected(CBasePlayer* pBasePlayer);    // slot 20 server.dll:0x8606a0 (44 B)
@@ -129,9 +134,11 @@ static_assert(offsetof(CBaseGameStats, m_bCyberCafe) == 0x61, "CBaseGameStats::m
 static_assert(offsetof(CBaseGameStats, m_nDXLevel) == 0x64, "CBaseGameStats::m_nDXLevel");
 
 extern CUtlStringOwned g_StatsCurrentMapName;    // src: server.dll:0x1285080
+extern bool g_bStatsUploadEnabled;               // src: server.dll:0x128509d (CBGSDriver.m_bEnabled)
 extern bool g_bStatsInLevel;                     // src: server.dll:0x128509f
 extern float g_flStatsLevelStartTime;            // src: server.dll:0x12850b0 (SDK CBGSDriver.m_flLevelStartTime)
 extern bool g_bStatsUseSummary;                  // src: server.dll:0x12850a0
+extern int64_t g_tStatsLastUpload;               // src: server.dll:0x12850a8 (SDK CBGSDriver.m_tLastUpload)
 extern IGameStatsSteamCheck* g_pStatsSteamCheck; // src: server.dll:0x12545d0
 extern CBaseGameStats* gamestats;                // src: server.dll:0x11a4588 (SDK global; Event_LevelInit uses it for the map record)
 extern IGameStatsVideoInfo* g_pStatsVideoInfo;   // src: server.dll:0x1254420

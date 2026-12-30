@@ -100,6 +100,13 @@ public:
         return m_Tree.InsertAllowDuplicates(node);
     }
 
+    // src: public SDK 1-arg Insert(key) pattern with duplicate-allowing tree insertion (client.dll:0x81e050)
+    IndexType_t InsertWithDupes(const KeyType_t& key)
+    {
+        Node_t node(key);
+        return m_Tree.InsertAllowDuplicates(node);
+    }
+
     // src: public SDK. An equal key goes to the right (server.dll:0x3c31b0).
     IndexType_t InsertOrReplace(const KeyType_t& key, const ElemType_t& insert)
     {

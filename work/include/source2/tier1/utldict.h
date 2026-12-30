@@ -36,6 +36,8 @@ public:
     I Insert(const char* pName, const T& element) { return m_Elements.Insert(DuplicateName(pName), element); }
     // guess: name; client.dll:0x7055c1 calls the insertion that does not test for an equal key (0x94bac0)
     I InsertWithDupes(const char* pName, const T& element) { return m_Elements.InsertWithDupes(DuplicateName(pName), element); }
+    // src: public SDK 1-arg Insert(pName) pattern with duplicate-allowing tree insertion (client.dll:0x81e050)
+    I InsertWithDupes(const char* pName) { return m_Elements.InsertWithDupes(DuplicateName(pName)); }
 
     DictElementMap_t m_Elements;
 
@@ -45,11 +47,9 @@ private:
         if (!pName) {
             return nullptr;
         }
-        int nLength = static_cast<int>(strlen(pName));
-        size_t nAllocationSize = static_cast<size_t>(nLength) + 1;
-        char* pCopy = static_cast<char*>(g_pMemAlloc->Alloc(nAllocationSize));
-        strcpy(pCopy, pName);
-        return pCopy;
+        size_t nLen = static_cast<int>(strlen(pName));
+        char* pCopy = static_cast<char*>(g_pMemAlloc->Alloc(nLen + 1));
+        return strcpy(pCopy, pName);
     }
 };
 

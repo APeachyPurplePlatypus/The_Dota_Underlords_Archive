@@ -161,7 +161,9 @@ public:
     virtual void Vr00(); virtual void Vr01(); virtual void Vr02(); virtual void Vr03();
     virtual void Vr04(); virtual void Vr05(); virtual void Vr06(); virtual void Vr07();
     virtual void Vr08(); virtual void Vr09(); virtual void Vr10(); virtual void Vr11();
-    virtual void Vr12(); virtual void Vr13(); virtual void Vr14(); virtual void Vr15();
+    virtual void Vr12(); virtual void Vr13();
+    virtual bool IsVREnabled();       // slot 14 (+0x70): server.dll:0x977d51; guess: name
+    virtual bool IsVRModeActive();    // slot 15 (+0x78): server.dll:0x977d62; guess: name
     virtual void Vr16(); virtual void Vr17(); virtual void Vr18(); virtual void Vr19();
     virtual void Vr20(); virtual void Vr21(); virtual void Vr22(); virtual void Vr23();
     virtual void Vr24(); virtual void Vr25(); virtual void Vr26(); virtual void Vr27();
