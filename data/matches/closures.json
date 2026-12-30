@@ -106309,6 +106309,15 @@
     "work/include/source2/tier1/utlstringbuilder.h",
     "work/src/tus/tier1_utlstring.cpp"
   ],
+  "7209d333dfe189cf": [
+    "work/include/source2/mathlib/camera.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector_inlines.h",
+    "work/include/source2/mathlib_fov_p25.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/mathlib_vmatrix.h",
+    "work/src/client.dll/0xae53f0_mathlib_CFrustum_ComputeFrustumCorners.cpp"
+  ],
   "720e23b42e0d73eb": [
     "work/include/source2/tier1/utllinkedlist.h",
     "work/include/source2/tier1/utlmemory.h",
@@ -224991,6 +225000,14 @@
     "work/include/source2/tier1/utlvector.h",
     "work/src/tus/kv3_transfer_save_board_positions.cpp"
   ],
+  "e774afef48cb8fb4": [
+    "work/include/source2/mathlib/joint_rotation.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector_inlines.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/phys_revolute_joint.h",
+    "work/src/client.dll/0x5d7ee0_PhysRevoluteJointDesc_SetAxis.cpp"
+  ],
   "e789861ba2fb3500": [
     "work/src/client.dll/0xbbf220_CallVirtual.cpp"
   ],
@@ -230654,6 +230671,43 @@
     "work/include/source2/tier1_containers.h",
     "work/include/source2/variant.h",
     "work/src/server.dll/0x35ead0_CDAC_Modifier_Anessix_EnthrallTargeting.cpp"
+  ],
+  "ec96ec670c5e6bf7": [
+    "work/include/source2/anim_tag_listener.h",
+    "work/include/source2/anim_tag_listener_helper.h",
+    "work/include/source2/client_entities.h",
+    "work/include/source2/client_game_rules.h",
+    "work/include/source2/client_gamemovement.h",
+    "work/include/source2/entity_common.h",
+    "work/include/source2/entity_event.h",
+    "work/include/source2/entityindex.h",
+    "work/include/source2/fieldtype.h",
+    "work/include/source2/gamemovement.h",
+    "work/include/source2/gamesystem_factory.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector_inlines.h",
+    "work/include/source2/networkvar.h",
+    "work/include/source2/pose_data.h",
+    "work/include/source2/scene_node_handle.h",
+    "work/include/source2/studio_sequence.h",
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/bitvec.h",
+    "work/include/source2/tier1/utldelegate.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utlmap.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/include/source2/tier1/utlscratchmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/include/source2/variant.h",
+    "work/include/source2/world_group_id.h",
+    "work/src/client.dll/0x857d90_CGameMovement_ComputeConstraintSpeedFactor.cpp"
   ],
   "ec9a6423407a5ae9": [
     "work/include/source2/anim_tag_listener.h",

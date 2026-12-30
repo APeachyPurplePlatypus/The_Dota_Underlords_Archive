@@ -20,6 +20,8 @@ public:
     void UpdateProjection();         // src: server.dll:0xb97cd0; guess: name
     void UpdateProjectionMatrices(); // src: client.dll:0xae52e0; guess: name
 
+    void ComputeFrustumCorners(Vector* corners, const Vector& forward, const Vector& right, const Vector& up) const;
+
     Camera_t m_camera;                  // +0x000
     float m_flFOV;                      // +0x018
     float m_flAspect;                   // +0x01c
