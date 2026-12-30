@@ -34,6 +34,15 @@ public:
 static_assert(offsetof(CContextMenu, m_flLastDismissTime) == 0x38, "CContextMenu::m_flLastDismissTime");
 static_assert(offsetof(CContextMenu, m_flDismissDelay) == 0x40, "CContextMenu::m_flDismissDelay");
 static_assert(sizeof(CContextMenu) == 0x48, "CContextMenu size");
+
+// src: RTTI .?AVCSimpleContextMenu@panorama@@ (vtable client.dll:0xcd11e0, constructor client.dll:0xb64890,
+//      loads "file://{resources}/layout/contextmenu.xml")
+class CSimpleContextMenu : public CContextMenu {
+public:
+    CSimpleContextMenu(IUIWindow* pWindow, const char* pchPanelID, CPanel2D* pTarget); // src: client.dll:0xb64890; guess: parameter names
+    void AddMenuItem(const char* pchText, const char* pchEvent);                       // src: client.dll:0xb64a20; guess: name
+};
+static_assert(sizeof(CSimpleContextMenu) == 0x48, "CSimpleContextMenu size");
 } // namespace panorama
 
 class CUI_ContextMenu_Base : public panorama::CContextMenu {

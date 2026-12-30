@@ -1,0 +1,19 @@
+{
+  "src": "work/src/client.dll/0x83c220_NDebugOverlay_Cross3D.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "exports": [
+    "?Cross3D@NDebugOverlay@@YAXAEBVVector@@MHHH_NM@Z"
+  ],
+  "members": [
+    {
+      "module": "client.dll",
+      "rva": "0x83c220",
+      "size": 431,
+      "cat": "game",
+      "sym": "?Cross3D@NDebugOverlay@@YAXAEBVVector@@MHHH_NM@Z"
+    }
+  ],
+  "note": "Authentic single-TU /GL link of NDebugOverlay::Cross3D (client.dll:0x83c220, 3 chunks: 0x83c220/0x83c257/0x83c38b)."
+}
