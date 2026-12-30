@@ -60,7 +60,8 @@ struct RnCollisionAttr_t;
 // guess: names. Which collision groups of a world collide (intersection controller).
 class IPhysicsCollisionGroups {
 public:
-    virtual void GroupsSlot0() = 0; virtual void GroupsSlot1() = 0;
+    virtual void GroupsSlot0() = 0;
+    virtual void SetCollisionGroupPair(int nCollisionGroup0, int nCollisionGroup1, bool bCollide) = 0; // slot 1 (+0x08) // src: guess - CPhysicsGameSystem::GameInit (server.dll:0x3f6baf)
     // slot 2 (+0x10): flags of the pair, bit 0 = the groups collide (client.dll:0x70dcb0)
     virtual uint32_t GetPairFlags(int nCollisionGroup0, int nCollisionGroup1) = 0;
     virtual void SetCollisionGroupFlags(int nCollisionGroup, uint32_t nFlags) = 0;         // slot 3 (+0x18) // src: guess
@@ -231,6 +232,7 @@ public:
     CPhysicsGameSystem(); // server.dll:0x3f5fe0, client.dll:0x2b6550
 
     // Overrides of IGameSystem; each logs its own name ("%s:  CPhysicsGameSystem::GameActivate\n")
+    void GameInit(const EventGameInit_t& event) override;                         // slot 3, server.dll:0x3f67d0
     void GameShutdown(const EventGameShutdown_t& event) override;                 // slot 4, server.dll:0x3f6bf0
     void GameActivate(const EventGameActivate_t& event) override;                 // slot 8, server.dll:0x3f79e0, client.dll:0x2b7ed0
     void PreSpawnGroupLoad(const EventPreSpawnGroupLoad_t& event) override;       // slot 14, server.dll:0x3f7730, client.dll:0x2b7c20
