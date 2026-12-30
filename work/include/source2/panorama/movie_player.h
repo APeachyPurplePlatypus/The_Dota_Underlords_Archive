@@ -7,6 +7,7 @@
 #include "../panorama_panel2d.h"
 #include "../tier1/utlbuffer.h"
 #include "iuirenderengine.h"
+#include "iuisoundsystem.h"
 #include "panelptr.h"
 
 // src: RTTI .?AVEVideoPlayerPlaybackError in .?AV?$CUIPanelEvent1@W4EVideoPlayerPlaybackError@@@panorama@@
@@ -136,10 +137,28 @@ static_assert(sizeof(CMovieDebug) == 0x70, "CMovieDebug size");
 
 class CMoviePlayer : public CPanel2D {
 public:
+    CMoviePlayer(CPanel2D* pParent, const char* pchPanelID); // src: client.dll:0xb55300
     virtual bool BSetProperties(const CUtlVector<ParsedPanelProperty_t>& vecProperties) override; // slot 25: client.dll:0xb56660
     bool OnMouseButtonDown(const MouseData_t& code) override; // slot 14: client.dll:0xb5b4f0
     // src: str "VideoPlayerEnded" (handler registered by the constructor at client.dll:0xb5d26b)
     bool OnVideoPlayerEnded(IVideoPlayer* pPlayer);  // src: client.dll:0xb59cd0
+    bool OnActivated(const CPanelPtr<IUIPanel>& pPanel, EPanelEventSource_t eSource); // src: client.dll:0xb58a10 (event "Activated")
+    bool OnInputFocusSet(const CPanelPtr<IUIPanel>& pPanel);          // src: client.dll:0xb58fe0 (event "InputFocusSet")
+    bool OnInputFocusLost(const CPanelPtr<IUIPanel>& pPanel);         // src: client.dll:0xb58e30 (event "InputFocusLost")
+    bool OnVideoPlayerInitialized(IVideoPlayer* pPlayer);             // src: client.dll:0xb59090 (event "VideoPlayerInitalized")
+    bool OnVideoPlayerPlaybackStateChange(IVideoPlayer* pPlayer);     // src: client.dll:0xb59eb0 (event "VideoPlayerPlaybackStateChange")
+    bool OnVideoPlayerChangedRepresentation(IVideoPlayer* pPlayer);   // src: client.dll:0xb59c30 (event "VideoPlayerChangedRepresentation")
+    bool OnTogglePlayPause(const CPanelPtr<IUIPanel>& pPanel);        // src: client.dll:0xb597c0 (event "MoviePlayerTogglePlayPause")
+    bool OnFastForward(const CPanelPtr<IUIPanel>& pPanel);            // src: client.dll:0xb59170 (event "MoviePlayerFastForward")
+    bool OnJumpBack(const CPanelPtr<IUIPanel>& pPanel);               // src: client.dll:0xb59230 (event "MoviePlayerJumpBack")
+    bool OnVolumeControl(const CPanelPtr<IUIPanel>& pPanel);          // src: client.dll:0xb59640 (event "MoviePlayerVolumeControl")
+    bool OnSelectVideoQuality(const CPanelPtr<IUIPanel>& pPanel);     // src: client.dll:0xb59330 (event "MoviePlayerSelectVideoQuality")
+    bool OnSetRepresentation(const CPanelPtr<IUIPanel>& pPanel, int nRep); // src: client.dll:0xb598b0 (event "MoviePlayerSetRepresentation")
+    bool OnMovieVolumeChanged(float flVolume);                        // src: client.dll:0xb59fa0 guess: name
+    bool OnSoundVolumeChanged();                                      // src: client.dll:0xb59b90 guess: name
+    bool OnAudioVolumeChanged(uint8_t eChannel, float flVolume);      // src: client.dll:0xb59bd0 guess: name
+    void OnHideControlsTimer();                                       // src: client.dll:0xb5d1b0 guess: name
+    void SetVolume(float flVolume);                                   // src: client.dll:0xb5c810 guess: name
     void SendPendingStopEvents();                    // src: client.dll:0xb5bdb0 guess: name
     void ShowPlaybackStopped();                      // src: client.dll:0xb5d370 guess: name
     bool OnKeyTyped(const KeyData_t& code) override;      // slot 10: client.dll:0xb5b1c0
@@ -184,11 +203,15 @@ public:
     int32_t m_eControlState;                  // +0xc4 guess: name (0=none, 1=minimal, 2=full, client.dll:0xb56971, 0xb5af70)
     bool m_bIgnoreSpaceKey;                   // +0xc8 guess: name ("disableactivatepause", client.dll:0xb5b1c0)
     bool m_bPinControlsWindowed;              // +0xc9 guess: name ("controlsnotfullscreen", outside full screen the controls stay)
+    int32_t m_nUnkCC;                         // +0xcc init -1 (client.dll:0xb55386)
+    CUIScheduledCallback m_hideControlsTimer; // +0xd0 calls OnHideControlsTimer (client.dll:0xb5532e -> 0xb5d1b0)
 };
 static_assert(offsetof(CMoviePlayer, m_pPlaybackTitle) == 0x50, "CMoviePlayer::m_pPlaybackTitle");
 static_assert(offsetof(CMoviePlayer, m_bLoadingLayout) == 0xb8, "CMoviePlayer::m_bLoadingLayout");
 static_assert(offsetof(CMoviePlayer, m_bAudioStopPending) == 0xb9, "CMoviePlayer::m_bAudioStopPending");
 static_assert(offsetof(CMoviePlayer, m_nAutoPlay) == 0xc0, "CMoviePlayer::m_nAutoPlay");
 static_assert(offsetof(CMoviePlayer, m_bPinControlsWindowed) == 0xc9, "CMoviePlayer::m_bPinControlsWindowed");
+static_assert(offsetof(CMoviePlayer, m_hideControlsTimer) == 0xd0, "CMoviePlayer::m_hideControlsTimer");
+static_assert(sizeof(CMoviePlayer) == 0xf0, "CMoviePlayer size");
 
 } // namespace panorama
