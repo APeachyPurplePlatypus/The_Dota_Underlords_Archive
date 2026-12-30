@@ -33,6 +33,13 @@ inline void Line(const Vector& origin, const Vector& target, int r, int g, int b
         g_pDebugOverlay->AddLineOverlayRGB(origin, target, r, g, b, noDepthTest, flDuration);
     }
 }
+inline void Triangle(const Vector& p1, const Vector& p2, const Vector& p3, int r, int g, int b, int a, bool noDepthTest, float flDuration) {
+    if (g_pDebugOverlay) {
+        g_pDebugOverlay->AddTriangleOverlayRGB(p1, p2, p3, r, g, b, a, noDepthTest, flDuration);
+    }
+}
+// src: server.dll:0x815370 (1405 B); generalized HorzArrow/VertArrow overlay taking an explicit up axis; guess: name
+void Arrow(const Vector& startPos, const Vector& endPos, const Vector& up, float width, int r, int g, int b, int a, bool noDepthTest, float flDuration);
 } // namespace NDebugOverlay
 
 // public Source SDK game/server/nav_colors.cpp

@@ -689,7 +689,7 @@ public:
     bool m_bFlowChildrenNone;           // +0xf8 guess: name (client.dll:0xb1b6dc, true when flow-children == 3)
     bool m_bPositionDirty;              // +0xf9 guess: name (client.dll:0xb1777b)
     double m_flLastMouseWheelTime;      // +0x100 guess: name (client.dll:0xb1b3f0)
-    int32_t m_nMouseWheelCount;         // +0x108 guess: name
+    uint32_t m_nMouseWheelCount;        // +0x108 guess: name (compared unsigned against 4 in OnMouseWheel client.dll:0xb1a967)
     double m_flLastMoveTime;            // +0x110 guess: name (frame time of the last focus move)
     bool m_bMoveQueued;                 // +0x118 guess: name (a delayed MoveLeft / MoveRight is on its way)
     bool m_bTracksCursor;               // +0x119 guess: name; listens to WindowCursorShown / WindowCursorHidden
@@ -701,6 +701,7 @@ public:
     int32_t m_nMaxChildCount;           // +0x134 most children the carousel has had (client.dll:0xb1a15b)
 
     bool OnNavigate(int32_t nRepeats, uint8_t eDir);
+    virtual bool OnMouseWheel(const MouseData_t& code) override; // slot 18 (vtable client.dll:0xcc0dd0): 0xb1a8c0
     virtual bool OnMoveLeft(int nRepeats) override;  // slot 63 (vtable client.dll:0xcc0dd0): 0xb1ae40
     virtual bool OnMoveRight(int nRepeats) override; // slot 64: 0xb1b110
     virtual void OnAfterChildrenChanged() override;  // slot 30: 0xb1a040

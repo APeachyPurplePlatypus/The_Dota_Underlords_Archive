@@ -277,7 +277,12 @@ public:
     bool m_bCanGoForward;            // +0x49a guess: name (HTML_CanGoBackAndForward_t::bCanGoForward, client.dll:0xb80c58)
     int32_t m_nViewportWidth;        // +0x49c
     int32_t m_nViewportHeight;       // +0x4a0
-    uint8_t m_Opaque4A4[0x20];       // +0x4a4..+0x4c4 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_bHasPaintedTexture (+0x4c4)
+    uint8_t m_Opaque4A4[0x04];       // +0x4a4..+0x4a8 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_pVertScrollBar (+0x4a8)
+    CBaseScrollBar* m_pVertScrollBar;  // +0x4a8 guess: name (client.dll:0xb83100)
+    CBaseScrollBar* m_pHorizScrollBar; // +0x4b0 guess: name (client.dll:0xb832ca)
+    float m_flLastVertScrollPos;     // +0x4b8 guess: name (client.dll:0xb83252)
+    float m_flLastHorizScrollPos;    // +0x4bc guess: name (client.dll:0xb83413)
+    uint8_t m_Opaque4C0[0x04];       // +0x4c0..+0x4c4 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_bHasPaintedTexture (+0x4c4)
     bool m_bHasPaintedTexture;       // +0x4c4 guess: name
     uint8_t m_Opaque4C5[0x12];       // +0x4c5..+0x4d7 // RULE-EXCEPTION: filler-member, opaque CHTML state before m_bMousePanning (+0x4d7)
     bool m_bMousePanning;            // +0x4d7
@@ -319,6 +324,7 @@ public:
     // Handler of the event HTMLFormFocusPending (registered at client.dll:0xb7b6cf). guess: name
     bool OnFormFocusPending(const CPanelPtr<IUIPanel>& hPanel); // client.dll:0xb812e0
     void OnContentSizeTraverse(float* pflWidth, float* pflHeight, float flMaxWidth, float flMaxHeight, bool bFinalDimensions) override; // slot 6: client.dll:0xb7fcd0
+    void OnLayoutTraverse(float flFinalWidth, float flFinalHeight) override; // slot 7: client.dll:0xb82f30
     bool OnKeyDown(const KeyData_t& code) override; // slot 8: client.dll:0xb82710
     bool OnKeyUp(const KeyData_t& code) override; // slot 9: client.dll:0xb82e40
     void OnMouseMove(float flX, float flY) override; // slot 19: client.dll:0xb83d90
@@ -357,6 +363,7 @@ public:
     void UpdateLinkAtPosition();                                       // client.dll:0xb853e0 guess: name
     void UpdateBrowserSize();                                          // client.dll:0xb85480 guess: name
     void SetBrowserSize(int32_t nWidth, int32_t nHeight);              // client.dll:0xb85a90 guess: name
+    void UpdateScrollBar(bool bHorizontal, float flFinalSize);         // client.dll:0xb85f00 guess: name
 };
 static_assert(offsetof(CHTML, m_bBrowserReady) == 0x391, "CHTML::m_bBrowserReady");
 static_assert(offsetof(CHTML, m_strURL) == 0x3d8, "CHTML::m_strURL");
