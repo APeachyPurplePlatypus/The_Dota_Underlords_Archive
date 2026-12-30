@@ -29,6 +29,14 @@ class InfoForResourceTypeCPhysAggregateData; // guess: name; the resource is "ma
 class IPhysicsSpawnGroupWorld;
 
 class IPhysicsObjectBody;
+class CResourceManifestPrerequisite;
+
+// guess: name. Debug/world object associated with each PhysicsWorld_t (slot 1 called in GameShutdown server.dll:0x3f6da2).
+class IPhysicsWorldAux {
+public:
+    virtual void AuxSlot0() = 0;
+    virtual void Release() = 0; // slot 1 (+0x08) // src: guess - server.dll:0x3f6da2
+};
 
 // src: public Source SDK vphysics_interface.h
 struct physrecreateparams_t {
@@ -200,7 +208,7 @@ public:
         virtual ~PhysicsWorld_t() {}
 
         IPhysicsSpawnGroupWorld* m_pWorld; // +0x08
-        void* m_pUnk10;                    // +0x10
+        IPhysicsWorldAux* m_pUnk10;        // +0x10
         bool m_bFlag18;                    // +0x18 last value of OnWorldFlagChanged
     };
     static_assert(sizeof(PhysicsWorld_t) == 0x20, "CPhysicsGameSystem::PhysicsWorld_t size");
@@ -223,6 +231,7 @@ public:
     CPhysicsGameSystem(); // server.dll:0x3f5fe0, client.dll:0x2b6550
 
     // Overrides of IGameSystem; each logs its own name ("%s:  CPhysicsGameSystem::GameActivate\n")
+    void GameShutdown(const EventGameShutdown_t& event) override;                 // slot 4, server.dll:0x3f6bf0
     void GameActivate(const EventGameActivate_t& event) override;                 // slot 8, server.dll:0x3f79e0, client.dll:0x2b7ed0
     void PreSpawnGroupLoad(const EventPreSpawnGroupLoad_t& event) override;       // slot 14, server.dll:0x3f7730, client.dll:0x2b7c20
     void PostSpawnGroupUnload(const EventPostSpawnGroupUnload_t& event) override; // slot 17, server.dll:0x3f78b0, client.dll:0x2b7da0
@@ -290,7 +299,7 @@ private:
     CStrongHandle<InfoForResourceTypeIMaterial2> m_hWireframeNoDepthMaterial; // +0x90 "materials/tools/show_collision_geometry_wire_nodepth.vmat"
     int32_t m_nUnk98;                                         // +0x98 not read yet
     CUtlVector<CGameSceneNodeHandle> m_vecScaledNodes;        // +0xa0 guess: name; server.dll:0x78c4a4 appends (0x411950)
-    void* m_pUnkB8;                                           // +0xb8 not read yet
+    CResourceManifestPrerequisite* m_pUnkB8;                  // +0xb8 src: RTTI CResourceManifestPrerequisite (server.dll:0x3f698e)
     void* m_pUnkC0;                                           // +0xc0 not read yet
     int m_nSubSteps;                                          // +0xc8 guess: name
     float m_flTimeStep;                                       // +0xcc guess: name

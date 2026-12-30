@@ -1,0 +1,18 @@
+{
+  "src": "work/src/server.dll/0x3f6bf0_CPhysicsGameSystem_GameShutdown.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /Iwork/include",
+  "exports": [
+    "?GameShutdown@CPhysicsGameSystem@@UEAAXAEBUEventGameShutdown_t@@@Z"
+  ],
+  "members": [
+    {
+      "module": "server.dll",
+      "rva": "0x3f6bf0",
+      "cat": "engine",
+      "sym": "?GameShutdown@CPhysicsGameSystem@@UEAAXAEBUEventGameShutdown_t@@@Z",
+      "size": 534
+    }
+  ]
+}
