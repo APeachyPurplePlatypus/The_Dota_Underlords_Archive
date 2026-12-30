@@ -18,7 +18,15 @@ public:
 
     void OnLayoutTraverse(float flFinalWidth, float flFinalHeight) override; // slot 7: client.dll:0xb74aa0
     bool OnMouseButtonDown(const MouseData_t& code) override;                // slot 14: client.dll:0xb750a0
+    bool BSetProperty(CPanoramaSymbol symName, const char* pchValue) override; // slot 26: client.dll:0xb73780
     float GetValueFromPosition(float flX, float flY) const;                  // src: client.dll:0xb73c40
+
+    void SetDirection(int32_t eDirection) {
+        if (m_eDirection != eDirection) {
+            m_eDirection = eDirection;
+            m_pPanel->SetHasClass("Horizontal", eDirection == 1);
+        }
+    }
 
     CPanel2D* m_pSliderThumb;         // +0x20
     CPanel2D* m_pSliderTrack;         // +0x28
@@ -58,6 +66,7 @@ public:
     virtual bool OnMoveRight(int nRepeats) override;
     void SetValue(float flValue) override;                                   // slot 79 (+0x278): client.dll:0xb75800
     void OnLayoutTraverse(float flFinalWidth, float flFinalHeight) override; // slot 7: client.dll:0xb74ec0
+    bool BSetProperty(CPanoramaSymbol symName, const char* pchValue) override; // slot 26: client.dll:0xb738a0
 
     int32_t m_nNumNotches;                   // +0x70
     int32_t m_nCurrentNotch;                 // +0x74

@@ -21,6 +21,9 @@ public:
     const char* Find(const char* pszLocalizationKey) const { return m_pLocalize->Find(pszLocalizationKey); }
 
     void ConstructString(CBufferString* pOut, const char* pszFormat, int nArgs, ...) const; // client.dll:0x8db910 public SDK name
+    void FormatDate(CBufferString& strOut, int nFlags, uint64_t nTime, bool bLocalTime) const {
+        m_pLocalize->FormatDate(strOut, nFlags, nTime, bLocalTime);
+    }
 
 private:
     ILocalize* m_pLocalize; // +0x00
@@ -52,6 +55,27 @@ public:
 
 private:
     char m_cBuffer[kBufferSize];
+};
+
+// public TF2 localization_provider.h; formats a Unix timestamp via ILocalize::FormatDate (client.dll:0x8ef357)
+struct CLocalizedRTime32 {
+    CLocalizedRTime32(uint32_t rtTime, bool bLocalTime, const CLocalizationProvider* pLocalizationProvider)
+        : m_rtTime(rtTime), m_bLocalTime(bLocalTime), m_pLocalizationProvider(pLocalizationProvider) {}
+    uint32_t m_rtTime;
+    bool m_bLocalTime;
+    const CLocalizationProvider* m_pLocalizationProvider;
+};
+
+template <>
+class CLocalizedStringArg<CLocalizedRTime32> {
+public:
+    CLocalizedStringArg(const CLocalizedRTime32& arg) {
+        arg.m_pLocalizationProvider->FormatDate(m_strDate, 13, arg.m_rtTime, arg.m_bLocalTime);
+    }
+    const char* GetLocArg() const { return m_strDate.Get(); }
+
+private:
+    CBufferStringGrowable<50> m_strDate;
 };
 
 // public TF2 localization_provider.h; the shipped form keeps the text in a growable buffer (client.dll:0x8ef555)
