@@ -427,58 +427,6 @@ CProgressBarWithMiddle* CreateProgressBarWithMiddle(const char* pszID, IUIPanelC
 }
 
 // =============================================================================
-// 7. panorama::CDebugStyleAnimation ctor (client.dll:0xb91600, 394 B)
-// =============================================================================
-extern UIEventSymbol_t g_SymDebugAnim3; // src: client.dll:0x104c120
-extern void OnDebugStyleAnimEvent1();   // src: client.dll:0xb95f50
-extern void OnDebugStyleAnimEvent2();   // src: client.dll:0xb967b0
-extern void OnDebugStyleAnimEvent3();   // src: client.dll:0xb95f70
-
-class CDebugStyleAnimation : public CPanel2D {
-public:
-    int32_t m_nVal20;      // +0x20
-    int32_t m_nVal24;      // +0x24
-    uint32_t m_nVal28;     // +0x28
-    CPanel2D* m_pStyleLink;// +0x30
-    CPanel2D* m_pAnimName; // +0x38
-    CPanel2D* m_pFrameSec; // +0x40
-
-    ~CDebugStyleAnimation() override;
-
-    // src: RTTI (.?AVCDebugStyleAnimation@panorama@@ at client.dll:0xcd7790)
-    CDebugStyleAnimation(CPanel2D* pParent, const char* pszID);
-};
-static_assert(sizeof(CDebugStyleAnimation) == 0x48, "CDebugStyleAnimation size");
-
-CDebugStyleAnimation::CDebugStyleAnimation(CPanel2D* pParent, const char* pszID)
-    : CPanel2D(pParent, pszID) {
-    m_nVal20 = -1;
-    m_nVal28 = 0;
-    m_pPanel->LoadLayout("file://{resources}/layout/debugstyleanimation.xml", false, false);
-    IUIPanelClient* pAnim = m_pPanel->FindChildTraverse("AnimationName");
-    m_pAnimName = pAnim ? pAnim->GetPanel() : nullptr;
-    IUIPanelClient* pLink = m_pPanel->FindChildTraverse("StyleLink");
-    m_pStyleLink = pLink ? pLink->GetPanel() : nullptr;
-    IUIPanelClient* pFrame = m_pPanel->FindChildTraverse("FrameSection");
-    m_pFrameSec = pFrame ? pFrame->GetPanel() : nullptr;
-    if (g_pUIEngine) {
-        UIDelegate_t d1 = { this, reinterpret_cast<void*>(&OnDebugStyleAnimEvent1) };
-        UIEventSymbol_t s1 = g_SymDebugStyle1;
-        g_pUIEngine->RegisterEventHandlerB(s1, d1);
-    }
-    if (g_pUIEngine) {
-        UIDelegate_t d2 = { this, reinterpret_cast<void*>(&OnDebugStyleAnimEvent2) };
-        UIEventSymbol_t s2 = g_SymDebugStyle2;
-        g_pUIEngine->RegisterEventHandler(s2, this, d2);
-    }
-    if (g_pUIEngine) {
-        UIDelegate_t d3 = { this, reinterpret_cast<void*>(&OnDebugStyleAnimEvent3) };
-        UIEventSymbol_t s3 = g_SymDebugAnim3;
-        g_pUIEngine->RegisterEventHandler(s3, this, d3);
-    }
-}
-
-// =============================================================================
 // 8. panorama::CCountdown factory (client.dll:0xba7070, 395 B)
 // =============================================================================
 extern UIEventSymbol_t g_SymCountdownType; // src: client.dll:0x104d2b0

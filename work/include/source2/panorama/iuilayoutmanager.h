@@ -23,6 +23,12 @@ public:
     virtual void Unk_06() = 0;                                // slot 6 (+0x30) (placeholder)
 };
 
+// src: guess - client.dll:0xb98f80 passes 0 for a single style rule, 0xb99020 passes 1 in EDX.
+enum class StyleRuleKind {
+    Rule,
+    Keyframes
+};
+
 class IUILayoutManager {
 public:
     virtual IUILayoutFile* GetLayoutFile(const CPanoramaSymbol& symPath) = 0; // slot 0 (+0x00) guess: name; looks the symbol up in the layout-file map (client.dll:0xaf9080 passes IUIPanel::GetLayoutFile())
@@ -31,7 +37,8 @@ public:
     virtual void Unk_03() = 0;                    // slot 3 (+0x18) (placeholder)
     virtual bool BHasChangedLayoutFiles() = 0;    // slot 4 (+0x20) guess: name; body `return m_n144 > 0`; the debugger (client.dll:0xb053c0) enables two of its buttons with the result
     virtual void Unk_05() = 0;                    // slot 5 (+0x28) (placeholder)
-    virtual void Unk_06() = 0;                    // slot 6 (+0x30) (placeholder; str "Could not load file")
+    // src: guess - debugger writes a style rule at client.dll:0xb98f80 or keyframes at 0xb99020.
+    virtual void SaveLayoutFile(StyleRuleKind kind, CPanoramaSymbol file, int32_t line, const char* text) = 0; // slot 6 (+0x30)
     virtual void Unk_07() = 0;                    // slot 7 (+0x38) (placeholder; builds "%s://%s.valvesoftware.com%s" URLs)
 };
 

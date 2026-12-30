@@ -143258,6 +143258,21 @@
     "work/include/source2/variant.h",
     "work/src/server.dll/0x3fde10_CPhysicsGameSystem_OnWorldFlagChanged.cpp"
   ],
+  "951b11bb547f6cd9": [
+    "work/include/source2/panorama/debug_style_animation.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0xb91600_CDebugStyleAnimation_Ctor.cpp"
+  ],
   "953d07fb58356744": [
     "work/include/source2/client_hud_element.h",
     "work/include/source2/gameeventlistener.h",
