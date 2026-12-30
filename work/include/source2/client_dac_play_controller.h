@@ -10,6 +10,8 @@ class DACLobbyID_t;
 
 class CDAC_PlayController {
 public:
+    CDAC_PlayController();
+    static void LoginToSteamCallback(int result); // src: client.dll:0x0fbc90
     void YieldingAbandonLobby(DACLobbyID_t lobbyID); // src: client.dll:0x0f9eb0, str "#DAC_PlayGame_AbandonLobbyTitle"; guess: name
 
     int32_t m_eMatchMode; // +0x00 zeroed by the constructor (EDACMatchMode, compared with the field match_mode at client.dll:0x17c6cd)
@@ -20,7 +22,11 @@ public:
 #else
     uint64_t m_aGameModeSettings[5]; // +0x10 CMsgGameModeSettings
 #endif
-    uint64_t m_nUnk38;                         // +0x38 not read yet
+    bool m_bSteamAuthRequired; // +0x38 guess: authentication state
+    bool m_bSteamTwoFactorRequired;
+    bool m_bSteamLoginPending;
+    bool m_bSteamLoginFailed;
+    int32_t m_nSteamContextId;
     bool m_bUnk40;                             // +0x40 not read yet
     int32_t m_nUnk44;                          // +0x44 not read yet
     int32_t m_nUnk48;                          // +0x48 not read yet
@@ -30,6 +36,7 @@ public:
 static_assert(offsetof(CDAC_PlayController, m_unSpectateAccountID) == 0x4c, "CDAC_PlayController::m_unSpectateAccountID");
 static_assert(offsetof(CDAC_PlayController, m_vecInvitedAccounts) == 0x50, "CDAC_PlayController::m_vecInvitedAccounts");
 
+extern int g_nLogChannelPlayController; // src: client.dll:0x1145148
 CDAC_PlayController* DACPlayController(); // src: client.dll:0x0f8230; guess: name
 
 // Each sends one request, waits in a job for the answer and returns an error token (null or empty on success). guess: names

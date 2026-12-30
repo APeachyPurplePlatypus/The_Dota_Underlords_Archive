@@ -20,13 +20,13 @@ public:
 
 // client.dll:0x219640 (458 B)
 bool CDAC_UI_Shop::OnBuyEXP() {
-    if (GetLocalPlayerState()->gold() < CDACGameConstants::Get()->m_nExperiencePurchaseGoldCost) {
+    if (GetLocalPlayerState()->gold() < DACGameConstants()->m_nExperiencePurchaseGoldCost) {
         panorama::UIEngine()->UISoundSystem()->PlaySound("DAC_UI.Shop_HeroBuy_CannotAfford", 2, 1.0f, 0.5f, 1.0f);
         panorama::UIEngine()->DispatchEvent(DACDisplayErrorMessage::MakeEvent(nullptr, "#DAC_ErrorMsg_CannotAffordXP"));
     }
     UpdatePlayerXP();
     UpdateLevelUpState();
-    if (CDACGameConstants::Get()->m_nExperiencePurchaseGoldCost == 0) {
+    if (DACGameConstants()->m_nExperiencePurchaseGoldCost == 0) {
         panorama::UIEngine()->UISoundSystem()->PlaySound("DAC_TUT.Crow_MeepMop", 2, 1.0f, 0.5f, 1.0f);
         return true;
     }

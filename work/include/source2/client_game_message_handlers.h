@@ -69,11 +69,15 @@ public:
 template <int kMsgType, typename TMsg>
 class CGameMessageHandler : public IGameMessageBufferHandler {
 public:
+    // src: guess - client.dll:0x6d3eb0 parses the payload in slot 1 and calls slot 2.
+    virtual void Dispatch(int messageType, const void* data, int size);
+    virtual void HandleMessage(const TMsg* message) = 0;
+
     ~CGameMessageHandler() override; // src: client.dll:0x100000, 0x66d5f0, 0x6c0e10, 0x6c0f10, 0x6c1060
 };
 static_assert(sizeof(CGameMessageHandler<3, CMsgClientConnectionStarted>) == 0x08, "CGameMessageHandler size");
 
 class CGameMsg_k_EMsgNetBufferContents : public CGameMessageHandler<2, CMsgNetBufferContents> {
 public:
-    void HandleMessage(const CMsgNetBufferContents* pMsg); // src: client.dll:0x6c0e70
+    void HandleMessage(const CMsgNetBufferContents* pMsg) override; // src: client.dll:0x6c0e70
 };

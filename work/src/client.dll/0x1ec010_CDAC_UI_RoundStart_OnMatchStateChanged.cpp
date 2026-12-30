@@ -62,7 +62,7 @@ bool CDAC_UI_RoundStart::OnMatchStateChanged(const DACMatchStateChange_t& change
     float flTimeRemaining = GetStateTimeRemaining();
     int nRound = change.m_New.m_nRound;
     int eLastStep = k_ePhaseStepResults;
-    if (CDACGameConstants::Get()->m_vecLootRoundNumbers.HasElement(nRound) || CDACGameConstants::Get()->m_nUnderlordSelectionRound == nRound)
+    if (DACGameConstants()->m_vecLootRoundNumbers.HasElement(nRound) || DACGameConstants()->m_nUnderlordSelectionRound == nRound)
         eLastStep = k_ePhaseStepRewards;
 
     bool bShowBanner = false;
