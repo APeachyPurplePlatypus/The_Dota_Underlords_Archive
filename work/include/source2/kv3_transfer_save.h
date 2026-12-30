@@ -67,10 +67,10 @@ template <class T> void KV3Save_Class(CKV3TransferSaveContext* pContext, T* cons
     if (!SaveUnsupportedKV3Class(pContext, pValue, KV3SaveClassMode<T>::Value, szClassName))
         return;
     pContext->PushValue(reinterpret_cast<CDAC_KV3Value*>(pValue));
-    if (pContext->m_nStackDepth < MAX_KV3_LOAD_DEPTH)
+    if (pContext->m_Stack.Count() < MAX_KV3_LOAD_DEPTH)
         pObject->KV3TransferSave(pContext);
     else
-        pContext->SetError("Stack depth limit hit (%d)", pContext->m_nStackDepth);
+        pContext->SetError("Stack depth limit hit (%d)", pContext->m_Stack.Count());
     pContext->PopValue();
     if (!pContext->m_bSuccess)
         KV3Save_ChangeType(pValue, KV3_TYPE_NULL);
@@ -107,10 +107,10 @@ template <class T> inline void KV3Save_PolymorphicClass(CKV3TransferSaveContext*
         if (!SaveUnsupportedKV3Class(pContext, pValue, KV3_SAVE_POLYMORPHIC_CLASS, szClassName))
             return;
         pContext->PushValue(reinterpret_cast<CDAC_KV3Value*>(pValue));
-        if (pContext->m_nStackDepth < MAX_KV3_LOAD_DEPTH)
+        if (pContext->m_Stack.Count() < MAX_KV3_LOAD_DEPTH)
             pObject->SaveToKV3(pContext);
         else
-            pContext->SetError("Stack depth limit hit (%d)", pContext->m_nStackDepth);
+            pContext->SetError("Stack depth limit hit (%d)", pContext->m_Stack.Count());
         pContext->PopValue();
         if (pContext->m_bSuccess)
             return;

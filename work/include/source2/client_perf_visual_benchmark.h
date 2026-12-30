@@ -7,6 +7,7 @@
 
 #include "gameeventmanager.h"
 #include "entity_common.h"
+#include "tier1/utlvector.h"
 
 class CPerfVisualBenchmark : public IGameSystem {
 public:
@@ -19,8 +20,8 @@ public:
         float m_flFPS; // src: client.dll:0x86f8d8 Update stores frames/elapsed at +0x24
     };
 
-    struct RunInfoVector_t : public CUtlVectorMemAlloc<RunInfo_t> {
-        int AddToTail(const RunInfo_t& src); // src: client.dll:0x8837f0
+    struct RunInfoVector_t : public CUtlVector<RunInfo_t> {
+        int AddToTail(const RunInfo_t& run); // src: client.dll:0x8837f0
     };
 
     uint8_t m_Opaque10[0x08];            // +0x10..+0x18 // RULE-EXCEPTION: filler-member, opaque base prefix before m_Samples (+0x18)

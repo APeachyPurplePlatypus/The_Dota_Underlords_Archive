@@ -1,6 +1,7 @@
 #pragma once
 // The KV3 value and the context of the typed loaders ("CKV3TransferLoadContext"), without tier1/kv3.h
 // src: moved from server_gamemodes.h; layout of the context from server.dll:0xb63780..0xb63b30
+#include "tier1/utlstack.h"
 #include <stddef.h>
 #include <stdint.h>
 
@@ -46,11 +47,7 @@ public:
     Unknown18_t m_Unknown18[4]; // +0x18
     void* m_pUnknown58;         // +0x58
     CDAC_KV3Value* m_pRoot;     // +0x60
-    CDAC_KV3Value** m_ppStack;  // +0x68 the memory of a CUtlVector of the values
-    int32_t m_nStackAllocated;  // +0x70
-    uint32_t m_nStackGrowSize;  // +0x74
-    int32_t m_nStackDepth;      // +0x78
-    CDAC_KV3Value** m_ppStackElements; // +0x80
+    CUtlStack<CDAC_KV3Value*> m_Stack;
 };
 static_assert(offsetof(CKV3TransferLoadContext, m_nErrorLength) == 0x08, "CKV3TransferLoadContext::m_nErrorLength");
 static_assert(offsetof(CKV3TransferLoadContext, m_pRoot) == 0x60, "CKV3TransferLoadContext::m_pRoot");
