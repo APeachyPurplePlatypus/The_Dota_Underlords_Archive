@@ -162832,6 +162832,32 @@
   "a8384b34b6421afa": [
     "work/src/client.dll/0x9795c0_Forward_9795c0.cpp"
   ],
+  "a83b70f341dcb82e": [
+    "work/include/source2/client_perf_visual_benchmark.h",
+    "work/include/source2/entity_common.h",
+    "work/include/source2/entity_event.h",
+    "work/include/source2/entityindex.h",
+    "work/include/source2/fieldtype.h",
+    "work/include/source2/gameeventmanager.h",
+    "work/include/source2/gamesystem_factory.h",
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/bitvec.h",
+    "work/include/source2/tier1/keyvalues.h",
+    "work/include/source2/tier1/utldelegate.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlscratchmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/include/source2/variant.h",
+    "work/include/source2/world_group_id.h",
+    "work/src/client.dll/0x8837f0_CPerfVisualBenchmark_AddToTail.cpp"
+  ],
   "a843bb4ba3372977": [
     "work/include/source2/anim_tag_listener.h",
     "work/include/source2/anim_tag_listener_helper.h",
