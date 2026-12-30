@@ -246014,6 +246014,27 @@
     "work/include/source2/tier1/utlvector.h",
     "work/src/server.dll/0xc38ec0_CUtlVector_Global_AtexitDtors.cpp"
   ],
+  "fce84bbc06c5d98f": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/mathlib_vmatrix.h",
+    "work/include/source2/panorama/iuiimagemanager.h",
+    "work/include/source2/panorama_fillcolor_p17.h",
+    "work/include/source2/panorama_style_border.h",
+    "work/include/source2/panorama_style_helpers_p20.h",
+    "work/include/source2/panorama_style_opacitymask.h",
+    "work/include/source2/panorama_style_p16.h",
+    "work/include/source2/panorama_style_p18.h",
+    "work/include/source2/panorama_style_props_p19.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/tus/panorama_style_helpers_p20.cpp"
+  ],
   "fce85c190f250688": [
     "work/include/source2/client_entities.h",
     "work/include/source2/entity_common.h",

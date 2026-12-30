@@ -106,8 +106,8 @@ bool BParseAnimationIterationCount(float* pOut, const char* pszText, const char*
 // ---------------------------------------------------------------------------
 // 2. Style CSS lexer helpers
 // ---------------------------------------------------------------------------
-bool CStyleParseLexer::ReadDefaultToken(void* pOut, bool bFlag) {
-    return ReadTokenWithDelimiters(pOut, bFlag, " ;{}:", 5);
+bool CStyleParseLexer::ReadDefaultToken(char* output, unsigned capacity) {
+    return ReadTokenWithDelimiters(output, capacity, " ;{}:", 5);
 }
 
 // ---------------------------------------------------------------------------
