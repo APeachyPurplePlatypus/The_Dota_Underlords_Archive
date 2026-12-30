@@ -23811,6 +23811,28 @@
     "work/include/source2/vscript/hscript.h",
     "work/src/client.dll/0x833ce0_CCollisionProperty_ComputeRotationExpandedSequenceBounds.cpp"
   ],
+  "19f2bb03e55a3846": [
+    "work/include/source2/appframework/iappsystem.h",
+    "work/include/source2/appsysteminfo.h",
+    "work/include/source2/client_deferred_light_object.h",
+    "work/include/source2/interfaces/iapp_system.h",
+    "work/include/source2/interfaces/irendercontext.h",
+    "work/include/source2/interfaces/irenderdevice.h",
+    "work/include/source2/interfaces/iscenesystem.h",
+    "work/include/source2/interfaces/samplerstatedesc.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/mathlib_vmatrix.h",
+    "work/include/source2/resource_strong_handle.h",
+    "work/include/source2/scene_object.h",
+    "work/include/source2/scene_object_desc.h",
+    "work/include/source2/simd_token_map.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0x5c4b90_CDeferredLightObject_FillConstants.cpp"
+  ],
   "19f5340ef0a3d137": [
     "work/include/source2/client_generate_mips_procedural_layer.h",
     "work/include/source2/client_signal_semaphore_procedural_layer.h",
