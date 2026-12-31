@@ -53,10 +53,12 @@ public:
     virtual void Slot52() = 0;
     // slot 53 (+0x1a8) client.dll:0xb8ac6a
     virtual void GetFont(const char** ppchFont, float* pflSize, EFontStyle* peStyle, EFontWeight* peWeight, EFontStretch* peStretch) = 0;
-    virtual void Slot54() = 0; virtual void Slot55() = 0;
+    virtual void GetFontOverrides(const char** ppchFont, float* pflSize, EFontStyle* peStyle, EFontWeight* peWeight, EFontStretch* peStretch) = 0; // slot 54, client.dll:0xb0acc0
+     virtual void Slot55() = 0;
     virtual void GetLineHeight(float* pflLineHeight) = 0;  // slot 56 (+0x1c0)
     virtual void GetTextAlign(ETextAlign* peAlign) = 0;    // slot 57 (+0x1c8)
-    virtual void Slot58() = 0; virtual void Slot59() = 0;
+    virtual void GetTextDecoration(uint8_t* peDecoration) = 0; // slot 58, client.dll:0xb0acc0
+    virtual void GetTextDecorationStyle(uint8_t* peStyle) = 0; // slot 59, client.dll:0xb0acc0
     virtual void GetTextTransform(char* peTransform) = 0;  // slot 60 (+0x1e0) guess: name; client.dll:0xb13120
     virtual void GetLetterSpacing(int* pnSpacing) = 0;     // slot 61 (+0x1e8)
     virtual void Slot62() = 0;
@@ -77,7 +79,8 @@ public:
     virtual void GetTextOverflow(uint8_t* peOverflow) = 0; // slot 90 (+0x2d0)
     virtual void GetPaddingAndBorder(float flWidth, float flHeight, bool bIncludeMargin, float* pflLeft, float* pflTop, float* pflRight,
                                      float* pflBottom) = 0; // slot 91 (+0x2d8)
-    virtual void Slot92() = 0; virtual void Slot93() = 0; virtual void Slot94() = 0;
+    virtual void Slot92() = 0; virtual void Slot93() = 0;
+    virtual void GetComputedMargin(float flWidth, float flHeight, float* pflLeft, float* pflTop, float* pflRight, float* pflBottom) = 0; // slot 94, client.dll:0xb0acc0
     virtual void GetMargin(CUILength* pLeft, CUILength* pTop, CUILength* pRight, CUILength* pBottom) = 0; // slot 95 (+0x2f8) client.dll:0xb18b27
     virtual void Slot96() = 0;
     virtual CUtlVector<CBackgroundImageLayer*>* GetBackgroundImageLayers() = 0; // slot 97 (+0x308) client.dll:0xaf777e

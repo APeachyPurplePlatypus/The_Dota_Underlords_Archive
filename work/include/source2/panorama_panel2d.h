@@ -77,7 +77,7 @@ public:
 // src: RTTI (.?AVILocalizationStringSizeResolver@panorama@@)
 class ILocalizationStringSizeResolver {
 public:
-    virtual void v00();
+    virtual int MeasureTextWidth(const char* pchText) = 0;
 };
 
 // src: RTTI (.?AVCLabel@panorama@@, sizeof 0x108)
@@ -299,7 +299,8 @@ public:
     void OnRangeStyleChanged();                                   // src: client.dll:0xb13330
     ILabelTextBuffer* FindString(const char* pchText, int nMaxLength, int eLimitMode, int eTextType, bool bUnk5); // src: client.dll:0xb0b840
     IUITextLayout* GetTextLayout();                               // src: client.dll:0xb0a840
-    IUITextLayout* CreateTextLayout(float flWidth, float flHeight, int nUnk3, void* pUnk4, float flShrinkLimit); // src: client.dll:0xb0acc0
+    int MeasureTextWidth(const char* pchText) override; // src: client.dll:0xb10ba0
+    IUITextLayout* CreateTextLayout(float flWidth, float flHeight, bool bUseDesiredSize, const char* pchText, float flFontSizeOverride); // src: client.dll:0xb0acc0
     virtual bool Unk_82();                                        // slot 82 (+0x290) [L] returns false (placeholder)
     virtual void Unk_83(const char* pchText);                     // slot 83 (+0x298) [L] SetText(pchText, current type == 3 ? 3 : 2) (placeholder)
 };

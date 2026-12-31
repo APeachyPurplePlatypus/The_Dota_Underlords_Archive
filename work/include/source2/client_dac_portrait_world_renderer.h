@@ -35,20 +35,40 @@ struct CPortraitWorldSubState {
 };
 static_assert(sizeof(CPortraitWorldSubState) == 0x958, "CPortraitWorldSubState size");
 
-class CDAC_PortraitWorldRenderer {
+// Alignment inferred from the 0x9c0 allocation and the world state at +0x30.
+class alignas(16) CDAC_PortraitWorldRenderer {
 public:
-    uint8_t m_Opaque08[0x18];               // +0x008..+0x020 // RULE-EXCEPTION: filler-member, opaque portrait renderer prefix before target (+0x20)
+    // src: str - CDAC_UI_ScenePanel::BSetProperty, client.dll:0x1f0160
+    int32_t m_nVersion; // +0x08, initialized to 1
+    int32_t m_nField0C;
+    bool m_bParticleOnly; // +0x10
+    bool m_bRenderDeferred;
+    bool m_bField12;
+    bool m_bField13;
+    bool m_bRenderShadows;
+    bool m_bClearDepth;
+    bool m_bField16;
+    bool m_bField17;
+    bool m_bForceHighLOD;
+    bool m_bAntialias;
+    float m_flGlowSize; // +0x1c
     void* m_pRenderTarget;                  // +0x020
     uint64_t m_nReserved28;                 // +0x028
     CPortraitWorldSubState m_WorldState;    // +0x030..+0x988
     IPortraitRenderResource* m_pResource;   // +0x988
-    uint8_t m_Opaque990[0x30];              // +0x990..+0x9c0 // RULE-EXCEPTION: filler-member, opaque portrait renderer tail (sizeof 0x9c0)
+    void* m_pSceneResource; // +0x990, passed to slot 36 at client.dll:0x1f3192
+    float m_vecShadowBoundsMin[3]; // +0x998 guess - two triples copied before applying shadow biases
+    float m_vecShadowBoundsMax[3]; // +0x9a4
+    float m_flShadowDepthBias;
+    float m_flShadowSlopeScaleDepthBias;
 
     void RenderScene(void* pTarget, void* pSceneA, void* pSceneB, const CPortraitRenderParams* pParams, const CPortraitViewportRect* pRect); // src: client.dll:0x1f13a0
 
     virtual ~CDAC_PortraitWorldRenderer();
     void RenderToBounds(void* pSceneA, void* pSceneB, const CPortraitRenderParams* pParams, float flX0, float flY0, float flX1, float flY1);
 };
+static_assert(offsetof(CDAC_PortraitWorldRenderer, m_bParticleOnly) == 0x10, "particleonly");
+static_assert(offsetof(CDAC_PortraitWorldRenderer, m_flShadowDepthBias) == 0x9b0, "shadowdepthbias");
 static_assert(offsetof(CDAC_PortraitWorldRenderer, m_pRenderTarget) == 0x20, "CDAC_PortraitWorldRenderer::m_pRenderTarget");
 static_assert(offsetof(CDAC_PortraitWorldRenderer, m_WorldState) == 0x30, "CDAC_PortraitWorldRenderer::m_WorldState");
 static_assert(offsetof(CDAC_PortraitWorldRenderer, m_pResource) == 0x988, "CDAC_PortraitWorldRenderer::m_pResource");
