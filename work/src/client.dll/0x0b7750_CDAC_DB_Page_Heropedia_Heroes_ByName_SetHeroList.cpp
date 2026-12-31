@@ -6,18 +6,7 @@
 #include "source2/dac_game_manager.h"
 #include "source2/panorama_event.h"
 
-// guess: class shape (as in 0x1b8b20_DACShowHeroPopup_CreateEventFromString.cpp); name from the registered event string.
-class DACShowHeroPopup {
-public:
-    static CUIEventType s_EventType; // src: client.dll:0x10a91c4
-
-    static panorama::IUIEvent* MakeEvent(panorama::IUIPanelClient* pTarget, int nUnitID) {
-        return new panorama::CUIEvent1<int>(s_EventType, pTarget ? pTarget->UIPanel() : nullptr, nUnitID);
-    }
-};
-
-// guess: name. The hero card of the heropedia. src: client.dll:0x9ea70
-panorama::CPanel2D* CreateHeroCard(const DACUnitDef* pUnitDef, panorama::CPanel2D* pParent);
+#include "source2/client_hero_popup_event.h"
 
 // client.dll:0x0b7750
 bool CDAC_DB_Page_Heropedia_Heroes_ByName::SetHeroList(HeropediaHeroLists_t* pList) {
