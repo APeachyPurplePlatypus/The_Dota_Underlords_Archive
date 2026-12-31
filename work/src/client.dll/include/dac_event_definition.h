@@ -3,6 +3,7 @@
 #include "w181_dac_event_schema.h"
 #include "source2/tier1/utlhashmap.h"
 #include "source2/tier1/utlrbtree.h"
+#include "source2/tier1/utlsymbol.h"
 
 // src: guess - event currency progression, from the "playerStateLevel" calculation.
 struct EventCurrencyDefinition {
@@ -41,6 +42,17 @@ class CDACEventDefinition {
 public:
     const EventCurrencyDefinition* FindCurrency(EventCurrencyID_t id) const; // src: guess - client.dll:0x695780
 
+    const EventCurrencyDefinition* FindCurrency(const char* name) const {
+        for (int i = 0; i < m_Currencies.MaxElement(); ++i) {
+            if (!m_Currencies.IsValidIndex(i))
+                continue;
+            const auto* currency = m_Currencies.Element(i);
+            if (!V_stricmp_fast(currency->name ? currency->name : "", name))
+                return currency;
+        }
+        return nullptr;
+    }
+
     EventID_t m_nEventID;
     int m_nField04;
     int m_nField08;
@@ -57,7 +69,7 @@ public:
     CUtlRBTree<int, int> m_Tree1B8;
     CUtlRBTree<int, int> m_Tree1E8;
     CUtlRBTree<int, int> m_Tree218;
-    CUtlHashMap<EventCurrencyID_t, int> m_Currencies; // FindCurrency, 0x695780
+    CUtlHashMap<EventCurrencyID_t, EventCurrencyDefinition*> m_Currencies; // FindCurrency, 0x695780
     CUtlVector<int> m_List2A0;
     CUtlVector<int> m_List2B8;
     CUtlHashMap<int, int> m_Map2D0;

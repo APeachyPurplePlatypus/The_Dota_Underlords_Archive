@@ -38,6 +38,11 @@ public:
     CUtlMap<uint16_t, bool, int, CDefLess<uint16_t>> m_EventStatus;
     uint16_t m_nEventId;      // +0x90
 
+    // src: RTTI - primary CAsyncDataCache vtable slots 0, 1 and 4.
+    bool BYieldingRequestData(const EventDataCacheKey_t& key, CMsgGCToClientEventInfo* data) override;
+    bool BIsDataCurrent(const EventDataCacheKey_t& key, uint32_t timeReceived) override;
+    void OnDataChanged(const EventDataCacheKey_t& key) override;
+
     void GamePreShutdown(const EventGamePreShutdown_t& msg) override; // src: RTTI - CAutoGameSystem slot 6 at client.dll:0xd1d560
     void RefreshEvent(uint16_t nEventId); // src: client.dll:0x109fc0
     void OnEventUpdated();                // src: client.dll:0x109e70

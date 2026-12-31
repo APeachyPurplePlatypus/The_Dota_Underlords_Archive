@@ -321,6 +321,7 @@ public:
     uint32_t GetResetCount() const { return m_unResetCount; }
     bool BGetItemQualityFromName(const char* pchName, uint8_t* nQuality) const; // server.dll:0x9bbaf0
     const CEconItemQualityDefinition* GetQualityDefinition(int nQuality) const;
+    const attachedparticlesystem_t* GetAttributeControlledParticleSystemByName(const char* pszName) const;
     const CEconItemQualityDefinition* GetQualityDefinitionByName(const char* pszDefName) const;
     bool BGetItemRarityFromName(const char* pchName, uint8_t* nRarity) const; // server.dll:0x9bba10
     const CEconItemRarityDefinition* GetRarityDefinition(int nRarity) const;
