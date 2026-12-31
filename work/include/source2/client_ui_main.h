@@ -69,7 +69,7 @@ public:
     CDAC_UI_MainRefresh m_Refresh;                   // +0x50..+0x90
     CDAC_UI_UnderlordScenePanel* m_pUnderlordPortrait; // +0x90 src: child id "UnderlordPortrait"
     class CDAC_DB_Control_Intro_Logo* m_pIntroLogo;   // +0x98 guess: name (panel classes "PlaybackClass", client.dll:0x17adc9)
-    uint64_t m_nFieldA0;                              // +0xa0 not read yet
+    panorama::CPanel2D* m_pPlayButton; // +0xa0 guess: receives the Duos state and lock class at client.dll:0x0d3750
 #ifdef PROTOBUF_dac_5fgamemessages_2eproto__INCLUDED
     CMsgClientToServerInitData m_LastInitData;        // +0xa8 guess: name (client.dll:0x17ef00 keeps the data of the last local game)
 #else

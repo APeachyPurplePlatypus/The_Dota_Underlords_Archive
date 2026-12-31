@@ -12,7 +12,7 @@
 // Canonical Panorama UI recommended-panel sort comparator and Play page bot-difficulty handler
 // (reads panorama_panel2d.h and client_panorama_switchclass_handlers.h read-only).
 
-#include "panorama_panel2d.h"
+#include "client_ui_page.h"
 #include "client_panorama_switchclass_handlers.h"
 
 class CDACParty; // src: RTTI .?AVCDACParty@@
@@ -20,8 +20,17 @@ class CDACParty; // src: RTTI .?AVCDACParty@@
 int ComparePanelsByRecommended(void* pUnused, panorama::CPanel2D* const* ppA, panorama::CPanel2D* const* ppB); // src: client.dll:0x0bdaf0
 
 // src: RTTI (.?AVCDAC_DB_Page_Play@@)
-class CDAC_DB_Page_Play : public panorama::CPanel2D {
+class CDAC_DB_Page_Play : public CDAC_DB_Page {
 public:
+    // src: guess - layout from client_ui_panel_layouts.h and the "DuosIsLocked" test at 0x0d3750.
+    bool m_bNeedsRefresh;
+    int32_t m_nTurboMatchType;
+    int32_t m_nTurboQueueType;
+    int32_t m_nStandardMatchType;
+    enum DuosState { NoParty, NeedBuddy, InvalidParty, NotReady, Ready } m_duosState;
+    bool m_bDeleteSaveGame;
+    bool m_bPartyWithBots;
+
     bool OnSelectPlayBotDifficultyMode(int32_t nMode); // src: client.dll:0x0d4fe0
     // Match-type / matchmaking-type selection handlers registered by the constructor (client.dll:0x0d24b0; real names
     // unknown). Merged from the private work/src/client.dll/include/w220_dac_db_page_play.h (leg2).

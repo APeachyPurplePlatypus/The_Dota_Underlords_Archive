@@ -52,7 +52,7 @@ public:
     virtual void DispatchFrameUpdate(const GCFrameTime_t& dt); // slot 29 (+0xe8)
     virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
     virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
-    virtual void v38(); virtual void v39(); virtual void v40();
+    virtual void v38(); virtual void v39(); virtual uint32_t GetClientVersion(); // slot 40, guess: party compatibility check at client.dll:0x0d4c41
     virtual void SetupGCClient();    // slot 41 (+0x148)
     virtual void PreInitGCClient();  // slot 42 (+0x150)
     virtual void PostInitGCClient(); // slot 43 (+0x158)

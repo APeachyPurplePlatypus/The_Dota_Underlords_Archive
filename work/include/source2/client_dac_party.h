@@ -29,6 +29,9 @@ const int k_EDACParty_SOTypeID = 0x68; // src: template argument in the RTTI nam
 
 class CDACParty : public GCSDK::CProtoBufSharedObject<CSODACParty, k_EDACParty_SOTypeID> {
 public:
+    // src: guess - client.dll:0x6c3c90 checks compatibility and team assignments before matchmaking.
+    int CheckMatchmaking(EDACMatchMode matchMode, EDACGameMode gameMode, unsigned flags,
+                         uint32_t clientVersion, bool checkVersion, unsigned* botsNeeded) const;
     void Dump() const override; // slot 6: client.dll:0x6c39c0
 };
 
