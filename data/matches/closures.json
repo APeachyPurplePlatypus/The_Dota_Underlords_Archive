@@ -150301,6 +150301,29 @@
     "work/include/source2/variant.h",
     "work/src/tus/server_entity_schema_wave17_ltcg.cpp"
   ],
+  "9c3e5c7dc9306700": [
+    "work/include/source2/client_steam_controller.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/steam_callback.h",
+    "work/include/source2/steam_http.h",
+    "work/include/source2/tier0/dbg.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/cojob.h",
+    "work/include/source2/tier1/cojobmgr.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/utlhashmaplarge.h",
+    "work/include/source2/tier1/utllinkedlist.h",
+    "work/include/source2/tier1/utlmap.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlpriorityqueue.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x3169c0_CSteamController_BYieldingSendHTTPRequest.cpp"
+  ],
   "9c3fde496a99067d": [
     "work/src/server.dll/0x7e9a90_ClassOpsDispatch.cpp"
   ],
