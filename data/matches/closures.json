@@ -264138,5 +264138,15 @@
     "work/include/source2/vscript/hscript.h",
     "work/include/source2/world_group_id.h",
     "work/src/server.dll/0x860b40_CBaseGameStats_LoadFromFile.cpp"
+  ],
+  "ace95cae380ec4ef": [
+    "work/include/source2/gcsdk_tsmempool.h",
+    "work/include/source2/tier0_fastmutex.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier0_tslist_g13.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0xb5a040_CThreadSafeMemoryPool_Free.cpp"
   ]
 }
