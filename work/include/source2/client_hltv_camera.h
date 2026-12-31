@@ -3,14 +3,14 @@
 //      str "game_newmap" @ 0xd64378, "hltv_cameraman" @ 0xe8a358, "hltv_fixed" @ 0xe8a368,
 //          "hltv_chase" @ 0xe8a580, "hltv_message" @ 0xe8a590, "hltv_title" @ 0xe8a558,
 //          "hltv_versioninfo" @ 0xe8a568, "tv_transmitall" @ 0xe8a530
-// Canonical Source 2 C_HLTVCamera header (reads gameeventlistener.h, client_entities.h, client_dac_input.h read-only).
+// Canonical Source 2 C_HLTVCamera header (reads gameeventlistener.h, client_entities.h, client_input_commands.h).
 
 #include <stddef.h>
 #include <stdint.h>
 
 #include "gameeventlistener.h"
 #include "client_entities.h"
-#include "client_dac_input.h"
+#include "client_input_commands.h"
 
 struct CHLTVCameraDelegate {
     void* m_pObject;
@@ -140,7 +140,7 @@ public:
         char m_szTitleText[64];               // +0x094..+0x0d4 (V_strncpy 0x40 from "hltv_title"/"text")
         bool m_bEntityPacketReceived;         // legacy alias at +0x094 (Init clears first byte)
     };
-    CUserCmd m_LastCmd;                       // +0x0d8..+0x428
+    CVerifiedUserCmd m_LastCmd;               // +0x0d8..+0x428
     int32_t m_nCmdSeq;                        // +0x428
     int32_t m_nVersion;                       // +0x42c (set from "hltv_versioninfo"/"version")
     bool m_bInitialized;                      // +0x430

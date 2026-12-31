@@ -10,7 +10,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include "../../include/source2/client_dac_input.h"
+#include "../../include/source2/client_input_commands.h"
 
 // client.dll:0x64f040 (338 B)
 void CDACInput::Init() {
@@ -47,11 +47,7 @@ void CDACInput::Shutdown() {
         uint16_t sym = g_DacInputEventSym;
         pUI->UnregisterEventHandler(&sym, &slot);
     }
-    m_Sub148.Reset();
-    delete[] m_pArr10;
-    m_pArr10 = nullptr;
-    delete[] m_pArr68;
-    m_pArr68 = nullptr;
+    ClearCommandBuffers();
 }
 
 // client.dll:0x651250 (152 B)

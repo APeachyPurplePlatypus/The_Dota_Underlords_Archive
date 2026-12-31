@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "tier1/utlvector.h"
+#include "tier1/utlmap.h"
 
 struct DACTutorialDef_State; // RTTI .?AUDACTutorialDef_State@@
 
@@ -107,26 +108,28 @@ struct CDacInputRootHolder {
     class panorama::CPanel2D* m_pUnk128;     // +0x128 a child panel that the camera manager updates (client.dll:0x63b46a)
 };
 
-struct CDacInputSub148 {
-    void Reset(); // src: client.dll:0x6b0b70
-};
-
 struct CDacInputSub428 {
     void Reset(); // src: client.dll:0x662870
 };
 
-class CDacInputArrayItemA {
-public:
-    virtual ~CDacInputArrayItemA();
+class CUserCmd;
+struct CVerifiedUserCmd;
+
+// src: guess - one entry per Windows mouse setting, client.dll:0x82a66d
+struct MouseParam_t {
+    int original;
+    int value;
+    bool force;
 };
 
-class CUserCmd {
-public:
-    virtual void v00();
-    uint8_t m_Opaque08[0x348]; // +0x08..+0x350 // RULE-EXCEPTION: filler-member, opaque CUserCmd body (sizeof 0x350)
-    ~CUserCmd() {}
+struct kbutton_t;
+
+// src: client.dll:0x82a890, key map cleanup at +0x148 also called by CDACInput::Shutdown.
+struct CDacInputSub148 : CUtlMap<const char*, kbutton_t*, int> {
+    void Reset(); // src: client.dll:0x6b0b70
 };
-static_assert(sizeof(CUserCmd) == 0x350, "CUserCmd size");
+extern kbutton_t in_jlook; // src: client.dll:0x11421c0
+void InitControllerCommands(); // src: guess - registers iv_sprint and related commands, client.dll:0x8265a0
 
 extern IDacInputService* g_pDacInputService;       // src: client.dll:0x111bf38
 extern IDacInputUIEngine* g_pDacInputUIEngine;     // src: client.dll:0x1121670
@@ -143,13 +146,28 @@ public:
     virtual void Init();      // slot 1 (+0x08), src: client.dll:0x82a3c0
     virtual void Shutdown();  // slot 2 (+0x10), src: client.dll:0x82a890
     virtual void LevelInit(); // slot 3 (+0x18), public SDK name (iinput.h); empty, called by client.dll:0x73ba45
-    void* m_pReserved08;           // +0x008
-    CDacInputArrayItemA* m_pArr10; // +0x010
-    uint8_t m_Opaque18[0x50];      // +0x018..+0x068 // RULE-EXCEPTION: filler-member, opaque CClientInput fields before m_pArr68 (+0x68)
-    CUserCmd* m_pArr68; // +0x068
-    uint8_t m_Opaque70[0xd8];      // +0x070..+0x148 // RULE-EXCEPTION: filler-member, opaque CClientInput fields before m_Sub148 (+0x148)
-    CDacInputSub148 m_Sub148;      // +0x148
-    uint8_t m_Opaque149[0x47];     // +0x149..+0x190 // RULE-EXCEPTION: filler-member, opaque CClientInput tail before IInputHandler (+0x190)
+    void ClearCommandBuffers();
+    void InitMouse(); // src: public SDK in_mouse.cpp
+
+    // src: guess - input.h names where the Windows initialization agrees with the SDK.
+    bool m_fMouseInitialized;
+    bool m_fMouseActive;
+    bool m_fMouseIntercepting;
+    bool m_fMouseParmsValid;
+    bool m_fRestoreSPI;
+    CUserCmd* m_pCommands;
+    uint8_t m_Opaque18[8]; // RULE-EXCEPTION: filler-member, unknown fields before accumulated motion
+    float m_flAccumulatedMouseX;
+    float m_flAccumulatedMouseY;
+    uint8_t m_Opaque28[0x14]; // RULE-EXCEPTION: filler-member, unknown mouse state before joystick flag
+    bool m_bJoystickInitialized;
+    uint8_t m_Opaque3D[0x2b]; // RULE-EXCEPTION: filler-member, unknown input fields before verified commands
+    CVerifiedUserCmd* m_pVerifiedCommands;
+    uint8_t m_Opaque70[0xb0]; // RULE-EXCEPTION: filler-member, unknown input fields before mouse parameters
+    MouseParam_t m_MouseParams[3];
+    CDacInputSub148 m_KeyList;
+    void* m_pInputContext;
+    uint8_t m_Opaque180[0x10]; // RULE-EXCEPTION: filler-member, unknown tail before IInputHandler
 };
 static_assert(sizeof(CClientInput) == 0x190, "CClientInput size");
 

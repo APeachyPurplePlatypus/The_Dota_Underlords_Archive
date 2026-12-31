@@ -76,7 +76,7 @@ public:
     virtual void InpSlot68() = 0;
     virtual void InpSlot69() = 0;
     virtual bool IsRelativeMouseMode() const = 0;                                    // slot 70 (+0x230) // src: guess - returns false on macOS
-    virtual bool IsTouchInputActive() const = 0;                                     // slot 71 (+0x238) // src: guess - returns false on macOS
+    virtual bool GetMouseParams(int* params, int count) = 0; // slot 71 (+0x238), src: guess - Windows mouse settings, client.dll:0x82a663
     virtual void InpSlot72() = 0;
     virtual void InpSlot73() = 0;
     virtual void InpSlot74() = 0;
