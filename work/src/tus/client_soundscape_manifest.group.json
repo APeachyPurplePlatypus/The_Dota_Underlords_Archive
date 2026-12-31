@@ -1,0 +1,44 @@
+{
+  "src": "work/src/tus/client_soundscape_manifest.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
+  "note": "LoadSoundscapeFile does not use this. ReloadSoundscapes and HudReset share the out-of-line LeafCodeInfo_t constructor.",
+  "members": [
+    {
+      "module": "client.dll",
+      "rva": "0x8081c0",
+      "size": 538,
+      "sym": "?LoadSoundscapeFile@C_SoundscapeSystem@@QEAAXPEBDPEAUSoundscapeInfo_t@1@@Z",
+      "cat": "game"
+    },
+    {
+      "module": "client.dll",
+      "rva": "0x808460",
+      "size": 541,
+      "sym": "?OnSpawnGroupUnload@C_SoundscapeSystem@@QEAAXPEBUSpawnGroupMessage_t@@@Z",
+      "cat": "game"
+    },
+    {
+      "module": "client.dll",
+      "rva": "0x808a70",
+      "size": 210,
+      "sym": "?OnSpawnGroupActivated@C_SoundscapeSystem@@QEAAXAEBI@Z",
+      "cat": "game"
+    },
+    {
+      "module": "client.dll",
+      "rva": "0x81bb10",
+      "size": 219,
+      "sym": "?HudReset@CSource2Client@@UEAAXXZ",
+      "cat": "game"
+    },
+    {
+      "module": "client.dll",
+      "rva": "0x808680",
+      "size": 491,
+      "sym": "?ReloadSoundscapes@C_SoundscapeSystem@@QEAAXXZ",
+      "cat": "game"
+    }
+  ]
+}
