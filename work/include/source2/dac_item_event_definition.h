@@ -150,7 +150,7 @@ public:
 
     // src: expanded in client.dll:0x21ca13
     CDACEventDefinition* GetCurrentEvent() const {
-        const int i = m_mapEvents.FindKey(m_nCurrentEvent);
+        const int i = m_mapEvents.FindKey(GetCurrentEventID());
         return i != m_mapEvents.InvalidIndex() ? m_mapEvents[i] : nullptr;
     }
 

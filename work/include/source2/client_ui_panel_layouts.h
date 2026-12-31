@@ -41,6 +41,7 @@ class CDAC_DB_Page_Underlords : public CDAC_DB_Page {
 public:
     CDAC_DB_Page_Underlords(panorama::CPanel2D* pParent, const char* pchPanelID); // src: client.dll:0xe2280
     bool OnResolutionChanged();     // src: client.dll:0xe2970 event "DACResolutionChanged"
+    bool OnHorizontalStep(int direction); // src: client.dll:0xe2e00 event "DACUnderlordsViewChange"
     void SelectCurrentUnderlord();  // src: client.dll:0xe2ce0; guess: name (called when the page is shown)
 
     panorama::CPanel2D* m_pUnderlordsBody; // +0x28 child "UnderlordsBody"

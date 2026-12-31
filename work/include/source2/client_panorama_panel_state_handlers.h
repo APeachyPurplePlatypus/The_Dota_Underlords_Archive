@@ -88,6 +88,7 @@ extern panorama::CPanoramaSymbol g_Event_DACEventDataUpdated; // src: client.dll
 class CDAC_UI_UnderlordConfig : public panorama::CPanel2D {
 public:
     CDAC_UI_UnderlordConfig(panorama::CPanel2D* pParent, const char* pchPanelID); // src: client.dll:0x229520
+    void SetUnderlord(UnderlordID_t id); // src: guess - client.dll:0x2297a0 sets the underlord displayed by this panel
     virtual ~CDAC_UI_UnderlordConfig();
 
     // Handlers registered by the constructor besides the two declared below (guess: names from the events).
