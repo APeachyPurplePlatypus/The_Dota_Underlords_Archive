@@ -144,8 +144,20 @@ static_assert(offsetof(CStylePropertyExitSound, m_vecSounds) == 0x10, "CStylePro
 namespace panorama {
 
 // The four control points of a timing function; the points of a cubic-bezier( ) are given by the style itself. guess: name
+inline void SetLinearControlPoints(Vector2D* pPoints) {
+    pPoints[0] = Vector2D(0.0f, 0.0f);
+    pPoints[1] = Vector2D(0.25f, 0.25f);
+    pPoints[2] = Vector2D(0.75f, 0.75f);
+    pPoints[3] = Vector2D(1.0f, 1.0f);
+}
+
 inline void GetTimingFunctionControlPoints(uint8_t eTimingFunction, Vector2D* pPoints) {
     switch (eTimingFunction) {
+    case k_EAnimationTimingFunctionNone:
+    case k_EAnimationTimingFunctionLinear:
+    case k_EAnimationTimingFunctionUnset:
+        SetLinearControlPoints(pPoints);
+        break;
     case k_EAnimationTimingFunctionEase:
         pPoints[0] = Vector2D(0.0f, 0.0f);
         pPoints[1] = Vector2D(0.25f, 0.1f);
@@ -171,12 +183,6 @@ inline void GetTimingFunctionControlPoints(uint8_t eTimingFunction, Vector2D* pP
         pPoints[3] = Vector2D(1.0f, 1.0f);
         break;
     case k_EAnimationTimingFunctionCubicBezier:
-        break;
-    default:
-        pPoints[0] = Vector2D(0.0f, 0.0f);
-        pPoints[1] = Vector2D(0.25f, 0.25f);
-        pPoints[2] = Vector2D(0.75f, 0.75f);
-        pPoints[3] = Vector2D(1.0f, 1.0f);
         break;
     }
 }
