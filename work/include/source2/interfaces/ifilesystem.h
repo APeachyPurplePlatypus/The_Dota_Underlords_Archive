@@ -121,6 +121,53 @@ public:
     virtual void FreeOptimalReadBuffer(void* pBuffer) = 0;
     virtual void FsSlot100() = 0;
     virtual void FsSlot101() = 0; // macOS: EnableWhitelistFileTracking
+    virtual void FsSlot102() = 0;
+    virtual void FsSlot103() = 0;
+    virtual void FsSlot104() = 0;
+    virtual void FsSlot105() = 0;
+    virtual void FsSlot106() = 0;
+    virtual void FsSlot107() = 0;
+    virtual void FsSlot108() = 0;
+    virtual void FsSlot109() = 0;
+    virtual void FsSlot110() = 0;
+    virtual void FsSlot111() = 0;
+    virtual void FsSlot112() = 0;
+    virtual void FsSlot113() = 0;
+    virtual void FsSlot114() = 0;
+    virtual void FsSlot115() = 0;
+    virtual void FsSlot116() = 0;
+    virtual void FsSlot117() = 0;
+    virtual void FsSlot118() = 0;
+    virtual void FsSlot119() = 0;
+    virtual void FsSlot120() = 0;
+    virtual void FsSlot121() = 0;
+    virtual void FsSlot122() = 0;
+    virtual void FsSlot123() = 0;
+    virtual void FsSlot124() = 0;
+    virtual void FsSlot125() = 0;
+    virtual void FsSlot126() = 0;
+    virtual void FsSlot127() = 0;
+    virtual void FsSlot128() = 0;
+    virtual void FsSlot129() = 0;
+    virtual void FsSlot130() = 0;
+    virtual void FsSlot131() = 0;
+    virtual void FsSlot132() = 0;
+    virtual void FsSlot133() = 0;
+    virtual void FsSlot134() = 0;
+    virtual void FsSlot135() = 0;
+    virtual void FsSlot136() = 0;
+    virtual void FsSlot137() = 0;
+    virtual void FsSlot138() = 0;
+    virtual void FsSlot139() = 0;
+    virtual void FsSlot140() = 0;
+    virtual void FsSlot141() = 0;
+    virtual void FsSlot142() = 0;
+    virtual void FsSlot143() = 0;
+    virtual void FsSlot144() = 0;
+    virtual void FsSlot145() = 0;
+    virtual void FsSlot146() = 0;
+    // src: guess - client.dll:0xa310b3 and 0xa3122d report the DLL name on either loader failure.
+    virtual void ReportModuleFailure(int reason, const char* moduleName) = 0; // slot 147
 };
 
 extern IFileSystem* g_pFullFileSystem; // src: client.dll:0x111bc20, server.dll:0x1254320
