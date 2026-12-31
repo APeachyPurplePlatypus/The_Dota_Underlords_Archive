@@ -16,7 +16,9 @@ public:
                                         const char* pszNetworkID, const char* pszAddress, bool bBot); // slot 12, src: guess - server.dll:0x84f880
     virtual void ClientsSlot13(); virtual void ClientsSlot14();
     virtual void ClientFullyConnect(CEntityIndex nIndex, CPlayerSlot nSlot); // slot 15 (+0x78): server.dll:0x84f590
-    virtual void ClientsSlot16(); virtual void ClientsSlot17(); virtual void ClientsSlot18(); virtual void ClientsSlot19();
+    virtual void ClientsSlot16();
+    virtual bool SetCommandClient(CPlayerSlot nSlot); // slot 17, src: guess - server.dll:0x8506f0
+    virtual void ClientsSlot18(); virtual void ClientsSlot19();
     virtual void ClientsSlot20(); virtual void ClientsSlot21(); virtual void ClientsSlot22(); virtual void ClientsSlot23();
     virtual void ClientsSlot24(); virtual void ClientsSlot25(); virtual void ClientsSlot26();
     virtual void GetBugReportInfo(char* buf, int buflen); // slot 27 (+0xd8): server.dll:0x850990, public Source SDK eiface.h
