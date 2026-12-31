@@ -73,13 +73,7 @@ item_definition_index_t CDACEventDefinition::FindUnlockedItem(IDACEventProgress*
     return item_definition_index_t();
 }
 
-void CDACEventDefinition::GetUnderlords(CUtlVector<UnderlordID_t>* pUnderlords) const {
-    pUnderlords->RemoveAll();
-    pUnderlords->EnsureCapacity(m_mapUnderlords.Count());
-    FOR_EACH_MAP_FAST(m_mapUnderlords, i) {
-        pUnderlords->AddToTail(m_mapUnderlords.Key(i));
-    }
-}
+#include "../client.dll/include/dac_event_underlords.inl"
 
 CUtlVector<EventID_t> CDACEventDefinitions::GetEventIDs() const {
     CUtlVector<EventID_t> eventIDs;
