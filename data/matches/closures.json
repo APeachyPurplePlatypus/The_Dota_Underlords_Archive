@@ -40422,6 +40422,30 @@
   "2a77d27b119d249e": [
     "work/src/server.dll/0x2dc940_PartitionByMedianGuess_SortPriority.cpp"
   ],
+  "2a875525ca7e2762": [
+    "work/include/source2/client_ui_popup.h",
+    "work/include/source2/client_ui_popup_blur_event.h",
+    "work/include/source2/client_ui_popup_manager.h",
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuiimagemanager.h",
+    "work/include/source2/panorama/iuiinputengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/lazy_symbol.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama/scroll_bar.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_panel2d.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x942820_CUI_PopupManager_UpdatePopupsInternal.cpp"
+  ],
   "2a8e6cf61a5c676c": [
     "work/include/source2/anim_tag_listener.h",
     "work/include/source2/anim_tag_listener_helper.h",
