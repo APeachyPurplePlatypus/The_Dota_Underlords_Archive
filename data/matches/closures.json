@@ -13385,6 +13385,24 @@
   "0e3cc43261616df5": [
     "work/src/server.dll/0xb26760_CNodeListOwner_FindByName.cpp"
   ],
+  "0e5fc34f5e85576a": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x092470_DACCarouselMoveRight_MakeEvent.cpp",
+    "work/src/client.dll/include/dac_carousel_events.h"
+  ],
   "0e60e2f6f312f973": [
     "work/include/source2/base_temp_entity_list_node.h",
     "work/include/source2/entity_common.h",
@@ -175508,6 +175526,24 @@
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0x894580_C_SkyCamera_Ctor.cpp"
   ],
+  "b34c40efd5926e26": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x092350_DACCarouselMoveLeft_CreateEventFromString.cpp",
+    "work/src/client.dll/include/dac_carousel_events.h"
+  ],
   "b35a1f5396deb734": [
     "work/include/source2/client_entities.h",
     "work/include/source2/dac_modifier.h",
@@ -181944,6 +181980,24 @@
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite.h",
     "work/vendor/protobuf-3.5.1/src/google/protobuf/wire_format_lite_inl.h"
   ],
+  "b8bd9e1dc5a0524c": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x092570_DACCarouselMoveRight_CreateEventFromString.cpp",
+    "work/src/client.dll/include/dac_carousel_events.h"
+  ],
   "b8c85976577b491b": [
     "work/include/source2/client_entities.h",
     "work/include/source2/entity_common.h",
@@ -185292,6 +185346,24 @@
     "work/include/source2/tier1/utlvector.h",
     "work/include/source2/tier1_containers.h",
     "work/src/tus/econ_asset_modifier_container.cpp"
+  ],
+  "bc60ce509df1f5a9": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_event.h",
+    "work/include/source2/panorama_event_parse.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x092250_DACCarouselMoveLeft_MakeEvent.cpp",
+    "work/src/client.dll/include/dac_carousel_events.h"
   ],
   "bc614565368b81c6": [
     "work/src/server.dll/batch8_tier1_floatkey32.cpp"

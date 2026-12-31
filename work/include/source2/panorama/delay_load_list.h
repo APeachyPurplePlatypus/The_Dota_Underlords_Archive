@@ -39,6 +39,9 @@ public:
     // src: client.dll:0xb628c0 guess: name
     float GetGroupMargin(float flContainerWidth, float flContainerHeight);
 
+    void ScrollToItem(int nIndex, ScrollBehavior_t eBehavior, bool bImmediate);
+    void GetItemSize(float flWidth, float flHeight, float* pItemWidth, float* pItemHeight); // client.dll:0xb62780
+
     static bool OnEventA(IUIPanel* pPanel, void* pEvent); // src: guess - client.dll:0x0f4920
     bool OnReload(const CPanelPtr<IUIPanel>& pPanel);    // src: client.dll:0xb626f0 guess: name
     static bool OnEventB(IUIPanel* pPanel, void* pEvent); // src: guess - client.dll:0xb626f0

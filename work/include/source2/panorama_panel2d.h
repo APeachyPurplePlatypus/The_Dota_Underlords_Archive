@@ -678,6 +678,9 @@ static_assert(sizeof(CarouselPositions_t) == 0x20, "CarouselPositions_t size");
 
 class CCarousel : public CPanel2D {
 public:
+    CCarousel(CPanel2D* pParent, const char* pchPanelID); // src: client.dll:0xb144f0
+    void SetWrap(bool bWrap); // src: guess - client.dll:0xb1bea0 writes m_bWrap and calls panel slot 80
+
     CarouselPositions_t* m_pSavedPositions; // +0x20 guess: name (client.dll:0xb19db6)
     CLabel* m_pTitle;                   // +0x28 str "CarouselTitle" (client.dll:0xb170a0)
     CPanel2D* m_pLeftScrollRegion;      // +0x30 str "LeftMouseScrollRegion" (constructor client.dll:0xb144f0)
