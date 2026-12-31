@@ -264138,5 +264138,62 @@
     "work/include/source2/vscript/hscript.h",
     "work/include/source2/world_group_id.h",
     "work/src/server.dll/0x860b40_CBaseGameStats_LoadFromFile.cpp"
+  ],
+  "52d0e2ea12d39411": [
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/src/host.dll/0x2a1560_CUtlBuffer_PutOverflow.cpp"
+  ],
+  "7c9db835683a13b4": [
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlbuffer.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/src/client.dll/0xc11cb0_CUtlBuffer_PutString.cpp"
+  ],
+  "5b6f4fd964ff12f1": [
+    "work/include/source2/base_temp_entity_list_node.h",
+    "work/include/source2/entity_common.h",
+    "work/include/source2/entity_event.h",
+    "work/include/source2/entityindex.h",
+    "work/include/source2/fieldtype.h",
+    "work/include/source2/gamesystem_factory.h",
+    "work/include/source2/loopmodegame.h",
+    "work/include/source2/tier0/dbg.h",
+    "work/include/source2/tier0/vprof.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/bitvec.h",
+    "work/include/source2/tier1/cojob.h",
+    "work/include/source2/tier1/cojob_name.h",
+    "work/include/source2/tier1/cojobmgr.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/utldelegate.h",
+    "work/include/source2/tier1/utlhashmaplarge.h",
+    "work/include/source2/tier1/utlhashtable.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utllinkedlist.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlpriorityqueue.h",
+    "work/include/source2/tier1/utlscratchmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/include/source2/variant.h",
+    "work/include/source2/world_group_id.h",
+    "work/src/server.dll/0xbe9c80_CCoJob_Continue.cpp"
+  ],
+  "f5b19b036d25f7a8": [
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/server_path_cost_recorder.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/server.dll/0xa2dfc0_CPathCostRecorder_ComputeAreaCost.cpp"
   ]
 }
