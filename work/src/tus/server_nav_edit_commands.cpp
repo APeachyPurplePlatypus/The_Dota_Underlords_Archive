@@ -779,3 +779,11 @@ CBaseMultiplayerPlayer::~CBaseMultiplayerPlayer() {
     m_pAchievementKV->deleteThis();
     delete m_pExpresser;
 }
+
+// server.dll:0x952b90 (22 B), vtable 0xefe470 slot 195.
+// Forwards to CBaseEntity::EmitSound (server.dll:0x952e70) with default flSoundTime/pDuration;
+// /GL LTCG dead-arg elimination strips them, leaving the 22-byte thunk.
+void CBaseEntity::ScriptEmitSound(const char* pszSoundName)
+{
+    EmitSound(pszSoundName);
+}
