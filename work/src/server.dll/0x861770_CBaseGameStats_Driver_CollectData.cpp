@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <cstdint>
 #include "source2/tier1/utlstring.h"
-#include "source2/client_dac_input.h"
+#include "source2/client_input_commands.h"
 
 extern "C" __declspec(dllimport) void _V_strncpy(char* pDest, const char* pSrc, int maxLen);
 
@@ -206,7 +206,7 @@ public:
     uint64_t m_nClientSteamID;                   // +0x1318
     uint64_t m_nServerSteamID;                   // +0x1320
     uint64_t m_nMatchID;                         // +0x1328
-    CUserCmd m_LastUserCmd;                      // +0x1330..+0x1680
+    CVerifiedUserCmd m_LastUserCmd;              // +0x1330..+0x1680
     CGamestatsData* m_pGamestatsData;            // +0x1680
 };
 static_assert(offsetof(CBaseGameStats_Driver, m_pGamestatsData) == 0x1680, "m_pGamestatsData");

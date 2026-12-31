@@ -6,13 +6,9 @@
 
 #define SOURCE2_NO_GLOBAL_DELETE
 #include "source2/client_entities.h"
-#include "source2/client_dac_input.h"
+#include "source2/client_input_commands.h"
 
 // client.dll:0x82a890 (164 B)
 void CClientInput::Shutdown() {
-    m_Sub148.Reset();
-    delete[] m_pArr10;
-    m_pArr10 = nullptr;
-    delete[] m_pArr68;
-    m_pArr68 = nullptr;
+    ClearCommandBuffers();
 }
