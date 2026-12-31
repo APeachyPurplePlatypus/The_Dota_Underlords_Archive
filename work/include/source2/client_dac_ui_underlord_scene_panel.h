@@ -8,6 +8,8 @@
 #include "gameentitysystem.h" // CBaseHandle
 #include "tier1/utlstring.h"
 
+bool ParseBoolString(const char* value, bool* result); // src: client.dll:0xb3bdc0
+
 class CDAC_PortraitWorldRenderer;
 class C_BaseEntity;
 class C_FogController;
@@ -35,6 +37,8 @@ public:
     virtual bool OnSceneLayout();                 // 85, 0x1ef510
     virtual bool OnSpawnGroupLoaded(unsigned int nGroup); // 86, 0x1efdf0
 
+    void SetMap(const char* mapName); // src: guess - map property handler at client.dll:0x1ee0a0
+
     // Entity of the panel's scene with this name, null for an empty name. guess: name
     C_BaseEntity* FindSceneEntity(const char* pszName); // src: client.dll:0x1ee960
     // guess: names. Entities of the panel's scene by entity class
@@ -46,8 +50,8 @@ public:
     C_BaseEntity* GetCameraEntity(); // src: client.dll:0x1ee2f0
     void OnCameraMoved();            // src: client.dll:0x1efb50
 
-    bool m_bField30;        // +0x30 the four flags are zeroed with one 32-bit store
-    bool m_bField31;        // +0x31
+    bool m_bSquarePixels;        // +0x30 the four flags are zeroed with one 32-bit store
+    bool m_bOrthoCam;        // +0x31
     bool m_bLayoutTraversed; // +0x32 guess: name (set by OnLayoutTraverse, tested by 0x1ef510)
     bool m_bField33;        // +0x33 set for the panels of the underlord selection (0x22ba0c)
     int32_t m_nField34; // +0x34 constructor -1
@@ -56,17 +60,17 @@ public:
     int32_t m_nField48; // +0x48 constructor -1
     int32_t m_nWidth; // +0x4c guess: name (+0x4c and +0x50 are set together)
     int32_t m_nHeight; // +0x50 guess: name
-    uint64_t m_ulField58; // +0x58 guess: type (constructor 0)
+    CUtlString m_sCameraName; // +0x58
     bool m_bField60; // +0x60 constructor false
     uint64_t m_ulField68; // +0x68 guess: type (constructor 0)
     CUtlString m_sMapName; // +0x70 guess: name (0xabe26 tests it for an empty string)
     int32_t m_nField78; // +0x78 constructor -1
-    int32_t m_nField7C; // +0x7c constructor 0
+    uint32_t m_nRenderBatchHash; // +0x7c
     bool m_bField80; // +0x80 constructor false
-    bool m_bField81; // +0x81 constructor true
-    bool m_bField82; // +0x82 constructor false
+    bool m_bLoadMapInLowQuality; // +0x81 constructor true
+    bool m_bHoldFrameInLowQuality; // +0x82 constructor false
 };
-static_assert(offsetof(CDAC_UI_ScenePanel, m_bField82) == 0x82, "CDAC_UI_ScenePanel::m_bField82");
+static_assert(offsetof(CDAC_UI_ScenePanel, m_bHoldFrameInLowQuality) == 0x82, "CDAC_UI_ScenePanel::m_bHoldFrameInLowQuality");
 static_assert(sizeof(CDAC_UI_ScenePanel) == 0x88, "CDAC_UI_ScenePanel size");
 
 // src: RTTI .?AVCDAC_UI_UnderlordScenePanel@@ (vtable client.dll:0xd53b60), factory 0x22ca90 (0xc0 bytes, constructor inlined:

@@ -31,7 +31,7 @@ bool CDAC_UI_ScenePanel::OnSpawnGroupLoaded(unsigned int nGroup)
 
     if (nGroup == m_nField38) {
         OnSceneLoaded();
-        m_nField34 = !g_ImmediateSceneDisplay.GetBool() && m_bField82
+        m_nField34 = !g_ImmediateSceneDisplay.GetBool() && m_bHoldFrameInLowQuality
             ? g_pSceneSystem->GetSceneFrameCounter() + 1 : -1;
         if (auto* engine = g_pUIEngine)
             engine->DispatchEvent(DACScenePanelSpawnGroupLoaded::MakeEvent(this, nGroup));
