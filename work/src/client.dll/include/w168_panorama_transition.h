@@ -37,16 +37,17 @@ inline void CStylePropertyTransitionProperties::AddEntry() {
     TransitionProperties_t& transition = m_vecTransitions[i];
     if (i == 0) {
         transition.m_eTimingFunction = k_EAnimationTimingFunctionUnset;
-        GetTimingFunctionControlPoints(k_EAnimationTimingFunctionUnset, transition.m_curve.m_vecPoints);
+        SetLinearControlPoints(transition.m_curve.m_vecPoints);
         transition.m_flDuration = k_flUnsetSeconds;
         transition.m_flDelay = k_flUnsetSeconds;
     } else {
-        transition.m_eTimingFunction = m_vecTransitions[i - 1].m_eTimingFunction;
-        const Vector2D* pPoints = m_vecTransitions[i - 1].m_curve.m_vecPoints;
+        const int previous = i - 1;
+        transition.m_eTimingFunction = m_vecTransitions[previous].m_eTimingFunction;
+        const Vector2D* pPoints = m_vecTransitions[previous].m_curve.m_vecPoints;
         for (int j = 0; j < 4; j++)
             transition.m_curve.m_vecPoints[j] = pPoints[j];
-        transition.m_flDuration = m_vecTransitions[i - 1].m_flDuration;
-        transition.m_flDelay = m_vecTransitions[i - 1].m_flDelay;
+        transition.m_flDuration = m_vecTransitions[previous].m_flDuration;
+        transition.m_flDelay = m_vecTransitions[previous].m_flDelay;
     }
 }
 
