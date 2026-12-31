@@ -144796,6 +144796,16 @@
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0xb0b6c0_CLabel_GetDebugPropertyInfo.cpp"
   ],
+  "974e5d0baf2ae478": [
+    "work/include/source2/appframework/iappsystem.h",
+    "work/include/source2/appsysteminfo.h",
+    "work/include/source2/bitmap_texcomp_loader.h",
+    "work/include/source2/interfaces/iapp_system.h",
+    "work/include/source2/interfaces/ifilesystem.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/src/client.dll/0xa30df0_LoadAtiCompress.cpp"
+  ],
   "9758680749c5e535": [
     "work/src/client.dll/0x7ac290_Forward_7ac290.cpp"
   ],
