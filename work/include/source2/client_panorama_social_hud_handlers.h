@@ -33,6 +33,9 @@ struct PlayerSlotLess { // guess: name
     bool operator()(const PlayerSlot_t& a, const PlayerSlot_t& b) const { return a.m_nSlot < b.m_nSlot; }
 };
 
+// src: comparator RTTI at client.dll:0xcd0b90 requires const panel pointers.
+int SortPanelsBySortName(const panorama::IUIPanelClient* pLeft, const panorama::IUIPanelClient* pRight);
+
 // src: RTTI (.?AVCDAC_UI_Hud@@)
 // RTTI bases: CUI_Root at +0x00 (CPanel2D, CGameEventListener at +0x20), IDACGameManager::IChangeHandler at +0x50.
 class CDAC_UI_Hud : public CUI_Root, public IDACGameManager::IChangeHandler {
@@ -41,6 +44,7 @@ public:
 
     void OnGameManagerChanged() override;            // src: client.dll:0x153690 (vtable client.dll:0xd297e0)
     bool OnLayoutChanged(); // src: guess - client.dll:0x1534f0 updates layout classes and camera views
+    void PopulateDebugItemPicker(panorama::CPanel2D* pPicker); // src: guess - client.dll:0x156c50 iterates item definitions
     bool OnSelectPlayerSlot(PlayerSlot_t slot); // src: str "DACSelectPlayerSlot", registered at client.dll:0x14e985
     bool UpdateSelectedPlayerData(); // src: client.dll:0x158cc0, assert text "CDAC_UI_Hud::UpdateSelectedPlayerData"
     bool OnStopDraggingItem(); // src: client.dll:0x158230

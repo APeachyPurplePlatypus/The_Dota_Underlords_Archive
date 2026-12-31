@@ -29,8 +29,10 @@ public:
 
 // src: RTTI (.?AVCDAC_UI_ItemSelect@@)
 // p9: event symbols the constructor client.dll:0x16de10 registers for (registration order).
+extern CUIEventType g_EventType_DACSelectItemRewardChoice; // src: client.dll:0x10a8e1c (event type at 0x16e315)
 extern panorama::CPanoramaSymbol g_Event_DACSelectItemRewardChoice; // src: client.dll:0x10a8e1c
 extern panorama::CPanoramaSymbol g_Event_DACItemSelectAcceptChoices; // src: client.dll:0x10a8e28
+extern CUIEventType g_EventType_DACClickedDebugItemSelect; // src: client.dll:0x10a8e2c (event type at 0x16e4d9)
 extern panorama::CPanoramaSymbol g_Event_DACClickedDebugItemSelect; // src: client.dll:0x10a8e2c
 extern panorama::CPanoramaSymbol g_Event_DACToggleItemChoiceVisibility; // src: client.dll:0x10a8e20
 extern panorama::CPanoramaSymbol g_Event_DACItemMulligan; // src: client.dll:0x10a8e24
@@ -60,6 +62,7 @@ public:
     bool OnItemMulligan();                      // src: client.dll:0x16e5f0 event "DACItemMulligan"
     bool OnUpdateLocalPlayerData();             // src: client.dll:0x16ee30 events "DACUpdateLocalPlayerData" and "DACPrivatePlayerStateUpdated"
     bool OnSelectedPlayerChanged();             // src: client.dll:0x16ee30 event "DACSelectedPlayerChanged" (same body, folded by the linker)
+    void ResetItemChoices(); // src: guess - client.dll:0x16eef0 removes ItemSelectVisible and ShowDebugOptions
     bool OnDebugToggleItemChoiceRewardPicker(); // src: client.dll:0x16e1a0 event "DACDebugToggleItemChoiceRewardPicker"
     bool OnHotkeySelectItemRewardChoice(int nChoice); // src: client.dll:0x16fee0 event "DACHotkeySelectItemRewardChoice" (one argument)
     bool OnTimerChanged();                      // src: client.dll:0x16fa50 event "DACTimerChanged"
