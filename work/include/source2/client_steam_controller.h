@@ -23,14 +23,36 @@ public:
 
     typedef CCallResult<CSteamController, HTTPRequestCompleted_t> HTTPCallResult_t;
     struct PendingHTTPRequest_t { // src: stored map name, client.dll:0xda6d40
-        int32_t m_eState = 0;                       // node +0x10 EHTTPRequestState
-        int32_t m_eStatusCode = 0;                  // node +0x14 from HTTPRequestCompleted_t
-        uint64_t m_ulUnused = 0;                    // node +0x18 only cleared in the functions studied
+        int32_t m_eState;                       // node +0x10 EHTTPRequestState
+        int32_t m_eStatusCode;                  // node +0x14 from HTTPRequestCompleted_t
+        uint64_t m_ulUnused;                    // node +0x18 only cleared in the functions studied
         HTTPCallResult_t* m_pCallResult;            // node +0x20
     };
 
 private:
     enum EHTTPRequestState { k_EHTTPRequestFailed = 0, k_EHTTPRequestSucceeded = 1, k_EHTTPRequestPending = 2 };
+
+    bool IsHTTPRequestPending(HTTPRequestHandle handle) const {
+        const int index = m_mapHTTPRequests.FindKey(handle);
+        return index != m_mapHTTPRequests.InvalidIndex() && m_mapHTTPRequests[index].m_eState == k_EHTTPRequestPending;
+    }
+
+    int GetHTTPStatusCode(HTTPRequestHandle handle) const {
+        const int index = m_mapHTTPRequests.FindKey(handle);
+        if (index == m_mapHTTPRequests.InvalidIndex())
+            return 0;
+        if (m_mapHTTPRequests[index].m_eState == k_EHTTPRequestFailed)
+            return 0;
+        return m_mapHTTPRequests[index].m_eStatusCode;
+    }
+
+    void RemoveHTTPRequest(HTTPRequestHandle handle) {
+        const int index = m_mapHTTPRequests.FindKey(handle);
+        if (index == m_mapHTTPRequests.InvalidIndex())
+            return;
+        delete m_mapHTTPRequests[index].m_pCallResult;
+        m_mapHTTPRequests.RemoveAt(index);
+    }
 
     void SendHTTPRequest(ISteamHTTP* pSteamHTTP, HTTPRequestHandle hRequest);           // client.dll:0x316d80
     void OnHTTPRequestCompleted(HTTPRequestCompleted_t* pCallback, bool bIOFailure);    // client.dll:0x316ca0
