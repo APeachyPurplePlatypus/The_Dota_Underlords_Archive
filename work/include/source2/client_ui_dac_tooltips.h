@@ -11,13 +11,17 @@
 #include "tier1/utlstring.h"
 #include "client_ui_tooltip_underlord_ability.h"
 
+struct KeyValues3;
+// src: guess - client.dll:0x16c8b0 sets dialog variables from item or ability values.
+void SetTooltipVariables(panorama::CPanel2D* panel, KeyValues3* data, int prestige);
+
 // src: RTTI .?AVCDAC_UI_Tooltip_Item@@, str "file://{resources}/layout/tooltips/tooltip_item.xml"
 class CDAC_UI_Tooltip_Item : public CUI_Tooltip_Base {
 public:
     CDAC_UI_Tooltip_Item(panorama::CPanel2D* pParent, const char* pchID) : CUI_Tooltip_Base(pParent, pchID) {
         m_pContents->m_pPanel->BLoadLayout("file://{resources}/layout/tooltips/tooltip_item.xml", false, false);
     }
-    void SetItem(int nItemDef, int nEntIndex); // src: client.dll:0x21f1b0; guess: name and argument names (the one-argument event passes -1 for the second)
+    void SetItem(int itemID, int prestigeOverride); // src: guess - client.dll:0x21f1b0 uses Streetfight prestige for a negative override.
 };
 static_assert(sizeof(CDAC_UI_Tooltip_Item) == 0x40, "CDAC_UI_Tooltip_Item size");
 
