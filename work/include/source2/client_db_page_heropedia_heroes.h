@@ -62,12 +62,18 @@ static_assert(offsetof(CDAC_DB_Page_Heropedia_Heroes, m_nViewMode) == 0x40, "CDA
 static_assert(offsetof(CDAC_DB_Page_Heropedia_Heroes, m_pNamePage) == 0x50, "CDAC_DB_Page_Heropedia_Heroes::m_pNamePage");
 static_assert(sizeof(CDAC_DB_Page_Heropedia_Heroes) == 0x58, "CDAC_DB_Page_Heropedia_Heroes size");
 
-// src: RTTI .?AVCDAC_DB_Page_Heropedia_Heroes_ByTier@@; the "TierPageContainer" child of the heroes page (p10: only
-// the call the tier handler client.dll:0xb7170 makes on it; members not laid out).
-class CDAC_DB_Page_Heropedia_Heroes_ByTier : public panorama::CPanel2D {
+struct DACUnitDef;
+// src: guess - client.dll:0x09ea70 creates a panel for the unit under the supplied parent.
+panorama::CPanel2D* CreateHeroCard(const DACUnitDef* pHero, panorama::CPanel2D* pParent);
+
+// src: RTTI .?AVCDAC_DB_Page_Heropedia_Heroes_ByTier@@, factory client.dll:0x0b7920
+class CDAC_DB_Page_Heropedia_Heroes_ByTier : public CDAC_DB_Page {
 public:
-    void SetHeroList(HeropediaHeroLists_t* pList); // src: client.dll:0x0b7a30; guess: name (same argument as the by-name page's)
+    bool SetHeroList(HeropediaHeroLists_t* pList); // src: client.dll:0x0b7a30, guess: name
+    bool m_bPopulated;
 };
+static_assert(offsetof(CDAC_DB_Page_Heropedia_Heroes_ByTier, m_bPopulated) == 0x28, "ByTier populated flag");
+static_assert(sizeof(CDAC_DB_Page_Heropedia_Heroes_ByTier) == 0x30, "ByTier page size");
 
 class CDAC_DB_Page_Heropedia_Heroes_ByName : public CDAC_DB_Page {
 public:
