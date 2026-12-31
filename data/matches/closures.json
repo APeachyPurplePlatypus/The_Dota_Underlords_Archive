@@ -172709,6 +172709,21 @@
     "work/include/source2/mathlib_vector_inlines.h",
     "work/src/tus/mathlib_base_splines.cpp"
   ],
+  "b07b61866849660d": [
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/transition_properties.h",
+    "work/include/source2/panorama_style_border.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0xb4e4d0_CStylePropertyAnimationProperties_AddEntry.cpp",
+    "work/src/client.dll/include/w162_fmtstr.h",
+    "work/src/client.dll/include/w162_panorama_border.h",
+    "work/src/client.dll/include/w162_panorama_style_strings.h",
+    "work/src/client.dll/include/w168_panorama_transition.h"
+  ],
   "b086c864b093dcf8": [
     "work/src/server.dll/0xb0f500_EvalBezierCurve.cpp"
   ],
