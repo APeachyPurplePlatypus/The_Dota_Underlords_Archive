@@ -283,6 +283,13 @@
    "size": 202,
    "cat": "game",
    "sym": "??0CBaseMultiplayerPlayer@@QEAA@XZ"
+  },
+  {
+   "module": "server.dll",
+   "rva": "0x952b90",
+   "size": 22,
+   "cat": "game",
+   "sym": "?ScriptEmitSound@CBaseEntity@@UEAAXPEBD@Z"
   }
  ],
  "neighbours": [
