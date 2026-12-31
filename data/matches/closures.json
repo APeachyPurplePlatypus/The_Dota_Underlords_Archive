@@ -264138,5 +264138,42 @@
     "work/include/source2/vscript/hscript.h",
     "work/include/source2/world_group_id.h",
     "work/src/server.dll/0x860b40_CBaseGameStats_LoadFromFile.cpp"
+  ],
+  "f8ce8d9946e57dc2": [
+    "work/include/source2/impact_effects_list.h",
+    "work/include/source2/resource_strong_handle.h",
+    "work/include/source2/surface_prop_data_table.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/client.dll/0x853a10_CUtlVector_CImpactEffectElement_InsertMultipleBefore.cpp"
+  ],
+  "7346325867b40614": [
+    "work/include/source2/dac_item_choice_reward.h",
+    "work/include/source2/dac_shareddefs.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/src/server.dll/0x376080_CUtlVector_DACItemChoiceReward_AddVectorToTail.cpp"
+  ],
+  "06f7554be4b537db": [
+    "work/include/source2/panorama/iuiengine.h",
+    "work/include/source2/panorama/iuipanel.h",
+    "work/include/source2/panorama/iuipanelstyle.h",
+    "work/include/source2/panorama/panel2d.h",
+    "work/include/source2/panorama/panelptr.h",
+    "work/include/source2/panorama/panorama_types.h",
+    "work/include/source2/panorama/parsed_panel_property.h",
+    "work/include/source2/panorama_fillcolor_p17.h",
+    "work/include/source2/panorama_style_border.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier1/utlleanvector.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0xaff150_CPanel2D_SetSize.cpp"
   ]
 }
