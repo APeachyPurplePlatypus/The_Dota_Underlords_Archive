@@ -7,6 +7,7 @@
 // schema of the current event becomes the active one. Callers reach it through the inline accessor
 // below, which runs Initialize the first time.
 
+#include "../../../include/source2/tier1/utlhashmaplarge.h"
 #include <stddef.h>
 #include <stdint.h>
 
@@ -57,7 +58,7 @@ struct DACEventInfoEntry_t {
 
 class CDACEventSchema {
 public:
-    explicit CDACEventSchema(uint16_t nEventId); // src: client.dll:0x10c7a0 (stores the id at +0x00)
+    explicit CDACEventSchema(EventID_t nEventId); // src: client.dll:0x10c7a0 (stores the id at +0x00)
 
     static void Initialize(); // src: client.dll:0x10c150
 
@@ -135,12 +136,12 @@ public:
     }
 #endif
 
-    // Leading members, from the constructor's stores; the rest of the 0x140 bytes is not declared.
+    // src: constructor client.dll:0x10c7a0
     EventID_t m_unEventID;          // +0x00 the constructor's argument
     CDACEventDefinition* m_pDefinition; // +0x08 guess: currency definition lookup at 0x13d3b4
     EventCurrencyID_t m_nLevelCurrencyID; // +0x10 guess: currency for playerStateLevel at 0x13d397
-    int32_t m_nUnk14;               // +0x14 constructor 0
-    uint8_t m_nUnk18;               // +0x18 constructor 0 (one 16-bit store with the next one)
+    uint32_t m_nMaxLevel;           // +0x14 level at the maximum event point balance
+    EventCurrencyID_t m_nCityKeyCurrencyID; // +0x18 "city_key"
     EventCurrencyID_t m_nCurrencyID; // +0x19 guess: name (the world map page compares it with the updated currency, 0xa8dd7)
     UnderlordID_t m_nSelectedUnderlord; // +0x1a guess: initialized at 0x10c7c3, validated at 0xe2b69
 #ifdef PROTOBUF_dac_5fgcmessages_5fclient_2eproto__INCLUDED
@@ -149,7 +150,11 @@ public:
     uint64_t m_aDefaultEventInfo[24]; // +0x20 CMsgGCToClientEventInfo
 #endif
     EventChallengeSlotID_t m_nActiveChallengeSlot; // +0xe0 guess: name, from the file "cfg/active_challenge_slot_id.lst"
+    CUtlHashMapLarge<int, int> m_mapEventData; // +0xe8 guess: key and value types unknown
 };
+static_assert(sizeof(CDACEventSchema) == 0x140, "event schema size");
+static_assert(offsetof(CDACEventSchema, m_nActiveChallengeSlot) == 0xe0, "active challenge slot");
+static_assert(offsetof(CDACEventSchema, m_mapEventData) == 0xe8, "event data");
 static_assert(offsetof(CDACEventSchema, m_nSelectedUnderlord) == 0x1a, "selected underlord");
 static_assert(offsetof(CDACEventSchema, m_nCurrencyID) == 0x19, "CDACEventSchema::m_nCurrencyID");
 static_assert(offsetof(CDACEventSchema, m_nActiveChallengeSlot) == 0xe0, "active challenge slot");

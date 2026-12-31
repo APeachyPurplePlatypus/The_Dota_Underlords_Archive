@@ -369,6 +369,7 @@ public:
 
 class CGameSceneNode {
 public:
+    CGameSceneNode(); // src: client.dll:0x714540
     virtual void v0(); virtual ~CGameSceneNode(); // slot 1, server.dll:0x0afa30
     virtual void v2(void* pOwner = nullptr);
     virtual void Init(const char* pszName, CEntityInstance* pOwner); // slot 3 (+0x18), server.dll:0x756e90, client.dll:0x714750; guess: name
