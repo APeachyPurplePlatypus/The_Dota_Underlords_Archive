@@ -80588,6 +80588,17 @@
     "work/src/client.dll/include/p8_event_registration.h",
     "work/src/client.dll/include/p9_dac_ui_popupmanager.h"
   ],
+  "5509627652fad0f6": [
+    "work/include/source2/fieldtype.h",
+    "work/include/source2/mathlib/vector.h",
+    "work/include/source2/mathlib/vector4d.h",
+    "work/include/source2/mathlib_types.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/variant.h",
+    "work/include/source2/variant_impl.h",
+    "work/src/client.dll/0x255250_CVariantBase_AssignTo.cpp"
+  ],
   "551434d9ad754dc4": [
     "work/include/source2/client_entities.h",
     "work/include/source2/dac_modifier.h",
