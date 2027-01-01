@@ -134,7 +134,7 @@ public:
     virtual void DeleteOverlayInstanceForApp(uint64_t nAppID, uint64_t nOverlayID, void* pOverlay) = 0; // slot 99 (+0x318) [L]
     virtual void OverlayForApp(uint64_t nAppID, uint64_t nOverlayID) = 0;                            // slot 100 (+0x320) [L]
     virtual void Unk_101() = 0;                                                                      // slot 101 (+0x328) [-] (placeholder)
-    virtual IUIPanelStyle* AllocPanelStyle(IUIPanel* pPanel, float flUIScale) = 0;                   // slot 102 (+0x330) [M]
+    virtual IUIPanelStyle* AllocPanelStyle(IUIPanel* pPanel) = 0;                                    // slot 102 (+0x330) client.dll:0xb133ed passes only a null panel
     virtual void FreePanelStyle(IUIPanelStyle* pStyle) = 0;                                          // slot 103 (+0x338) [M]
     virtual void SetPanelWaitingAsyncDelete(IUIPanel* pPanel) = 0;                                   // slot 104 (+0x340) [L]
     virtual bool IsPanelWaitingAsyncDelete(IUIPanel* pPanel) = 0;                                    // slot 105 (+0x348) [L]

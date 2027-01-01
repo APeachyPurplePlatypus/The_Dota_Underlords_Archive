@@ -137,7 +137,7 @@ public:
     CPanel2D(IUIWindow* pParent, const char* pchPanelID);               // src: client.dll:0xaf5db0 (public SDK panel2d.h; InitPanel(pParent, nullptr, pchPanelID, 0))
     CPanel2D(CPanel2D* pParent, const char* pchPanelID, uint32_t ePanelFlags); // src: client.dll:0xaf5d70 (public SDK panel2d.h; InitPanel(nullptr, pParent, pchPanelID, ePanelFlags))
     void InitPanel(void* pInitArg, void* pA, void* pB, int32_t nFlags); // src: client.dll:0xafa260
-    void SetRepaint(int eRepaint); // src: client.dll:0xaff0b0 (public SDK panel2d.h; forwards to IUIPanel slot 64)
+    void SetRepaint(uint8_t eRepaint); // src: client.dll:0xaff0b0 forwards to IUIPanel slot 64. Byte argument at 0xb13b1a.
     void GetPositionWithinWindow(float* px, float* py); // src: client.dll:0xaf9d60 (public SDK panel2d.h; ancestor null)
     void SetSize(CUILength width, CUILength height); // src: guess - client.dll:0xaff150, sets style width and height
     void SetPosition(CUILength x, CUILength y, CUILength z, bool bImmediate); // src: guess - client.dll:0xafef80

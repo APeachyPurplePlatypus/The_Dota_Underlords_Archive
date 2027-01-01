@@ -9,18 +9,20 @@
 
 namespace panorama {
 
+struct StyleSelector_t;
+
 // src: RTTI .?AVIUILayoutFile@panorama@@ (secondary base of CLayoutFile at +0x10; UI library vtable rva 0x400bf8, 7 slots).
 class IUILayoutFile {
 public:
     // Replaces the names of @define values in a text by their values. client.dll:0xb98c20 passes the buffer, its size and the
     // member +0x2c of the style block, str "Could not replace defines". guess: name
     virtual bool BReplaceDefines(char* pchText, int nTextSize, int nUnk) = 0; // slot 0 (+0x00)
-    virtual void Unk_01() = 0;                                // slot 1 (+0x08) (placeholder)
+    virtual void BuildMatchingStyleList(CUtlVector<CascadeStyleFileInfo_t>* pMatches, const StyleSelector_t& selector, bool bIncludeParent) = 0; // slot 1, client.dll:0xb134c1
     virtual void Unk_02() = 0;                                // slot 2 (+0x10) (placeholder)
     virtual CPanoramaSymbol GetPath() = 0;                    // slot 3 (+0x18) guess: name; returns the 16-bit symbol stored at +0x0a
     virtual void Unk_04() = 0;                                // slot 4 (+0x20) (placeholder)
     virtual const char* GetDefine(const char* pchName) = 0;   // slot 5 (+0x28) guess: name; string lookup by name, client.dll:0xaf9080 feeds the result to V_atof ("ContextMenuFadoutTime")
-    virtual void Unk_06() = 0;                                // slot 6 (+0x30) (placeholder)
+    virtual bool ApplyStyles(IUIPanelStyle* pStyle, const CUtlVector<CascadeStyleFileInfo_t>& matches, uint8_t* pRepaint, bool* pLayoutChanged) = 0; // slot 6, client.dll:0xb13b03
 };
 
 class IUILayoutManager {

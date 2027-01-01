@@ -12,6 +12,7 @@ struct VMatrix;
 
 namespace panorama {
 
+struct LabelColor_t;
 class IImageSourceRef;
 struct TransitionProperties_t; // transition_properties.h
 
@@ -25,7 +26,8 @@ static_assert(offsetof(CBackgroundImageLayer, m_pImage) == 0x48, "CBackgroundIma
 
 class IUIPanelStyle {
 public:
-    virtual void Slot0() = 0; virtual void Slot1() = 0;
+    virtual void Slot0() = 0;
+    virtual void Rescale(const Vector& oldScale, const Vector& newScale, const Vector& oldParentScale, const Vector& newParentScale) = 0; // slot 1, client.dll:0xb13457
     virtual bool HasProperty(CStyleSymbol symProperty) = 0; // slot 2 (+0x10) client.dll:0xaf7763
     // slots 3, 5, 6: public SDK panel2d.h names; client.dll:0x21a5e0, 0x65cae0 and 0xb863d0. guess: the suffix of slot 6
     virtual void GetPosition(CUILength* pX, CUILength* pY, CUILength* pZ, bool bIncludeUIScaleFactor) = 0;
@@ -49,7 +51,9 @@ public:
     virtual void GetOpacityMaskImage(IImageSourceRef** ppImage, float* pflOpacity) = 0; // slot 40 (+0x140) client.dll:0xaf75a3
     virtual void Slot41() = 0; virtual void Slot42() = 0; virtual void Slot43() = 0;
     virtual void Slot44() = 0; virtual void Slot45() = 0; virtual void Slot46() = 0; virtual void Slot47() = 0;
-    virtual void Slot48() = 0; virtual void Slot49() = 0; virtual void Slot50() = 0; virtual void Slot51() = 0;
+    virtual void Slot48() = 0; virtual void Slot49() = 0;
+    virtual void SetColor(const LabelColor_t& color) = 0; // slot 50, client.dll:0xb13ade
+    virtual bool GetColor(LabelColor_t* pColor) = 0; // slot 51, client.dll:0xb13ac1
     virtual void Slot52() = 0;
     // slot 53 (+0x1a8) client.dll:0xb8ac6a
     virtual void GetFont(const char** ppchFont, float* pflSize, EFontStyle* peStyle, EFontWeight* peWeight, EFontStretch* peStretch) = 0;
@@ -69,7 +73,9 @@ public:
     virtual void Slot69() = 0; virtual void Slot70() = 0; virtual void Slot71() = 0; virtual void Slot72() = 0;
     virtual void Slot73() = 0; virtual void Slot74() = 0; virtual void Slot75() = 0; virtual void Slot76() = 0;
     virtual void Slot77() = 0; virtual void Slot78() = 0; virtual void Slot79() = 0; virtual void Slot80() = 0;
-    virtual void Slot81() = 0; virtual void Slot82() = 0; virtual void Slot83() = 0; virtual void Slot84() = 0;
+    virtual void SetUIScale(const Vector& scale) = 0; // slot 81, client.dll:0xb13435
+    virtual Vector GetUIScale() = 0; // slot 82, client.dll:0xb13413
+    virtual void Slot83() = 0; virtual void Slot84() = 0;
     virtual void Slot85() = 0;
     virtual void GetFlowChildren(uint8_t* peFlow) = 0;     // slot 86 (+0x2b0) client.dll:0xb1b6d5 guess: name
     virtual void Slot87() = 0; virtual void Slot88() = 0;
