@@ -114,7 +114,6 @@ static_assert(sizeof(CAI_ExpresserWithFollowup) == 0x78, "CAI_ExpresserWithFollo
 
 struct CMultiplayerExpresser : public CAI_ExpresserWithFollowup {
     bool FindResponse(CMultiplayerConcept concept, const char* pszModifiers, bool bFlag, void* pOut, void* pFilter); // src: server.dll:0x7b0630
-    bool SpeakConceptInternal(const CMultiplayerConcept& concept, const char* pszModifiers, void* pOutResponse, void* pFilter, void* pRecipient); // src: server.dll:0x7b02f0; guess: name and const-ref concept (tail-called by CBaseMultiplayerPlayer::SpeakConceptInternal slot 573 with the same arguments, concept passed through in rdx)
 
     bool m_bAllowMultipleScenes; // +0x78
 };
@@ -132,14 +131,14 @@ public:
     ~CBaseMultiplayerPlayer() override;
     CMultiplayerExpresser* GetExpresser() override; // slot 549 (+0x1128) server.dll:0x7e9b60
     virtual void MpSlot572();
-    virtual bool SpeakConceptInternal(CMultiplayerConcept concept, const char* pszModifiers, void* pOutResponse, void* pFilter, void* pRecipient); // slot 573 (+0x11e8)
+    virtual bool SpeakConceptInternal(CMultiplayerConcept concept, const char* pszModifiers, char* responseName, size_t responseNameSize, IRecipientFilter* filter); // slot 573 (+0x11e8)
     virtual void MpSlot574(); virtual void MpSlot575(); virtual void MpSlot576(); virtual void MpSlot577();
-    virtual bool SpeakConceptIfAllowed(CMultiplayerConcept concept, int32_t bCheckAlive, const char* pszModifiers, void* pOutResponse, void* pFilter, void* pRecipient); // slot 578 (+0x1210 -> 0x7e9e50)
+    virtual bool SpeakConceptIfAllowed(CMultiplayerConcept concept, int32_t bCheckAlive, const char* pszModifiers, char* responseName, size_t responseNameSize, IRecipientFilter* filter); // slot 578 (+0x1210 -> 0x7e9e50)
     virtual void MpSlot579(); virtual void MpSlot580(); virtual void MpSlot581(); virtual void MpSlot582();
     virtual void OnAchievementEarned(int iAchievement); // slot 583 (+0x1238): called at server.dll:0x89be30; public Source SDK basemultiplayerplayer.h
 
-    bool SpeakConceptIfAllowedImpl(CMultiplayerConcept concept, int32_t bUnused, const char* pszModifiers, void* pOutResponse, void* pFilter, void* pRecipient); // server.dll:0x7e9e50 (130 B)
-    bool SpeakConceptByIndex(int32_t iConcept, const char* pszModifiers, void* pOutResponse, void* pFilter, void* pRecipient); // server.dll:0x7e9ee0 (130 B)
+    bool SpeakConceptIfAllowedImpl(CMultiplayerConcept concept, int32_t bUnused, const char* pszModifiers, char* responseName, size_t responseNameSize, IRecipientFilter* filter); // server.dll:0x7e9e50 (130 B)
+    bool SpeakConceptByIndex(int32_t iConcept, const char* pszModifiers, char* responseName, size_t responseNameSize, IRecipientFilter* filter); // server.dll:0x7e9ee0 (130 B)
     bool CanHearAndReadChatFrom(CBasePlayer* pPlayer);                                         // server.dll:0x7e9f70 (80 B)
     int32_t CalculateTeamBalanceScore();                                                       // server.dll:0x7ea070 (203 B)
     void SpawnWithKV(void* pKV);                                                               // server.dll:0x7ea140 (103 B)
