@@ -22,6 +22,7 @@ enum EEventCriteriaType : uint32_t {
 
 struct EventCriteria_t {
     EEventCriteriaType m_eType;     // +0x00
+    uint32_t m_nTarget;            // +0x04
     CUtlVector<uint32_t> m_vecValues; // +0x08 one value per level
 };
 static_assert(sizeof(EventCriteria_t) == 0x20, "EventCriteria_t size");
@@ -30,6 +31,8 @@ struct EventCriteriaSet_t {
     CUtlVector<uint32_t> m_vecMustComplete;      // +0x00 per level: how many of the criteria and child sets are needed
     CUtlVector<EventCriteria_t> m_vecCriteria;   // +0x18
     CUtlVector<EventCriteriaSet_t> m_vecChildSets; // +0x30
+
+    uint32_t RequiredValue(EEventCriteriaType type, uint32_t target) const;
 };
 static_assert(sizeof(EventCriteriaSet_t) == 0x48, "EventCriteriaSet_t size");
 
