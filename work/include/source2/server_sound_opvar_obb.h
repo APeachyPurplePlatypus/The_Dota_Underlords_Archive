@@ -11,6 +11,7 @@
 #include "server_entities.h"
 #include "server_lerpdata.h" // SndOpEventGuid_t
 #include "networkvar.h"
+#include "tier1/utlvector.h"
 
 struct CObbMatrix3x4 {
     float m_flMatVal[3][4];
@@ -39,9 +40,7 @@ public:
     bool m_bDisabled;                         // +0x49d
     bool m_bAutoDisable;                      // +0x49e
     bool m_bSetOnSpawn;                       // +0x49f
-    uint64_t m_nPlayerFlagCount;              // +0x4a0
-    bool* m_pPlayerFlags;                     // +0x4a8 one byte per player, cleared by Spawn; guess: name
-    uint64_t m_nPlayerFlagAllocation;         // +0x4b0
+    CUtlVector<bool> m_PlayerFlags;           // +0x4a0 guess: one flag per client, cleared on construction
     CBaseHandle m_hSource;                    // +0x4b8
     SndOpEventGuid_t m_nGUID;                 // +0x4bc
     CUtlSymbolLarge m_iszSourceEntityName;    // +0x4c8
@@ -55,8 +54,8 @@ public:
     Vector m_vDynamicProxyPoint;              // +0x4ec
     float m_flDynamicMaximumOcclusion;        // +0x4f8
     CBaseHandle m_hDynamicEntity;             // +0x4fc
-    int64_t m_iszDynamicEntityName;           // +0x500
-    uint64_t m_flPathingDistanceNormFactor;   // +0x508
+    CUtlSymbolLarge m_iszDynamicEntityName;   // +0x500
+    float m_flPathingDistanceNormFactor;      // +0x508
     // src: str "InputSetStackName" / "InputSetOperatorName" / "InputSetOpvarName" (class data description server.dll:0x94dc80);
     //      each pools the input text and stores it through the networked setter (compare, notify 0x510 / 0x518 / 0x520, store).
     typedef CSoundOpvarSetPointEntity ThisClass;
@@ -67,7 +66,7 @@ public:
     CNetworkVar(CUtlSymbolLarge, m_iszStackName);                   // +0x510
     CNetworkVar(CUtlSymbolLarge, m_iszOperatorName);                // +0x518
     CNetworkVar(CUtlSymbolLarge, m_iszOpvarName);                   // +0x520
-    int64_t m_iOpvarIndex;                    // +0x528
+    int32_t m_iOpvarIndex;                    // +0x528
 };
 static_assert(offsetof(CSoundOpvarSetPointEntity, m_flDistanceMin) == 0x490, "m_flDistanceMin");
 static_assert(offsetof(CSoundOpvarSetPointEntity, m_hSource) == 0x4b8, "m_hSource");

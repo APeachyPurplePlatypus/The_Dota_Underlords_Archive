@@ -12,7 +12,7 @@ void CSoundOpvarSetPointEntity::Spawn(const CEntityKeyValues* pKeyValues)
     CBaseEntity::Spawn(pKeyValues);
     SetThink(static_cast<BASEPTR>(&CSoundOpvarSetPointEntity::SetOpvarThink), 0.0f, CUtlStringToken(), nullptr);
     for (int i = 0; i < gpGlobals->m_nMaxClients; ++i) {
-        m_pPlayerFlags[i] = false;
+        m_PlayerFlags[i] = false;
     }
     SetNextThink(CurTime() + snd_opvar_set_point_update_interval.GetFloat(), CUtlStringToken());
     m_nGUID.m_nGuid = 0;
