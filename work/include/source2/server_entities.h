@@ -433,6 +433,7 @@ public:
     void FollowEntity(CBaseEntity* pBaseEntity, bool bBoneMerge = true); // server.dll:0x3ac830; public Source SDK baseentity.h
     void StopFollowingEntity(); // server.dll:0x3ac6c0; public Source SDK baseentity.h
     void SUB_Remove(); // server.dll:0x969100; public Source SDK subs.cpp (think function)
+    void SUB_RemoveIfUncarried(); // server.dll:0x969160, CBaseEntity function table at 0x7d4bfd
     void SUB_CallUseToggle(); // server.dll:0x7e6830; public Source SDK subs.cpp (think function)
     // slots 0 (Schema_DynamicBinding) and 1 (destructor) come from IHandleEntity (entity_common.h)
     virtual CBaseHandle GetEntityHandle(); // slot 2 (+0x10): same name as in client_entities.h; server.dll:0x802093 (entity list walk) reads the returned handle

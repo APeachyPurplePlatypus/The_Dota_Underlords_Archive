@@ -85,7 +85,7 @@ void C_DynamicProp::UpdateOnRemove() {
     m_builtRagdoll = false;
     BaseAnimatingPostModel();
     Animating_ResetMuzzleFlash(this, -2);
-    SetNetVar(m_HandPoses[24], static_cast<uint8_t>(0));
+    SetNetVar(m_bUnknown728, false);
 
     CGlowProperty* pGlow = &m_Glow;
     pGlow->m_pOuter = nullptr;
