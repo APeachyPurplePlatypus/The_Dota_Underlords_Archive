@@ -1,4 +1,5 @@
 #pragma once
+#include <string.h>
 // src: RTTI (.?AVIUIPanelClient@panorama@@, .?AVCPanel2D@panorama@@, .?AVIUIScrollBar@panorama@@,
 //      .?AVCBaseScrollBar@panorama@@, .?AVCScrollBar@panorama@@, .?AVCHorizontalScrollBar@panorama@@,
 //      .?AVCVerticalScrollBar@panorama@@, .?AVITextInputControl@panorama@@, .?AVCTextEntry@panorama@@,
@@ -133,6 +134,16 @@ struct LabelRangeRect_t {
 // 4-byte RGBA colour for LabelTextRange_t (+0x44, avoids colliding with global Color redefinitions across entity headers).
 struct LabelColor_t {
     uint8_t m_rgba[4];
+
+    uint32_t Packed() const {
+        uint32_t rgba;
+        memcpy(&rgba, m_rgba, sizeof(rgba));
+        return rgba;
+    }
+
+    bool operator!=(const LabelColor_t& other) const {
+        return Packed() != other.Packed();
+    }
     LabelColor_t() { *((int*)this) = 0; }
     LabelColor_t(uint8_t r, uint8_t g, uint8_t b, uint8_t a) {
         m_rgba[0] = r;
@@ -150,7 +161,7 @@ extern LabelColor_t g_DefaultTextRangeColor; // client.dll:0x104ba70 (127, 127, 
 struct LabelTextRange_t {
     int32_t m_nStart;                       // +0x00 client.dll:0xb12c60
     int32_t m_nEnd;                         // +0x04 last character; -1 while the range is open
-    uint32_t m_unColor;                     // +0x08 client.dll:0xb12e43
+    uint32_t m_unMarkup;                     // +0x08 client.dll:0xb12e43
     CUtlVector<CPanoramaSymbol> m_vecClasses; // +0x10
     int32_t m_nLinkEvent;                   // +0x28 index into CLabel::m_pvecLinkEvents, -1 for none (client.dll:0xb1272c)
     int32_t m_nMouseOverEvent;              // +0x2c
@@ -166,7 +177,7 @@ struct LabelTextRange_t {
     LabelTextRange_t() {
         m_nStart = -1;
         m_nEnd = -1;
-        m_unColor = 0;
+        m_unMarkup = 0;
         m_nLinkEvent = -1;
         m_nMouseOverEvent = -1;
         m_nMouseOutEvent = -1;
@@ -180,7 +191,7 @@ struct LabelTextRange_t {
     LabelTextRange_t& operator=(const LabelTextRange_t& rhs) {
         m_nStart = rhs.m_nStart;
         m_nEnd = rhs.m_nEnd;
-        m_unColor = rhs.m_unColor;
+        m_unMarkup = rhs.m_unMarkup;
         m_vecClasses.RemoveAll();
         m_vecClasses.AddVectorToTail(rhs.m_vecClasses);
         m_nLinkEvent = rhs.m_nLinkEvent;
