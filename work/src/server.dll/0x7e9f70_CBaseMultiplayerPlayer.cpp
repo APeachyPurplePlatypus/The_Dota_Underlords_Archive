@@ -23,18 +23,18 @@ inline float Mp_GetCurTime() {
 } // namespace
 
 // server.dll:0x7e9e50 (130 B)
-bool CBaseMultiplayerPlayer::SpeakConceptIfAllowedImpl(CMultiplayerConcept concept, int32_t bUnused, const char* pszModifiers, void* pOutResponse, void* pFilter, void* pRecipient) {
+bool CBaseMultiplayerPlayer::SpeakConceptIfAllowedImpl(CMultiplayerConcept concept, int32_t bUnused, const char* pszModifiers, char* responseName, size_t responseNameSize, IRecipientFilter* filter) {
     (void)bUnused;
     if (!IsAlive()) {
         return false;
     }
-    return SpeakConceptInternal(concept, pszModifiers, pOutResponse, pFilter, pRecipient);
+    return SpeakConceptInternal(concept, pszModifiers, responseName, responseNameSize, filter);
 }
 
 // server.dll:0x7e9ee0 (130 B)
-bool CBaseMultiplayerPlayer::SpeakConceptByIndex(int32_t iConcept, const char* pszModifiers, void* pOutResponse, void* pFilter, void* pRecipient) {
+bool CBaseMultiplayerPlayer::SpeakConceptByIndex(int32_t iConcept, const char* pszModifiers, char* responseName, size_t responseNameSize, IRecipientFilter* filter) {
     m_iCurrentConcept = iConcept;
-    return SpeakConceptIfAllowed(CMultiplayerConcept(g_pszMpConceptNames[iConcept]), 1, pszModifiers, pOutResponse, pFilter, pRecipient);
+    return SpeakConceptIfAllowed(CMultiplayerConcept(g_pszMpConceptNames[iConcept]), 1, pszModifiers, responseName, responseNameSize, filter);
 }
 
 // server.dll:0x7e9f70 (80 B)
@@ -79,5 +79,5 @@ bool CBaseMultiplayerPlayer::FindResponseForConcept(CMultiplayerConcept concept,
 
 // server.dll:0x813df0 (68 B)
 bool CBaseMultiplayerPlayer::SpeakConceptByName(const char* pszConcept) {
-    return SpeakConceptInternal(CMultiplayerConcept(pszConcept), nullptr, nullptr, nullptr, nullptr);
+    return SpeakConceptInternal(CMultiplayerConcept(pszConcept), nullptr, nullptr, 0, nullptr);
 }
