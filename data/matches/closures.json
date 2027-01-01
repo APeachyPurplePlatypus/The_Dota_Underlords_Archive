@@ -13955,6 +13955,32 @@
     "work/include/source2/tier1_containers.h",
     "work/src/client.dll/0xb86c70_CDebugLayout_Dtor.cpp"
   ],
+  "0f471f9e515f0d19": [
+    "work/include/source2/dac_event_challenges.h",
+    "work/include/source2/dac_event_ids.h",
+    "work/include/source2/econ_item_definition_index.h",
+    "work/include/source2/econ_item_schema.h",
+    "work/include/source2/econ_item_system.h",
+    "work/include/source2/econ_item_tools.h",
+    "work/include/source2/tier0_memalloc.h",
+    "work/include/source2/tier0_memalloc_iface.h",
+    "work/include/source2/tier0_threadtools.h",
+    "work/include/source2/tier1/fmtstr.h",
+    "work/include/source2/tier1/generichash.h",
+    "work/include/source2/tier1/kv3.h",
+    "work/include/source2/tier1/memblockallocator.h",
+    "work/include/source2/tier1/utldict.h",
+    "work/include/source2/tier1/utlhashmaplarge.h",
+    "work/include/source2/tier1/utlmap.h",
+    "work/include/source2/tier1/utlmemory.h",
+    "work/include/source2/tier1/utlrbtree.h",
+    "work/include/source2/tier1/utlstring.h",
+    "work/include/source2/tier1/utlsymbol.h",
+    "work/include/source2/tier1/utlsymbollarge.h",
+    "work/include/source2/tier1/utlvector.h",
+    "work/include/source2/tier1_containers.h",
+    "work/src/client.dll/0x684f50_EventCriteriaSet_RequiredValue.cpp"
+  ],
   "0f4d0b26c56af122": [
     "work/src/client.dll/0xbb2bf0_classify_media_extension.cpp"
   ],
