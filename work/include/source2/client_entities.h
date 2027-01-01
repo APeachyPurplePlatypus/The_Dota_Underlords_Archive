@@ -1691,7 +1691,8 @@ public:
     CHitboxComponent m_CHitboxComponent; // +0x06e8
     Vector m_vecForce; // +0x0700
     int32_t m_nForceBone; // +0x070c
-    uint8_t m_HandPoses[25]; // +0x0710
+    CUtlVector<struct handposepair_t> m_HandPoses; // +0x0710, client.dll:0x5e5bf0
+    bool m_bUnknown728; // +0x0728, cleared at client.dll:0x5e5623
     bool m_bShouldAnimateDuringGameplayPause; // +0x0729
     bool m_bAnimGraphUpdateEnabled; // +0x072a
     uint8_t m_nMuzzleFlashParity; // +0x072b
