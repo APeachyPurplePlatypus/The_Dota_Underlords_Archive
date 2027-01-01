@@ -131,8 +131,7 @@ public:
     CBaseMultiplayerPlayer();
     ~CBaseMultiplayerPlayer() override;
     CMultiplayerExpresser* GetExpresser() override; // slot 549 (+0x1128) server.dll:0x7e9b60
-    virtual void MpSlot568(); virtual void MpSlot569();
-    virtual void MpSlot570(); virtual void MpSlot571(); virtual void MpSlot572();
+    virtual void MpSlot572();
     virtual bool SpeakConceptInternal(CMultiplayerConcept concept, const char* pszModifiers, void* pOutResponse, void* pFilter, void* pRecipient); // slot 573 (+0x11e8)
     virtual void MpSlot574(); virtual void MpSlot575(); virtual void MpSlot576(); virtual void MpSlot577();
     virtual bool SpeakConceptIfAllowed(CMultiplayerConcept concept, int32_t bCheckAlive, const char* pszModifiers, void* pOutResponse, void* pFilter, void* pRecipient); // slot 578 (+0x1210 -> 0x7e9e50)
