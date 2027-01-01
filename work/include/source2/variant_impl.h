@@ -12,32 +12,58 @@ extern "C" __declspec(dllimport) void _V_strncpy(char* pDest, const char* pSrc, 
 extern "C" __declspec(dllimport) void Warning(const char* pMsg, ...);                                 // src: imp:tier0.dll!Warning
 const char* GetFieldTypeName(uint16_t nType); // src: server.dll:0xa3420, client.dll:0x8ea60; guess: name
 
+constexpr uint16_t kVariantOwnsData = 1;
+
+template <int Count, fieldtype_t Type, typename Allocator>
+void CopyVariantComponents(CVariantBase<Allocator>& destination, const float* values) {
+    destination.Clear();
+    destination.m_type = Type;
+    float* components = static_cast<float*>(Allocator::Allocate(Count * sizeof(float)));
+    destination.m_pData = components;
+    for (int i = 0; i < Count; ++i)
+        components[i] = values[i];
+    destination.m_flags |= kVariantOwnsData;
+}
+
+template <typename Allocator>
+void CopyVariantString(CVariantBase<Allocator>& destination, const char* value) {
+    destination.Clear();
+    destination.m_type = FIELD_CSTRING;
+    if (!value)
+        return;
+
+    const int bytes = static_cast<int>(strlen(value)) + 1;
+    destination.m_pData = Allocator::Allocate(bytes);
+    memcpy(destination.m_pData, value, bytes);
+    destination.m_flags |= kVariantOwnsData;
+}
+
 // src: public Source 2 SDK public/variant.h; server.dll:0xa3130, client.dll:0x255250 (749 B)
 template <typename CValueAllocator>
 bool CVariantBase<CValueAllocator>::AssignTo(CVariantBase* pDest) const {
     pDest->Clear();
     switch (m_type) {
     case FIELD_CSTRING:
-        pDest->CopyData(m_pszString, true);
+        CopyVariantString(*pDest, m_pszString);
         return true;
     case FIELD_VECTOR2D:
-        pDest->CopyData(*static_cast<const Vector2D*>(m_pData), FIELD_VECTOR2D);
+        CopyVariantComponents<2, FIELD_VECTOR2D>(*pDest, m_pflValues);
         return true;
     case FIELD_VECTOR:
-        pDest->CopyData(*static_cast<const Vector*>(m_pData), FIELD_VECTOR);
+        CopyVariantComponents<3, FIELD_VECTOR>(*pDest, m_pflValues);
         return true;
     case FIELD_VECTOR4D:
-        pDest->CopyData(*static_cast<const Vector4D*>(m_pData), FIELD_VECTOR4D);
+        CopyVariantComponents<4, FIELD_VECTOR4D>(*pDest, m_pflValues);
         return true;
     case FIELD_QANGLE:
-        pDest->CopyData(*static_cast<const QAngle*>(m_pData), FIELD_QANGLE);
+        CopyVariantComponents<3, FIELD_QANGLE>(*pDest, m_pflValues);
         return true;
     case FIELD_QUATERNION:
         pDest->CopyData(*static_cast<const Quaternion*>(m_pData), FIELD_QUATERNION);
         return true;
     default:
         pDest->m_type = m_type;
-        pDest->m_pData = m_pData;
+        pDest->m_u64 = m_u64;
         return true;
     }
 }
