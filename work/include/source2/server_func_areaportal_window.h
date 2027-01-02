@@ -67,7 +67,7 @@ public:
 
     uint32_t m_portalNumber;       // +0x638
     int32_t m_iPortalVersion;      // +0x63c
-    uint64_t m_AreaPortalsElement; // +0x640
+    uint16_t m_AreaPortalsElement; // +0x640, CUtlLinkedList index stored by server.dll:0x83f7c6
 };
 static_assert(offsetof(CFuncAreaPortalBase, m_portalNumber) == 0x638, "CFuncAreaPortalBase::m_portalNumber");
 static_assert(sizeof(CFuncAreaPortalBase) == 0x648, "CFuncAreaPortalBase size");

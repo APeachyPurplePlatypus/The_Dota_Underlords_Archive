@@ -43,7 +43,11 @@ public:
     virtual bool IsMoveable();           // slot 165 (+0x528), 0x8d1030 enables the motion of a physics box when it is false
     virtual void BodySlot166(); virtual void BodySlot167(); virtual void BodySlot168(); virtual void BodySlot169(); virtual void BodySlot170(); virtual void BodySlot171(); virtual void BodySlot172(); virtual void BodySlot173(); virtual void BodySlot174();
     virtual void Wake();                 // slot 175 (+0x578), 0x8d083d
-    virtual void BodySlot176(); virtual void BodySlot177(); virtual void BodySlot178(); virtual void BodySlot179(); virtual void BodySlot180(); virtual void BodySlot181(); virtual void BodySlot182(); virtual void BodySlot183(); virtual void SetTransform(const matrix3x4_t& matrix); /* slot 184 (+0x5c0), server.dll:0x8c22fd; guess: name */ virtual matrix3x4_t GetTransform(); /* slot 185 (+0x5c8), 0x9130ed; guess: name */ virtual void BodySlot186(); virtual void BodySlot187(); virtual void BodySlot188(); virtual void GetPositionAndAngles(Vector* worldPosition, QAngle* angles); /* slot 189 (+0x5e8), server.dll:0x8aa1db; guess: name (Source SDK GetPosition) */
+    virtual void BodySlot176(); virtual void BodySlot177(); virtual void BodySlot178();
+    // src: public Source SDK vphysics_interface.h, server.dll:0x8c6bb0 reads and rescales the two damping values.
+    virtual void SetDamping(const float* linear, const float* angular); // slot 179 (+0x598)
+    virtual void GetDamping(float* linear, float* angular) const;       // slot 180 (+0x5a0)
+    virtual void BodySlot181(); virtual void BodySlot182(); virtual void BodySlot183(); virtual void SetTransform(const matrix3x4_t& matrix); /* slot 184 (+0x5c0), server.dll:0x8c22fd; guess: name */ virtual matrix3x4_t GetTransform(); /* slot 185 (+0x5c8), 0x9130ed; guess: name */ virtual void BodySlot186(); virtual void BodySlot187(); virtual void BodySlot188(); virtual void GetPositionAndAngles(Vector* worldPosition, QAngle* angles); /* slot 189 (+0x5e8), server.dll:0x8aa1db; guess: name (Source SDK GetPosition) */
     // slots 190 to 198 by their use in CPhysThruster::SetupForces (server.dll:0x89f8b0); names and order of the public Source SDK vphysics_interface.h
     virtual void LocalToWorld(Vector* worldPosition, const Vector& localPosition);     // slot 190 (+0x5f0)
     virtual void BodySlot191();
