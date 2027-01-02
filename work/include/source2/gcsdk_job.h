@@ -16,6 +16,7 @@ class CGCClientSharedObjectCache; // gcsdk_shared_object_cache.h
 class ISharedObjectListener;      // gcsdk_shared_object_listener.h
 } // namespace GCSDK
 class CMsgSOSingleObject; // gcsdk_gcmessages.pb.h
+class CMsgSOMultipleObjects;
 class CMsgSOCacheSubscribed;
 
 struct JobType_t {
@@ -65,6 +66,7 @@ public:
     void OnSOCreated(const CMsgSOSingleObject& msg);   // server.dll:0xb4b200 / client.dll:0xa93a40
     void OnSODestroyed(const CMsgSOSingleObject& msg); // server.dll:0xb4b300 / client.dll:0xa93b40
     void OnSOUpdated(const CMsgSOSingleObject& msg);   // server.dll:0xb4b460 / client.dll:0xa93ca0
+    void OnSOUpdateMultiple(const CMsgSOMultipleObjects& msg); // guess: name from CGCSOUpdateMultipleJob
     void OnSOCacheSubscribed(const CMsgSOCacheSubscribed& msg); // server.dll:0xb4a050 / client.dll:0xa92440
     // guess: name. False when the caller has nothing to parse: the message was kept for later or is out of date.
     bool BCheckSOCacheVersion(GCSDK::CSOID owner, uint64_t ulVersion, uint32_t unServiceID, uint64_t ulSyncVersion, int32_t nServices,
