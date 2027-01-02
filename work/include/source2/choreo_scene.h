@@ -35,12 +35,20 @@ protected:
 class CChoreoEvent : public CChoreoObjectBase {
 public:
     enum EVENTTYPE { // public SDK choreoevent.h
+        // src: str - event names indexed by server.dll:0xb04b80
         EXPRESSION = 2,
+        LOOKAT = 3,
+        MOVETO = 4,
         SPEAK = 5,
         GESTURE = 6,
         SEQUENCE = 7,
+        FACE = 8,
         FLEXANIMATION = 10,
         SUBSCENE = 11,
+        INTERRUPT = 13,
+        PERMITRESPONSES = 15,
+        GENERIC = 16,
+        ANIMGRAPHCONTROLLER = 19,
         NUM_TYPES = 20
     };
 
@@ -57,6 +65,8 @@ public:
     float GetStartTime() const; // src: client.dll:0x29eaf0, public SDK
 
     // public SDK names; members read by the bodies: event type +0x18, actor +0xb8, channel +0xc0, flags +0x1e0
+    CUtlString GetDescription() const;         // src: server.dll:0xb03dc0, public SDK name
+    static const char* NameForType(int type);  // src: server.dll:0xb04b80, public SDK name
     EVENTTYPE GetType() const;                 // src: server.dll:0x717d70
     float GetIntensity(float flSceneTime) const; // src: server.dll:0xb040b0
     const SndOpEventGuid_t& GetSoundEventGuid() const; // src: server.dll:0xb04a40 (+0x150); guess: name

@@ -8,8 +8,8 @@
 
 #include "source2/anim_tag_listener_helper.h"
 
-template <> CAnimTagListenerHelper<IParticleAnimTag>::CAnimTagListenerHelper() : m_Delegate{} {}
-template <> CAnimTagListenerHelper<IClothSettingsAnimTag>::CAnimTagListenerHelper() : m_Delegate{} {}
-template <> CAnimTagListenerHelper<ISequenceFinishedAnimTag>::CAnimTagListenerHelper() : m_Delegate{} {}
-template <> CAnimTagListenerHelper<IPostGraphIKChainBlendTag>::CAnimTagListenerHelper() : m_Delegate{} {}
-template <> CAnimTagListenerHelper<IPostGraphIKTag>::CAnimTagListenerHelper() : m_Delegate{} {}
+template class CAnimTagListenerHelper<IParticleAnimTag>;
+template class CAnimTagListenerHelper<IClothSettingsAnimTag>;
+template class CAnimTagListenerHelper<ISequenceFinishedAnimTag>;
+template class CAnimTagListenerHelper<IPostGraphIKChainBlendTag>;
+template class CAnimTagListenerHelper<IPostGraphIKTag>;

@@ -717,20 +717,22 @@ struct CGlowProperty {
 };
 static_assert(sizeof(CGlowProperty) == 0x48, "CGlowProperty size");
 
-struct CBaseAnimatingEasingFloat_t {
+// Client storage for schema CBaseAnimatingEasingFloat_t and CBaseAnimatingEasings_t.
+// The server types in server_entities.h also implement change notifications.
+struct C_BaseAnimatingEasingFloat_t {
     void* m_pVTable; // +0x00
 
     uint8_t m_GraphParameterName[32]; // +0x0008
     uint64_t m_flGoal; // +0x0028
 };
-static_assert(sizeof(CBaseAnimatingEasingFloat_t) == 0x30, "CBaseAnimatingEasingFloat_t size");
+static_assert(sizeof(C_BaseAnimatingEasingFloat_t) == 0x30, "C_BaseAnimatingEasingFloat_t size");
 
-struct CBaseAnimatingEasings_t {
+struct C_BaseAnimatingEasings_t {
     void* m_pVTable; // +0x00
 
-    CBaseAnimatingEasingFloat_t m_IKMasterBlendAmountEasing; // +0x0008
+    C_BaseAnimatingEasingFloat_t m_IKMasterBlendAmountEasing; // +0x0008
 };
-static_assert(sizeof(CBaseAnimatingEasings_t) == 0x38, "CBaseAnimatingEasings_t size");
+static_assert(sizeof(C_BaseAnimatingEasings_t) == 0x38, "C_BaseAnimatingEasings_t size");
 
 // so6 2026-11-29: fogparams_t is polymorphic and has user-declared special members. Vtable client.dll:0xd6d7f8 /
 // server.dll:0xe244c8: three slots, all the shared empty stub (0x74100 / 0x95180) in the class itself (sky_camera_g13.h
@@ -1706,7 +1708,7 @@ public:
     uint8_t m_ejectBrassEffect[32]; // +0x0778
     int32_t m_iEjectBrassAttachment; // +0x0798
     uint8_t m_bSuppressAnimEventSounds[196]; // +0x079c
-    CBaseAnimatingEasings_t m_Easings; // +0x0860
+    C_BaseAnimatingEasings_t m_Easings; // +0x0860
 };
 static_assert(offsetof(C_BaseAnimating, m_nMuzzleFlashParity) == 0x72b, "C_BaseAnimating::m_nMuzzleFlashParity offset");
 static_assert(offsetof(C_BaseAnimating, m_nOldMuzzleFlashParity) == 0x73b, "C_BaseAnimating::m_nOldMuzzleFlashParity offset");

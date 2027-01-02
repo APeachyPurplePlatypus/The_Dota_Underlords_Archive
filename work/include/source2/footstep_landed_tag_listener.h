@@ -9,6 +9,7 @@ public:
     void* m_pOwner;          // +0x08
     AnimTagRefPtr m_pSound; // +0x10
     CFootstepLandedTagListener();
+    explicit CFootstepLandedTagListener(void* pOwner) : m_pOwner(pOwner) { m_pSound.m_pObj = nullptr; }
     virtual ~CFootstepLandedTagListener() override = default;
     void OnAnimTag(IAnimTag* pTag, void* pArg) override;
 };
