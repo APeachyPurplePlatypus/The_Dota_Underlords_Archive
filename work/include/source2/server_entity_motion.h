@@ -10,3 +10,6 @@ void SceneNode_SetLocalOrigin(CGameSceneNode* pNode, const Vector& vecOrigin);
 
 // src: server.dll:0x75ad90 hangs the node below another one, or takes it out of the hierarchy (0x3ac6c0, 0x6f8700); guess: name.
 void SceneNode_SetParent(CGameSceneNode* pNode, CGameSceneNode* pParent, CUtlStringToken nAttachName, const matrix3x4_t* pOffset);
+
+// src: server.dll:0x759ea0, also called by CSpriteOriented::Spawn.
+void SceneNode_SetAbsAngles(CGameSceneNode* pNode, const QAngle& angles);
