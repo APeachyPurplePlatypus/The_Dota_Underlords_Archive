@@ -1,0 +1,16 @@
+{
+  "src": "work/src/tus/econ_persona_names.cpp",
+  "toolset": "14.29.30148",
+  "profile": "valve",
+  "flags": "/Ob3 /d2OptimizeMagicStatics- /fp:fast /volatileMetadata- /Iwork/include",
+  "note": "YieldingCacheDescriptionData needs dead argument elimination across the call to CachePersonaName. The helper itself matches plain COFF and is recorded separately from this link group.",
+  "members": [
+    {
+      "module": "client.dll",
+      "cat": "game",
+      "rva": "0x8e6ea0",
+      "size": 528,
+      "sym": "?YieldingCacheDescriptionData@CEconItemDescription@@UEAAXPEBVCLocalizationProvider@@PEBVIEconItemInterface@@@Z"
+    }
+  ]
+}
