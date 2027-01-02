@@ -22,13 +22,15 @@ typedef CUtlHashtable<UtlSymLargeId_t, empty_t, UtlSymTableLargeOwnerOffset, Utl
 extern "C" __declspec(dllimport) int V_stricmp_fast(const char* s1, const char* s2);
 bool UtlSymTableLargeEqualFunctor::operator()(const UtlSymLargeId_t& a, const UtlSymLargeId_t& b) const {
     const CUtlSymbolTableLarge* pTable = GetTable();
-    return V_stricmp_fast(pTable->String(a), pTable->String(b)) == 0;
+    const char* stored = pTable->String(a);
+    const char* candidate = pTable->String(b);
+    return V_stricmp_fast(stored, candidate) == 0;
 }
 
 template void SymbolIdTable_t::DoRealloc(int);                                  // server.dll:0xaed40, client.dll and host.dll:0x27ff20 (636 B)
 template void SymbolIdTable_t::BumpEntry(unsigned int);                         // server.dll:0xaefc0, client.dll:0x2ecda0, host.dll:0x27f2c0 (284 B)
 template int SymbolIdTable_t::DoInsertUnconstructed(unsigned int, bool);        // server.dll:0xaec80 (191 B)
-template UtlHashHandle_t SymbolIdTable_t::DoInsert<UtlSymLargeId_t, empty_t>(UtlSymLargeId_t, empty_t, unsigned int); // server.dll:0x9da2c0; does not match yet (registers), no row
+template UtlHashHandle_t SymbolIdTable_t::DoInsert<UtlSymLargeId_t, empty_t>(UtlSymLargeId_t, empty_t, unsigned int); // server.dll:0x9da2c0, client.dll:0x930850 (495 B)
 
 // Entries of 12 bytes: the set of living ragdolls. src: server.dll:0x92f4e0 (str "prop_ragdoll") fills it from the handles of the
 // ragdoll list, then looks for the ones that are not in it (RTTI cast to CBaseAnimating).
