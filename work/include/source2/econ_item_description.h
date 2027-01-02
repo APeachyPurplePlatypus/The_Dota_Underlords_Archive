@@ -153,6 +153,16 @@ protected:
 };
 static_assert(sizeof(IEconItemDescription) == 0x20, "IEconItemDescription size");
 
+// src: RTTI client.dll:0xeab198, slot 7 collects integer attributes at 0x8e6bd0.
+class CSteamAccountIDAttributeCollector : public IEconItemAttributeIterator {
+public:
+    bool OnIterateAttributeValue(const CEconItemAttributeDefinition* pAttrDef, unsigned int value) override;
+
+    CUtlVector<uint32_t> m_vecAccountIDs;
+};
+static_assert(offsetof(CSteamAccountIDAttributeCollector, m_vecAccountIDs) == 0x08, "account IDs");
+static_assert(sizeof(CSteamAccountIDAttributeCollector) == 0x20, "account collector size");
+
 class CEconItemDescription : public IEconItemDescription, public IAccountPersonaLocalizer {
 public:
     // public TF2 steam_account_persona_name_t
@@ -200,6 +210,7 @@ public:
     virtual void Generate_VisibleAttributes(const CLocalizationProvider* pLocalizationProvider, const IEconItemInterface* pEconItem); // slot 26: client.dll:0x8f0aa0
 
 private:
+    void CachePersonaName(const CLocalizationProvider* pLocalizationProvider, uint32_t unAccountID); // src: guess - client.dll:0x8e6cc0 appends a persona name for this account
     const char* FindAccountPersonaName(uint32_t unAccountID) const override; // IAccountPersonaLocalizer slot 0: client.dll:0x8e6e50
 
     CUtlVector<steam_account_persona_name_t> m_vecPersonaNames; // +0x28

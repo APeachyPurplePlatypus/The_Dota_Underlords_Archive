@@ -7,6 +7,7 @@
 #include <stdint.h>
 
 class CPlayerInventory;
+template <class T, size_t MAX_SIZE> class CUtlVectorFixedGrowable;
 
 namespace GCSDK {
 struct CSOID;                     // gcsdk_shared_object_cache.h
@@ -34,6 +35,8 @@ struct CGCClientCore {
     void RemoveListener(CPlayerInventory* pInventory);                             // src: client.dll:0xa938d0
     // guess: name; reconnects when the version in use is another one
     void SetClientVersion(uint32_t unVersion, bool bForce);                        // src: server.dll:0xb4c2a0
+    // src: guess - client.dll:0xa8e880 collects caches for one owner type
+    void GetSOCachesByType(uint32_t ownerType, CUtlVectorFixedGrowable<GCSDK::CGCClientSharedObjectCache*, 1>& caches);
     bool AddSOCacheListener(GCSDK::ISharedObjectListener* pListener);              // src: server.dll:0xb43bc0
     GCSDK::CGCClientSharedObjectCache* FindSOCache(GCSDK::CSOID owner);            // src: server.dll:0xb46680
     bool BSendMessage(GCSDK::CProtoBufMsgBase& msg);                               // src: client.dll:0xa8c4c0, server.dll:0xb44350

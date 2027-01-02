@@ -126,6 +126,13 @@ struct InvSubMember20 {
 // src: assert text of its NewNode (client.dll:0x92b830): CUtlRBTree<CUtlMap<unsigned int, CUtlString, int, ...>::Node_t, ...>
 class CPersonaNameMap : public CUtlMap<unsigned int, CUtlString, int> {
 public:
+    // src: client.dll:0x8f3e80. The cache copies the placeholder into a freshly initialized string.
+    int InsertPendingName(unsigned int accountID, const CUtlString& placeholder) {
+        Node_t node(accountID);
+        node.elem.Set(placeholder.Get());
+        return m_Tree.InsertAllowDuplicates(node);
+    }
+
     // src: public SDK CUtlMap::InsertOrReplace, with the search form of these modules (client.dll:0x8f4520)
     int InsertOrReplace(const unsigned int& unAccountID, const CUtlString& strPersonaName) {
         int i = FindKey(unAccountID);
@@ -198,7 +205,10 @@ public:
     void SetGameSystemGlobal(IGameSystem* pSystem) override;
     void v36() override; void v37() override;
     ~CInventoryManager() override {}
-    virtual void v39(); virtual void v40(); virtual void v41();
+    virtual void v39();
+    // src: guess - both inventory manager vtables use client.dll:0x8f26a0 at slot 40.
+    virtual CPlayerInventory* FindInventoryForAccount(uint32_t unAccountID, bool bCheckLocal);
+    virtual void v41();
     virtual void OnPostSchemaReloaded();           // slot 42 (+0x150)
     virtual CPlayerInventory* GetLocalInventory(); // slot 43 (+0x158)
     // slots 44 to 46: public SDK names (TF2 econ_item_inventory.h, in this order)
