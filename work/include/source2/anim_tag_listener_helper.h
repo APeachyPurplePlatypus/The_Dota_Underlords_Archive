@@ -102,7 +102,11 @@ struct CAnimTagDelegate {
 template <typename T>
 class CAnimTagListenerHelper : public IAnimTagListener {
 public:
-    CAnimTagListenerHelper();
+    CAnimTagListenerHelper() {
+        m_Delegate.m_pTarget = nullptr;
+        m_Delegate.m_pfnCallback = nullptr;
+        m_Delegate.m_Owner.m_pObj = nullptr;
+    }
     ~CAnimTagListenerHelper() override { m_Delegate.Clear(); }
 
     void OnAnimTag(IAnimTag* pTag, void* pArg) override {

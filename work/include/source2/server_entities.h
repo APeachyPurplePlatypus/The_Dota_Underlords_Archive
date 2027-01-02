@@ -22,6 +22,9 @@
 #include "playernet_vars.h"
 #include "gameentitysystem.h"
 #include "entity_io_output.h"
+#include "status_tag_proxy.h"
+#include "footstep_landed_tag_listener.h"
+#include "snd_op_event_guid.h"
 #include "takedamageinfo.h"
 #include "server_fog.h"
 #include "ragdoll_types.h" // ragdoll_t
@@ -1084,15 +1087,32 @@ public:
     virtual void CancelPlayback(); // slot 221 (+0x6e8)
     virtual void PitchShiftPlayback(float fPitch); // slot 222 (+0x6f0): server.dll:0x93f830
     virtual void QueueResumePlayback();            // slot 223 (+0x6f8): server.dll:0x93fb20
-    virtual void SceneSlot224(); virtual void SceneSlot225(); virtual void SceneSlot226(); virtual void SceneSlot227();
-    virtual void SceneSlot228(); virtual void SceneSlot229(); virtual void SceneSlot230(); virtual void SceneSlot231();
-    virtual void SceneSlot232(); virtual void SceneSlot233(); virtual void SceneSlot234();
+    // src: guess - EndEvent (server.dll:0x940770) dispatches by event type, named by the table at 0x1116248.
+    virtual void SceneSlot224();
+    virtual void DispatchEndExpression(CChoreoScene* scene, CBaseFlex* actor, CChoreoEvent* event);
+    virtual void SceneSlot226();
+    virtual void DispatchEndFlexAnimation(CChoreoScene* scene, CBaseFlex* actor, CChoreoEvent* event);
+    virtual void SceneSlot228();
+    virtual void DispatchEndGesture(CChoreoScene* scene, CBaseFlex* actor, CChoreoEvent* event);
+    virtual void SceneSlot230();
+    virtual void DispatchEndLookAt(CChoreoScene* scene, CBaseFlex* actor, CChoreoEvent* event);
+    virtual void SceneSlot232();
+    virtual void DispatchEndMoveTo(CChoreoScene* scene, CBaseFlex* actor, CChoreoEvent* event);
+    virtual void SceneSlot234();
     virtual void DispatchStartFlaggedEvent(CChoreoScene* pScene, CBaseFlex* pActor, CChoreoEvent* pEvent); // slot 235, server.dll:0x93dcf0
-    virtual void SceneSlot236(); virtual void SceneSlot237(); virtual void SceneSlot238(); virtual void SceneSlot239();
-    virtual void SceneSlot240(); virtual void SceneSlot241(); virtual void SceneSlot242();
+    virtual void SceneSlot236();
+    virtual void DispatchEndFace(CChoreoScene* scene, CBaseFlex* actor, CChoreoEvent* event);
+    virtual void SceneSlot238();
+    virtual void DispatchEndSequence(CChoreoScene* scene, CBaseFlex* actor, CChoreoEvent* event);
+    virtual void SceneSlot240();
+    virtual void DispatchEndAnimGraphController(CChoreoScene* scene, CBaseFlex* actor, CChoreoEvent* event);
+    virtual void SceneSlot242();
     virtual void DispatchStartInterrupt(); // slot 243, server.dll:0x93c410 (guess: interrupt start handler)
-    virtual void SceneSlot244(); virtual void SceneSlot245(); virtual void SceneSlot246(); virtual void SceneSlot247();
-    virtual void SceneSlot248();
+    virtual void DispatchEndInterrupt(CChoreoScene* scene, CChoreoEvent* event);
+    virtual void SceneSlot245();
+    virtual void DispatchEndGeneric(CChoreoScene* scene, CBaseFlex* actor, CChoreoEvent* event);
+    virtual void SceneSlot247();
+    virtual void DispatchEndPermitResponses(CChoreoScene* scene, CBaseFlex* actor, CChoreoEvent* event);
     virtual void DispatchProcessLoop(CChoreoScene* scene, CChoreoEvent* event); // slot 249 (+0x7c8): server.dll:0x93c290; public Source SDK sceneentity.cpp
     virtual void DispatchPauseScene(CChoreoScene* scene, const char* parameters); // slot 250 (+0x7d0): server.dll:0x93c130; public Source SDK sceneentity.cpp
     virtual void SceneSlot251();
@@ -1389,6 +1409,7 @@ typedef CWeakHandle<InfoForResourceTypeCModel> HModel;
 // ---- CBaseModelEntity (schema server.dll.json: sizeof 0x638, 22 fields) ----
 class CBaseModelEntity : public CBaseEntity {
 public:
+    typedef CBaseModelEntity ThisClass;
     void InputSkin(inputdata_t& inputdata); // server.dll:0x704de0 (data description 0x7062c0)
     void SetSkin(int nSkinIndex);           // server.dll:0x704ee0; public Source SDK name
     uint64_t GetMeshGroupMask() const;      // guess: name, from its script binding below; expanded everywhere
@@ -1461,6 +1482,63 @@ static_assert(sizeof(CBaseModelEntity) == 0x638, "CBaseModelEntity size");
 // ---- CBaseAnimating (schema server.dll.json: sizeof 0x7a0, 10 fields) ----
 class CUtlString;   // tier1/utlstring.h
 class CAnimVariant; // anim_variant.h
+
+// src: RTTI CAudioEventTagListener (server.dll:0xee18a0). The owner is bound after construction.
+class CAudioEventTagListener : public IAnimTagListener {
+public:
+    CAudioEventTagListener() { m_Listener.m_pObj = nullptr; }
+    void OnAnimTag(IAnimTag* pTag, void* pArg) override;
+
+    CBaseAnimating* m_pOwner;
+    // src: guess - 0x6f0f30 hashes a 32-bit tag ID and passes the 8-byte sound event to 0x3f5a40.
+    CUtlHashtable<uint32_t, SndOpEventGuid_t> m_Events;
+    AnimTagRefPtr m_Listener;
+};
+static_assert(sizeof(CAudioEventTagListener) == 0x38, "CAudioEventTagListener size");
+
+// src: guess - server.dll:0xb95130 initializes the easing state and rate.
+struct AnimFloatEasing {
+    explicit AnimFloatEasing(float flRate);
+    float m_flStart;
+    float m_flEnd;
+    float m_flTime;
+    float m_flPrevious;
+    bool m_bActive;
+    float m_flRate;
+};
+
+// src: schema CBaseAnimatingEasingFloat_t and CBaseAnimatingEasings_t.
+// The server versions forward changes to the enclosing network variable.
+struct CBaseAnimatingEasingFloat_t {
+    typedef CBaseAnimatingEasingFloat_t ThisClass;
+    virtual CSchemaClassBinding* Schema_DynamicBinding();
+    virtual void NetworkStateChanged(uint32_t, int32_t, ChangeAccessorFieldPathIndex_t);
+
+    static constexpr float kDefaultRate = 5.0f;
+    static constexpr float kFullBlend = 1.0f;
+    CBaseAnimatingEasingFloat_t() : m_Easing(kDefaultRate), m_flGoal(kFullBlend) {}
+
+    struct GraphParameterName {
+        GraphParameterName() { m_Name = CUtlStringOwned(nullptr); }
+        CUtlStringOwned m_Name;
+    } m_GraphParameterName;
+    AnimFloatEasing m_Easing;
+    CNetworkVar(float, m_flGoal);
+};
+
+struct CBaseAnimatingEasings_t {
+    virtual CSchemaClassBinding* Schema_DynamicBinding();
+    virtual void NetworkStateChanged(uint32_t, int32_t, ChangeAccessorFieldPathIndex_t);
+
+    class NetworkVar_m_IKMasterBlendAmountEasing : public CBaseAnimatingEasingFloat_t {
+    public:
+        void NetworkStateChanged(uint32_t, int32_t, ChangeAccessorFieldPathIndex_t) override;
+    } m_IKMasterBlendAmountEasing;
+};
+
+// src: guess - server.dll:0x865140 binds the owner and resets glow state.
+void InitGlow(void* pGlow, CBaseModelEntity* pOwner);
+
 class CBaseAnimating : public CBaseModelEntity {
 public:
     void Spawn(const CEntityKeyValues* pKeyValues) override; // slot 7, server.dll:0x6f2410
@@ -1518,17 +1596,37 @@ public:
     void SetGraphParameterVector(const char* pszName, const Vector& vValue);  // server.dll:0x6f6440 (110 B)
 
     CHitboxComponent m_CHitboxComponent; // +0x638
-    Vector m_vecForce; // +0x650
-    int32_t m_nForceBone; // +0x65c
-    uint8_t m_HandPoses[24]; // +0x660
+    // src: SDK networkvar.h CNetworkVectorBase. Init reports a change before replacing the components.
+    class NetworkVar_m_vecForce : public Vector {
+    public:
+        NetworkVar_m_vecForce() {
+            x = y = z = 0.0f;
+            Init();
+        }
+        void Init(float x = 0, float y = 0, float z = 0) {
+            if (*this != Vector(x, y, z)) {
+                NetworkVarStateChanged<CBaseAnimating>(this, offsetof(CBaseAnimating, m_vecForce), {});
+                Vector::Init(x, y, z);
+            }
+        }
+    } m_vecForce; // +0x650
+    CNetworkVar(int32_t, m_nForceBone); // +0x65c
+    CUtlVector<int> m_HandPoses; // +0x660 guess: element type
     bool m_bHasAnimGraphCache; // +0x678
-    bool m_bShouldAnimateDuringGameplayPause; // +0x679
-    bool m_bAnimGraphUpdateEnabled; // +0x67a
+    CNetworkVar(bool, m_bShouldAnimateDuringGameplayPause); // +0x679
+    CNetworkVar(bool, m_bAnimGraphUpdateEnabled); // +0x67a
     CNetworkVar(uint8_t, m_nMuzzleFlashParity); // +0x67b
     float m_flDissolveStartTime; // +0x67c
     CEntityOutput m_OnIgnite; // +0x680
-    uint8_t m_nUnnamed6A8[192]; // +0x6a8 // RULE-EXCEPTION: filler-member, neither in the schema nor in the data description
-    uint8_t m_Easings[56]; // +0x768
+    CStatusTagProxy m_StatusTags;
+    CAnimTagListenerHelper<IClothSettingsAnimTag> m_ClothSettings;
+    CAnimTagListenerHelper<IParticleAnimTag> m_Particles;
+    CAudioEventTagListener m_AudioEvents;
+    CFootstepLandedTagListener m_Footsteps{nullptr};
+    class NetworkVar_m_Easings : public CBaseAnimatingEasings_t {
+    public:
+        void NetworkStateChanged(uint32_t, int32_t, ChangeAccessorFieldPathIndex_t) override;
+    } m_Easings; // +0x768
 };
 static_assert(offsetof(CBaseAnimating, m_nMuzzleFlashParity) == 0x67b, "CBaseAnimating::m_nMuzzleFlashParity");
 static_assert(sizeof(CBaseAnimating) == 0x7a0, "CBaseAnimating size");

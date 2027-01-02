@@ -5,6 +5,8 @@
 #include "source2/interfaces/istringtokensystem.h"
 #include "source2/status_tag_proxy.h"
 
+static inline bool operator==(const CUtlStringToken& a, const CUtlStringToken& b) { return a.m_nHashCode == b.m_nHashCode; }
+
 __declspec(dllimport) void DevMsg(const char* pMsg, ...); // src: imp:tier0.dll!?DevMsg@@YAXPEBDZZ
 extern ConVar animgraph_debug_tags;                               // src: server.dll:0x127b3d0, client.dll:0x11530f0
 

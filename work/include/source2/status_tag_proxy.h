@@ -19,7 +19,6 @@ public:
     virtual CUtlStringToken GetStatusName(); // slot 3 (+0x18)
 };
 
-inline bool operator==(const CUtlStringToken& a, const CUtlStringToken& b) { return a.m_nHashCode == b.m_nHashCode; }
 template <>
 struct DefaultHashFunctor<CUtlStringToken> {
     uint32_t operator()(const CUtlStringToken& token) const { return token.m_nHashCode; }
@@ -48,6 +47,7 @@ class CStatusTagProxy : public IAnimTagListener {
 public:
     void OnAnimTag(IAnimTag* pTag, void* pArg) override; // server.dll:0x6f1490 (600 B), client.dll:0x5e48c0; pArg points to a StatusTagEvent_t
 
+    CStatusTagProxy() { m_Owner.m_pObj = nullptr; }
     StatusTagCallbackTable_t m_Callbacks; // +0x08
     AnimTagRefPtr m_Owner;                // +0x28
 };
